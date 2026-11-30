@@ -10,21 +10,22 @@ Uso:
 """
 
 import argparse
-import atexit
 import glob
 import json
 import os
+import queue
 import re
 import subprocess
 import sys
 import threading
 import time
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import chess
 
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX_HTML = os.path.join(REPO_DIR, "index.html")
 REPORT_MD = os.path.join(REPO_DIR, "tools", "verify_250_report.md")
+CACHE_JSON = os.path.join(REPO_DIR, "tools", "verify_250_cache.json")
 
 # Aperturas modificadas o nuevas en v2.5.0 (verificación estricta de motor y textos).
 # escandinava no se toca en v2.5.0 ("sin cambios, ni una coma"), pero SÍ pasa todas las
@@ -105,19 +106,14 @@ class FastUCI:
         def _watchdog():
             timed_out_hard[0] = True
             try:
-                self._send("stop")
+                self.p.kill()
             except Exception:
                 pass
-            time.sleep(2.0)
-            if self.p.poll() is None and timed_out_hard[0]:
-                try:
-                    self.p.kill()
-                except Exception:
-                    pass
 
         timer = None
         if timeout_s and timeout_s > 0:
-            timer = threading.Timer(timeout_s + 10.0, _watchdog)
+            # Si movetime no detiene Stockfish en timeout_s + 1.5s, matamos el proceso al instante
+            timer = threading.Timer(timeout_s + 1.5, _watchdog)
             timer.daemon = True
             timer.start()
 
@@ -128,10 +124,14 @@ class FastUCI:
         any_cp = None
         any_pv = []
         reached_depth = 0
+        killed_by_watchdog = False
         try:
             while True:
                 line = self.p.stdout.readline()
                 if not line:
+                    if timed_out_hard[0]:
+                        killed_by_watchdog = True
+                        break
                     raise RuntimeError("Stockfish se cerró durante la búsqueda")
                 if line.startswith("info ") and " score " in line and " pv " in line:
                     parts = line.split()
@@ -154,21 +154,30 @@ class FastUCI:
                 elif line.startswith("bestmove "):
                     break
         finally:
-            timed_out_hard[0] = False
             if timer is not None:
                 timer.cancel()
 
         elapsed = time.time() - t_start
-        hit_timeout = bool(timeout_s and timeout_s > 0 and reached_depth < depth and elapsed >= timeout_s * 0.95)
-        if exact_cp is not None:
-            return exact_cp, exact_pv, reached_depth, hit_timeout
-        return any_cp, any_pv, reached_depth, hit_timeout
+        hit_timeout = killed_by_watchdog or bool(
+            timeout_s and timeout_s > 0 and reached_depth < depth and elapsed >= timeout_s * 0.95
+        )
+        cp_out = exact_cp if exact_cp is not None else any_cp
+        pv_out = exact_pv if exact_cp is not None else any_pv
+        if cp_out is None:
+            raise RuntimeError("Timeout sin evaluación utilizable de Stockfish")
+        return cp_out, pv_out, reached_depth, hit_timeout
 
-    def quit(self):
-        try:
-            self._send("quit")
-        except Exception:
-            pass
+    def quit(self, force=False):
+        if force:
+            try:
+                self.p.kill()
+            except Exception:
+                pass
+        else:
+            try:
+                self._send("quit")
+            except Exception:
+                pass
         for stream in (self.p.stdin, self.p.stdout):
             try:
                 stream.close()
@@ -184,38 +193,110 @@ class FastUCI:
                 pass
 
 
-_WORKER_ENG = None
-_WORKER_CFG = None
+class EnginePool:
+    """Pool de procesos Stockfish en hilos locales (evita bloqueos de ProcessPoolExecutor en Windows)."""
 
+    def __init__(self, sf_path, workers, threads, hash_mb=128):
+        self.sf_path = sf_path
+        self.threads = threads
+        self.hash_mb = hash_mb
+        self.q = queue.Queue()
+        self.lock = threading.Lock()
+        self.active = set()
+        for _ in range(workers):
+            self.q.put(None)
 
-def _close_worker():
-    global _WORKER_ENG
-    if _WORKER_ENG is not None:
-        _WORKER_ENG.quit()
-        _WORKER_ENG = None
+    def _spawn(self):
+        eng = FastUCI(self.sf_path, threads=self.threads, hash_mb=self.hash_mb)
+        with self.lock:
+            self.active.add(eng)
+        return eng
 
+    def _discard(self, eng):
+        if eng is None:
+            return
+        with self.lock:
+            self.active.discard(eng)
+        eng.quit(force=True)
 
-def _init_worker(sf_path, threads, hash_mb):
-    global _WORKER_ENG, _WORKER_CFG
-    _WORKER_CFG = (sf_path, threads, hash_mb)
-    _WORKER_ENG = FastUCI(sf_path, threads=threads, hash_mb=hash_mb)
-    atexit.register(_close_worker)
-
-
-def _worker_eval_one(args):
-    global _WORKER_ENG
-    task_key, fen, move_uci, depth, timeout_s = args
-    for attempt in range(2):
+    def eval_one(self, task_key, fen, move_uci, depth, timeout_s):
+        eng = self.q.get()
         try:
-            if _WORKER_ENG is None:
-                sf_path, threads, hash_mb = _WORKER_CFG
-                _WORKER_ENG = FastUCI(sf_path, threads=threads, hash_mb=hash_mb)
-            cp, pv, rdepth, timed_out = _WORKER_ENG.eval_move(fen, depth, move_uci, timeout_s=timeout_s)
-            return task_key, cp, pv, rdepth, timed_out
-        except Exception:
-            _close_worker()
-            if attempt == 1:
-                raise
+            for attempt in range(2):
+                try:
+                    if eng is None or eng.p.poll() is not None:
+                        self._discard(eng)
+                        eng = self._spawn()
+                    cp, pv, rdepth, timed_out = eng.eval_move(fen, depth, move_uci, timeout_s=timeout_s)
+                    if timed_out or eng.p.poll() is not None:
+                        # Ante timeout, matamos Stockfish inmediatamente; se reinicia en la siguiente jugada
+                        self._discard(eng)
+                        eng = None
+                    return task_key, cp, pv, rdepth, timed_out
+                except Exception:
+                    self._discard(eng)
+                    eng = None
+                    if attempt == 1:
+                        raise
+        finally:
+            self.q.put(eng)
+
+    def close_all(self):
+        while not self.q.empty():
+            try:
+                eng = self.q.get_nowait()
+                self._discard(eng)
+            except Exception:
+                break
+        with self.lock:
+            rem = list(self.active)
+            self.active.clear()
+        for eng in rem:
+            eng.quit(force=True)
+
+
+def _cache_key(depth, k4, mv_uci):
+    return f"{depth}|{k4}|{mv_uci or ''}"
+
+
+def _load_cache(path):
+    if not path or not os.path.exists(path):
+        return {}
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except Exception as e:
+        print(f"Aviso: no se pudo leer caché {path}: {e}", flush=True)
+        return {}
+
+
+def _save_cache(path, cache_dict):
+    if not path:
+        return
+    parent = os.path.dirname(os.path.abspath(path))
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    tmp = f"{path}.tmp.{os.getpid()}"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(cache_dict, f, ensure_ascii=False)
+    os.replace(tmp, path)
+
+
+def _check_writable(path, label):
+    if not path:
+        return
+    abs_path = os.path.abspath(path)
+    parent = os.path.dirname(abs_path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    probe = f"{abs_path}.probe.{os.getpid()}"
+    try:
+        with open(probe, "w", encoding="utf-8") as f:
+            f.write("ok")
+        os.remove(probe)
+    except Exception as e:
+        raise PermissionError(f"No se puede escribir {label} en '{abs_path}': {e}") from e
 
 
 def check_em_dash(obj, path=""):
@@ -287,7 +368,16 @@ def main():
     parser.add_argument("--include-legacy", action="store_true", help="Evaluar también con motor la Escandinava sin cambios")
     parser.add_argument("--only", type=str, default="", help="Claves de aperturas separadas por coma")
     parser.add_argument("--report", type=str, default=REPORT_MD, help="Archivo markdown de salida")
+    parser.add_argument("--cache", type=str, default=CACHE_JSON, help="Archivo JSON de resultados parciales/caché")
+    parser.add_argument("--no-cache", action="store_true", help="Ignorar y no escribir caché parcial")
+    parser.add_argument("--save-every", type=int, default=50, help="Guardar parciales en disco cada N jugadas (defecto: 50)")
     args = parser.parse_args()
+
+    cache_path = "" if args.no_cache else args.cache
+    _check_writable(args.report, "el reporte")
+    if cache_path:
+        _check_writable(cache_path, "el caché parcial")
+    cache_data = _load_cache(cache_path) if cache_path else {}
 
     t0 = time.time()
     sf_path = find_stockfish()
@@ -407,9 +497,12 @@ def main():
         if not check_engine:
             legacy_summary.append((op["key"], len(op["branches"]), legacy_moves))
 
-    # 3. Evaluación Stockfish en paralelo con avance cada 10 posiciones y timeout por posición
+    # 3. Evaluación Stockfish en paralelo con avance cada 10, timeout con reinicio y guardado parcial cada 50
     best_tasks = [(k, v[0], v[1]) for k, v in eval_tasks.items() if k[1] is None]
-    print(f"Paso 1/2: evaluando {len(best_tasks)} posiciones únicas (mejor jugada) a prof. {args.depth}...", flush=True)
+    print(
+        f"Paso 1/2: evaluando {len(best_tasks)} posiciones únicas (mejor jugada) a prof. {args.depth} (caché cargado: {len(cache_data)})...",
+        flush=True,
+    )
 
     eval_results = {}
     timeouts_hit = []
@@ -417,33 +510,61 @@ def main():
     def run_pool(task_list, label):
         if not task_list:
             return
-        total = len(task_list)
+        pending = []
+        cached_hits = 0
+        for (k, fen, mv_uci) in task_list:
+            ck = _cache_key(args.depth, k[0], mv_uci)
+            if ck in cache_data:
+                entry = cache_data[ck]
+                eval_results[k] = (entry["cp"], entry["pv"])
+                if entry.get("timed_out"):
+                    timeouts_hit.append((label, k, entry.get("rdepth", 0)))
+                cached_hits += 1
+            else:
+                pending.append((k, fen, mv_uci))
+
+        if cached_hits:
+            print(f"  [{label}] {cached_hits}/{len(task_list)} cargadas desde caché; {len(pending)} pendientes.", flush=True)
+        if not pending:
+            return
+
+        total = len(pending)
         step_t0 = time.time()
         done = 0
+        since_save = 0
         workers = min(args.workers, total)
-        with ProcessPoolExecutor(
-            max_workers=workers,
-            initializer=_init_worker,
-            initargs=(sf_path, args.threads, 128),
-        ) as ex:
-            futs = [
-                ex.submit(_worker_eval_one, (k, fen, mv_uci, args.depth, args.timeout))
-                for (k, fen, mv_uci) in task_list
-            ]
-            for fut in as_completed(futs):
-                task_key, cp, pv, rdepth, timed_out = fut.result()
-                eval_results[task_key] = (cp, pv)
-                if timed_out:
-                    timeouts_hit.append((label, task_key, rdepth))
-                done += 1
-                if done % 10 == 0 or done == total:
-                    elapsed = time.time() - step_t0
-                    rate = done / elapsed if elapsed > 0 else 0.0
-                    eta = (total - done) / rate if rate > 0 else 0.0
-                    print(
-                        f"  [{label}] {done}/{total} ({elapsed:.1f}s, ~{eta:.0f}s restantes, timeouts={len(timeouts_hit)})",
-                        flush=True,
-                    )
+        pool = EnginePool(sf_path, workers=workers, threads=args.threads, hash_mb=128)
+        try:
+            with ThreadPoolExecutor(max_workers=workers) as ex:
+                futs = [
+                    ex.submit(pool.eval_one, k, fen, mv_uci, args.depth, args.timeout)
+                    for (k, fen, mv_uci) in pending
+                ]
+                for fut in as_completed(futs):
+                    task_key, cp, pv, rdepth, timed_out = fut.result()
+                    eval_results[task_key] = (cp, pv)
+                    if timed_out:
+                        timeouts_hit.append((label, task_key, rdepth))
+                    if cache_path:
+                        ck = _cache_key(args.depth, task_key[0], task_key[1])
+                        cache_data[ck] = {"cp": cp, "pv": pv, "rdepth": rdepth, "timed_out": timed_out}
+                        since_save += 1
+                        if since_save >= args.save_every:
+                            _save_cache(cache_path, cache_data)
+                            since_save = 0
+                    done += 1
+                    if done % 10 == 0 or done == total:
+                        elapsed = time.time() - step_t0
+                        rate = done / elapsed if elapsed > 0 else 0.0
+                        eta = (total - done) / rate if rate > 0 else 0.0
+                        print(
+                            f"  [{label}] {done}/{total} ({elapsed:.1f}s, ~{eta:.0f}s restantes, timeouts={len(timeouts_hit)})",
+                            flush=True,
+                        )
+        finally:
+            pool.close_all()
+            if cache_path and since_save > 0:
+                _save_cache(cache_path, cache_data)
 
     run_pool(best_tasks, "Paso 1")
     print(f"  Paso 1 listo en {time.time()-t0:.1f}s.", flush=True)
@@ -589,7 +710,9 @@ def main():
                 summary.append("")
 
     full_report = "\n".join(summary + body_lines)
-    os.makedirs(os.path.dirname(args.report), exist_ok=True)
+    report_dir = os.path.dirname(os.path.abspath(args.report))
+    if report_dir:
+        os.makedirs(report_dir, exist_ok=True)
     with open(args.report, "w", encoding="utf-8") as f:
         f.write(full_report)
 
@@ -605,8 +728,15 @@ def main():
                 print("  FALLA:", x, flush=True)
     print(f"Reporte guardado en: {args.report}", flush=True)
     sys.stdout.flush()
-    os._exit(1 if total_fails > 0 else 0)
+    return 1 if total_fails > 0 else 0
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        sys.exit(main())
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        sys.stderr.flush()
+        sys.stdout.flush()
+        sys.exit(2)
