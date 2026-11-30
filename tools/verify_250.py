@@ -10,12 +10,14 @@ Uso:
 """
 
 import argparse
+import atexit
 import glob
 import json
 import os
 import re
 import subprocess
 import sys
+import threading
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import chess
@@ -90,31 +92,77 @@ class FastUCI:
             if line.startswith(token):
                 return
 
-    def eval_move(self, fen, depth, move_uci=None):
+    def eval_move(self, fen, depth, move_uci=None, timeout_s=45):
         self._send(f"position fen {fen}")
         cmd = f"go depth {depth}"
+        if timeout_s and timeout_s > 0:
+            cmd += f" movetime {int(timeout_s * 1000)}"
         if move_uci:
             cmd += f" searchmoves {move_uci}"
+
+        timed_out_hard = [False]
+
+        def _watchdog():
+            timed_out_hard[0] = True
+            try:
+                self._send("stop")
+            except Exception:
+                pass
+            time.sleep(2.0)
+            if self.p.poll() is None and timed_out_hard[0]:
+                try:
+                    self.p.kill()
+                except Exception:
+                    pass
+
+        timer = None
+        if timeout_s and timeout_s > 0:
+            timer = threading.Timer(timeout_s + 10.0, _watchdog)
+            timer.daemon = True
+            timer.start()
+
+        t_start = time.time()
         self._send(cmd)
-        best_cp = None
-        best_pv = []
-        while True:
-            line = self.p.stdout.readline()
-            if not line:
-                raise RuntimeError("Stockfish se cerró durante la búsqueda")
-            if line.startswith("info ") and " score " in line and " pv " in line:
-                parts = line.split()
-                si = parts.index("score")
-                stype, sval = parts[si + 1], int(parts[si + 2])
-                if stype == "mate":
-                    best_cp = (10000 - abs(sval) * 10) if sval > 0 else (-10000 + abs(sval) * 10)
-                else:
-                    best_cp = sval
-                pvi = parts.index("pv")
-                best_pv = parts[pvi + 1 : pvi + 7]
-            elif line.startswith("bestmove "):
-                break
-        return best_cp, best_pv
+        exact_cp = None
+        exact_pv = []
+        any_cp = None
+        any_pv = []
+        reached_depth = 0
+        try:
+            while True:
+                line = self.p.stdout.readline()
+                if not line:
+                    raise RuntimeError("Stockfish se cerró durante la búsqueda")
+                if line.startswith("info ") and " score " in line and " pv " in line:
+                    parts = line.split()
+                    if "depth" in parts:
+                        try:
+                            reached_depth = max(reached_depth, int(parts[parts.index("depth") + 1]))
+                        except Exception:
+                            pass
+                    si = parts.index("score")
+                    stype, sval = parts[si + 1], int(parts[si + 2])
+                    if stype == "mate":
+                        cp = (10000 - abs(sval) * 10) if sval > 0 else (-10000 + abs(sval) * 10)
+                    else:
+                        cp = sval
+                    pvi = parts.index("pv")
+                    pv = parts[pvi + 1 : pvi + 7]
+                    any_cp, any_pv = cp, pv
+                    if "lowerbound" not in parts and "upperbound" not in parts:
+                        exact_cp, exact_pv = cp, pv
+                elif line.startswith("bestmove "):
+                    break
+        finally:
+            timed_out_hard[0] = False
+            if timer is not None:
+                timer.cancel()
+
+        elapsed = time.time() - t_start
+        hit_timeout = bool(timeout_s and timeout_s > 0 and reached_depth < depth and elapsed >= timeout_s * 0.95)
+        if exact_cp is not None:
+            return exact_cp, exact_pv, reached_depth, hit_timeout
+        return any_cp, any_pv, reached_depth, hit_timeout
 
     def quit(self):
         try:
@@ -136,17 +184,38 @@ class FastUCI:
                 pass
 
 
-def _worker_eval_chunk(args):
-    sf_path, tasks, depth, threads, hash_mb = args
-    eng = FastUCI(sf_path, threads=threads, hash_mb=hash_mb)
-    results = {}
-    try:
-        for task_key, fen, move_uci in tasks:
-            cp, pv = eng.eval_move(fen, depth, move_uci)
-            results[task_key] = (cp, pv)
-    finally:
-        eng.quit()
-    return results
+_WORKER_ENG = None
+_WORKER_CFG = None
+
+
+def _close_worker():
+    global _WORKER_ENG
+    if _WORKER_ENG is not None:
+        _WORKER_ENG.quit()
+        _WORKER_ENG = None
+
+
+def _init_worker(sf_path, threads, hash_mb):
+    global _WORKER_ENG, _WORKER_CFG
+    _WORKER_CFG = (sf_path, threads, hash_mb)
+    _WORKER_ENG = FastUCI(sf_path, threads=threads, hash_mb=hash_mb)
+    atexit.register(_close_worker)
+
+
+def _worker_eval_one(args):
+    global _WORKER_ENG
+    task_key, fen, move_uci, depth, timeout_s = args
+    for attempt in range(2):
+        try:
+            if _WORKER_ENG is None:
+                sf_path, threads, hash_mb = _WORKER_CFG
+                _WORKER_ENG = FastUCI(sf_path, threads=threads, hash_mb=hash_mb)
+            cp, pv, rdepth, timed_out = _WORKER_ENG.eval_move(fen, depth, move_uci, timeout_s=timeout_s)
+            return task_key, cp, pv, rdepth, timed_out
+        except Exception:
+            _close_worker()
+            if attempt == 1:
+                raise
 
 
 def check_em_dash(obj, path=""):
@@ -214,6 +283,7 @@ def main():
     parser.add_argument("--depth", type=int, default=22, help="Profundidad Stockfish (defecto: 22)")
     parser.add_argument("--workers", type=int, default=4, help="Número de procesos Stockfish (defecto: 4)")
     parser.add_argument("--threads", type=int, default=2, help="Hilos por proceso Stockfish (defecto: 2)")
+    parser.add_argument("--timeout", type=int, default=45, help="Timeout en segundos por posición (defecto: 45)")
     parser.add_argument("--include-legacy", action="store_true", help="Evaluar también con motor la Escandinava sin cambios")
     parser.add_argument("--only", type=str, default="", help="Claves de aperturas separadas por coma")
     parser.add_argument("--report", type=str, default=REPORT_MD, help="Archivo markdown de salida")
@@ -234,7 +304,7 @@ def main():
 
     print(f"Stockfish: {sf_path}", flush=True)
     print(
-        f"Estructural (todo DATA.REP): {[o['key'] for o in all_rep]} | Motor prof. {args.depth}: {sorted(engine_rep_keys)} | {args.workers}x{args.threads}T",
+        f"Estructural (todo DATA.REP): {[o['key'] for o in all_rep]} | Motor prof. {args.depth} (timeout {args.timeout}s/pos): {sorted(engine_rep_keys)} | {args.workers}x{args.threads}T",
         flush=True,
     )
 
@@ -337,23 +407,45 @@ def main():
         if not check_engine:
             legacy_summary.append((op["key"], len(op["branches"]), legacy_moves))
 
-    # 3. Evaluación Stockfish en paralelo
+    # 3. Evaluación Stockfish en paralelo con avance cada 10 posiciones y timeout por posición
     best_tasks = [(k, v[0], v[1]) for k, v in eval_tasks.items() if k[1] is None]
     print(f"Paso 1/2: evaluando {len(best_tasks)} posiciones únicas (mejor jugada) a prof. {args.depth}...", flush=True)
 
     eval_results = {}
+    timeouts_hit = []
 
-    def run_pool(task_list):
+    def run_pool(task_list, label):
         if not task_list:
             return
-        chunks = [task_list[i:: args.workers] for i in range(args.workers)]
-        chunks = [c for c in chunks if c]
-        with ProcessPoolExecutor(max_workers=len(chunks)) as ex:
-            futs = [ex.submit(_worker_eval_chunk, (sf_path, ch, args.depth, args.threads, 128)) for ch in chunks]
+        total = len(task_list)
+        step_t0 = time.time()
+        done = 0
+        workers = min(args.workers, total)
+        with ProcessPoolExecutor(
+            max_workers=workers,
+            initializer=_init_worker,
+            initargs=(sf_path, args.threads, 128),
+        ) as ex:
+            futs = [
+                ex.submit(_worker_eval_one, (k, fen, mv_uci, args.depth, args.timeout))
+                for (k, fen, mv_uci) in task_list
+            ]
             for fut in as_completed(futs):
-                eval_results.update(fut.result())
+                task_key, cp, pv, rdepth, timed_out = fut.result()
+                eval_results[task_key] = (cp, pv)
+                if timed_out:
+                    timeouts_hit.append((label, task_key, rdepth))
+                done += 1
+                if done % 10 == 0 or done == total:
+                    elapsed = time.time() - step_t0
+                    rate = done / elapsed if elapsed > 0 else 0.0
+                    eta = (total - done) / rate if rate > 0 else 0.0
+                    print(
+                        f"  [{label}] {done}/{total} ({elapsed:.1f}s, ~{eta:.0f}s restantes, timeouts={len(timeouts_hit)})",
+                        flush=True,
+                    )
 
-    run_pool(best_tasks)
+    run_pool(best_tasks, "Paso 1")
     print(f"  Paso 1 listo en {time.time()-t0:.1f}s.", flush=True)
 
     specific_tasks = []
@@ -367,7 +459,7 @@ def main():
             specific_tasks.append(((k4, mv_uci), fen, mv_uci))
 
     print(f"Paso 2/2: evaluando {len(specific_tasks)} jugadas específicas (usuario/wrongs/alts) a prof. {args.depth}...", flush=True)
-    run_pool(specific_tasks)
+    run_pool(specific_tasks, "Paso 2")
     print(f"  Paso 2 listo en {time.time()-t0:.1f}s.", flush=True)
 
     # 4. Construir reporte
@@ -467,6 +559,7 @@ def main():
         f"- **Fallas de alts (> 0,30)**: {len(fail_alt)}",
         f"- **Fallas de textos tácticos**: {len(fail_tactic)}",
         f"- **TOTAL FALLAS**: **{total_fails}**",
+        f"- **Timeouts por posición ({args.timeout} s)**: {len(timeouts_hit)}",
         f"- **Tiempo total**: {time.time()-t0:.1f} s",
         "",
     ]
