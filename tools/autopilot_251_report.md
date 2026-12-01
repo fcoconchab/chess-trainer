@@ -7,7 +7,7 @@
 - **Jugadas cubiertas por `DATA.REP`**: 156/160
 - **Jugadas con delta > 0,30 NO cubiertas por el repertorio**: **0** (meta: 0)
 - **Jugadas cubiertas con delta > 0,30 a prof. 18**: 0
-- **Tiempo total**: 2.8 s
+- **Tiempo total**: 2.2 s
 
 ## `L1a_c6_qb6` · L1 · Dama ataca b2 (...Qb6)
 *1.d4 d5 2.Bf4 Nf6 3.e3 c6 4.Nf3 Qb6*
@@ -262,13 +262,13 @@
 | `9...O-O` | REP (eslava/esl_bd3_first) | -0.14 | `c5` (-0.22) | -0.08 | **OK** |
 
 ## `E3_veresov_qf3` · E3 · Veresov / Qf3 contra f5 y b7
-*1.d4 d5 2.Nc3 c6 3.Bg5 Nf6 4.e3 Bf5 5.Bd3 e6 6.Bxf5 exf5 7.Qf3*
+*1.d4 d5 2.Nc3 Nf6 3.Bg5 c6 4.e3 Bf5 5.Bd3 e6 6.Bxf5 exf5 7.Qf3*
 
 | Jugada | Origen | Eval | Mejor | Delta | Estado |
 |---|---|---:|---|---:|---|
 | `1...d5` | REP (eslava/esl_nc3) | -0.23 | `Nf6` (-0.24) | -0.01 | **OK** |
-| `2...c6` | REP (eslava/esl_veresov) | -0.28 | `Nf6` (-0.02) | +0.26 | **OK** |
-| `3...Nf6` | REP (eslava/esl_veresov) | -0.08 | `h6` (+0.05) | +0.13 | **OK** |
+| `2...Nf6` | REP (eslava/esl_veresov) | -0.02 | `Nf6` (-0.02) | +0.00 | **OK** |
+| `3...c6` | REP (eslava/esl_veresov) | -0.06 | `c5` (+0.05) | +0.11 | **OK** |
 | `4...Bf5` | REP (eslava/esl_veresov) | -0.06 | `e6` (-0.09) | -0.03 | **OK** |
 | `5...e6` | REP (eslava/esl_veresov) | -0.30 | `Bg6` (-0.06) | +0.24 | **OK** |
 | `6...exf5` | REP (eslava/esl_veresov) | -0.20 | `exf5` (-0.20) | +0.00 | **OK** |

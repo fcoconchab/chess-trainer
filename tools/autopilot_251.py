@@ -186,7 +186,7 @@ SETUPS = [
         "id": "E3_veresov_qf3",
         "pattern": "E3 · Veresov / Qf3 contra f5 y b7",
         "color": "b",
-        "desc": "1.d4 d5 2.Nc3 c6 3.Bg5 Nf6 4.e3 Bf5 5.Bd3 e6 6.Bxf5 exf5 7.Qf3",
+        "desc": "1.d4 d5 2.Nc3 Nf6 3.Bg5 c6 4.e3 Bf5 5.Bd3 e6 6.Bxf5 exf5 7.Qf3",
         "opp": ["d4", "Nc3", "Bg5", "e3", "Bd3", "Bxf5", "Qf3", "Bh4", "Nge2", "O-O"],
         "max_user_moves": 10,
     },

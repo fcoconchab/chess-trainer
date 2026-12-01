@@ -32,7 +32,7 @@ Cierra las trampas donde jugar el esquema en piloto automático (sin reaccionar 
 10. `esl_bd3_first` (peso 3): `1.d4 d5 2.e3 c6 3.Nf3 Nf6 4.Bd3 Bg4 5.h3 Bh5 6.O-O e6 7.Nbd2 Nbd7 8.c4 Bd6 9.Qc2 O-O` (orden `2.e3` para evitar conflicto con `esl_colle` tras `2.Nf3 Nf6`; wrong `4...Bf5?? 5.Bxf5`).
 11. `esl_catalan` (peso 3): `1.d4 d5 2.Nf3 Nf6 3.g3 c6 4.Bg2 Bf5 5.c4 e6 6.Qb3 Qb6 7.c5 Qxb3 8.axb3 Be7 9.O-O O-O` (respeta `2...Nf6` de `esl_colle`; wrongs `6...Nbd7?` y `6...Be7? Qxb7`).
 12. `esl_catalan_nh4` (peso 2): `1.d4 d5 2.Nf3 Nf6 3.g3 c6 4.Bg2 Bf5 5.Nh4 Be6 6.c4 g6 7.O-O Bg7 8.Nc3 O-O` (cubre el salto `5.Nh4` en la Catalana evitando `5...e6` que cedía >0,30).
-13. `esl_veresov` (peso 3): `1.d4 d5 2.Nc3 c6 3.Bg5 Nf6 4.e3 Bf5 5.Bd3 e6 6.Bxf5 exf5 7.Qf3 h6 8.Bh4 g6 9.Nge2 Nbd7 10.O-O Be7` (wrongs `7...Nbd7? Qxf5` y `7...Be7? Bxf6`).
+13. `esl_veresov` (peso 3): `1.d4 d5 2.Nc3 Nf6 3.Bg5 c6 4.e3 Bf5 5.Bd3 e6 6.Bxf5 exf5 7.Qf3 h6 8.Bh4 g6 9.Nge2 Nbd7 10.O-O Be7` (`2...Nf6` primero para evitar `2...c6 3.e4! dxe4 4.Nxe4` hacia una Caro-Kann; contra `3.Bf4` sigues con `Bf5`, contra `3.Bg5` armas `3...c6` y conservas la refutación `7.Qf3 h6!`, wrongs `7...Nbd7? Qxf5` y `7...Be7? Bxf6`).
 14. `esl_london_qb3` (peso 2): `1.d4 d5 2.Bf4 Nf6 3.e3 Bf5 4.c4 e6 5.Qb3 Nc6 6.Nc3 Bb4 7.Nf3 O-O` (cubre `4.c4` contra Londres: si `5.Nf3` transpone a `esl_london2`, y si `5.Qb3` defiende `b7` tácticamente con `5...Nc6`).
 
 ### Otras primeras jugadas negras (`otras_b`, +1 rama, total 3)
@@ -56,9 +56,9 @@ Se agregó la IIFE `repReset251()` (mismo patrón que `repReset250`, controlada 
 
 - **`APP_VERSION = "2.5.1"`** en `index.html` y **`CACHE = 'ajedrez-v2.5.1'`** en `sw.js` (`ENGINE_CACHE` intacto).
 - **`tools/verify_250.py --depth 22`** (reporte completo en `tools/verify_250_report.md`):
-  - **367 jugadas del usuario** (269 posiciones únicas en `londres`, `eslava`, `otras_b`), **733 `wrongs`**, **648 `alts`** + verificación estructural y de transposiciones en todo `DATA.REP` (incluida `escandinava`, 151 jugadas).
+  - **367 jugadas del usuario** (269 posiciones únicas en `londres`, `eslava`, `otras_b`), **733 `wrongs`**, **647 `alts`** + verificación estructural y de transposiciones en todo `DATA.REP` (incluida `escandinava`, 151 jugadas).
   - **TOTAL FALLAS: 0** (0 estructurales, 0 jugadas usuario > 0,30, 0 wrongs < 0,80, 0 alts > 0,30, 0 textos tácticos, 0 guiones largos `—`).
 - **`tools/autopilot_251.py`** (prof. 18, reporte en `tools/autopilot_251_report.md`):
   - **18 setups simulados** cubriendo todos los patrones L1-L3 y E1-E3 de las tablas (160 jugadas del usuario, 156 cubiertas por `DATA.REP`).
   - **0 jugadas con delta > 0,30 NO cubiertas por el repertorio** (y 0 avisos cubiertos > 0,30).
-- **Validación JS/Runtime con Node**: sintaxis completa de los 3 `<script>` de `index.html` y `sw.js` OK; replay de las 56 ramas (1022 medias jugadas, 1017 `wrongs`, 952 `alts`) usando el `ChessLib` embebido en `index.html` sin errores; núcleos diarios intactos (`lon_main, lon_qb6, lon_sym` y `esl_nc3, esl_nf3, esl_bg5`).
+- **Validación JS/Runtime con Node**: sintaxis completa de los 3 `<script>` de `index.html` y `sw.js` OK; replay de las 56 ramas (1022 medias jugadas, 1017 `wrongs`, 951 `alts`) usando el `ChessLib` embebido en `index.html` sin errores; núcleos diarios intactos (`lon_main, lon_qb6, lon_sym` y `esl_nc3, esl_nf3, esl_bg5`).

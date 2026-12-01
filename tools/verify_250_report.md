@@ -7,7 +7,7 @@
 - **Verificación de motor (aperturas nuevas/reescritas v2.5.0)**: eslava, londres, otras_b (41 ramas)
 - **Jugadas del usuario evaluadas con motor**: 367 (269 posiciones únicas)
 - **Wrongs evaluados**: 733 (umbral ≥ 0,80)
-- **Alts evaluados**: 648 (umbral ≤ 0,30)
+- **Alts evaluados**: 647 (umbral ≤ 0,30)
 - **Fallas estructurales (legalidad / fin / transposiciones / '—')**: 0
 - **Fallas de jugada del usuario (> 0,30)**: 0
 - **Fallas de wrongs (< 0,80)**: 0
@@ -15,7 +15,7 @@
 - **Fallas de textos tácticos**: 0
 - **TOTAL FALLAS**: **0**
 - **Timeouts por posición (45 s)**: 4
-- **Tiempo total**: 2.9 s
+- **Tiempo total**: 6.7 s
 
 ### Aperturas sin cambios (verificación estructural y transposiciones)
 - `escandinava`: 15 ramas (151 jugadas del usuario) verificadas sin cambios respecto de v2.4.10; 0 jugadas ilegales, 0 guiones largos, 0 conflictos de transposición con el resto de DATA.REP.
@@ -524,13 +524,13 @@
 | `7...Bg7` | +0.00 | `Bg7` (+0.00) | +0.00 | **OK** | wrongs: Bh3(-7.94), c5(-2.25) |
 | `8...O-O` | -0.04 | `dxc4` (+0.00) | +0.04 | **OK** | wrongs: Bh3(-7.50), Nh5(-2.42) · alts: dxc4(0.00) |
 
-## eslava · `esl_veresov` (Contra Veresov (2.Nc3 c6 3.Bg5 y 7.Qf3 h6!))
+## eslava · `esl_veresov` (Contra Veresov (2.Nc3 Nf6 3.Bg5 c6 y 7.Qf3 h6!))
 
 | Jugada | Eval | Mejor | Delta | Estado | Detalles |
 |---|---:|---|---:|---|---|
 | `1...d5` | -0.24 | `d5` (-0.24) | +0.00 | **OK** | wrongs: e5(-1.16), f6(-1.33) · alts: Nf6(0.04), c6(-0.01) |
-| `2...c6` | -0.16 | `Nf6` (-0.06) | +0.10 | **OK** | wrongs: g5(-2.47), f6(-1.43) · alts: Nf6(0.00), Bf5(0.03) |
-| `3...Nf6` | -0.03 | `Bf5` (+0.05) | +0.08 | **OK** | wrongs: Bh3(-7.92), e5(-9.12) · alts: Bf5(0.00), h6(0.04) |
+| `2...Nf6` | -0.06 | `Nf6` (-0.06) | +0.00 | **OK** | wrongs: g5(-2.47), f6(-1.43) · alts: Bf5(0.03) |
+| `3...c6` | -0.07 | `h6` (+0.19) | +0.26 | **OK** | wrongs: b5(-0.86), Kd7(-2.17) · alts: Bf5(0.20), Nbd7(0.11) |
 | `4...Bf5` | -0.08 | `Nbd7` (-0.04) | +0.04 | **OK** | wrongs: e5(-3.00), Nh5(-7.23) · alts: h6(-0.03) |
 | `5...e6` | -0.20 | `Bg6` (-0.08) | +0.12 | **OK** | wrongs: g6(-2.91), h5(-7.59) · alts: Bg6(0.00) |
 | `6...exf5` | -0.35 | `exf5` (-0.35) | +0.00 | **OK** | wrongs: Qa5(-6.78), Be7(-6.88) |
