@@ -2,3 +2,6 @@ tools/bin/
 tools/verify_250_cache.json
 
 tools/verify_252_cache.json
+tools/verify_253_cache.json
+tools/ext_253_*.json
+__pycache__/
