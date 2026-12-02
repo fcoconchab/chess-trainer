@@ -1,0 +1,646 @@
+[
+  {
+    "id": "m4nim76",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+    "orient": "w",
+    "tag": "Mate del pastor",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "h5",
+            "to": "f7",
+            "san": "Qxf7#"
+          }
+        ],
+        "why": "La dama come en f7 y el alfil de c4 la defiende, así que el rey no puede capturarla. Este mate te lo van a intentar: ahora lo reconoces desde los dos lados."
+      }
+    ]
+  },
+  {
+    "id": "mh7lr8v",
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Mate del pasillo",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "d1",
+            "to": "d8",
+            "san": "Rd8#"
+          }
+        ],
+        "why": "Sus propios peones le tapan la salida. Por eso conviene abrir una ventanita para el rey con h3 o g3 cuando la partida se calma."
+      }
+    ]
+  },
+  {
+    "id": "mpzfi2u",
+    "fen": "7k/R7/8/8/8/8/8/1R5K w - - 0 1",
+    "orient": "w",
+    "tag": "Mate de la escalera",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "b1",
+            "to": "b8",
+            "san": "Rb8#"
+          }
+        ],
+        "why": "Una torre le corta la fila 7 y la otra da mate en la 8. Con dos torres siempre puedes rematar así, sin necesidad del rey."
+      }
+    ]
+  },
+  {
+    "id": "mfuz6pw",
+    "fen": "7k/8/6K1/8/8/8/8/1Q6 w - - 0 1",
+    "orient": "w",
+    "tag": "Dama y rey",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "b1",
+            "to": "b8",
+            "san": "Qb8#"
+          }
+        ],
+        "why": "La dama se pega al rey rival y tu propio rey la defiende. Sin el apoyo del rey no hay mate: sería ahogado o pérdida de la dama."
+      }
+    ]
+  },
+  {
+    "id": "m1w8nlj4",
+    "fen": "6rk/6pp/8/6N1/8/8/8/K7 w - - 0 1",
+    "orient": "w",
+    "tag": "Mate del caballo",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "g5",
+            "to": "f7",
+            "san": "Nf7#"
+          }
+        ],
+        "why": "Sus propias piezas le quitan todas las casillas. El caballo es la única pieza que no se puede bloquear."
+      }
+    ]
+  },
+  {
+    "id": "mm4mret",
+    "fen": "k7/8/K7/8/8/8/8/7R w - - 0 1",
+    "orient": "w",
+    "tag": "Rey y torre",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "h1",
+            "to": "h8",
+            "san": "Rh8#"
+          }
+        ],
+        "why": "Tu rey le quita a7 y b7, la torre cierra la fila 8. Este es el final que más veces vas a tener ganado: aprende a rematarlo sin dudar."
+      }
+    ]
+  },
+  {
+    "id": "m1wq3sk3",
+    "fen": "5rk1/5ppp/8/7Q/8/3B4/8/6K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Dama y alfil en h7",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "h5",
+            "to": "h7",
+            "san": "Qxh7#"
+          }
+        ],
+        "why": "El alfil de d3 mira a h7 y la dama entra ahí protegida. Cuando tu alfil apunta a h7 (o a h2 si eres negras) y la dama puede llegar, mira siempre este mate."
+      }
+    ]
+  },
+  {
+    "id": "m1w3uape",
+    "fen": "7k/R7/5N2/8/8/8/8/6K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Mate árabe",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "a7",
+            "to": "h7",
+            "san": "Rh7#"
+          }
+        ],
+        "why": "El caballo de f6 controla g8 y h7. La torre da jaque en la séptima y el rey no tiene ninguna casilla."
+      }
+    ]
+  },
+  {
+    "id": "mtd8nua",
+    "fen": "7k/6pp/8/8/8/8/8/Q5K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Pasillo con dama",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "a1",
+            "to": "a8",
+            "san": "Qa8#"
+          }
+        ],
+        "why": "Mismo pasillo que con torre: sus peones lo encierran y la dama entra por la última fila."
+      }
+    ]
+  },
+  {
+    "id": "m1rf025l",
+    "fen": "r1b1k1nr/pppp1ppp/2n5/2b1p3/2B1P2q/8/PPPP1PPP/RNBQK1NR b KQkq - 0 4",
+    "orient": "b",
+    "tag": "Mate del pastor para negras",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "h4",
+            "to": "f2",
+            "san": "Qxf2#"
+          }
+        ],
+        "why": "Su f2 solo lo defiende el rey, y tú lo atacas con dama y alfil. Su propia dama en d1 le quita la única escapatoria. Como negras también puedes rematar: mira f2 igual que ellos miran f7."
+      }
+    ]
+  },
+  {
+    "id": "mw1boit",
+    "fen": "2k5/8/2K5/8/8/8/8/7R w - - 0 1",
+    "orient": "w",
+    "tag": "Rey y torre, oposición",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "h1",
+            "to": "h8",
+            "san": "Rh8#"
+          }
+        ],
+        "why": "Los reyes quedan enfrentados y la torre da jaque en la última fila. Sin la oposición del rey no hay mate. Es el final que más veces vas a ganar."
+      }
+    ]
+  },
+  {
+    "id": "m17f08in",
+    "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPPKPPP/RNBQ1BNR b kq - 1 3",
+    "orient": "b",
+    "tag": "De tu Escandinava",
+    "line": "Escandinava",
+    "last": "Ke2",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Ke2 y hay mate en 1.",
+        "sols": [
+          {
+            "from": "d5",
+            "to": "e4",
+            "san": "Qe4#"
+          }
+        ],
+        "why": "Sale de tu propia línea. Cuando el rival deja el rey sin defensa en la apertura, antes de seguir con tu plan mira si hay mate."
+      }
+    ]
+  },
+  {
+    "id": "m1qcq8n9",
+    "fen": "r1bqkb1r/ppppnppp/5n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 6 5",
+    "orient": "w",
+    "tag": "De tu Italiana (ataque a f7)",
+    "line": "Italiana (ataque a f7)",
+    "last": "Ne7",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Ne7 y hay mate en 1.",
+        "sols": [
+          {
+            "from": "c4",
+            "to": "f7",
+            "san": "Bxf7#"
+          }
+        ],
+        "why": "Sale de tu propia línea. Cuando el rival deja el rey sin defensa en la apertura, antes de seguir con tu plan mira si hay mate."
+      }
+    ]
+  },
+  {
+    "id": "meguz316",
+    "fen": "rn1qkb1r/pp1Npppp/1n6/1B6/3P4/8/PP3PPP/RNBQK2R w KQkq - 1 11",
+    "orient": "w",
+    "tag": "Desde tu repertorio: Alapin vs Siciliana",
+    "line": "Alapin vs Siciliana",
+    "last": "Nb8",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Nb8 y se olvidó de su rey. Mate en 1.",
+        "sols": [
+          {
+            "from": "d7",
+            "to": "f6",
+            "san": "Nf6#"
+          }
+        ],
+        "why": "Salió de tu línea con Nb8 y dejó el rey sin defensa. Antes de seguir el plan, mira siempre si hay mate: Nf6#."
+      }
+    ]
+  },
+  {
+    "id": "mw1nxacm",
+    "fen": "r2qkb1r/pp1Npppp/1n6/1B2n3/3P4/8/PP3PPP/RNBQK2R w KQkq - 1 11",
+    "orient": "w",
+    "tag": "Desde tu repertorio: Alapin vs Siciliana",
+    "line": "Alapin vs Siciliana",
+    "last": "Ne5",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Ne5 y se olvidó de su rey. Mate en 1.",
+        "sols": [
+          {
+            "from": "d7",
+            "to": "f6",
+            "san": "Nf6#"
+          }
+        ],
+        "why": "Salió de tu línea con Ne5 y dejó el rey sin defensa. Antes de seguir el plan, mira siempre si hay mate: Nf6#."
+      }
+    ]
+  },
+  {
+    "id": "ml03xxzm",
+    "fen": "r2qkb1r/pp1Npppp/1n6/nB6/3P4/8/PP3PPP/RNBQK2R w KQkq - 1 11",
+    "orient": "w",
+    "tag": "Desde tu repertorio: Alapin vs Siciliana",
+    "line": "Alapin vs Siciliana",
+    "last": "Na5",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Na5 y se olvidó de su rey. Mate en 1.",
+        "sols": [
+          {
+            "from": "d7",
+            "to": "f6",
+            "san": "Nf6#"
+          }
+        ],
+        "why": "Salió de tu línea con Na5 y dejó el rey sin defensa. Antes de seguir el plan, mira siempre si hay mate: Nf6#."
+      }
+    ]
+  },
+  {
+    "id": "mkg6aufz",
+    "fen": "r2qkb1r/pp1Npppp/1n6/1B6/3n4/8/PP3PPP/RNBQK2R w KQkq - 0 11",
+    "orient": "w",
+    "tag": "Desde tu repertorio: Alapin vs Siciliana",
+    "line": "Alapin vs Siciliana",
+    "last": "Nxd4",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Nxd4 y se olvidó de su rey. Mate en 1.",
+        "sols": [
+          {
+            "from": "d7",
+            "to": "f6",
+            "san": "Nf6#"
+          }
+        ],
+        "why": "Salió de tu línea con Nxd4 y dejó el rey sin defensa. Antes de seguir el plan, mira siempre si hay mate: Nf6#."
+      }
+    ]
+  },
+  {
+    "id": "mm6vqrhk",
+    "fen": "r2qkb1r/pp1Npppp/1n6/1B6/1n1P4/8/PP3PPP/RNBQK2R w KQkq - 1 11",
+    "orient": "w",
+    "tag": "Desde tu repertorio: Alapin vs Siciliana",
+    "line": "Alapin vs Siciliana",
+    "last": "Nb4",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Nb4 y se olvidó de su rey. Mate en 1.",
+        "sols": [
+          {
+            "from": "d7",
+            "to": "f6",
+            "san": "Nf6#"
+          }
+        ],
+        "why": "Salió de tu línea con Nb4 y dejó el rey sin defensa. Antes de seguir el plan, mira siempre si hay mate: Nf6#."
+      }
+    ]
+  },
+  {
+    "id": "mziv8x1l",
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Mate del pasillo con torre",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "e1",
+            "to": "e8",
+            "san": "Re8#"
+          }
+        ],
+        "why": "El rey no tiene escape porque sus peones le tapan f7, g7 y h7. La torre entra en e8."
+      }
+    ]
+  },
+  {
+    "id": "mznlevt4",
+    "fen": "6rk/6pp/8/4N3/8/8/8/6K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Mate de la coz (caballo)",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "e5",
+            "to": "f7",
+            "san": "Nf7#"
+          }
+        ],
+        "why": "Su rey está encerrado en la esquina por su propia torre y sus peones. El caballo entra en f7 y nadie lo puede capturar."
+      }
+    ]
+  },
+  {
+    "id": "mgawdort",
+    "fen": "6k1/5p1p/6p1/8/8/8/1B6/R5K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Torre y alfil",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "a1",
+            "to": "a8",
+            "san": "Ra8#"
+          }
+        ],
+        "why": "La torre entra en a8 y el alfil de b2 controla g7 desde lejos: el rey no tiene ninguna casilla."
+      }
+    ]
+  },
+  {
+    "id": "mvnzl8ey",
+    "fen": "3q2k1/5ppp/8/8/8/8/5PPP/3QR1K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Pasillo: elimina al defensor",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "d1",
+            "to": "d8",
+            "san": "Qxd8#"
+          }
+        ],
+        "why": "Su dama defiende la última fila, pero tú tienes dos piezas apuntando ahí. Qxd8 es mate porque tras capturar, la fila 8 sigue cerrada por los peones."
+      }
+    ]
+  },
+  {
+    "id": "m65nhzbh",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq g3 0 2",
+    "orient": "b",
+    "tag": "Mate del loco",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "d8",
+            "to": "h4",
+            "san": "Qh4#"
+          }
+        ],
+        "why": "f3 y g4 abrieron la diagonal e1-h4. Qh4 es mate porque nada puede interponerse ni capturar la dama."
+      }
+    ]
+  },
+  {
+    "id": "mgpq2z6d",
+    "fen": "6k1/pp3ppp/2p5/8/2P5/1P4P1/P4PBP/3R2K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Pasillo: rey sin ventanita",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "d1",
+            "to": "d8",
+            "san": "Rd8#"
+          }
+        ],
+        "why": "Rd8 mate. El rey negro nunca abrió g6 o h6 y sus propios peones lo asfixian."
+      }
+    ]
+  },
+  {
+    "id": "mmyagqqr",
+    "fen": "7k/6pp/8/8/8/8/8/5Q1K w - - 0 1",
+    "orient": "w",
+    "tag": "Dama en la última fila",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "f1",
+            "to": "f8",
+            "san": "Qf8#"
+          }
+        ],
+        "why": "Qf8 es mate: los peones g7 y h7 le quitan al rey sus casillas de escape."
+      }
+    ]
+  },
+  {
+    "id": "mv98607g",
+    "fen": "6k1/6pp/8/8/8/8/1B4PP/4Q1K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Dama y alfil en la diagonal larga",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "e1",
+            "to": "e8",
+            "san": "Qe8#"
+          }
+        ],
+        "why": "Qe8 mate: la dama cierra la última fila y el alfil de b2 quita g7. Dos piezas lejanas que cooperan."
+      }
+    ]
+  },
+  {
+    "id": "m2e9cyky",
+    "fen": "k7/8/1K6/8/8/8/8/2Q5 w - - 0 1",
+    "orient": "w",
+    "tag": "Dama contra rey en la esquina",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "c1",
+            "to": "c8",
+            "san": "Qc8#"
+          }
+        ],
+        "why": "Qc8 mate: la dama corta la última fila y tu rey en b6 quita a7 y b7. Tu rey es parte del mate."
+      }
+    ]
+  },
+  {
+    "id": "m4k58d15",
+    "fen": "6k1/1R6/6K1/8/8/8/8/8 w - - 0 1",
+    "orient": "w",
+    "tag": "Torre y rey: la fila 8",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "b7",
+            "to": "b8",
+            "san": "Rb8#"
+          }
+        ],
+        "why": "Rb8 mate: tu rey en g6 quita f7, g7 y h7 y la torre corta la última fila. Así se remata el final de torre."
+      }
+    ]
+  },
+  {
+    "id": "m0s7ztx7",
+    "fen": "4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+    "orient": "b",
+    "tag": "Pasillo desde las negras",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "e8",
+            "to": "e1",
+            "san": "Re1#"
+          }
+        ],
+        "why": "Tú también puedes darlo: Re1 mate porque sus peones f2, g2 y h2 encierran a su rey."
+      }
+    ]
+  },
+  {
+    "id": "ms4r9ssb",
+    "fen": "rnb1k1nr/pppp1ppp/8/2b1p3/2B1P2q/2N5/PPPP1PPP/R1BQK1NR b KQkq - 0 4",
+    "orient": "b",
+    "tag": "Mate del pastor contra ti... al revés",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "h4",
+            "to": "f2",
+            "san": "Qxf2#"
+          }
+        ],
+        "why": "Qxf2 es mate: tu alfil de c5 apoya a la dama y su rey no puede capturarla. El punto f2 es tan débil como f7."
+      }
+    ]
+  },
+  {
+    "id": "mapck0yd",
+    "fen": "6k1/5ppp/8/8/8/8/1q3PPP/6K1 b - - 0 1",
+    "orient": "b",
+    "tag": "Pasillo con dama",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 1. ¿Cuál es la jugada?",
+        "sols": [
+          {
+            "from": "b2",
+            "to": "c1",
+            "san": "Qc1#"
+          },
+          {
+            "from": "b2",
+            "to": "b1",
+            "san": "Qb1#"
+          },
+          {
+            "from": "b2",
+            "to": "a1",
+            "san": "Qa1#"
+          }
+        ],
+        "why": "Qb1 mate: su rey no tiene ventanita y la dama cierra toda la primera fila."
+      }
+    ]
+  }
+]

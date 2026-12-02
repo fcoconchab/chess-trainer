@@ -1,0 +1,729 @@
+{
+  "key": "escandinava_w",
+  "name": "Contra la Escandinava (desde blancas) (para más adelante)",
+  "color": "white",
+  "line": "1.e4 d5 2.exd5 Qxd5 3.Nc3",
+  "concept": {
+    "idea": "Ya conoces esta apertura con negras. Desde blancas: atacas su dama con tempo y desarrollas rápido.",
+    "setup": "e4, exd5, Nc3, d4, Nf3, Bd2 (rompe la clavada), Bc4, Qe2, O-O, Rfe1.",
+    "trap": "Ninguna grave. No juegues Nb5 si c6 lo cubre, y no cambies tu Bd2 por su alfil sin motivo.",
+    "signal": "Rey enrocado, menores fuera, torres conectadas.",
+    "plan": [
+      "Ne5 apoyado en d4.",
+      "Rad1 y d5 cuando esté apoyada.",
+      "Pareja de alfiles contra su rey."
+    ]
+  },
+  "branches": [
+    {
+      "id": "scw_qa5",
+      "name": "3...Qa5 (lo que tú juegas)",
+      "weight": 45,
+      "moves": [
+        {
+          "n": "e4",
+          "isUser": true,
+          "exp": "Peón al centro. Abres las diagonales del alfil de f1 y de la dama.",
+          "wrongs": [
+            {
+              "n": "d4",
+              "why": "d4 también es bueno, pero tu repertorio es 1.e4 siempre. Una sola primera jugada para todo."
+            },
+            {
+              "n": "Nf3",
+              "why": "Primero peones al centro, después piezas. Si sacas el caballo antes, el rival gana espacio con d5."
+            }
+          ],
+          "mn": 1
+        },
+        {
+          "n": "d5",
+          "isUser": false,
+          "exp": "Escandinava. Ataca tu peón de e4 de frente. Tú conoces esta apertura desde el otro lado.",
+          "mn": 1
+        },
+        {
+          "n": "exd5",
+          "isUser": true,
+          "exp": "Comes. Su dama saldrá a d5 y tú la vas a atacar con tempo.",
+          "wrongs": [
+            {
+              "n": "e5",
+              "why": "e5 c5 y tienes un peón avanzado sin apoyo. Come."
+            },
+            {
+              "n": "Nc3",
+              "why": "Nc3 dxe4 Nxe4 y perdiste el centro. Come."
+            }
+          ],
+          "mn": 2
+        },
+        {
+          "n": "Qxd5",
+          "isUser": false,
+          "exp": "Recupera con la dama. Es lo que tú haces con negras.",
+          "mn": 2
+        },
+        {
+          "n": "Nc3",
+          "isUser": true,
+          "exp": "Ataca la dama y desarrolla. Gana un tiempo.",
+          "wrongs": [
+            {
+              "n": "Nf3",
+              "why": "También vale, pero Nc3 obliga a mover la dama ahora."
+            },
+            {
+              "n": "d4",
+              "why": "d4 Qe4+ y molesta. Nc3 primero."
+            }
+          ],
+          "mn": 3
+        },
+        {
+          "n": "Qa5",
+          "isUser": false,
+          "exp": "Lleva la dama a a5, donde clava tu caballo contra el rey. No amenaza nada: b2 defiende c3.",
+          "mn": 3
+        },
+        {
+          "n": "d4",
+          "isUser": true,
+          "exp": "Peón al centro. Abres el alfil de c1 para Bd2 y romper la clavada.",
+          "wrongs": [
+            {
+              "n": "Nf3",
+              "why": "Buena, pero d4 primero: centro y alfil de c1."
+            },
+            {
+              "n": "Bc4",
+              "why": "Bc4 Nf6 y luego c6 y b5 molestan a tu alfil. d4 primero."
+            }
+          ],
+          "mn": 4
+        },
+        {
+          "n": "Nf6",
+          "isUser": false,
+          "exp": "Desarrolla. No amenaza nada.",
+          "mn": 4
+        },
+        {
+          "n": "Nf3",
+          "isUser": true,
+          "exp": "Desarrolla. Controlas e5 y preparas el enroque.",
+          "wrongs": [
+            {
+              "n": "Bd2",
+              "why": "Bd2 sirve, pero el caballo primero."
+            },
+            {
+              "n": "Bc4",
+              "why": "También, pero Nf3 es más flexible."
+            }
+          ],
+          "mn": 5
+        },
+        {
+          "n": "Bf5",
+          "isUser": false,
+          "exp": "Saca el alfil antes de jugar e6. Mira c2.",
+          "mn": 5
+        },
+        {
+          "n": "Bd2",
+          "isUser": true,
+          "exp": "Rompes la clavada. Tu caballo de c3 vuelve a poder moverse (Nd5 o Nb5 más adelante).",
+          "wrongs": [
+            {
+              "n": "Bc4",
+              "why": "Bc4 e6 y sigues clavado. Bd2 primero."
+            },
+            {
+              "n": "Bd3",
+              "why": "Bd3 Bxd3 Qxd3 y cambiaste tu alfil por el suyo. Bd2."
+            }
+          ],
+          "mn": 6
+        },
+        {
+          "n": "c6",
+          "isUser": false,
+          "exp": "Le da a la dama la casilla c7 y quita d5 y b5 a tus caballos.",
+          "mn": 6
+        },
+        {
+          "n": "Bc4",
+          "isUser": true,
+          "exp": "El alfil mira a f7 y e6. Desarrollo completo de piezas menores.",
+          "wrongs": [
+            {
+              "n": "Qe2",
+              "why": "Qe2 e6 y la dama tapa el alfil. Alfil primero."
+            },
+            {
+              "n": "a3",
+              "why": "Puede esperar."
+            }
+          ],
+          "mn": 7
+        },
+        {
+          "n": "e6",
+          "isUser": false,
+          "exp": "Abre su alfil de f8. Su alfil de c8 ya está fuera, así que e6 no le encierra nada.",
+          "mn": 7
+        },
+        {
+          "n": "Qe2",
+          "isUser": true,
+          "exp": "La dama sale a e2 y prepara enroque largo o corto. Vigila e5.",
+          "wrongs": [
+            {
+              "n": "O-O",
+              "why": "También vale. Qe2 mantiene las dos opciones."
+            },
+            {
+              "n": "Ne5",
+              "why": "Ne5 Bb4 y molesta. Qe2."
+            }
+          ],
+          "mn": 8
+        },
+        {
+          "n": "Bb4",
+          "isUser": false,
+          "exp": "Clava tu caballo de c3 otra vez. Amenaza Bxc3 y estropear tus peones.",
+          "mn": 8
+        },
+        {
+          "n": "a3",
+          "isUser": true,
+          "exp": "Preguntas al alfil. Bxc3 Bxc3 y tu alfil de d2 recaptura sin doblar peones.",
+          "wrongs": [
+            {
+              "n": "O-O-O",
+              "why": "Es teoría, pero más arriesgado. a3 mantiene todo simple."
+            },
+            {
+              "n": "O-O",
+              "why": "O-O Bxc3 Bxc3 y bien, pero a3 obliga a decidir ya."
+            }
+          ],
+          "mn": 9
+        },
+        {
+          "n": "Bxc3",
+          "isUser": false,
+          "exp": "Cambia el alfil por tu caballo.",
+          "mn": 9
+        },
+        {
+          "n": "Bxc3",
+          "isUser": true,
+          "exp": "Recapturas con el alfil y atacas la dama de a5.",
+          "wrongs": [
+            {
+              "n": "bxc3",
+              "why": "Dobla tus peones sin motivo. Bxc3 con tempo."
+            },
+            {
+              "n": "Ne5",
+              "why": "Deja tu caballo de c3 sin recuperar: pierdes una pieza. Recaptura primero."
+            }
+          ],
+          "mn": 10
+        },
+        {
+          "n": "Qc7",
+          "isUser": false,
+          "exp": "Retira la dama. Ahora no amenaza nada.",
+          "mn": 10
+        },
+        {
+          "n": "O-O",
+          "isUser": true,
+          "exp": "Rey seguro. Todas tus piezas menores fuera.",
+          "wrongs": [
+            {
+              "n": "Ne5",
+              "why": "Ne5 Nbd7 y no ganas nada. Enroca."
+            },
+            {
+              "n": "d5",
+              "why": "d5 exd5 Bxd5 Nxd5 y cambiaste todo. Enroca."
+            }
+          ],
+          "mn": 11
+        },
+        {
+          "n": "Nbd7",
+          "isUser": false,
+          "exp": "Desarrolla. Prepara enroque.",
+          "mn": 11
+        },
+        {
+          "n": "Rfe1",
+          "isUser": true,
+          "exp": "Torre a la columna e. Torres conectadas.",
+          "wrongs": [
+            {
+              "n": "Rad1",
+              "why": "También vale, pero Rfe1 pone la torre frente a su rey y a e6."
+            },
+            {
+              "n": "Ne5",
+              "why": "Ne5 Nxe5 dxe5 Nd5 y cambiaste todo. Torre primero."
+            }
+          ],
+          "mn": 12
+        }
+      ],
+      "end": "Señal cumplida: rey enrocado, menores fuera, torres conectadas. Plan: Ne5, Rad1 y d5 cuando esté apoyada. Tu pareja de alfiles apunta a su rey."
+    },
+    {
+      "id": "scw_qd8",
+      "name": "3...Qd8",
+      "weight": 25,
+      "moves": [
+        {
+          "n": "e4",
+          "isUser": true,
+          "exp": "Peón al centro. Abres las diagonales del alfil de f1 y de la dama.",
+          "wrongs": [
+            {
+              "n": "d4",
+              "why": "d4 también es bueno, pero tu repertorio es 1.e4 siempre. Una sola primera jugada para todo."
+            },
+            {
+              "n": "Nf3",
+              "why": "Primero peones al centro, después piezas. Si sacas el caballo antes, el rival gana espacio con d5."
+            }
+          ],
+          "mn": 1
+        },
+        {
+          "n": "d5",
+          "isUser": false,
+          "exp": "Escandinava. Ataca tu peón de e4 de frente. Tú conoces esta apertura desde el otro lado.",
+          "mn": 1
+        },
+        {
+          "n": "exd5",
+          "isUser": true,
+          "exp": "Comes. Su dama saldrá a d5 y tú la vas a atacar con tempo.",
+          "wrongs": [
+            {
+              "n": "e5",
+              "why": "e5 c5 y tienes un peón avanzado sin apoyo. Come."
+            },
+            {
+              "n": "Nc3",
+              "why": "Nc3 dxe4 Nxe4 y perdiste el centro. Come."
+            }
+          ],
+          "mn": 2
+        },
+        {
+          "n": "Qxd5",
+          "isUser": false,
+          "exp": "Recupera con la dama. Es lo que tú haces con negras.",
+          "mn": 2
+        },
+        {
+          "n": "Nc3",
+          "isUser": true,
+          "exp": "Ataca la dama y desarrolla. Gana un tiempo.",
+          "wrongs": [
+            {
+              "n": "Nf3",
+              "why": "También vale, pero Nc3 obliga a mover la dama ahora."
+            },
+            {
+              "n": "d4",
+              "why": "d4 Qe4+ y molesta. Nc3 primero."
+            }
+          ],
+          "mn": 3
+        },
+        {
+          "n": "Qd8",
+          "isUser": false,
+          "exp": "Vuelve la dama a casa. Es sólido, pero perdió dos tiempos. No amenaza nada.",
+          "mn": 3
+        },
+        {
+          "n": "d4",
+          "isUser": true,
+          "exp": "Peón al centro. Tienes más desarrollo: usa el centro.",
+          "wrongs": [
+            {
+              "n": "Nf3",
+              "why": "Buena, pero d4 primero."
+            },
+            {
+              "n": "Bc4",
+              "why": "Bc4 Nf6 y luego e6 lo deja pasivo. Centro primero."
+            }
+          ],
+          "mn": 4
+        },
+        {
+          "n": "Nf6",
+          "isUser": false,
+          "exp": "Desarrolla.",
+          "mn": 4
+        },
+        {
+          "n": "Nf3",
+          "isUser": true,
+          "exp": "Desarrolla. Controlas e5.",
+          "wrongs": [
+            {
+              "n": "Bc4",
+              "why": "También vale. Nf3 es más flexible."
+            },
+            {
+              "n": "Bg5",
+              "why": "Bg5 c6 y no ganas nada. Nf3."
+            }
+          ],
+          "mn": 5
+        },
+        {
+          "n": "Bg4",
+          "isUser": false,
+          "exp": "Clava tu caballo de f3 contra la dama.",
+          "mn": 5
+        },
+        {
+          "n": "h3",
+          "isUser": true,
+          "exp": "Preguntas al alfil. Si cambia, tienes la pareja de alfiles.",
+          "wrongs": [
+            {
+              "n": "Be2",
+              "why": "Be2 e6 y sigue clavado. h3 primero."
+            },
+            {
+              "n": "Bc4",
+              "why": "Bc4 e6 y tu alfil de c4 no puede ir a b3 con Bxf3. h3."
+            }
+          ],
+          "mn": 6
+        },
+        {
+          "n": "Bxf3",
+          "isUser": false,
+          "exp": "Cambia el alfil por el caballo. Te deja la pareja de alfiles.",
+          "mn": 6
+        },
+        {
+          "n": "Qxf3",
+          "isUser": true,
+          "exp": "Recapturas con la dama. Mira b7 y f7.",
+          "wrongs": [
+            {
+              "n": "gxf3",
+              "why": "Dobla tus peones y abre tu rey. Qxf3."
+            },
+            {
+              "n": "Qd3",
+              "why": "Deja el caballo de f3 sin recuperar: pierdes una pieza. Recaptura."
+            }
+          ],
+          "mn": 7
+        },
+        {
+          "n": "c6",
+          "isUser": false,
+          "exp": "Refuerza d5 y b7. Se prepara para e6.",
+          "mn": 7
+        },
+        {
+          "n": "Be3",
+          "isUser": true,
+          "exp": "Defiendes d4 antes de nada: sin el caballo de f3, d4 estaba atacado por su dama.",
+          "wrongs": [
+            {
+              "n": "Bc4",
+              "why": "Bc4 Qxd4 y perdiste un peón: tras cambiar en f3, d4 se quedó sin defensor."
+            },
+            {
+              "n": "Bg5",
+              "why": "Bg5 h6 y pierdes tiempo, y d4 sigue sin defensor. Be3 primero."
+            }
+          ],
+          "mn": 8
+        },
+        {
+          "n": "e6",
+          "isUser": false,
+          "exp": "Abre su alfil. Su alfil de c8 ya no existe: e6 es seguro para él.",
+          "mn": 8
+        },
+        {
+          "n": "Bd3",
+          "isUser": true,
+          "exp": "El alfil mira h7, donde va a enrocar su rey.",
+          "wrongs": [
+            {
+              "n": "Bc4",
+              "why": "En c4 lo echan con b5 y pierdes tiempo. Bd3."
+            },
+            {
+              "n": "Qg3",
+              "why": "La dama ya está bien en f3. Desarrolla el alfil."
+            }
+          ],
+          "mn": 9
+        },
+        {
+          "n": "Be7",
+          "isUser": false,
+          "exp": "Prepara el enroque.",
+          "mn": 9
+        },
+        {
+          "n": "O-O",
+          "isUser": true,
+          "exp": "Rey seguro. Menores fuera.",
+          "wrongs": [
+            {
+              "n": "Ne4",
+              "why": "Ne4 Nxe4 Bxe4 y cambiaste tu caballo. Enroca."
+            },
+            {
+              "n": "g4",
+              "why": "Ataque sin rey seguro. Enroca."
+            }
+          ],
+          "mn": 10
+        },
+        {
+          "n": "O-O",
+          "isUser": false,
+          "exp": "Enroca.",
+          "mn": 10
+        },
+        {
+          "n": "Rad1",
+          "isUser": true,
+          "exp": "Torre a d1: apoya d4 y prepara d5. Torres conectadas.",
+          "wrongs": [
+            {
+              "n": "Rfe1",
+              "why": "También vale, pero la torre de a1 no hace nada allí. Rad1."
+            },
+            {
+              "n": "g4",
+              "why": "Ataque sin preparar. Torre."
+            }
+          ],
+          "mn": 11
+        }
+      ],
+      "end": "Señal cumplida: rey enrocado, menores fuera, torres conectadas. Plan: Rfe1, Ne4 para cambiar su caballo, y d5 cuando esté apoyada. Tienes la pareja de alfiles."
+    },
+    {
+      "id": "scw_nf6",
+      "name": "2...Nf6",
+      "weight": 30,
+      "moves": [
+        {
+          "n": "e4",
+          "isUser": true,
+          "exp": "Peón al centro. Abres las diagonales del alfil de f1 y de la dama.",
+          "wrongs": [
+            {
+              "n": "d4",
+              "why": "d4 también es bueno, pero tu repertorio es 1.e4 siempre. Una sola primera jugada para todo."
+            },
+            {
+              "n": "Nf3",
+              "why": "Primero peones al centro, después piezas. Si sacas el caballo antes, el rival gana espacio con d5."
+            }
+          ],
+          "mn": 1
+        },
+        {
+          "n": "d5",
+          "isUser": false,
+          "exp": "Escandinava. Ataca tu peón de e4 de frente. Tú conoces esta apertura desde el otro lado.",
+          "mn": 1
+        },
+        {
+          "n": "exd5",
+          "isUser": true,
+          "exp": "Comes. Su dama saldrá a d5 y tú la vas a atacar con tempo.",
+          "wrongs": [
+            {
+              "n": "e5",
+              "why": "e5 c5 y tienes un peón avanzado sin apoyo. Come."
+            },
+            {
+              "n": "Nc3",
+              "why": "Nc3 dxe4 Nxe4 y perdiste el centro. Come."
+            }
+          ],
+          "mn": 2
+        },
+        {
+          "n": "Nf6",
+          "isUser": false,
+          "exp": "No recupera con la dama: quiere recuperar con el caballo. Amenaza Nxd5.",
+          "mn": 2
+        },
+        {
+          "n": "d4",
+          "isUser": true,
+          "exp": "Peón al centro. No defiendas d5: no se puede sostener y d4 vale más.",
+          "wrongs": [
+            {
+              "n": "c4",
+              "why": "c4 c6 y complicas. d4 es simple."
+            },
+            {
+              "n": "Nc3",
+              "why": "Nc3 Nxd5 Nxd5 Qxd5 y su dama entra libre. d4."
+            }
+          ],
+          "mn": 3
+        },
+        {
+          "n": "Nxd5",
+          "isUser": false,
+          "exp": "Recupera el peón. Su caballo en d5 no amenaza nada.",
+          "mn": 3
+        },
+        {
+          "n": "Nf3",
+          "isUser": true,
+          "exp": "Desarrolla. Controlas e5.",
+          "wrongs": [
+            {
+              "n": "c4",
+              "why": "c4 Nb6 y después Nc6 presiona d4. Nf3."
+            },
+            {
+              "n": "Bc4",
+              "why": "Bc4 Nb6 y tu alfil tiene que moverse. Nf3."
+            }
+          ],
+          "mn": 4
+        },
+        {
+          "n": "Bg4",
+          "isUser": false,
+          "exp": "Clava tu caballo de f3.",
+          "mn": 4
+        },
+        {
+          "n": "Be2",
+          "isUser": true,
+          "exp": "Rompe la clavada y desarrolla.",
+          "wrongs": [
+            {
+              "n": "h3",
+              "why": "h3 Bxf3 Qxf3 y bien, pero Be2 desarrolla."
+            },
+            {
+              "n": "c4",
+              "why": "c4 Nb6 y d4 queda débil. Be2."
+            }
+          ],
+          "mn": 5
+        },
+        {
+          "n": "e6",
+          "isUser": false,
+          "exp": "Abre su alfil. Prepara Be7 y enroque.",
+          "mn": 5
+        },
+        {
+          "n": "O-O",
+          "isUser": true,
+          "exp": "Rey seguro.",
+          "wrongs": [
+            {
+              "n": "c4",
+              "why": "c4 Nb4 y molesta. Enroca."
+            },
+            {
+              "n": "Ne5",
+              "why": "Ne5 Bxe2 Qxe2 y cambiaste. Enroca."
+            }
+          ],
+          "mn": 6
+        },
+        {
+          "n": "Be7",
+          "isUser": false,
+          "exp": "Prepara el enroque.",
+          "mn": 6
+        },
+        {
+          "n": "c4",
+          "isUser": true,
+          "exp": "Echas su caballo del centro y ganas espacio.",
+          "wrongs": [
+            {
+              "n": "Nc3",
+              "why": "Nc3 Nxc3 bxc3 y peones doblados. c4 lo echa."
+            },
+            {
+              "n": "Re1",
+              "why": "Puede esperar. Echa el caballo."
+            }
+          ],
+          "mn": 7
+        },
+        {
+          "n": "Nb6",
+          "isUser": false,
+          "exp": "Retira el caballo a b6, donde mira c4.",
+          "mn": 7
+        },
+        {
+          "n": "Nc3",
+          "isUser": true,
+          "exp": "Desarrolla. Torres casi conectadas.",
+          "wrongs": [
+            {
+              "n": "b3",
+              "why": "Defiende c4 pero pasivo. Nc3."
+            },
+            {
+              "n": "Be3",
+              "why": "Nc3 primero: es el desarrollo que falta."
+            }
+          ],
+          "mn": 8
+        },
+        {
+          "n": "O-O",
+          "isUser": false,
+          "exp": "Enroca.",
+          "mn": 8
+        },
+        {
+          "n": "Be3",
+          "isUser": true,
+          "exp": "Último desarrollo. Torres conectadas.",
+          "wrongs": [
+            {
+              "n": "h3",
+              "why": "Puede esperar. Be3."
+            },
+            {
+              "n": "d5",
+              "why": "d5 exd5 cxd5 y su caballo entra en d5. Be3."
+            }
+          ],
+          "mn": 9
+        }
+      ],
+      "end": "Señal cumplida: rey enrocado, menores fuera, torres conectadas. Plan: Rc1, h3 preguntando al alfil, y d5 cuando esté apoyada."
+    }
+  ]
+}

@@ -1,0 +1,625 @@
+[
+  {
+    "id": "d1umj9e3",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+    "orient": "b",
+    "tag": "Mate del pastor (Qh5)",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza Qxf7 mate: la dama y el alfil apuntan a f7, que solo defiende tu rey.",
+        "sols": [
+          {
+            "from": "g7",
+            "to": "g6",
+            "san": "g6"
+          },
+          {
+            "from": "d8",
+            "to": "e7",
+            "san": "Qe7"
+          }
+        ],
+        "why": "Cubre f7 o tapa la diagonal. La mejor es g6, que además desarrolla el alfil después; Qe7 también está bien. Qf6 y Nh6 paran el mate, pero dejan la pieza peor colocada. Nunca respondas Nf6 aquí: deja f7 sin defensa."
+      }
+    ]
+  },
+  {
+    "id": "d3xixmj",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+    "orient": "b",
+    "tag": "Mate del pastor (Qf3)",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza Qxf7 mate por la columna f. Ojo: g6 aquí no sirve, la dama no pasa por g6.",
+        "sols": [
+          {
+            "from": "g8",
+            "to": "f6",
+            "san": "Nf6"
+          },
+          {
+            "from": "d8",
+            "to": "f6",
+            "san": "Qf6"
+          },
+          {
+            "from": "f7",
+            "to": "f5",
+            "san": "f5"
+          }
+        ],
+        "why": "Contra Qf3 la defensa es una pieza que cubra f7: Nf6 (la mejor, desarrolla y ataca la dama), Qf6 o f5. Qe7, Nh6 y f6 también paran el mate, pero son peores. Mira por dónde viene la dama antes de elegir la defensa."
+      }
+    ]
+  },
+  {
+    "id": "d1y9nulc",
+    "fen": "4r1k1/5ppp/8/8/8/8/R4PPP/6K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Pasillo contra ti",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza Re1 mate: tus propios peones encierran a tu rey.",
+        "sols": [
+          {
+            "from": "f2",
+            "to": "f3",
+            "san": "f3"
+          },
+          {
+            "from": "g2",
+            "to": "g3",
+            "san": "g3"
+          },
+          {
+            "from": "h2",
+            "to": "h3",
+            "san": "h3"
+          },
+          {
+            "from": "f2",
+            "to": "f4",
+            "san": "f4"
+          },
+          {
+            "from": "g2",
+            "to": "g4",
+            "san": "g4"
+          },
+          {
+            "from": "h2",
+            "to": "h4",
+            "san": "h4"
+          },
+          {
+            "from": "a2",
+            "to": "a1",
+            "san": "Ra1"
+          },
+          {
+            "from": "g1",
+            "to": "f1",
+            "san": "Kf1"
+          }
+        ],
+        "why": "Abre una ventana (h3 o g3) o cubre la primera fila con la torre. En finales de torres, la ventana se hace antes de que la necesites."
+      }
+    ]
+  },
+  {
+    "id": "d5fh7d7",
+    "fen": "6k1/r4ppp/8/8/8/8/5PPP/3R2K1 b - - 0 1",
+    "orient": "b",
+    "tag": "Pasillo contra ti (negras)",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza Rd8 mate.",
+        "sols": [
+          {
+            "from": "g8",
+            "to": "f8",
+            "san": "Kf8"
+          },
+          {
+            "from": "f7",
+            "to": "f6",
+            "san": "f6"
+          },
+          {
+            "from": "g7",
+            "to": "g6",
+            "san": "g6"
+          },
+          {
+            "from": "h7",
+            "to": "h6",
+            "san": "h6"
+          },
+          {
+            "from": "f7",
+            "to": "f5",
+            "san": "f5"
+          },
+          {
+            "from": "g7",
+            "to": "g5",
+            "san": "g5"
+          },
+          {
+            "from": "a7",
+            "to": "a8",
+            "san": "Ra8"
+          },
+          {
+            "from": "h7",
+            "to": "h5",
+            "san": "h5"
+          }
+        ],
+        "why": "h6, g6 o vuelve la torre a la octava. Cuando tu torre abandona la última fila, comprueba que tu rey tenga ventana."
+      }
+    ]
+  },
+  {
+    "id": "d1840kim",
+    "fen": "rnbq1rk1/ppp2ppp/8/3p3Q/8/3B4/PPP2PPP/RN2K1NR b KQ - 0 1",
+    "orient": "b",
+    "tag": "Dama y alfil contra h7",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza Qxh7 mate: el alfil de d3 protege la dama en h7.",
+        "sols": [
+          {
+            "from": "f8",
+            "to": "e8",
+            "san": "Re8+"
+          },
+          {
+            "from": "g7",
+            "to": "g6",
+            "san": "g6"
+          }
+        ],
+        "why": "Corta la diagonal del alfil con g6 (el peón en g6 tapa d3-h7), o primero Re8+ y después g6. h6 y f5 evitan el mate, pero pierden más material. Cuando veas alfil en d3 y dama en h5, h7 es lo primero que miras."
+      }
+    ]
+  },
+  {
+    "id": "d169pp1q",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+    "orient": "b",
+    "tag": "Ataque a f7 (Ng5)",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza Nxf7: horquilla a dama y torre. Y si el rey come, Qf3+.",
+        "sols": [
+          {
+            "from": "d7",
+            "to": "d5",
+            "san": "d5"
+          }
+        ],
+        "why": "La respuesta es d5, que bloquea el alfil y ataca. Esta es la misma trampa que tú usas con blancas: reconócela desde el otro lado."
+      }
+    ]
+  },
+  {
+    "id": "def_35cdfdbb",
+    "fen": "rn2kb1r/ppp1pppp/5n2/3q1b2/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": null,
+    "tag": "Amenaza de material",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza Nxd5 y ganar material.",
+        "sols": [
+          {
+            "from": "d5",
+            "to": "d6",
+            "san": "Qd6"
+          },
+          {
+            "from": "d5",
+            "to": "a5",
+            "san": "Qa5"
+          },
+          {
+            "from": "d5",
+            "to": "d8",
+            "san": "Qd8"
+          }
+        ],
+        "why": "Contra Nxd5: Qd6, Qa5, Qd8. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+      }
+    ]
+  },
+  {
+    "id": "def_bc5afd4e",
+    "fen": "rn2kb1r/pp3ppp/2p1pn2/q4b2/2BPN3/5N2/PPPB1PPP/R2QK2R b KQkq - 1 8",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Ne4",
+    "tag": "Amenaza de material",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza Bxa5 y ganar material.",
+        "sols": [
+          {
+            "from": "a5",
+            "to": "d8",
+            "san": "Qd8"
+          },
+          {
+            "from": "a5",
+            "to": "c7",
+            "san": "Qc7"
+          },
+          {
+            "from": "a5",
+            "to": "b6",
+            "san": "Qb6"
+          }
+        ],
+        "why": "Contra Bxa5: Qd8, Qc7, Qb6. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+      }
+    ]
+  },
+  {
+    "id": "def_256fbae2",
+    "fen": "rn1qkb1r/ppp1pppp/5n2/8/3P2b1/2N2N1P/PPP3P1/R1BQKB1R b KQkq - 0 6",
+    "orient": "b",
+    "line": "Gambito de Dama Declinado",
+    "last": null,
+    "tag": "Amenaza de material",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza hxg4 y ganar material.",
+        "sols": [
+          {
+            "from": "g4",
+            "to": "f3",
+            "san": "Bxf3"
+          },
+          {
+            "from": "g4",
+            "to": "e6",
+            "san": "Be6"
+          },
+          {
+            "from": "g4",
+            "to": "f5",
+            "san": "Bf5"
+          },
+          {
+            "from": "g4",
+            "to": "h5",
+            "san": "Bh5"
+          }
+        ],
+        "why": "Contra hxg4: Bxf3, Be6, Bf5, Bh5. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+      }
+    ]
+  },
+  {
+    "id": "def_d89820b8",
+    "fen": "r1bqkb1r/p4pp1/2p2n1p/n7/4p3/5N2/PPPPBPPP/RNBQK2R w KQkq - 0 10",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "e4",
+    "tag": "Amenaza de material",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza exf3 y ganar material.",
+        "sols": [
+          {
+            "from": "f3",
+            "to": "e5",
+            "san": "Ne5"
+          }
+        ],
+        "why": "Contra exf3: Ne5. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+      }
+    ]
+  },
+  {
+    "id": "def_f66ecb4e",
+    "fen": "r3kb1r/pp3ppp/2n1pn2/3q4/3p2b1/2P1BN2/PP2BPPP/RN1Q1RK1 w kq - 0 9",
+    "orient": "w",
+    "line": "Contra la Siciliana: Alapin",
+    "last": null,
+    "tag": "Amenaza de material",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza dxe3 y ganar material.",
+        "sols": [
+          {
+            "from": "c3",
+            "to": "d4",
+            "san": "cxd4"
+          },
+          {
+            "from": "f3",
+            "to": "d4",
+            "san": "Nxd4"
+          },
+          {
+            "from": "e3",
+            "to": "d4",
+            "san": "Bxd4"
+          }
+        ],
+        "why": "Contra dxe3: cxd4, Nxd4, Bxd4. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+      }
+    ]
+  },
+  {
+    "id": "def_7ecb251e",
+    "fen": "rnb1kb1r/ppp1pp1p/3q1np1/1N6/3P4/5N2/P1P2PPP/1RBQKB1R b Kkq - 1 8",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": null,
+    "tag": "Amenaza de material",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza Nxd6+ y ganar material.",
+        "sols": [
+          {
+            "from": "d6",
+            "to": "d8",
+            "san": "Qd8"
+          }
+        ],
+        "why": "Contra Nxd6+: Qd8. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+      }
+    ]
+  },
+  {
+    "id": "def_f256e101",
+    "fen": "r1bq1rk1/pp1nBppp/2p1p3/3n4/2BP4/2N1PN2/PP3PPP/R2Q1RK1 b - - 0 10",
+    "orient": "b",
+    "line": "Gambito de Dama Declinado",
+    "last": null,
+    "tag": "Amenaza de material",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza Bxd8 y ganar material.",
+        "sols": [
+          {
+            "from": "d8",
+            "to": "e7",
+            "san": "Qxe7"
+          }
+        ],
+        "why": "Contra Bxd8: Qxe7. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+      }
+    ]
+  },
+  {
+    "id": "def_cbf5c62f",
+    "fen": "r2qkb1r/pp2pppp/2n2n2/3p4/3P1Bb1/2PB4/PP3PPP/RN1QK1NR w KQkq - 3 7",
+    "orient": "w",
+    "line": "Contra la Caro-Kann: Cambio",
+    "last": null,
+    "tag": "Amenaza de material",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza Bxd1 y ganar material.",
+        "sols": [
+          {
+            "from": "d1",
+            "to": "b3",
+            "san": "Qb3"
+          },
+          {
+            "from": "g1",
+            "to": "f3",
+            "san": "Nf3"
+          },
+          {
+            "from": "d1",
+            "to": "c2",
+            "san": "Qc2"
+          },
+          {
+            "from": "g1",
+            "to": "e2",
+            "san": "Ne2"
+          }
+        ],
+        "why": "Contra Bxd1: Qb3, Nf3, Qc2, Ne2. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+      }
+    ]
+  },
+  {
+    "id": "def_fa1acee4",
+    "fen": "r1bqk2r/pppp1ppp/2N2n2/2b5/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 1 5",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Bc5",
+    "tag": "Amenaza de material",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza dxc6 y ganar material.",
+        "sols": [
+          {
+            "from": "c6",
+            "to": "d8",
+            "san": "Nxd8"
+          }
+        ],
+        "why": "Contra dxc6: Nxd8. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+      }
+    ]
+  },
+  {
+    "id": "def_3fb8badd",
+    "fen": "rnb1kbnr/ppppq2p/6p1/4Q3/4P3/8/PPPP1PPP/RNB1KB1R w KQkq - 1 6",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Qe7",
+    "tag": "Amenaza de material",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza Qxe5 y ganar material.",
+        "sols": [
+          {
+            "from": "e5",
+            "to": "h8",
+            "san": "Qxh8"
+          }
+        ],
+        "why": "Contra Qxe5: Qxh8. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+      }
+    ]
+  },
+  {
+    "id": "def_6fd919ba",
+    "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": null,
+    "tag": "Amenaza de material",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza Nxd5 y ganar material.",
+        "sols": [
+          {
+            "from": "d5",
+            "to": "d8",
+            "san": "Qd8"
+          },
+          {
+            "from": "d5",
+            "to": "d6",
+            "san": "Qd6"
+          },
+          {
+            "from": "d5",
+            "to": "a5",
+            "san": "Qa5"
+          }
+        ],
+        "why": "Contra Nxd5: Qd8, Qd6, Qa5. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+      }
+    ]
+  },
+  {
+    "id": "def_19e6da86",
+    "fen": "rn3bnr/pbp3p1/7k/5Qqp/3PP2P/8/PPP2PP1/RNB1K2R w KQ - 1 12",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Qg5",
+    "tag": "Amenaza de material",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza Qxc1+ y ganar material.",
+        "sols": [
+          {
+            "from": "c1",
+            "to": "g5",
+            "san": "Bxg5#"
+          },
+          {
+            "from": "h4",
+            "to": "g5",
+            "san": "hxg5#"
+          }
+        ],
+        "why": "Contra Qxc1+: Bxg5#, hxg5#. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+      }
+    ]
+  },
+  {
+    "id": "def_0f31b393",
+    "fen": "r3k2r/ppqn1ppp/2p1pn2/5b2/2BP3N/P1B5/1PP1QPPP/R3K2R b KQkq - 2 12",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Nh4",
+    "tag": "Amenaza de material",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza Nxf5 y ganar material.",
+        "sols": [
+          {
+            "from": "f5",
+            "to": "e4",
+            "san": "Be4"
+          },
+          {
+            "from": "f5",
+            "to": "g6",
+            "san": "Bg6"
+          },
+          {
+            "from": "e8",
+            "to": "g8",
+            "san": "O-O"
+          }
+        ],
+        "why": "Contra Nxf5: Be4, Bg6, O-O. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+      }
+    ]
+  },
+  {
+    "id": "def_93abe594",
+    "fen": "r1bqk2r/ppp2ppp/8/n2n4/2BP4/1Q3N2/PP1N1PPP/R3K2R w KQkq - 2 11",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Na5",
+    "tag": "Amenaza de material",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te amenazan. ¿Cómo lo paras?",
+        "hint": "Amenaza Nxb3 y ganar material.",
+        "sols": [
+          {
+            "from": "b3",
+            "to": "a4",
+            "san": "Qa4+"
+          }
+        ],
+        "why": "Contra Nxb3: Qa4+. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+      }
+    ]
+  }
+]

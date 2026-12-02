@@ -1,0 +1,444 @@
+[
+  {
+    "id": "rem_3ece0e5c",
+    "fen": "8/8/8/3k4/2q2Q2/1p3P2/7K/R7 b - - 0 1",
+    "orient": "b",
+    "line": "Compuesta",
+    "tag": "Trampa",
+    "kind": "trampa",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "c4",
+            "to": "f4",
+            "san": "Qxf4+"
+          }
+        ],
+        "why": "Qxf4+ recupera el material: la amenaza que crea no tiene defensa. Con material de menos, busca el golpe, no la defensa pasiva."
+      }
+    ]
+  },
+  {
+    "id": "rem_94acb845",
+    "fen": "q1n5/N2Q4/R7/8/1k6/8/8/3K4 b - - 0 1",
+    "orient": "b",
+    "line": "Compuesta",
+    "tag": "Defensa única",
+    "kind": "defensa",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "a8",
+            "to": "f3",
+            "san": "Qf3+"
+          }
+        ],
+        "why": "Qf3+ es la única jugada que aguanta: neutraliza la amenaza y deja al rival sin forma de progresar. Las demás pierden rápido."
+      }
+    ]
+  },
+  {
+    "id": "rem_6f42bf3f",
+    "fen": "7Q/8/8/2k5/5r2/1p1rp3/8/K7 w - - 0 1",
+    "orient": "w",
+    "line": "Compuesta",
+    "tag": "Defensa única",
+    "kind": "defensa",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "h8",
+            "to": "e5",
+            "san": "Qe5+"
+          }
+        ],
+        "why": "Qe5+ es la única jugada que aguanta: neutraliza la amenaza y deja al rival sin forma de progresar. Las demás pierden rápido."
+      }
+    ]
+  },
+  {
+    "id": "rem_1166b011",
+    "fen": "8/6r1/8/1R2b3/1K3p2/6P1/8/6k1 w - - 0 1",
+    "orient": "w",
+    "line": "Compuesta",
+    "tag": "Defensa única",
+    "kind": "defensa",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "g3",
+            "to": "f4",
+            "san": "gxf4"
+          }
+        ],
+        "why": "gxf4 es la única jugada que aguanta: neutraliza la amenaza y deja al rival sin forma de progresar. Las demás pierden rápido."
+      }
+    ]
+  },
+  {
+    "id": "rem_747f4a92",
+    "fen": "3k3q/8/1R6/5p2/8/4K3/8/8 w - - 0 1",
+    "orient": "w",
+    "line": "Compuesta",
+    "tag": "Trampa",
+    "kind": "trampa",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "b6",
+            "to": "b8",
+            "san": "Rb8+"
+          }
+        ],
+        "why": "Rb8+ recupera el material: la amenaza que crea no tiene defensa. Con material de menos, busca el golpe, no la defensa pasiva."
+      }
+    ]
+  },
+  {
+    "id": "rem_7606d763",
+    "fen": "R4nK1/8/8/8/8/1QN5/5k2/3q4 b - - 0 1",
+    "orient": "b",
+    "line": "Compuesta",
+    "tag": "Trampa",
+    "kind": "trampa",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "d1",
+            "to": "b3",
+            "san": "Qxb3+"
+          }
+        ],
+        "why": "Qxb3+ recupera el material: la amenaza que crea no tiene defensa. Con material de menos, busca el golpe, no la defensa pasiva."
+      }
+    ]
+  },
+  {
+    "id": "rem_b879d0b8",
+    "fen": "8/8/8/8/5P2/1rQ1k3/2K5/8 b - - 0 1",
+    "orient": "b",
+    "line": "Compuesta",
+    "tag": "Jaque perpetuo",
+    "kind": "perpetuo",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "b3",
+            "to": "c3",
+            "san": "Rxc3+"
+          }
+        ],
+        "why": "Rxc3+ empieza una serie de jaques que el rey no puede cortar: jaque perpetuo. Medio punto vale oro cuando vas perdiendo."
+      }
+    ]
+  },
+  {
+    "id": "rem_18aea886",
+    "fen": "8/8/3P4/Q6K/r7/8/1k6/8 b - - 0 1",
+    "orient": "b",
+    "line": "Compuesta",
+    "tag": "Trampa",
+    "kind": "trampa",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "a4",
+            "to": "a5",
+            "san": "Rxa5+"
+          }
+        ],
+        "why": "Rxa5+ recupera el material: la amenaza que crea no tiene defensa. Con material de menos, busca el golpe, no la defensa pasiva."
+      }
+    ]
+  },
+  {
+    "id": "rem_07283305",
+    "fen": "2K5/8/4n3/2Nk4/2r5/2Q2q2/8/8 w - - 0 1",
+    "orient": "w",
+    "line": "Compuesta",
+    "tag": "Jaque perpetuo",
+    "kind": "perpetuo",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "c3",
+            "to": "f3",
+            "san": "Qxf3+"
+          }
+        ],
+        "why": "Qxf3+ empieza una serie de jaques que el rey no puede cortar: jaque perpetuo. Medio punto vale oro cuando vas perdiendo."
+      }
+    ]
+  },
+  {
+    "id": "rem_3adce72d",
+    "fen": "k1K5/8/3p4/3Rb3/7r/8/7P/8 w - - 0 1",
+    "orient": "w",
+    "line": "Compuesta",
+    "tag": "Mate",
+    "kind": "mate",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "d5",
+            "to": "a5",
+            "san": "Ra5#"
+          }
+        ],
+        "why": "Ra5# lleva a mate forzado. Perdías material, pero su rey estaba peor que el tuyo: cuando vas perdiendo, mira primero todos los jaques."
+      }
+    ]
+  },
+  {
+    "id": "rem_24458219",
+    "fen": "R7/8/2q1Q3/2p5/2k1P3/7K/8/8 b - - 0 1",
+    "orient": "b",
+    "line": "Compuesta",
+    "tag": "Trampa",
+    "kind": "trampa",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "c6",
+            "to": "e6",
+            "san": "Qxe6+"
+          }
+        ],
+        "why": "Qxe6+ recupera el material: la amenaza que crea no tiene defensa. Con material de menos, busca el golpe, no la defensa pasiva."
+      }
+    ]
+  },
+  {
+    "id": "rem_503b402c",
+    "fen": "3k2r1/R7/8/4K3/P7/8/6p1/1b6 w - - 0 1",
+    "orient": "w",
+    "line": "Compuesta",
+    "tag": "Trampa",
+    "kind": "trampa",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "a7",
+            "to": "a8",
+            "san": "Ra8+"
+          }
+        ],
+        "why": "Ra8+ recupera el material: la amenaza que crea no tiene defensa. Con material de menos, busca el golpe, no la defensa pasiva."
+      }
+    ]
+  },
+  {
+    "id": "rem_5dba0592",
+    "fen": "8/r7/3q4/6Q1/6n1/8/1K6/6kN w - - 0 1",
+    "orient": "w",
+    "line": "Compuesta",
+    "tag": "Jaque perpetuo",
+    "kind": "perpetuo",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "g5",
+            "to": "g4",
+            "san": "Qxg4+"
+          }
+        ],
+        "why": "Qxg4+ empieza una serie de jaques que el rey no puede cortar: jaque perpetuo. Medio punto vale oro cuando vas perdiendo."
+      }
+    ]
+  },
+  {
+    "id": "rem_74faa068",
+    "fen": "1k3K2/8/6Q1/r4P2/8/8/7p/q7 w - - 0 1",
+    "orient": "w",
+    "line": "Compuesta",
+    "tag": "Jaque perpetuo",
+    "kind": "perpetuo",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "g6",
+            "to": "b6",
+            "san": "Qb6+"
+          }
+        ],
+        "why": "Qb6+ empieza una serie de jaques que el rey no puede cortar: jaque perpetuo. Medio punto vale oro cuando vas perdiendo."
+      }
+    ]
+  },
+  {
+    "id": "rem_753d6681",
+    "fen": "8/kn1N4/8/3r4/8/1Q2K3/6q1/8 w - - 0 1",
+    "orient": "w",
+    "line": "Compuesta",
+    "tag": "Mate",
+    "kind": "mate",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "b3",
+            "to": "b6",
+            "san": "Qb6+"
+          }
+        ],
+        "why": "Qb6+ lleva a mate forzado. Perdías material, pero su rey estaba peor que el tuyo: cuando vas perdiendo, mira primero todos los jaques."
+      }
+    ]
+  },
+  {
+    "id": "rem_27ff478d",
+    "fen": "8/2r5/8/3K4/p4q2/6Q1/2p5/5k2 w - - 0 1",
+    "orient": "w",
+    "line": "Compuesta",
+    "tag": "Jaque perpetuo",
+    "kind": "perpetuo",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "g3",
+            "to": "f4",
+            "san": "Qxf4+"
+          }
+        ],
+        "why": "Qxf4+ empieza una serie de jaques que el rey no puede cortar: jaque perpetuo. Medio punto vale oro cuando vas perdiendo."
+      }
+    ]
+  },
+  {
+    "id": "rem_cecfe8ec",
+    "fen": "2K2Q2/8/2k5/5r2/6P1/8/8/8 b - - 0 1",
+    "orient": "b",
+    "line": "Compuesta",
+    "tag": "Mate",
+    "kind": "mate",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "f5",
+            "to": "f8",
+            "san": "Rxf8#"
+          }
+        ],
+        "why": "Rxf8# lleva a mate forzado. Perdías material, pero su rey estaba peor que el tuyo: cuando vas perdiendo, mira primero todos los jaques."
+      }
+    ]
+  },
+  {
+    "id": "rem_h6k18ah",
+    "fen": "6k1/8/8/8/8/8/5q2/R6K w - - 0 1",
+    "orient": "w",
+    "line": "Compuesta",
+    "tag": "Ahogado",
+    "kind": "ahogado",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "a1",
+            "to": "a8",
+            "san": "Ra8+"
+          },
+          {
+            "from": "a1",
+            "to": "g1",
+            "san": "Rg1+"
+          }
+        ],
+        "why": "Ra8+ y la torre no para de dar jaque: si el rey la come, tu rey en h1 no tiene jugadas y no está en jaque. Ahogado. Con dama de menos, la torre loca salva medio punto. También vale Rg1+: la torre loca funciona igual por la columna g."
+      }
+    ]
+  },
+  {
+    "id": "rem_h7k88pe",
+    "fen": "7k/8/8/8/8/8/5q2/R6K w - - 0 1",
+    "orient": "w",
+    "line": "Compuesta",
+    "tag": "Jaque perpetuo",
+    "kind": "perpetuo",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Vas perdiendo material. Encuentra la jugada que salva la partida.",
+        "hint": "Jaques, capturas, amenazas... y el ahogado si tu rey no tiene jugadas.",
+        "sols": [
+          {
+            "from": "a1",
+            "to": "a8",
+            "san": "Ra8+"
+          }
+        ],
+        "why": "Ra8+ y la torre persigue al rey por la octava y la séptima. Si la come, es ahogado; si no, los jaques no se acaban. Tablas con dama de menos."
+      }
+    ]
+  }
+]

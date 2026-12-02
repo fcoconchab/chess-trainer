@@ -1,0 +1,701 @@
+[
+  {
+    "id": "tn2qavsy",
+    "fen": "r1b1kbnr/pp3ppp/2n1p3/1q1pP3/3P4/5N2/PP2BPPP/RNBQK2R w KQkq - 1 8",
+    "orient": "w",
+    "line": "Francesa (avance)",
+    "br": "fra_qb6",
+    "last": "Qb5",
+    "theme": "colgada",
+    "tag": "Pieza colgada",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Qb5. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Pieza colgada.",
+        "sols": [
+          {
+            "from": "e2",
+            "to": "b5",
+            "san": "Bxb5"
+          }
+        ],
+        "why": "Su dama en b5 no la defendía nadie (o la defendía algo que vale más). Pieza gratis. Sigue: 8. Bxb5 Bd7 9. h4 h6."
+      }
+    ]
+  },
+  {
+    "id": "teefnpax",
+    "fen": "rnbq1rk1/pp2bppp/2p2n2/3p2BQ/3P4/2NBP3/PP3PPP/R3K1NR b KQ - 1 8",
+    "orient": "b",
+    "line": "Gambito de Dama Declinado",
+    "br": "gd_cxd5",
+    "last": "Qh5",
+    "theme": "colgada",
+    "tag": "Pieza colgada",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Qh5. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Pieza colgada.",
+        "sols": [
+          {
+            "from": "f6",
+            "to": "h5",
+            "san": "Nxh5"
+          }
+        ],
+        "why": "Su dama en h5 no la defendía nadie (o la defendía algo que vale más). Pieza gratis. Sigue: 8... Nxh5 9. Bxe7 Qxe7 10. Nf3."
+      }
+    ]
+  },
+  {
+    "id": "tx3i4iyl",
+    "fen": "r1bqr1k1/pp1nbppB/2p2n2/3p2B1/3P4/2N1PN2/PPQ2PPP/R3K2R b KQ - 0 10",
+    "orient": "b",
+    "line": "Gambito de Dama Declinado",
+    "br": "gd_cxd5",
+    "last": "Bxh7+",
+    "theme": "colgada",
+    "tag": "Pieza colgada",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Bxh7+. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Pieza colgada.",
+        "sols": [
+          {
+            "from": "f6",
+            "to": "h7",
+            "san": "Nxh7"
+          }
+        ],
+        "why": "Su alfil en h7 no lo defendía nadie (o lo defendía algo que vale más). Pieza gratis. Sigue: 10... Nxh7 11. h4 Ndf8 12. O-O-O."
+      }
+    ]
+  },
+  {
+    "id": "tjtopmk9",
+    "fen": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP2Q1/2N1P3/PP3PPP/R3KBNR b KQ - 2 6",
+    "orient": "b",
+    "line": "Gambito de Dama Declinado",
+    "br": "gd_rc1",
+    "last": "Qg4",
+    "theme": "colgada",
+    "tag": "Pieza colgada",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Qg4. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Pieza colgada.",
+        "sols": [
+          {
+            "from": "f6",
+            "to": "g4",
+            "san": "Nxg4"
+          }
+        ],
+        "why": "Su dama en g4 no la defendía nadie (o la defendía algo que vale más). Pieza gratis. Sigue: 6... Nxg4 7. Bxe7 Qxe7 8. h3."
+      }
+    ]
+  },
+  {
+    "id": "tmy4f0dg",
+    "fen": "rn2k2r/pp3ppp/2p1pn2/q7/1bBPb3/P1N2N2/1PPBQPPP/R3K2R w KQkq - 1 10",
+    "orient": "w",
+    "line": "Escandinava (blancas)",
+    "br": "scw_qa5",
+    "last": "Be4",
+    "theme": "colgada",
+    "tag": "Pieza colgada",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Be4. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Pieza colgada.",
+        "sols": [
+          {
+            "from": "c3",
+            "to": "e4",
+            "san": "Nxe4"
+          }
+        ],
+        "why": "Su alfil de e4 lo atacan dos piezas (tu caballo de c3 y tu dama) y solo lo defiende el caballo de f6: pieza gratis. Sigue: 10. Nxe4 Bxd2+ 11. Nexd2 O-O."
+      }
+    ]
+  },
+  {
+    "id": "t05s7lei",
+    "fen": "rn2k2r/pp3ppp/2p1p3/q4b2/1bBPn3/P1N2N2/1PPBQPPP/R3K2R w KQkq - 1 10",
+    "orient": "w",
+    "line": "Escandinava (blancas)",
+    "br": "scw_qa5",
+    "last": "Ne4",
+    "theme": "colgada",
+    "tag": "Pieza colgada",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Ne4. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Pieza colgada.",
+        "sols": [
+          {
+            "from": "c3",
+            "to": "e4",
+            "san": "Nxe4"
+          }
+        ],
+        "why": "Su caballo de e4 lo atacan dos piezas (tu caballo de c3 y tu dama) y solo lo defiende el alfil de f5: pieza gratis. Sigue: 10. Nxe4 Bxd2+ 11. Qxd2 Qxd2+."
+      }
+    ]
+  },
+  {
+    "id": "to49ernn",
+    "fen": "rn2kb1r/pppqpppp/5n2/8/3P4/2N2Q1P/PPP2PP1/R1B1KB1R w KQkq - 1 8",
+    "orient": "w",
+    "line": "Escandinava (blancas)",
+    "br": "scw_qd8",
+    "last": "Qd7",
+    "theme": "colgada",
+    "tag": "Pieza colgada",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Qd7. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Pieza colgada.",
+        "sols": [
+          {
+            "from": "f3",
+            "to": "b7",
+            "san": "Qxb7"
+          }
+        ],
+        "why": "Su peón en b7 no lo defendía nadie (o lo defendía algo que vale más). Pieza gratis. Sigue: 8. Qxb7 c6 9. Qxa8 Qc7."
+      }
+    ]
+  },
+  {
+    "id": "tclsx7if",
+    "fen": "r1bqkb1r/pp2ppp1/2np3p/3nP3/2BP4/5N2/PP3PPP/RNBQK2R w KQkq - 0 8",
+    "orient": "w",
+    "line": "Alapin vs Siciliana",
+    "br": "ala_nf6",
+    "last": "h6",
+    "theme": "colgada",
+    "tag": "Pieza colgada",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar h6. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Pieza colgada.",
+        "sols": [
+          {
+            "from": "c4",
+            "to": "d5",
+            "san": "Bxd5"
+          }
+        ],
+        "why": "Su caballo en d5 no lo defendía nadie (o lo defendía algo que vale más). Pieza gratis. Sigue: 8. Bxd5 g5 9. O-O Bg7."
+      }
+    ]
+  },
+  {
+    "id": "tpuzqm1m",
+    "fen": "r3kbnr/pp2pppp/2n1q3/8/3P2b1/5N2/PP2BPPP/RNBQK2R w KQkq - 4 8",
+    "orient": "w",
+    "line": "Alapin vs Siciliana",
+    "br": "ala_nc6",
+    "last": "Qe6",
+    "theme": "doble",
+    "tag": "Ataque doble",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Qe6. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Ataque doble.",
+        "sols": [
+          {
+            "from": "d4",
+            "to": "d5",
+            "san": "d5"
+          }
+        ],
+        "why": "Ataque doble de peón: tu peón en d5 ataca dama y caballo a la vez. Solo puede salvar una. Sigue: 8. d5 O-O-O 9. dxe6 Rxd1+."
+      }
+    ]
+  },
+  {
+    "id": "t5wcerkh",
+    "fen": "r1b2rk1/pp1nqppp/2p5/4p3/3P4/2RBPN2/PP3PPP/3Q1RK1 b - - 1 13",
+    "orient": "b",
+    "line": "Gambito de Dama Declinado",
+    "br": "gd_rc1",
+    "last": "Bd3",
+    "theme": "doble",
+    "tag": "Ataque doble",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Bd3. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Ataque doble.",
+        "sols": [
+          {
+            "from": "e5",
+            "to": "e4",
+            "san": "e4"
+          }
+        ],
+        "why": "Ataque doble de peón: tu peón en e4 ataca alfil y caballo a la vez. Solo puede salvar una. Sigue: 13... e4 14. Bc2 exf3 15. Qxf3."
+      }
+    ]
+  },
+  {
+    "id": "tcrwtbiz",
+    "fen": "r2qkbnr/pp1bpppp/2n5/3P4/3P4/8/PP3PPP/RNBQKBNR w KQkq - 1 6",
+    "orient": "w",
+    "line": "Alapin vs Siciliana",
+    "br": "ala_nc6",
+    "last": "Bd7",
+    "theme": "colgada",
+    "tag": "Pieza colgada",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Bd7. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Pieza colgada.",
+        "sols": [
+          {
+            "from": "d5",
+            "to": "c6",
+            "san": "dxc6"
+          }
+        ],
+        "why": "Su caballo de c6 estaba atacado por tu peón de d5 y lo \"defendió\" con el alfil. Un peón que come un caballo gana igual: dxc6 Bxc6 y tienes pieza por peón. Sigue: 6. dxc6 Bxc6 7. Nc3 e5."
+      }
+    ]
+  },
+  {
+    "id": "temm4qla",
+    "fen": "rnb1kbnr/ppp1pppp/2q5/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+    "orient": "w",
+    "line": "Escandinava (blancas)",
+    "br": "scw_qa5",
+    "last": "Qc6",
+    "theme": "clavada",
+    "tag": "Clavada",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Qc6. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Clavada.",
+        "sols": [
+          {
+            "from": "f1",
+            "to": "b5",
+            "san": "Bb5"
+          }
+        ],
+        "why": "Su dama de c6 está clavada: atacas una pieza que no puede moverse sin dejar algo peor detrás. Sigue: 4. Bb5 Bd7 5. Bxc6 Nxc6."
+      }
+    ]
+  },
+  {
+    "id": "t48clorw",
+    "fen": "r1bqkb1r/1p2pppp/1nnp4/pB2P3/3P4/5N2/PP3PPP/RNBQK2R w KQkq - 0 9",
+    "orient": "w",
+    "line": "Alapin vs Siciliana",
+    "br": "ala_nf6",
+    "last": "a5",
+    "theme": "clavada",
+    "tag": "Clavada",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar a5. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Clavada.",
+        "sols": [
+          {
+            "from": "d4",
+            "to": "d5",
+            "san": "d5"
+          }
+        ],
+        "why": "Su caballo de c6 está clavado: atacas una pieza que no puede moverse sin dejar algo peor detrás. Sigue: 9. d5 Bd7 10. dxc6 bxc6."
+      }
+    ]
+  },
+  {
+    "id": "t876kzof",
+    "fen": "rq2kb1r/pp1Npppp/1nn5/1B6/3P4/8/PP3PPP/RNBQK2R w KQkq - 1 11",
+    "orient": "w",
+    "line": "Alapin vs Siciliana",
+    "br": "ala_nf6",
+    "last": "Qb8",
+    "theme": "colgada",
+    "tag": "Pieza colgada",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Qb8. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Pieza colgada.",
+        "sols": [
+          {
+            "from": "d7",
+            "to": "b8",
+            "san": "Nxb8"
+          }
+        ],
+        "why": "Su dama de b8 está atacada por tu caballo de d7 y solo la defiende la torre: Nxb8 Rxb8 y ganas dama por caballo. Sigue: 11. Nxb8 Rxb8 12. Nc3 e6."
+      }
+    ]
+  },
+  {
+    "id": "tghnpyft",
+    "fen": "r2q1b1r/pp1kpppp/1nn5/1B6/3P4/8/PP3PPP/RNBQK2R w KQ - 0 11",
+    "orient": "w",
+    "line": "Alapin vs Siciliana",
+    "br": "ala_nf6",
+    "last": "Kxd7",
+    "theme": "clavada",
+    "tag": "Clavada",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Kxd7. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Clavada.",
+        "sols": [
+          {
+            "from": "d4",
+            "to": "d5",
+            "san": "d5"
+          }
+        ],
+        "why": "Su caballo de c6 está clavado: atacas una pieza que no puede moverse sin dejar algo peor detrás. Sigue: 11. d5 Kc7 12. dxc6 Qxd1+."
+      }
+    ]
+  },
+  {
+    "id": "t8uqbw6f",
+    "fen": "r1bq1b1r/pp1kpppp/1nnp4/1B2P3/3P4/5N2/PP3PPP/RNBQK2R w KQ - 4 9",
+    "orient": "w",
+    "line": "Alapin vs Siciliana",
+    "br": "ala_nf6",
+    "last": "Kd7",
+    "theme": "clavada",
+    "tag": "Clavada",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Kd7. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Clavada.",
+        "sols": [
+          {
+            "from": "d4",
+            "to": "d5",
+            "san": "d5"
+          }
+        ],
+        "why": "Su caballo de c6 está clavado: atacas una pieza que no puede moverse sin dejar algo peor detrás. Sigue: 9. d5 e6 10. dxc6+ bxc6."
+      }
+    ]
+  },
+  {
+    "id": "tc2v90r5",
+    "fen": "r3kb1r/pp2pppp/1nnq4/1B6/3P4/2N5/PP3PPP/R1BQK2R w KQkq - 2 12",
+    "orient": "w",
+    "line": "Alapin vs Siciliana",
+    "br": "ala_nf6",
+    "last": "Qd6",
+    "theme": "clavada",
+    "tag": "Clavada",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Qd6. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Clavada.",
+        "sols": [
+          {
+            "from": "d4",
+            "to": "d5",
+            "san": "d5"
+          }
+        ],
+        "why": "Su caballo de c6 está clavado: atacas una pieza que no puede moverse sin dejar algo peor detrás. Sigue: 12. d5 a6 13. Ba4 Qe5+."
+      }
+    ]
+  },
+  {
+    "id": "to279s9k",
+    "fen": "r4rk1/ppqn1ppp/2p1pn2/1B3b2/3P4/P1B2N2/1PP1QPPP/R3R1K1 b - - 6 13",
+    "orient": "b",
+    "line": "Escandinava",
+    "br": "sc_nf3",
+    "last": "Bb5",
+    "theme": "colgada",
+    "tag": "Pieza colgada",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Bb5. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Pieza colgada.",
+        "sols": [
+          {
+            "from": "c6",
+            "to": "b5",
+            "san": "cxb5"
+          }
+        ],
+        "why": "Su alfil de b5 lo ataca tu peón de c6 y solo lo defiende la dama: cxb5 Qxb5 y ganas alfil por peón. Sigue: 13... cxb5 14. Qxb5 a6 15. Qb3."
+      }
+    ]
+  },
+  {
+    "id": "ttj87r5m",
+    "fen": "rn2k2r/ppq2p1p/2p1pn2/5bp1/2BP4/P1B2N2/1PP1QPPP/R4RK1 w kq - 0 12",
+    "orient": "w",
+    "line": "Escandinava (blancas)",
+    "br": "scw_qa5",
+    "last": "g5",
+    "theme": "descubierto",
+    "tag": "Ataque descubierto",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar g5. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Ataque descubierto.",
+        "sols": [
+          {
+            "from": "d4",
+            "to": "d5",
+            "san": "d5"
+          }
+        ],
+        "why": "Ataque descubierto: al mover tu peón a d5 dejas libre una línea contra su caballo y además atacas su peón. Sigue: 12. d5 Ne4 13. Bxh8 cxd5."
+      }
+    ]
+  },
+  {
+    "id": "t08h6ayb",
+    "fen": "rn2k2r/ppq2p1p/2p1pnp1/5b2/2BP4/P1B2N2/1PP1QPPP/R4RK1 w kq - 0 12",
+    "orient": "w",
+    "line": "Escandinava (blancas)",
+    "br": "scw_qa5",
+    "last": "g6",
+    "theme": "descubierto",
+    "tag": "Ataque descubierto",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar g6. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Ataque descubierto.",
+        "sols": [
+          {
+            "from": "d4",
+            "to": "d5",
+            "san": "d5"
+          }
+        ],
+        "why": "Ataque descubierto: al mover tu peón a d5 dejas libre una línea contra su caballo y además atacas su peón. Sigue: 12. d5 O-O 13. dxe6 fxe6."
+      }
+    ]
+  },
+  {
+    "id": "t8c7z8h5",
+    "fen": "r3k2r/ppp2ppp/2n1p3/2bq4/3P2b1/5N2/PPP1BPPP/R1BQ1RK1 w kq - 1 9",
+    "orient": "w",
+    "line": "Otras respuestas a 1.e4",
+    "br": "otw_nf6",
+    "last": "Bc5",
+    "theme": "descubierto",
+    "tag": "Ataque descubierto",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Bc5. ¿Qué motivo táctico aparece? Juega la jugada.",
+        "hint": "Tema: Ataque descubierto.",
+        "sols": [
+          {
+            "from": "d4",
+            "to": "c5",
+            "san": "dxc5"
+          }
+        ],
+        "why": "Ataque descubierto: al comer en c5 con el peón de d4 abres la columna d y tu dama ataca la suya. Tiene que salvar la dama y tú te quedas con el alfil. Sigue: 9. dxc5 Qxc5 10. c3 Qf5."
+      }
+    ]
+  },
+  {
+    "id": "tpifqyg1",
+    "fen": "2r3k1/5ppp/8/8/8/8/3Q1PPP/3R2K1 w - - 0 1",
+    "orient": "w",
+    "line": "Patrón de mate",
+    "theme": "pasillo",
+    "tag": "Mate del pasillo (2 jugadas)",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate del pasillo en 2. ¿Cuál es la primera jugada?",
+        "hint": "Primero quita o desvía al defensor de la última fila.",
+        "sols": [
+          {
+            "from": "d2",
+            "to": "d8",
+            "san": "Qd8+",
+            "reply": {
+              "from": "c8",
+              "to": "d8",
+              "san": "Rxd8"
+            },
+            "mate": {
+              "from": "d1",
+              "to": "d8",
+              "san": "Rxd8#"
+            },
+            "lines": [
+              {
+                "reply": "Rxd8",
+                "mate": "Rxd8#",
+                "mateFrom": "d1",
+                "mateTo": "d8"
+              }
+            ]
+          }
+        ],
+        "why": "Mate del pasillo con desvío: su torre es la única que defiende la última fila. Primero la eliminas o la obligas a moverse, y después entras con la segunda pieza."
+      }
+    ]
+  },
+  {
+    "id": "t08imzbg",
+    "fen": "3r2k1/5ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1",
+    "orient": "w",
+    "line": "Patrón de mate",
+    "theme": "pasillo",
+    "tag": "Mate del pasillo (2 jugadas)",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate del pasillo en 2. ¿Cuál es la primera jugada?",
+        "hint": "Primero quita o desvía al defensor de la última fila.",
+        "sols": [
+          {
+            "from": "e2",
+            "to": "e8",
+            "san": "Re8+",
+            "reply": {
+              "from": "d8",
+              "to": "e8",
+              "san": "Rxe8"
+            },
+            "mate": {
+              "from": "e1",
+              "to": "e8",
+              "san": "Rxe8#"
+            },
+            "lines": [
+              {
+                "reply": "Rxe8",
+                "mate": "Rxe8#",
+                "mateFrom": "e1",
+                "mateTo": "e8"
+              }
+            ]
+          }
+        ],
+        "why": "Mate del pasillo con desvío: su torre es la única que defiende la última fila. Primero la eliminas o la obligas a moverse, y después entras con la segunda pieza."
+      }
+    ]
+  },
+  {
+    "id": "tmwxh6v6",
+    "fen": "2r3k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+    "orient": "b",
+    "line": "Patrón de mate",
+    "theme": "pasillo",
+    "tag": "Mate del pasillo",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate del pasillo. ¿Cuál es la jugada?",
+        "hint": "Sus peones le tapan la salida al rey.",
+        "sols": [
+          {
+            "from": "c8",
+            "to": "c1",
+            "san": "Rc1#"
+          }
+        ],
+        "why": "Mate del pasillo: sus propios peones encierran al rey y tu pieza pesada entra por la última fila. Recuerda abrir siempre una ventanita (h3 o g3) cuando tu rey quede así."
+      }
+    ]
+  },
+  {
+    "id": "tme4gbc9",
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/2R3K1 w - - 0 1",
+    "orient": "w",
+    "line": "Patrón de mate",
+    "theme": "pasillo",
+    "tag": "Mate del pasillo",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate del pasillo. ¿Cuál es la jugada?",
+        "hint": "Sus peones le tapan la salida al rey.",
+        "sols": [
+          {
+            "from": "c1",
+            "to": "c8",
+            "san": "Rc8#"
+          }
+        ],
+        "why": "Mate del pasillo: sus propios peones encierran al rey y tu pieza pesada entra por la última fila. Recuerda abrir siempre una ventanita (h3 o g3) cuando tu rey quede así."
+      }
+    ]
+  },
+  {
+    "id": "t64jmlhn",
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+    "orient": "w",
+    "line": "Patrón de mate",
+    "theme": "pasillo",
+    "tag": "Mate del pasillo",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate del pasillo. ¿Cuál es la jugada?",
+        "hint": "Sus peones le tapan la salida al rey.",
+        "sols": [
+          {
+            "from": "a1",
+            "to": "a8",
+            "san": "Ra8#"
+          }
+        ],
+        "why": "Mate del pasillo: sus propios peones encierran al rey y tu pieza pesada entra por la última fila. Recuerda abrir siempre una ventanita (h3 o g3) cuando tu rey quede así."
+      }
+    ]
+  },
+  {
+    "id": "tlksgdi3",
+    "fen": "3r2k1/5ppp/8/8/8/8/5PPP/3RR1K1 w - - 0 1",
+    "orient": "w",
+    "line": "Patrón de mate",
+    "theme": "pasillo",
+    "tag": "Mate del pasillo",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate del pasillo. ¿Cuál es la jugada?",
+        "hint": "Sus peones le tapan la salida al rey.",
+        "sols": [
+          {
+            "from": "d1",
+            "to": "d8",
+            "san": "Rxd8#"
+          }
+        ],
+        "why": "Mate del pasillo: sus propios peones encierran al rey y tu pieza pesada entra por la última fila. Recuerda abrir siempre una ventanita (h3 o g3) cuando tu rey quede así."
+      }
+    ]
+  }
+]

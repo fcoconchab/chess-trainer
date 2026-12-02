@@ -1,0 +1,660 @@
+{
+  "key": "otras_b_gdd",
+  "name": "Otras primeras jugadas, esquema GDD (para más adelante)",
+  "color": "black",
+  "line": "1.c4 e6 / 1.Nf3 d5",
+  "concept": {
+    "idea": "Setup genérico: d5, Nf6, e6, Be7, enroque. Sin teoría.",
+    "setup": "d5, Nf6, e6, Be7, O-O, c6 o c5, Nbd7, b6 y Bb7.",
+    "trap": "Contra 1.c4, d5 directo pierde tiempos (cxd5 Qxd5 Nc3). Juega e6 primero.",
+    "signal": "Rey enrocado, caballos fuera, alfil de c8 saliendo a b7.",
+    "plan": [
+      "Bb7 y Qc7.",
+      "Torres a c8 y d8.",
+      "Si cambia en d5, recaptura con e6."
+    ]
+  },
+  "branches": [
+    {
+      "id": "otb_c4",
+      "name": "1.c4 e6 2.Nc3 d5 3.d4",
+      "weight": 30,
+      "moves": [
+        {
+          "n": "c4",
+          "isUser": false,
+          "exp": "Inglesa. No amenaza nada. Si juegas d5, cxd5 Qxd5 Nc3 gana tiempos: por eso aquí e6 primero.",
+          "mn": 1
+        },
+        {
+          "n": "e6",
+          "isUser": true,
+          "exp": "Preparas d5 con apoyo. Contra c4 el orden es e6 y luego d5.",
+          "wrongs": [
+            {
+              "n": "d5",
+              "why": "d5 cxd5 Qxd5 Nc3 y tu dama pierde tiempos. e6 primero."
+            },
+            {
+              "n": "c5",
+              "why": "Es la Simétrica: otra apertura. e6."
+            }
+          ],
+          "mn": 1
+        },
+        {
+          "n": "Nc3",
+          "isUser": false,
+          "exp": "Desarrolla. Prepara e4.",
+          "mn": 2
+        },
+        {
+          "n": "d5",
+          "isUser": true,
+          "exp": "Ahora sí d5, con apoyo de e6.",
+          "wrongs": [
+            {
+              "n": "Nf6",
+              "why": "d5 primero: si no, e4 y te quedas sin centro."
+            },
+            {
+              "n": "Bb4",
+              "why": "d5."
+            }
+          ],
+          "mn": 2
+        },
+        {
+          "n": "d4",
+          "isUser": false,
+          "exp": "Transpone al Gambito de Dama.",
+          "mn": 3
+        },
+        {
+          "n": "Nf6",
+          "isUser": true,
+          "exp": "Misma posición que tu Gambito de Dama Declinado.",
+          "wrongs": [
+            {
+              "n": "c5",
+              "why": "Nf6."
+            },
+            {
+              "n": "Nc6",
+              "why": "Tapa el peón c."
+            }
+          ],
+          "mn": 3
+        },
+        {
+          "n": "Nf3",
+          "isUser": false,
+          "exp": "Desarrolla.",
+          "mn": 4
+        },
+        {
+          "n": "Be7",
+          "isUser": true,
+          "exp": "Igual que en el Gambito de Dama.",
+          "wrongs": [
+            {
+              "n": "Bb4",
+              "why": "Be7."
+            },
+            {
+              "n": "c5",
+              "why": "Be7."
+            }
+          ],
+          "mn": 4
+        },
+        {
+          "n": "Bg5",
+          "isUser": false,
+          "exp": "Clava tu caballo de f6 contra la dama. Presiona d5 de forma indirecta.",
+          "mn": 5
+        },
+        {
+          "n": "O-O",
+          "isUser": true,
+          "exp": "Rey seguro antes de nada. Ya estás en tu Gambito de Dama Declinado.",
+          "mn": 5,
+          "wrongs": [
+            {
+              "n": "Nbd7",
+              "why": "El caballo puede esperar. El rey en el centro nunca puede esperar."
+            },
+            {
+              "n": "h6",
+              "why": "h6 Bh4 y no ganaste nada. Enroca."
+            }
+          ]
+        },
+        {
+          "n": "e3",
+          "isUser": false,
+          "exp": "Abre su alfil de f1. Misma posición que tu línea principal del Gambito de Dama.",
+          "mn": 6
+        },
+        {
+          "n": "Nbd7",
+          "isUser": true,
+          "exp": "Caballo a d7: defiende f6 y prepara dxc4 y Nd5.",
+          "wrongs": [
+            {
+              "n": "Nc6",
+              "why": "Tapa el peón c. Tu plan es c6 y Nd5."
+            },
+            {
+              "n": "b6",
+              "why": "b6 cxd5 exd5 y tu Bb7 mira a d5. Nbd7 es tu setup."
+            }
+          ],
+          "mn": 6
+        },
+        {
+          "n": "Rc1",
+          "isUser": false,
+          "exp": "Torre a la columna c. Prepara cxd5 y presión en c7.",
+          "mn": 7
+        },
+        {
+          "n": "c6",
+          "isUser": true,
+          "exp": "Refuerza d5 y da c7 a tu dama. Ahora preparas dxc4 y Nd5.",
+          "wrongs": [
+            {
+              "n": "c5",
+              "why": "c5 cxd5 exd5 dxc5 y complicas. c6 primero."
+            },
+            {
+              "n": "a6",
+              "why": "a6 no ayuda a d5. c6."
+            }
+          ],
+          "mn": 7
+        },
+        {
+          "n": "Bd3",
+          "isUser": false,
+          "exp": "Desarrolla el alfil. Ahora dxc4 le hace mover el alfil otra vez: pierde un tiempo.",
+          "mn": 8
+        },
+        {
+          "n": "dxc4",
+          "isUser": true,
+          "exp": "Comes en c4 ahora que su alfil ya se movió: le haces mover el alfil dos veces.",
+          "wrongs": [
+            {
+              "n": "b6",
+              "why": "b6 cxd5 y complicas. dxc4 es el momento."
+            },
+            {
+              "n": "Re8",
+              "why": "Puede esperar. dxc4 con tempo."
+            }
+          ],
+          "mn": 8
+        },
+        {
+          "n": "Bxc4",
+          "isUser": false,
+          "exp": "Recaptura. Su alfil se movió dos veces.",
+          "mn": 9
+        },
+        {
+          "n": "Nd5",
+          "isUser": true,
+          "exp": "Salta al centro: ofrece cambiar caballos y alfiles para liberar tu posición.",
+          "wrongs": [
+            {
+              "n": "b5",
+              "why": "b5 Bd3 y luego Nd5 igual. Nd5 directo."
+            },
+            {
+              "n": "c5",
+              "why": "c5 O-O y no has liberado nada. Nd5."
+            }
+          ],
+          "mn": 9
+        },
+        {
+          "n": "Bxe7",
+          "isUser": false,
+          "exp": "Cambia alfiles.",
+          "mn": 10
+        },
+        {
+          "n": "Qxe7",
+          "isUser": true,
+          "exp": "Recapturas con la dama. Tu Nd5 ahora ataca c3.",
+          "wrongs": [
+            {
+              "n": "Nxe7",
+              "why": "Nxe7 deja la dama en d8 pasiva. Qxe7."
+            },
+            {
+              "n": "Nxc3",
+              "why": "Nxc3 Bxd8 y perdiste la dama. Recaptura primero."
+            }
+          ],
+          "mn": 10
+        },
+        {
+          "n": "O-O",
+          "isUser": false,
+          "exp": "Enroca.",
+          "mn": 11
+        },
+        {
+          "n": "Nxc3",
+          "isUser": true,
+          "exp": "Cambias caballos. Otra pieza menos: tu posición respira.",
+          "wrongs": [
+            {
+              "n": "e5",
+              "why": "e5 Nxd5 y luego dxe5 pierdes un peón. Cambia primero."
+            },
+            {
+              "n": "b6",
+              "why": "b6 Nxd5 exd5 y tu peón queda aislado. Nxc3."
+            }
+          ],
+          "mn": 11
+        },
+        {
+          "n": "Rxc3",
+          "isUser": false,
+          "exp": "Recaptura con la torre.",
+          "mn": 12
+        },
+        {
+          "n": "e5",
+          "isUser": true,
+          "exp": "La ruptura. Tu alfil de c8 se abre y peleas el centro.",
+          "wrongs": [
+            {
+              "n": "b6",
+              "why": "b6 Qc2 y tu c6 queda débil. e5."
+            },
+            {
+              "n": "c5",
+              "why": "c5 dxc5 Nxc5 y bien, pero e5 abre tu alfil."
+            }
+          ],
+          "mn": 12
+        }
+      ],
+      "end": "Transpone a la rama 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 y comparte su calendario de repaso. Rey enrocado, caballos fuera, torres a8 y f8 (tu alfil de c8 sale tras e5 y exd4). Plan: exd4, Nb6 o Nf6, Rd8 y Be6. Es la maniobra liberadora clásica.",
+      "transposesTo": "gd_rc1"
+    },
+    {
+      "id": "otb_c4_nf3",
+      "name": "1.c4 e6 2.Nf3 d5 3.g3",
+      "weight": 30,
+      "moves": [
+        {
+          "n": "c4",
+          "isUser": false,
+          "exp": "Inglesa. No amenaza nada. Si juegas d5, cxd5 Qxd5 Nc3 gana tiempos: por eso aquí e6 primero.",
+          "mn": 1
+        },
+        {
+          "n": "e6",
+          "isUser": true,
+          "exp": "Preparas d5 con apoyo. Contra c4 el orden es e6 y luego d5.",
+          "wrongs": [
+            {
+              "n": "d5",
+              "why": "d5 cxd5 Qxd5 Nc3 y tu dama pierde tiempos. e6 primero."
+            },
+            {
+              "n": "c5",
+              "why": "Es la Simétrica: otra apertura. e6."
+            }
+          ],
+          "mn": 1
+        },
+        {
+          "n": "Nf3",
+          "isUser": false,
+          "exp": "Desarrolla. Suele seguir g3 y Bg2.",
+          "mn": 2
+        },
+        {
+          "n": "d5",
+          "isUser": true,
+          "exp": "Ocupas el centro con apoyo.",
+          "wrongs": [
+            {
+              "n": "Nf6",
+              "why": "d5 primero."
+            },
+            {
+              "n": "c5",
+              "why": "d5."
+            }
+          ],
+          "mn": 2
+        },
+        {
+          "n": "g3",
+          "isUser": false,
+          "exp": "Prepara Bg2: su alfil mirará d5 y b7.",
+          "mn": 3
+        },
+        {
+          "n": "Nf6",
+          "isUser": true,
+          "exp": "Desarrolla.",
+          "wrongs": [
+            {
+              "n": "dxc4",
+              "why": "dxc4 Qa4+ y lo recupera. Nf6."
+            },
+            {
+              "n": "c5",
+              "why": "Nf6."
+            }
+          ],
+          "mn": 3
+        },
+        {
+          "n": "Bg2",
+          "isUser": false,
+          "exp": "Alfil a g2.",
+          "mn": 4
+        },
+        {
+          "n": "Be7",
+          "isUser": true,
+          "exp": "Prepara el enroque.",
+          "wrongs": [
+            {
+              "n": "Bd6",
+              "why": "Be7 es más seguro contra Bg2."
+            },
+            {
+              "n": "c6",
+              "why": "Be7 primero."
+            }
+          ],
+          "mn": 4
+        },
+        {
+          "n": "O-O",
+          "isUser": false,
+          "exp": "Enroca.",
+          "mn": 5
+        },
+        {
+          "n": "O-O",
+          "isUser": true,
+          "exp": "Rey seguro.",
+          "wrongs": [
+            {
+              "n": "c6",
+              "why": "Rey primero."
+            },
+            {
+              "n": "dxc4",
+              "why": "Rey primero."
+            }
+          ],
+          "mn": 5
+        },
+        {
+          "n": "d4",
+          "isUser": false,
+          "exp": "Toma el centro.",
+          "mn": 6
+        },
+        {
+          "n": "c6",
+          "isUser": true,
+          "exp": "Refuerza d5 contra su alfil de g2.",
+          "wrongs": [
+            {
+              "n": "c5",
+              "why": "c5 cxd5 y complicas. c6."
+            },
+            {
+              "n": "Nc6",
+              "why": "Tapa tu peón c."
+            }
+          ],
+          "mn": 6
+        },
+        {
+          "n": "Qc2",
+          "isUser": false,
+          "exp": "Dama a c2.",
+          "mn": 7
+        },
+        {
+          "n": "Nbd7",
+          "isUser": true,
+          "exp": "Desarrolla.",
+          "wrongs": [
+            {
+              "n": "b6",
+              "why": "Nbd7."
+            },
+            {
+              "n": "Na6",
+              "why": "Borde no."
+            }
+          ],
+          "mn": 7
+        },
+        {
+          "n": "Nbd2",
+          "isUser": false,
+          "exp": "Desarrolla.",
+          "mn": 8
+        },
+        {
+          "n": "b6",
+          "isUser": true,
+          "exp": "Prepara Bb7 y c5.",
+          "wrongs": [
+            {
+              "n": "Re8",
+              "why": "b6."
+            },
+            {
+              "n": "e5",
+              "why": "e5 dxe5 y pierdes un peón. b6."
+            }
+          ],
+          "mn": 8
+        }
+      ],
+      "end": "Rey enrocado, caballos fuera, Bb7 viene. Plan: Bb7, c5, Rc8 y Qc7."
+    },
+    {
+      "id": "otb_nf3",
+      "name": "1.Nf3 d5 2.g3",
+      "weight": 40,
+      "moves": [
+        {
+          "n": "Nf3",
+          "isUser": false,
+          "exp": "Réti. Jugada flexible: no amenaza nada.",
+          "mn": 1
+        },
+        {
+          "n": "d5",
+          "isUser": true,
+          "exp": "Centro. Contra Nf3 sí d5 directo: no hay cxd5 con tempo.",
+          "wrongs": [
+            {
+              "n": "Nf6",
+              "why": "d5."
+            },
+            {
+              "n": "c5",
+              "why": "d5."
+            }
+          ],
+          "mn": 1
+        },
+        {
+          "n": "g3",
+          "isUser": false,
+          "exp": "Prepara Bg2.",
+          "mn": 2
+        },
+        {
+          "n": "Nf6",
+          "isUser": true,
+          "exp": "Desarrolla.",
+          "wrongs": [
+            {
+              "n": "c5",
+              "why": "Nf6."
+            },
+            {
+              "n": "Bg4",
+              "why": "Nf6 primero."
+            }
+          ],
+          "mn": 2
+        },
+        {
+          "n": "Bg2",
+          "isUser": false,
+          "exp": "Alfil a g2.",
+          "mn": 3
+        },
+        {
+          "n": "e6",
+          "isUser": true,
+          "exp": "Abres el alfil de f8.",
+          "wrongs": [
+            {
+              "n": "c6",
+              "why": "e6 primero."
+            },
+            {
+              "n": "Bf5",
+              "why": "e6 y Be7."
+            }
+          ],
+          "mn": 3
+        },
+        {
+          "n": "O-O",
+          "isUser": false,
+          "exp": "Enroca.",
+          "mn": 4
+        },
+        {
+          "n": "Be7",
+          "isUser": true,
+          "exp": "Prepara el enroque.",
+          "wrongs": [
+            {
+              "n": "Bd6",
+              "why": "Be7."
+            },
+            {
+              "n": "c5",
+              "why": "Be7."
+            }
+          ],
+          "mn": 4
+        },
+        {
+          "n": "d3",
+          "isUser": false,
+          "exp": "Prepara e4.",
+          "mn": 5
+        },
+        {
+          "n": "O-O",
+          "isUser": true,
+          "exp": "Rey seguro.",
+          "wrongs": [
+            {
+              "n": "c5",
+              "why": "Rey primero."
+            },
+            {
+              "n": "Nc6",
+              "why": "Rey primero."
+            }
+          ],
+          "mn": 5
+        },
+        {
+          "n": "Nbd2",
+          "isUser": false,
+          "exp": "Prepara e4.",
+          "mn": 6
+        },
+        {
+          "n": "c5",
+          "isUser": true,
+          "exp": "Toma espacio.",
+          "wrongs": [
+            {
+              "n": "c6",
+              "why": "c5 es más activo aquí."
+            },
+            {
+              "n": "Nc6",
+              "why": "c5 primero."
+            }
+          ],
+          "mn": 6
+        },
+        {
+          "n": "e4",
+          "isUser": false,
+          "exp": "Ataca d5.",
+          "mn": 7
+        },
+        {
+          "n": "Nc6",
+          "isUser": true,
+          "exp": "Desarrolla y defiende.",
+          "wrongs": [
+            {
+              "n": "dxe4",
+              "why": "dxe4 dxe4 y su centro se activa con e5 después. Nc6."
+            },
+            {
+              "n": "d4",
+              "why": "d4 e5 y su caballo va a e4. Nc6."
+            }
+          ],
+          "mn": 7
+        },
+        {
+          "n": "Re1",
+          "isUser": false,
+          "exp": "Torre a e1.",
+          "mn": 8
+        },
+        {
+          "n": "b6",
+          "isUser": true,
+          "exp": "Prepara Bb7.",
+          "wrongs": [
+            {
+              "n": "dxe4",
+              "why": "b6."
+            },
+            {
+              "n": "Qc7",
+              "why": "b6."
+            }
+          ],
+          "mn": 8
+        }
+      ],
+      "end": "Rey enrocado, caballos fuera, Bb7 viene. Plan: Bb7, Qc7, Rad8. Si cambia en d5, recaptura con el peón de e6."
+    }
+  ]
+}

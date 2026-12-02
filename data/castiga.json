@@ -1,0 +1,473 @@
+[
+  {
+    "id": "cas_16d540de",
+    "fen": "r1bq1rk1/pp1nbppp/2p1pn2/6B1/1PpP4/2NBPN2/P4PPP/2RQK2R b K b3 0 9",
+    "orient": "b",
+    "line": "Otras primeras jugadas (1.c4, 1.Nf3)",
+    "last": "b4",
+    "cat": "flanco",
+    "tag": "Movió un peón de flanco en vez de desarrollar",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar b4. ¿Qué jugada aprovecha su error?",
+        "hint": "Movió un peón de flanco en vez de desarrollar.",
+        "sols": [
+          {
+            "from": "c4",
+            "to": "d3",
+            "san": "cxd3"
+          }
+        ],
+        "why": "Movió un peón de flanco en vez de desarrollar. cxd3 gana alfil."
+      }
+    ]
+  },
+  {
+    "id": "cas_68960d4d",
+    "fen": "r1b2rk1/pp3ppp/2nBpn2/q1bp4/2P5/P1N1PN2/1PQ2PPP/R3KB1R b KQ - 2 10",
+    "orient": "b",
+    "line": "Gambito de Dama Declinado",
+    "last": "Bd6",
+    "cat": "enroque",
+    "tag": "No enrocó teniendo el enroque listo",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Bd6. ¿Qué jugada aprovecha su error?",
+        "hint": "No enrocó teniendo el enroque listo.",
+        "sols": [
+          {
+            "from": "c5",
+            "to": "d6",
+            "san": "Bxd6"
+          }
+        ],
+        "why": "No enrocó teniendo el enroque listo. Bxd6 gana alfil."
+      }
+    ]
+  },
+  {
+    "id": "cas_4888fbc5",
+    "fen": "r2qkb1r/pp2pppp/2n2n2/3p4/3P1B2/1QPB4/PP3PPP/RN1bK1NR w KQkq - 5 8",
+    "orient": "w",
+    "line": "Contra la Caro-Kann: Cambio",
+    "last": "Bd1",
+    "cat": "repite",
+    "tag": "Movió la misma pieza dos veces",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Bd1. ¿Qué jugada aprovecha su error?",
+        "hint": "Movió la misma pieza dos veces.",
+        "sols": [
+          {
+            "from": "b3",
+            "to": "d1",
+            "san": "Qxd1"
+          },
+          {
+            "from": "e1",
+            "to": "d1",
+            "san": "Kxd1"
+          }
+        ],
+        "why": "Movió la misma pieza dos veces. Qxd1 gana alfil. También vale Kxd1."
+      }
+    ]
+  },
+  {
+    "id": "cas_dce881f3",
+    "fen": "rn1qkbnr/ppp1pppp/6b1/7Q/8/6N1/PPPP1PPP/R1B1KBNR b KQkq - 4 5",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Qh5",
+    "cat": "dama",
+    "tag": "Sacó la dama demasiado pronto",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Qh5. ¿Qué jugada aprovecha su error?",
+        "hint": "Sacó la dama demasiado pronto.",
+        "sols": [
+          {
+            "from": "g6",
+            "to": "h5",
+            "san": "Bxh5"
+          }
+        ],
+        "why": "Sacó la dama demasiado pronto. Bxh5 gana dama."
+      }
+    ]
+  },
+  {
+    "id": "cas_c77c2460",
+    "fen": "r1bqk2r/pppp1p1p/2n2n2/2b1p1p1/2BPP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "g5",
+    "cat": "flanco",
+    "tag": "Movió un peón de flanco en vez de desarrollar",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar g5. ¿Qué jugada aprovecha su error?",
+        "hint": "Movió un peón de flanco en vez de desarrollar.",
+        "sols": [
+          {
+            "from": "d4",
+            "to": "c5",
+            "san": "dxc5"
+          }
+        ],
+        "why": "Movió un peón de flanco en vez de desarrollar. dxc5 gana alfil."
+      }
+    ]
+  },
+  {
+    "id": "cas_c0b30299",
+    "fen": "r1bqk2r/ppp2ppp/3p1n2/2b1P3/2Bp4/3P4/PPP2PPP/RNBQ1RK1 w kq - 0 8",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "d6",
+    "cat": "enroque",
+    "tag": "No enrocó teniendo el enroque listo",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar d6. ¿Qué jugada aprovecha su error?",
+        "hint": "No enrocó teniendo el enroque listo.",
+        "sols": [
+          {
+            "from": "e5",
+            "to": "f6",
+            "san": "exf6"
+          }
+        ],
+        "why": "No enrocó teniendo el enroque listo. exf6 gana caballo."
+      }
+    ]
+  },
+  {
+    "id": "cas_b958bc2e",
+    "fen": "rnbq1rk1/pp2bppp/4pn2/2pp4/4N3/3P1NP1/PPP1PPBP/R1BQ1RK1 b - - 1 7",
+    "orient": "b",
+    "line": "Otras primeras jugadas (1.c4, 1.Nf3)",
+    "last": "Ne4",
+    "cat": "repite",
+    "tag": "Movió la misma pieza dos veces",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Ne4. ¿Qué jugada aprovecha su error?",
+        "hint": "Movió la misma pieza dos veces.",
+        "sols": [
+          {
+            "from": "d5",
+            "to": "e4",
+            "san": "dxe4"
+          }
+        ],
+        "why": "Movió la misma pieza dos veces. dxe4 gana caballo."
+      }
+    ]
+  },
+  {
+    "id": "cas_609a007f",
+    "fen": "rn1qkb1r/pp2pppp/2p2n2/8/3PQ3/2N4P/PPP3P1/R1B1KB1R b KQkq - 1 8",
+    "orient": "b",
+    "line": "Gambito de Dama Declinado",
+    "last": "Qe4",
+    "cat": "dama",
+    "tag": "Sacó la dama demasiado pronto",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Qe4. ¿Qué jugada aprovecha su error?",
+        "hint": "Sacó la dama demasiado pronto.",
+        "sols": [
+          {
+            "from": "f6",
+            "to": "e4",
+            "san": "Nxe4"
+          }
+        ],
+        "why": "Sacó la dama demasiado pronto. Nxe4 gana dama."
+      }
+    ]
+  },
+  {
+    "id": "cas_4f626905",
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/8/2BPP3/b4N2/PP1B1PPP/RN1QK2R w KQkq - 3 8",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Ba3",
+    "cat": "repite",
+    "tag": "Movió la misma pieza dos veces",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Ba3. ¿Qué jugada aprovecha su error?",
+        "hint": "Movió la misma pieza dos veces.",
+        "sols": [
+          {
+            "from": "b1",
+            "to": "a3",
+            "san": "Nxa3"
+          },
+          {
+            "from": "b2",
+            "to": "a3",
+            "san": "bxa3"
+          }
+        ],
+        "why": "Movió la misma pieza dos veces. Nxa3 gana alfil. También vale bxa3."
+      }
+    ]
+  },
+  {
+    "id": "cas_6b423242",
+    "fen": "r1bq1rk1/1pp1bppp/p1Np1n2/8/2B1P3/2N5/PPP2PPP/R1BQ1RK1 w - - 0 9",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "a6",
+    "cat": "flanco",
+    "tag": "Movió un peón de flanco en vez de desarrollar",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar a6. ¿Qué jugada aprovecha su error?",
+        "hint": "Movió un peón de flanco en vez de desarrollar.",
+        "sols": [
+          {
+            "from": "c6",
+            "to": "d8",
+            "san": "Nxd8"
+          }
+        ],
+        "why": "Movió un peón de flanco en vez de desarrollar. Nxd8 gana dama."
+      }
+    ]
+  },
+  {
+    "id": "cas_1c20dcde",
+    "fen": "rnbqkb1r/1p1ppppp/p4n2/2p1P3/8/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 4",
+    "orient": "w",
+    "line": "Contra la Siciliana: Alapin",
+    "last": "a6",
+    "cat": "flanco",
+    "tag": "Movió un peón de flanco en vez de desarrollar",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar a6. ¿Qué jugada aprovecha su error?",
+        "hint": "Movió un peón de flanco en vez de desarrollar.",
+        "sols": [
+          {
+            "from": "e5",
+            "to": "f6",
+            "san": "exf6"
+          }
+        ],
+        "why": "Movió un peón de flanco en vez de desarrollar. exf6 gana caballo."
+      }
+    ]
+  },
+  {
+    "id": "cas_fcbab93b",
+    "fen": "rn2kb1r/ppp1pppp/5n2/3q1b2/3P4/3Q1N2/PPP2PPP/RNB1KB1R b KQkq - 2 5",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Qd3",
+    "cat": "dama",
+    "tag": "Sacó la dama demasiado pronto",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Qd3. ¿Qué jugada aprovecha su error?",
+        "hint": "Sacó la dama demasiado pronto.",
+        "sols": [
+          {
+            "from": "f5",
+            "to": "d3",
+            "san": "Bxd3"
+          }
+        ],
+        "why": "Sacó la dama demasiado pronto. Bxd3 gana dama."
+      }
+    ]
+  },
+  {
+    "id": "cas_8be787ea",
+    "fen": "rn1qkb1r/ppp1pppp/5n2/6N1/3P2b1/2N5/PPP3PP/R1BQKB1R b KQkq - 2 6",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Ng5",
+    "cat": "repite",
+    "tag": "Movió la misma pieza dos veces",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Ng5. ¿Qué jugada aprovecha su error?",
+        "hint": "Movió la misma pieza dos veces.",
+        "sols": [
+          {
+            "from": "g4",
+            "to": "d1",
+            "san": "Bxd1"
+          }
+        ],
+        "why": "Movió la misma pieza dos veces. Bxd1 gana dama."
+      }
+    ]
+  },
+  {
+    "id": "cas_b0beb296",
+    "fen": "rn2kb1r/pp1qpppp/5n2/2p5/3P2b1/2P2N2/PP2BPPP/RNBQK2R w KQkq - 5 7",
+    "orient": "w",
+    "line": "Contra la Siciliana: Alapin",
+    "last": "Qd7",
+    "cat": "dama",
+    "tag": "Sacó la dama demasiado pronto",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Qd7. ¿Qué jugada aprovecha su error?",
+        "hint": "Sacó la dama demasiado pronto.",
+        "sols": [
+          {
+            "from": "d4",
+            "to": "c5",
+            "san": "dxc5"
+          }
+        ],
+        "why": "Sacó la dama demasiado pronto. dxc5 gana peón."
+      }
+    ]
+  },
+  {
+    "id": "cas_788c1b33",
+    "fen": "r1bq1knr/p1pp1ppp/1p6/2b1P3/2Bp4/3P1Q2/PPP2PPP/RNB2RK1 w - - 0 10",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "b6",
+    "cat": "flanco",
+    "tag": "Movió un peón de flanco en vez de desarrollar",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar b6. ¿Qué jugada aprovecha su error?",
+        "hint": "Movió un peón de flanco en vez de desarrollar.",
+        "sols": [
+          {
+            "from": "f3",
+            "to": "f7",
+            "san": "Qxf7#"
+          }
+        ],
+        "why": "Movió un peón de flanco en vez de desarrollar y dejó f7 solo con el rey. Qxf7 es mate: tu alfil de c4 apoya a la dama."
+      }
+    ]
+  },
+  {
+    "id": "cas_661d2dd5",
+    "fen": "rnb1kb1r/ppp1pppp/5n2/q7/N7/5N2/PPPP1PPP/R1BQKB1R b KQkq - 5 5",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Na4",
+    "cat": "repite",
+    "tag": "Movió la misma pieza dos veces",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Na4. ¿Qué jugada aprovecha su error?",
+        "hint": "Movió la misma pieza dos veces.",
+        "sols": [
+          {
+            "from": "a5",
+            "to": "a4",
+            "san": "Qxa4"
+          }
+        ],
+        "why": "Movió la misma pieza dos veces. Qxa4 gana caballo."
+      }
+    ]
+  },
+  {
+    "id": "cas_6c06708e",
+    "fen": "r1b1kbnr/ppq1pppp/2n5/3P4/3P4/8/PP3PPP/RNBQKBNR w KQkq - 1 6",
+    "orient": "w",
+    "line": "Contra la Siciliana: Alapin",
+    "last": "Qc7",
+    "cat": "dama",
+    "tag": "Sacó la dama demasiado pronto",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Qc7. ¿Qué jugada aprovecha su error?",
+        "hint": "Sacó la dama demasiado pronto.",
+        "sols": [
+          {
+            "from": "d5",
+            "to": "c6",
+            "san": "dxc6"
+          }
+        ],
+        "why": "Sacó la dama demasiado pronto. dxc6 gana caballo."
+      }
+    ]
+  },
+  {
+    "id": "cas_fcae1643",
+    "fen": "rnb1kbnr/ppp1pppp/8/8/4q3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+    "orient": "w",
+    "line": "Contra la Escandinava (desde blancas)",
+    "last": "Qe4+",
+    "cat": "dama",
+    "tag": "Sacó la dama demasiado pronto",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar Qe4+. ¿Qué jugada aprovecha su error?",
+        "hint": "Sacó la dama demasiado pronto.",
+        "sols": [
+          {
+            "from": "c3",
+            "to": "e4",
+            "san": "Nxe4"
+          }
+        ],
+        "why": "Sacó la dama demasiado pronto. Nxe4 gana dama."
+      }
+    ]
+  },
+  {
+    "id": "cas_72fce859",
+    "fen": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/1PPP4/2N2N2/P3PPPP/R2QKB1R b KQ - 0 6",
+    "orient": "b",
+    "line": "Otras primeras jugadas (1.c4, 1.Nf3)",
+    "last": "b4",
+    "cat": "flanco",
+    "tag": "Movió un peón de flanco en vez de desarrollar",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Acaba de jugar b4. ¿Qué jugada aprovecha su error?",
+        "hint": "Movió un peón de flanco en vez de desarrollar.",
+        "sols": [
+          {
+            "from": "e7",
+            "to": "b4",
+            "san": "Bxb4"
+          },
+          {
+            "from": "d5",
+            "to": "c4",
+            "san": "dxc4"
+          }
+        ],
+        "why": "Movió un peón de flanco en vez de desarrollar. Bxb4 gana peón. También vale dxc4, que gana el otro peón."
+      }
+    ]
+  }
+]

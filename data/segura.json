@@ -1,0 +1,1373 @@
+[
+  {
+    "id": "seg_6d6c0b7b",
+    "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/5N2/PP1B1PPP/RN1QK2R w KQkq - 0 8",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Nxe4",
+    "mv": {
+      "from": "d2",
+      "to": "b4",
+      "san": "Bxb4"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_1cee4525",
+    "fen": "r1b1r1k1/pp3ppp/2n1pn2/q1bp4/2P2B2/P1N1P3/1PQN1PPP/3RKB1R b K - 4 11",
+    "orient": "b",
+    "line": "GDD",
+    "last": "Nd2",
+    "mv": {
+      "from": "e6",
+      "to": "e5",
+      "san": "e5"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_a06ab666",
+    "fen": "r1bq1rk1/p1p1bppp/2pp1n2/8/2B1P3/2N5/PPP2PPP/R1BQ1RK1 w - - 0 9",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "bxc6",
+    "mv": {
+      "from": "c1",
+      "to": "f4",
+      "san": "Bf4"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_5d660da1",
+    "fen": "r1bq1rk1/p1p1bppp/2pp1n2/8/2B1P3/2N5/PPP2PPP/R1BQ1RK1 w - - 0 9",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "bxc6",
+    "mv": {
+      "from": "h2",
+      "to": "h3",
+      "san": "h3"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_9055c50c",
+    "fen": "r3k2r/ppqn1ppp/2p1pn2/5b2/2BP4/P1B2N2/1PP1QPPP/R4RK1 w kq - 3 12",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "Nbd7",
+    "mv": {
+      "from": "f1",
+      "to": "e1",
+      "san": "Rfe1"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_d308b52a",
+    "fen": "r3k2r/ppqn1ppp/2p1pn2/5b2/2BP4/P1B2N2/1PP1QPPP/R4RK1 w kq - 3 12",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "Nbd7",
+    "mv": {
+      "from": "f3",
+      "to": "h4",
+      "san": "Nh4"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_db840850",
+    "fen": "rn2kb1r/ppp2ppp/4pn2/q4b2/2BP4/2N2N2/PPPB1PPP/R2QK2R b KQkq - 1 7",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Bd2",
+    "mv": {
+      "from": "c7",
+      "to": "c6",
+      "san": "c6"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_8c16ab5e",
+    "fen": "rn2kb1r/ppp2ppp/4pn2/q4b2/2BP4/2N2N2/PPPB1PPP/R2QK2R b KQkq - 1 7",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Bd2",
+    "mv": {
+      "from": "f8",
+      "to": "b4",
+      "san": "Bb4"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_3cedfed4",
+    "fen": "r1bqkb1r/pp2pppp/2np4/3nP3/3P4/5N2/PP3PPP/RNBQKB1R w KQkq - 0 7",
+    "orient": "w",
+    "line": "Alapin",
+    "last": "d6",
+    "mv": {
+      "from": "f1",
+      "to": "c4",
+      "san": "Bc4"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_e4912f0a",
+    "fen": "r1bqkb1r/pp2pppp/2np4/3nP3/3P4/5N2/PP3PPP/RNBQKB1R w KQkq - 0 7",
+    "orient": "w",
+    "line": "Alapin",
+    "last": "d6",
+    "mv": {
+      "from": "b1",
+      "to": "c3",
+      "san": "Nc3"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_6f8dabca",
+    "fen": "r1bqk2r/ppp2ppp/2n5/3n4/2BP4/5N2/PP1N1PPP/R2QK2R w KQkq - 0 10",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Nxd5",
+    "mv": {
+      "from": "d1",
+      "to": "b3",
+      "san": "Qb3"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_de3af99f",
+    "fen": "r1bqk2r/ppp2ppp/2n5/3n4/2BP4/5N2/PP1N1PPP/R2QK2R w KQkq - 0 10",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Nxd5",
+    "mv": {
+      "from": "e1",
+      "to": "g1",
+      "san": "O-O"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_97536d0f",
+    "fen": "r1b2rk1/pp3ppp/2nqpn2/3p4/3P4/2PB1N2/PP3PPP/RN1Q1RK1 w - - 2 10",
+    "orient": "w",
+    "line": "Vs Caro-Kann",
+    "last": "O-O",
+    "mv": {
+      "from": "b1",
+      "to": "d2",
+      "san": "Nbd2"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_347b1ac8",
+    "fen": "r1b2rk1/pp3ppp/2nqpn2/3p4/3P4/2PB1N2/PP3PPP/RN1Q1RK1 w - - 2 10",
+    "orient": "w",
+    "line": "Vs Caro-Kann",
+    "last": "O-O",
+    "mv": {
+      "from": "f1",
+      "to": "e1",
+      "san": "Re1"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_3094995e",
+    "fen": "r2qkb1r/pp1bpppp/1nn5/1B2N3/3P4/8/PP3PPP/RNBQK2R w KQkq - 1 10",
+    "orient": "w",
+    "line": "Alapin",
+    "last": "Bd7",
+    "mv": {
+      "from": "e5",
+      "to": "d7",
+      "san": "Nxd7"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_4d3d4197",
+    "fen": "r2qkb1r/pp1bpppp/1nn5/1B2N3/3P4/8/PP3PPP/RNBQK2R w KQkq - 1 10",
+    "orient": "w",
+    "line": "Alapin",
+    "last": "Bd7",
+    "mv": {
+      "from": "b1",
+      "to": "c3",
+      "san": "Nc3"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_e8825075",
+    "fen": "rnbq1rk1/pp2bppp/4pn2/2pp4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1 b - - 0 7",
+    "orient": "b",
+    "line": "Otras (negras)",
+    "last": "e4",
+    "mv": {
+      "from": "b8",
+      "to": "c6",
+      "san": "Nc6"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_43783833",
+    "fen": "rnbq1rk1/pp2bppp/4pn2/2pp4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1 b - - 0 7",
+    "orient": "b",
+    "line": "Otras (negras)",
+    "last": "e4",
+    "mv": {
+      "from": "d8",
+      "to": "c7",
+      "san": "Qc7"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_ca3a28d2",
+    "fen": "rn2kb1r/pp3ppp/2p1pn2/q4b2/2BP4/2N2N2/PPPBQPPP/R3K2R b KQkq - 1 8",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Qe2",
+    "mv": {
+      "from": "f8",
+      "to": "b4",
+      "san": "Bb4"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_7645cd23",
+    "fen": "rn2kb1r/pp3ppp/2p1pn2/q4b2/2BP4/2N2N2/PPPBQPPP/R3K2R b KQkq - 1 8",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Qe2",
+    "mv": {
+      "from": "a5",
+      "to": "c7",
+      "san": "Qc7"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_9111d812",
+    "fen": "r1bq1rk1/pp1nppbp/2pp1np1/8/P2PP3/2N2N2/1PP1BPPP/R1BQ1RK1 w - - 1 8",
+    "orient": "w",
+    "line": "Otras (blancas)",
+    "last": "Nbd7",
+    "mv": {
+      "from": "c1",
+      "to": "e3",
+      "san": "Be3"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_c079e1ca",
+    "fen": "r1bq1rk1/pp1nppbp/2pp1np1/8/P2PP3/2N2N2/1PP1BPPP/R1BQ1RK1 w - - 1 8",
+    "orient": "w",
+    "line": "Otras (blancas)",
+    "last": "Nbd7",
+    "mv": {
+      "from": "a4",
+      "to": "a5",
+      "san": "a5"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_d5aaaf29",
+    "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2NBPN2/PPQ2PPP/R3K2R b KQ - 1 8",
+    "orient": "b",
+    "line": "GDD",
+    "last": "Bd3",
+    "mv": {
+      "from": "d5",
+      "to": "c4",
+      "san": "dxc4"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_51d92bf8",
+    "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2NBPN2/PPQ2PPP/R3K2R b KQ - 1 8",
+    "orient": "b",
+    "line": "GDD",
+    "last": "Bd3",
+    "mv": {
+      "from": "h7",
+      "to": "h6",
+      "san": "h6"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_cb48adf3",
+    "fen": "r1bqkb1r/pp2pppp/1nn5/1B2p3/3P4/5N2/PP3PPP/RNBQK2R w KQkq - 0 9",
+    "orient": "w",
+    "line": "Alapin",
+    "last": "dxe5",
+    "mv": {
+      "from": "f3",
+      "to": "e5",
+      "san": "Nxe5"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_ef5bd08a",
+    "fen": "rn2kb1r/pp2pppp/2p2n2/q4b2/3P4/2N2N2/PPPB1PPP/R2QKB1R w KQkq - 0 7",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "c6",
+    "mv": {
+      "from": "f1",
+      "to": "c4",
+      "san": "Bc4"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_8ea1ea19",
+    "fen": "rn2kb1r/pp2pppp/2p2n2/q4b2/3P4/2N2N2/PPPB1PPP/R2QKB1R w KQkq - 0 7",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "c6",
+    "mv": {
+      "from": "c3",
+      "to": "e4",
+      "san": "Ne4"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_c8bf80d1",
+    "fen": "r2qkbnr/pp1b1ppp/2n1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6",
+    "orient": "w",
+    "line": "Francesa (avance)",
+    "last": "Bd7",
+    "mv": {
+      "from": "f1",
+      "to": "e2",
+      "san": "Be2"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_52a5394b",
+    "fen": "r2qkbnr/pp1b1ppp/2n1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6",
+    "orient": "w",
+    "line": "Francesa (avance)",
+    "last": "Bd7",
+    "mv": {
+      "from": "a2",
+      "to": "a3",
+      "san": "a3"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_e5cd8be3",
+    "fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 b - - 5 10",
+    "orient": "b",
+    "line": "GDD",
+    "last": "O-O",
+    "mv": {
+      "from": "d7",
+      "to": "f8",
+      "san": "Nf8"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_546d6f1b",
+    "fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 b - - 5 10",
+    "orient": "b",
+    "line": "GDD",
+    "last": "O-O",
+    "mv": {
+      "from": "a7",
+      "to": "a5",
+      "san": "a5"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_be670d8b",
+    "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "d6",
+    "mv": {
+      "from": "d2",
+      "to": "d4",
+      "san": "d4"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_839d60a4",
+    "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "d6",
+    "mv": {
+      "from": "f1",
+      "to": "c4",
+      "san": "Bc4"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_d76f6b22",
+    "fen": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "Nf6",
+    "mv": {
+      "from": "g1",
+      "to": "f3",
+      "san": "Nf3"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_23f9ed35",
+    "fen": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "Nf6",
+    "mv": {
+      "from": "f1",
+      "to": "c4",
+      "san": "Bc4"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_31ee6ecb",
+    "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2P5/5NP1/PP1PPPBP/RNBQK2R b KQkq - 2 4",
+    "orient": "b",
+    "line": "Otras (negras)",
+    "last": "Bg2",
+    "mv": {
+      "from": "f8",
+      "to": "e7",
+      "san": "Be7"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_5058cbf1",
+    "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2P5/5NP1/PP1PPPBP/RNBQK2R b KQkq - 2 4",
+    "orient": "b",
+    "line": "Otras (negras)",
+    "last": "Bg2",
+    "mv": {
+      "from": "c7",
+      "to": "c5",
+      "san": "c5"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_7d6c1b96",
+    "fen": "r1bq1b1r/ppn3pp/2p1k3/3np3/3P4/PBN2Q2/1PP2PPP/R1B1K2R w KQ - 1 12",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Nac7",
+    "mv": {
+      "from": "d4",
+      "to": "e5",
+      "san": "dxe5"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey. Es tu jugada de repertorio."
+  },
+  {
+    "id": "seg_b7d93751",
+    "fen": "r1bq1b1r/ppn3pp/2p1k3/3np3/3P4/PBN2Q2/1PP2PPP/R1B1K2R w KQ - 1 12",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Nac7",
+    "mv": {
+      "from": "c3",
+      "to": "e4",
+      "san": "Ne4"
+    },
+    "safe": true,
+    "why": "Segura: nada queda colgado y no abres tu rey."
+  },
+  {
+    "id": "seg_ab06f6fa",
+    "fen": "r1bq1b1r/pp4pp/n1p1k3/3np3/8/PBN2Q2/1PPP1PPP/R1B1K2R w KQ - 1 11",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Na6",
+    "mv": {
+      "from": "f3",
+      "to": "f7",
+      "san": "Qf7+"
+    },
+    "safe": false,
+    "cat": "casilla",
+    "catName": "Casilla atacada",
+    "why": "Dejaste la dama en una casilla atacada: Kxf7 se la come.",
+    "accept": [
+      "e6",
+      "f7"
+    ],
+    "punish": {
+      "from": "e6",
+      "to": "f7",
+      "san": "Kxf7"
+    }
+  },
+  {
+    "id": "seg_fec6b01b",
+    "fen": "r1bqkb1r/pp2pppp/1nn5/1B2p3/3P4/5N2/PP3PPP/RNBQK2R w KQkq - 0 9",
+    "orient": "w",
+    "line": "Alapin",
+    "last": "dxe5",
+    "mv": {
+      "from": "b5",
+      "to": "c4",
+      "san": "Bc4"
+    },
+    "safe": false,
+    "cat": "casilla",
+    "catName": "Casilla atacada",
+    "why": "Dejaste el alfil en una casilla atacada: Nxc4 se lo come.",
+    "accept": [
+      "b6",
+      "c4"
+    ],
+    "punish": {
+      "from": "b6",
+      "to": "c4",
+      "san": "Nxc4"
+    }
+  },
+  {
+    "id": "seg_ec3f085c",
+    "fen": "rn2k2r/ppq2ppp/2p1pn2/5b2/2BP4/P1B2N2/1PP1QPPP/R3K2R w KQkq - 1 11",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "Qc7",
+    "mv": {
+      "from": "c3",
+      "to": "a5",
+      "san": "Ba5"
+    },
+    "safe": false,
+    "cat": "casilla",
+    "catName": "Casilla atacada",
+    "why": "Dejaste el alfil en una casilla atacada: Qxa5+ se lo come.",
+    "accept": [
+      "a5",
+      "c7"
+    ],
+    "punish": {
+      "from": "c7",
+      "to": "a5",
+      "san": "Qxa5+"
+    }
+  },
+  {
+    "id": "seg_560efcc4",
+    "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 3",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Nf3",
+    "mv": {
+      "from": "c8",
+      "to": "h3",
+      "san": "Bh3"
+    },
+    "safe": false,
+    "cat": "casilla",
+    "catName": "Casilla atacada",
+    "why": "Dejaste el alfil en una casilla atacada: gxh3 se lo come.",
+    "accept": [
+      "g2",
+      "h3"
+    ],
+    "punish": {
+      "from": "g2",
+      "to": "h3",
+      "san": "gxh3"
+    }
+  },
+  {
+    "id": "seg_fe01f191",
+    "fen": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Nxd5",
+    "mv": {
+      "from": "e1",
+      "to": "e2",
+      "san": "Ke2"
+    },
+    "safe": false,
+    "cat": "rey",
+    "catName": "Rey al aire",
+    "why": "Abriste una línea hacia tu rey: Nf4+ da jaque y después gana material.",
+    "accept": [
+      "d5",
+      "f4"
+    ],
+    "punish": {
+      "from": "d5",
+      "to": "f4",
+      "san": "Nf4+"
+    }
+  },
+  {
+    "id": "seg_f8d448f3",
+    "fen": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Nxd5",
+    "mv": {
+      "from": "d1",
+      "to": "g4",
+      "san": "Qg4"
+    },
+    "safe": false,
+    "cat": "casilla",
+    "catName": "Casilla atacada",
+    "why": "Dejaste la dama en una casilla atacada: Bxg4 se la come.",
+    "accept": [
+      "c8",
+      "g4"
+    ],
+    "punish": {
+      "from": "c8",
+      "to": "g4",
+      "san": "Bxg4"
+    }
+  },
+  {
+    "id": "seg_faff3aae",
+    "fen": "r1b1kb1r/pp3ppp/1qn1p2n/3pP3/3P4/5N2/PP2BPPP/RNBQK2R w KQkq - 1 8",
+    "orient": "w",
+    "line": "Francesa (avance)",
+    "last": "Nh6",
+    "mv": {
+      "from": "e1",
+      "to": "d2",
+      "san": "Kd2"
+    },
+    "safe": false,
+    "cat": "colgada",
+    "catName": "Pieza colgada",
+    "why": "Tu peón de d4 queda sin defensa: Nxd4 lo come gratis.",
+    "accept": [
+      "c6",
+      "d4"
+    ],
+    "punish": {
+      "from": "c6",
+      "to": "d4",
+      "san": "Nxd4"
+    }
+  },
+  {
+    "id": "seg_2dcdb5c7",
+    "fen": "r1b1kb1r/pp3ppp/1qn1p2n/3pP3/3P4/5N2/PP2BPPP/RNBQK2R w KQkq - 1 8",
+    "orient": "w",
+    "line": "Francesa (avance)",
+    "last": "Nh6",
+    "mv": {
+      "from": "f3",
+      "to": "h4",
+      "san": "Nh4"
+    },
+    "safe": false,
+    "cat": "defensor",
+    "catName": "Moviste al defensor",
+    "why": "Tu caballo defendía el peón de d4. Al moverlo, Qxd4 lo gana.",
+    "accept": [
+      "b6",
+      "d4"
+    ],
+    "punish": {
+      "from": "b6",
+      "to": "d4",
+      "san": "Qxd4"
+    }
+  },
+  {
+    "id": "seg_dfcab60e",
+    "fen": "r1bq1rk1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R3K2R b KQ - 3 9",
+    "orient": "b",
+    "line": "GDD",
+    "last": "Nf3",
+    "mv": {
+      "from": "e7",
+      "to": "a3",
+      "san": "Ba3"
+    },
+    "safe": false,
+    "cat": "casilla",
+    "catName": "Casilla atacada",
+    "why": "Dejaste el alfil en una casilla atacada: bxa3 se lo come.",
+    "accept": [
+      "a3",
+      "b2"
+    ],
+    "punish": {
+      "from": "b2",
+      "to": "a3",
+      "san": "bxa3"
+    }
+  },
+  {
+    "id": "seg_a6208e7f",
+    "fen": "r1bqkb1r/pp2pppp/1nnp4/4P3/2BP4/5N2/PP3PPP/RNBQK2R w KQkq - 2 8",
+    "orient": "w",
+    "line": "Alapin",
+    "last": "Nb6",
+    "mv": {
+      "from": "f3",
+      "to": "d2",
+      "san": "Nfd2"
+    },
+    "safe": false,
+    "cat": "defensor",
+    "catName": "Moviste al defensor",
+    "why": "Tu caballo defendía el peón de e5. Al moverlo, dxe5 lo gana.",
+    "accept": [
+      "d6",
+      "e5"
+    ],
+    "punish": {
+      "from": "d6",
+      "to": "e5",
+      "san": "dxe5"
+    }
+  },
+  {
+    "id": "seg_7636b49b",
+    "fen": "r1bqkb1r/pp2pppp/1nnp4/4P3/2BP4/5N2/PP3PPP/RNBQK2R w KQkq - 2 8",
+    "orient": "w",
+    "line": "Alapin",
+    "last": "Nb6",
+    "mv": {
+      "from": "f3",
+      "to": "g1",
+      "san": "Ng1"
+    },
+    "safe": false,
+    "cat": "colgada",
+    "catName": "Pieza colgada",
+    "why": "Tu alfil de c4 queda sin defensa: Nxc4 lo come gratis.",
+    "accept": [
+      "b6",
+      "c4"
+    ],
+    "punish": {
+      "from": "b6",
+      "to": "c4",
+      "san": "Nxc4"
+    }
+  },
+  {
+    "id": "seg_efb1a065",
+    "fen": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "orient": "w",
+    "line": "Otras (blancas)",
+    "last": "Nf6",
+    "mv": {
+      "from": "e1",
+      "to": "e2",
+      "san": "Ke2"
+    },
+    "safe": false,
+    "cat": "colgada",
+    "catName": "Pieza colgada",
+    "why": "Tu peón de e4 queda sin defensa: Nxe4 lo come gratis.",
+    "accept": [
+      "e4",
+      "f6"
+    ],
+    "punish": {
+      "from": "f6",
+      "to": "e4",
+      "san": "Nxe4"
+    }
+  },
+  {
+    "id": "seg_9a4f028e",
+    "fen": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "orient": "w",
+    "line": "Otras (blancas)",
+    "last": "Nf6",
+    "mv": {
+      "from": "e1",
+      "to": "d2",
+      "san": "Kd2"
+    },
+    "safe": false,
+    "cat": "rey",
+    "catName": "Rey al aire",
+    "why": "Nxe4+ come con jaque: pierdes material por la línea de tu rey.",
+    "accept": [
+      "e4",
+      "f6"
+    ],
+    "punish": {
+      "from": "f6",
+      "to": "e4",
+      "san": "Nxe4+"
+    }
+  },
+  {
+    "id": "seg_4e13bcc8",
+    "fen": "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "Qa5",
+    "mv": {
+      "from": "c3",
+      "to": "a4",
+      "san": "Na4"
+    },
+    "safe": false,
+    "cat": "casilla",
+    "catName": "Casilla atacada",
+    "why": "Dejaste el caballo en una casilla atacada: Qxa4 se lo come.",
+    "accept": [
+      "a4",
+      "a5"
+    ],
+    "punish": {
+      "from": "a5",
+      "to": "a4",
+      "san": "Qxa4"
+    }
+  },
+  {
+    "id": "seg_d0968117",
+    "fen": "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "Qa5",
+    "mv": {
+      "from": "e1",
+      "to": "e2",
+      "san": "Ke2"
+    },
+    "safe": false,
+    "cat": "rey",
+    "catName": "Rey al aire",
+    "why": "Abriste una línea hacia tu rey: Qe5+ da jaque y después gana material.",
+    "accept": [
+      "a5",
+      "e5"
+    ],
+    "punish": {
+      "from": "a5",
+      "to": "e5",
+      "san": "Qe5+"
+    }
+  },
+  {
+    "id": "seg_4a1509e4",
+    "fen": "rn2kb1r/ppp2ppp/4p3/3q4/6b1/5N2/PPPPBPPP/R1BQK2R w KQkq - 0 7",
+    "orient": "w",
+    "line": "Otras (blancas)",
+    "last": "e6",
+    "mv": {
+      "from": "f3",
+      "to": "g1",
+      "san": "Ng1"
+    },
+    "safe": false,
+    "cat": "colgada",
+    "catName": "Pieza colgada",
+    "why": "Tu peón de g2 queda sin defensa: Qxg2 lo come gratis.",
+    "accept": [
+      "d5",
+      "g2"
+    ],
+    "punish": {
+      "from": "d5",
+      "to": "g2",
+      "san": "Qxg2"
+    }
+  },
+  {
+    "id": "seg_1a7f649f",
+    "fen": "rn2kb1r/ppp2ppp/4p3/3q4/6b1/5N2/PPPPBPPP/R1BQK2R w KQkq - 0 7",
+    "orient": "w",
+    "line": "Otras (blancas)",
+    "last": "e6",
+    "mv": {
+      "from": "f3",
+      "to": "e5",
+      "san": "Ne5"
+    },
+    "safe": false,
+    "cat": "casilla",
+    "catName": "Casilla atacada",
+    "why": "Dejaste el caballo en una casilla atacada: Qxe5 se lo come.",
+    "accept": [
+      "d5",
+      "e5"
+    ],
+    "punish": {
+      "from": "d5",
+      "to": "e5",
+      "san": "Qxe5"
+    }
+  },
+  {
+    "id": "seg_506933fa",
+    "fen": "r1bq1rk1/pp1nBppp/2p1p3/3n4/2BP4/2N1PN2/PPQ2PPP/R3K2R b KQ - 0 10",
+    "orient": "b",
+    "line": "GDD",
+    "last": "Bxe7",
+    "mv": {
+      "from": "d7",
+      "to": "f6",
+      "san": "N7f6"
+    },
+    "safe": false,
+    "cat": "colgada",
+    "catName": "Pieza colgada",
+    "why": "Tu dama de d8 queda sin defensa: Bxd8 la come gratis.",
+    "accept": [
+      "d8",
+      "e7"
+    ],
+    "punish": {
+      "from": "e7",
+      "to": "d8",
+      "san": "Bxd8"
+    }
+  },
+  {
+    "id": "seg_511e4ebe",
+    "fen": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQkq - 2 5",
+    "orient": "b",
+    "line": "GDD",
+    "last": "Nc3",
+    "mv": {
+      "from": "e6",
+      "to": "e5",
+      "san": "e5"
+    },
+    "safe": false,
+    "cat": "casilla",
+    "catName": "Casilla atacada",
+    "why": "Dejaste el peón en una casilla atacada: dxe5 se lo come.",
+    "accept": [
+      "d4",
+      "e5"
+    ],
+    "punish": {
+      "from": "d4",
+      "to": "e5",
+      "san": "dxe5"
+    }
+  },
+  {
+    "id": "seg_5d6b5360",
+    "fen": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQkq - 2 5",
+    "orient": "b",
+    "line": "GDD",
+    "last": "Nc3",
+    "mv": {
+      "from": "e7",
+      "to": "c5",
+      "san": "Bc5"
+    },
+    "safe": false,
+    "cat": "casilla",
+    "catName": "Casilla atacada",
+    "why": "Dejaste el alfil en una casilla atacada: dxc5 se lo come.",
+    "accept": [
+      "c5",
+      "d4"
+    ],
+    "punish": {
+      "from": "d4",
+      "to": "c5",
+      "san": "dxc5"
+    }
+  },
+  {
+    "id": "seg_197fdcd1",
+    "fen": "rnb1kbnr/ppp1pppp/8/q7/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "d4",
+    "mv": {
+      "from": "a5",
+      "to": "d5",
+      "san": "Qd5"
+    },
+    "safe": false,
+    "cat": "casilla",
+    "catName": "Casilla atacada",
+    "why": "Dejaste la dama en una casilla atacada: Nxd5 se la come.",
+    "accept": [
+      "c3",
+      "d5"
+    ],
+    "punish": {
+      "from": "c3",
+      "to": "d5",
+      "san": "Nxd5"
+    }
+  },
+  {
+    "id": "seg_413a7a91",
+    "fen": "rnb1kbnr/ppp1pppp/8/q7/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "d4",
+    "mv": {
+      "from": "c8",
+      "to": "h3",
+      "san": "Bh3"
+    },
+    "safe": false,
+    "cat": "casilla",
+    "catName": "Casilla atacada",
+    "why": "Dejaste el alfil en una casilla atacada: Nxh3 se lo come.",
+    "accept": [
+      "g1",
+      "h3"
+    ],
+    "punish": {
+      "from": "g1",
+      "to": "h3",
+      "san": "Nxh3"
+    }
+  },
+  {
+    "id": "seg_7feb62c1",
+    "fen": "r2q1rk1/ppp1bppp/2np1n2/8/3P2b1/2PB1N2/PP3PPP/RNBQ1RK1 w - - 1 10",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Bg4",
+    "mv": {
+      "from": "f3",
+      "to": "d2",
+      "san": "Nfd2"
+    },
+    "safe": false,
+    "cat": "colgada",
+    "catName": "Pieza colgada",
+    "why": "Tu dama de d1 queda sin defensa: Bxd1 la come gratis.",
+    "accept": [
+      "d1",
+      "g4"
+    ],
+    "punish": {
+      "from": "g4",
+      "to": "d1",
+      "san": "Bxd1"
+    }
+  },
+  {
+    "id": "seg_fe151b80",
+    "fen": "rn2k2r/ppq2ppp/2p1pn2/5b2/2BP4/P1B2N2/1PP1QPPP/R4RK1 b kq - 2 11",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "O-O",
+    "mv": {
+      "from": "e6",
+      "to": "e5",
+      "san": "e5"
+    },
+    "safe": false,
+    "cat": "clavada",
+    "catName": "Clavada ignorada",
+    "why": "El peón estaba clavado: al moverlo, dxe5 lo gana igual.",
+    "accept": [
+      "d4",
+      "e5"
+    ],
+    "punish": {
+      "from": "d4",
+      "to": "e5",
+      "san": "dxe5"
+    }
+  },
+  {
+    "id": "seg_7d516c7b",
+    "fen": "r1b2rk1/pp1nqppp/2p1p3/3n4/2BP4/2N1PN2/PP3PPP/2RQ1RK1 b - - 1 11",
+    "orient": "b",
+    "line": "GDD",
+    "last": "O-O",
+    "mv": {
+      "from": "c6",
+      "to": "c5",
+      "san": "c5"
+    },
+    "safe": false,
+    "cat": "defensor",
+    "catName": "Moviste al defensor",
+    "why": "Tu peón defendía el caballo de d5. Al moverlo, Bxd5 exd5 Nxd5 y sales perdiendo material.",
+    "accept": [
+      "c4",
+      "d5"
+    ],
+    "punish": {
+      "from": "c4",
+      "to": "d5",
+      "san": "Bxd5"
+    }
+  },
+  {
+    "id": "seg_282ea9b4",
+    "fen": "r1b2rk1/pp1nqppp/2p1p3/3n4/2BP4/2N1PN2/PP3PPP/2RQ1RK1 b - - 1 11",
+    "orient": "b",
+    "line": "GDD",
+    "last": "O-O",
+    "mv": {
+      "from": "e6",
+      "to": "e5",
+      "san": "e5"
+    },
+    "safe": false,
+    "cat": "defensor",
+    "catName": "Moviste al defensor",
+    "why": "Tu peón defendía el caballo de d5. Al moverlo, Bxd5 exd5 Nxd5 y sales perdiendo material.",
+    "accept": [
+      "c4",
+      "d5"
+    ],
+    "punish": {
+      "from": "c4",
+      "to": "d5",
+      "san": "Bxd5"
+    }
+  },
+  {
+    "id": "seg_2a29f657",
+    "fen": "r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 1 6",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Na5",
+    "mv": {
+      "from": "f2",
+      "to": "f3",
+      "san": "f3"
+    },
+    "safe": false,
+    "cat": "colgada",
+    "catName": "Pieza colgada",
+    "why": "Tu alfil de c4 queda sin defensa: Nxc4 lo come gratis.",
+    "accept": [
+      "a5",
+      "c4"
+    ],
+    "punish": {
+      "from": "a5",
+      "to": "c4",
+      "san": "Nxc4"
+    }
+  },
+  {
+    "id": "seg_da1bd173",
+    "fen": "r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 1 6",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Na5",
+    "mv": {
+      "from": "f2",
+      "to": "f4",
+      "san": "f4"
+    },
+    "safe": false,
+    "cat": "colgada",
+    "catName": "Pieza colgada",
+    "why": "Tu alfil de c4 queda sin defensa: Nxc4 lo come gratis.",
+    "accept": [
+      "a5",
+      "c4"
+    ],
+    "punish": {
+      "from": "a5",
+      "to": "c4",
+      "san": "Nxc4"
+    }
+  },
+  {
+    "id": "seg_0ea9fd7d",
+    "fen": "r3kb1r/pp1qpppp/2n2n2/3p4/3P1Bb1/1QPB4/PP3PPP/RN2K1NR w KQkq - 5 8",
+    "orient": "w",
+    "line": "Vs Caro-Kann",
+    "last": "Qd7",
+    "mv": {
+      "from": "c3",
+      "to": "c4",
+      "san": "c4"
+    },
+    "safe": false,
+    "cat": "defensor",
+    "catName": "Moviste al defensor",
+    "why": "Tu peón defendía el peón de d4. Al moverlo, Nxd4 lo gana.",
+    "accept": [
+      "c6",
+      "d4"
+    ],
+    "punish": {
+      "from": "c6",
+      "to": "d4",
+      "san": "Nxd4"
+    }
+  },
+  {
+    "id": "seg_880b918d",
+    "fen": "rnb1kb1r/pp2pppp/5n2/2pq4/3P4/2P5/PP3PPP/RNBQKBNR w KQkq - 1 5",
+    "orient": "w",
+    "line": "Alapin",
+    "last": "Nf6",
+    "mv": {
+      "from": "e1",
+      "to": "d2",
+      "san": "Kd2"
+    },
+    "safe": false,
+    "cat": "clavada",
+    "catName": "Clavada ignorada",
+    "why": "Ignoraste la clavada: cxd4 gana el peón de d4.",
+    "accept": [
+      "c5",
+      "d4"
+    ],
+    "punish": {
+      "from": "c5",
+      "to": "d4",
+      "san": "cxd4"
+    }
+  },
+  {
+    "id": "seg_8508099b",
+    "fen": "rn2k2r/pp3ppp/2p1pn2/q4b2/1bBP4/2N2N2/PPPBQPPP/R3K2R w KQkq - 2 9",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "Bb4",
+    "mv": {
+      "from": "d2",
+      "to": "g5",
+      "san": "Bg5"
+    },
+    "safe": false,
+    "cat": "defensor",
+    "catName": "Moviste al defensor",
+    "why": "Tu alfil defendía el caballo de c3. Al moverlo, Bxc3+ lo gana.",
+    "accept": [
+      "b4",
+      "c3"
+    ],
+    "punish": {
+      "from": "b4",
+      "to": "c3",
+      "san": "Bxc3+"
+    }
+  },
+  {
+    "id": "seg_7484bc8e",
+    "fen": "rn2k2r/pp3ppp/2p1pn2/q4b2/1bBP4/2N2N2/PPPBQPPP/R3K2R w KQkq - 2 9",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "Bb4",
+    "mv": {
+      "from": "c3",
+      "to": "d5",
+      "san": "Nd5"
+    },
+    "safe": false,
+    "cat": "clavada",
+    "catName": "Clavada ignorada",
+    "why": "Ignoraste la clavada: Bxd2+ gana el alfil de d2.",
+    "accept": [
+      "b4",
+      "d2"
+    ],
+    "punish": {
+      "from": "b4",
+      "to": "d2",
+      "san": "Bxd2+"
+    }
+  },
+  {
+    "id": "seg_e77b0e75",
+    "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2N2N2/PPP1BPPP/R1BQK2R w KQ - 4 6",
+    "orient": "w",
+    "line": "Otras (blancas)",
+    "last": "O-O",
+    "mv": {
+      "from": "c3",
+      "to": "b5",
+      "san": "Nb5"
+    },
+    "safe": false,
+    "cat": "defensor",
+    "catName": "Moviste al defensor",
+    "why": "Tu caballo defendía el peón de e4. Al moverlo, Nxe4 lo gana.",
+    "accept": [
+      "e4",
+      "f6"
+    ],
+    "punish": {
+      "from": "f6",
+      "to": "e4",
+      "san": "Nxe4"
+    }
+  }
+]

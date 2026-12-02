@@ -38,12 +38,9 @@ def find_stockfish():
 def load_plan(path):
     if path.endswith(".json"):
         d = json.load(open(path, encoding="utf-8")); return d["PLAN"], d["PLAN_META"]
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            if line.strip().startswith("const DATA = "):
-                d = json.loads(re.match(r"\s*const DATA = (\{.*\});?\s*$", line).group(1))
-                return d["PLAN"], d["PLAN_META"]
-    raise ValueError("No se encontró DATA en index.html")
+    from datos import load_data  # v2.5.5: DATA vive en data/ (también lee el formato viejo)
+    d = load_data(path)
+    return d["PLAN"], d["PLAN_META"]
 
 def cp(score, pov):
     s = score.pov(pov)

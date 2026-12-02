@@ -1,0 +1,197 @@
+[
+  {
+    "id": "cpt_peor",
+    "fen": "r3r1k1/pbqnbppp/1ppppn2/8/3PP3/2PBBN2/PP2QPPP/RN2R1K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Mejora tu peor pieza",
+    "phase": "Medio juego",
+    "concept": "Cuando no hay táctica ni amenazas, pregúntate cuál es tu pieza que menos hace y muévela a una casilla mejor. Una pieza que no participa es como jugar con una menos.",
+    "steps": [
+      {
+        "kind": "square",
+        "ask": "No hay táctica. ¿Cuál es tu pieza peor colocada?",
+        "hint": "Busca la que no hace nada.",
+        "answer": "b1",
+        "none": null,
+        "att": [],
+        "why": "El caballo de b1 sigue en su casilla inicial y no controla nada útil. Todas las demás piezas ya trabajan."
+      },
+      {
+        "kind": "move",
+        "ask": "Mejórala.",
+        "hint": "Sácala a una casilla donde mire al centro.",
+        "sols": [
+          {
+            "from": "b1",
+            "to": "d2",
+            "san": "Nbd2"
+          }
+        ],
+        "why": "Nbd2 conecta las torres y prepara Nc4 o Nf1-g3. En a3 el caballo seguiría al borde: los caballos en el borde valen menos."
+      }
+    ],
+    "title": "Mejora tu peor pieza",
+    "sub": "Medio juego · Cuando no hay táctica ni amenazas, pregúntate cuál es tu pieza que menos hace y muévela a una casilla mejor. Una pieza que no participa es como jugar con una menos.",
+    "line": "Medio juego"
+  },
+  {
+    "id": "cpt_columna",
+    "fen": "r4rk1/ppp1bppp/5n2/4p3/4P3/5N2/PPP1BPPP/R4RK1 w - - 0 1",
+    "orient": "w",
+    "tag": "Torre a la columna abierta",
+    "phase": "Medio juego",
+    "concept": "Una columna sin peones es una autopista para las torres. La torre que llega primero a la columna abierta controla la entrada a la posición rival.",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "¿Dónde va una torre?",
+        "hint": "Busca la columna sin peones.",
+        "sols": [
+          {
+            "from": "a1",
+            "to": "d1",
+            "san": "Rad1"
+          },
+          {
+            "from": "f1",
+            "to": "d1",
+            "san": "Rfd1"
+          }
+        ],
+        "why": "La columna d no tiene peones: la torre en d1 controla d7 y amenaza entrar. Si el rival no la disputa con su propia torre, tú mandas en esa columna."
+      }
+    ],
+    "title": "Torre a la columna abierta",
+    "sub": "Medio juego · Una columna sin peones es una autopista para las torres. La torre que llega primero a la columna abierta controla la entrada a la posición rival.",
+    "line": "Medio juego"
+  },
+  {
+    "id": "cpt_cambiar",
+    "fen": "6k1/ppp2ppp/3q4/8/8/3Q1N2/PPP2PPP/6K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Con ventaja, cambia piezas",
+    "phase": "Medio juego",
+    "target": "d6",
+    "concept": "Si vas ganando material, cambia piezas (no peones). Con menos piezas en el tablero, tu pieza de más pesa más y el rival tiene menos con qué complicar.",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Tienes un caballo de más. ¿Qué haces con las damas?",
+        "hint": "Menos piezas, menos peligro.",
+        "options": [
+          {
+            "k": "si",
+            "label": "Cambio: Qxd6"
+          },
+          {
+            "k": "no",
+            "label": "Las mantengo para atacar"
+          }
+        ],
+        "answer": "si",
+        "att": [
+          "d3"
+        ],
+        "def": [
+          "c7"
+        ],
+        "why": "Qxd6 cxd6 deja un final de caballo contra nada: ganado sin riesgo. Con damas, el rival aún puede buscar jaques y trucos. Ojo: cambiar piezas sí, cambiar peones no, porque los peones son los que coronan."
+      }
+    ],
+    "title": "Con ventaja, cambia piezas",
+    "sub": "Medio juego · Si vas ganando material, cambia piezas (no peones). Con menos piezas en el tablero, tu pieza de más pesa más y el rival tiene menos con qué complicar.",
+    "line": "Medio juego"
+  },
+  {
+    "id": "cpt_rey",
+    "fen": "6k1/ppp5/8/8/8/8/PPP5/6K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Rey activo en el final",
+    "phase": "Final",
+    "target": "g1",
+    "concept": "En el final, con pocas piezas, el rey deja de esconderse y se convierte en una pieza de ataque. El primero que lleva su rey al centro suele ganar.",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Final de peones. ¿Cuál es tu primer plan?",
+        "hint": "Piensa qué pieza está sin usar.",
+        "options": [
+          {
+            "k": "rey",
+            "label": "Llevar el rey al centro"
+          },
+          {
+            "k": "peon",
+            "label": "Avanzar mis peones ya"
+          }
+        ],
+        "answer": "rey",
+        "att": [],
+        "def": [],
+        "why": "Kf2-e3-d4 activa la pieza más fuerte del final. Los peones se empujan después, apoyados por el rey. Si corres con los peones sin el rey, el rey rival se los come."
+      }
+    ],
+    "title": "Rey activo en el final",
+    "sub": "Final · En el final, con pocas piezas, el rey deja de esconderse y se convierte en una pieza de ataque. El primero que lleva su rey al centro suele ganar.",
+    "line": "Final"
+  },
+  {
+    "id": "cpt_cuadrado",
+    "fen": "8/8/8/P4k2/8/8/8/7K b - - 0 1",
+    "orient": "b",
+    "tag": "Regla del cuadrado",
+    "phase": "Final",
+    "target": "a5",
+    "concept": "Dibuja un cuadrado desde el peón hasta su casilla de coronación. Si tu rey puede entrar en ese cuadrado con su jugada, lo alcanza. Si no, el peón corona.",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Juegan negras. ¿Tu rey alcanza al peón de a5?",
+        "hint": "El peón necesita 3 jugadas. Cuenta las tuyas.",
+        "options": [
+          {
+            "k": "si",
+            "label": "Sí, llega a tiempo"
+          },
+          {
+            "k": "no",
+            "label": "No, corona"
+          }
+        ],
+        "answer": "no",
+        "att": [],
+        "def": [],
+        "why": "El cuadrado del peón va de a5 a d8. Tu rey en f5 está fuera y con una jugada solo llega a e5 o e6, todavía fuera. El peón corona. Si el rey estuviera en e5, entraría al cuadrado y lo pararía."
+      }
+    ],
+    "title": "Regla del cuadrado",
+    "sub": "Final · Dibuja un cuadrado desde el peón hasta su casilla de coronación. Si tu rey puede entrar en ese cuadrado con su jugada, lo alcanza. Si no, el peón corona.",
+    "line": "Final"
+  },
+  {
+    "id": "cpt_oposicion",
+    "fen": "8/8/4k3/8/4KP2/8/8/8 b - - 0 1",
+    "orient": "b",
+    "tag": "La oposición",
+    "phase": "Final",
+    "concept": "Dos reyes frente a frente con una casilla en medio: el que NO tiene que mover gana la oposición. Defendiendo, mantén tu rey delante del peón y frente al rey rival.",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Juegan negras. Solo una jugada aguanta el empate.",
+        "hint": "Quédate frente a su rey.",
+        "sols": [
+          {
+            "from": "e6",
+            "to": "f6",
+            "san": "Kf6"
+          }
+        ],
+        "why": "Kf6 se planta delante del peón y frente al rey blanco. Ahora, si f5+ juegas Kf7 y luego siempre frente al peón. Cualquier otra jugada deja pasar al rey blanco por d5 o f5 y el peón corona."
+      }
+    ],
+    "title": "La oposición",
+    "sub": "Final · Dos reyes frente a frente con una casilla en medio: el que NO tiene que mover gana la oposición. Defendiendo, mantén tu rey delante del peón y frente al rey rival.",
+    "line": "Final"
+  }
+]

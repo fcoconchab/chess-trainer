@@ -1,0 +1,317 @@
+[
+  {
+    "id": "n1yeup6e",
+    "fen": "8/6k1/R7/8/8/8/8/1R5K w - - 0 1",
+    "orient": "w",
+    "tag": "Escalera con dos torres",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 2. ¿Cuál es la primera jugada?",
+        "hint": "Busca el jaque que obliga.",
+        "why": "Una torre corta la fila 6, la otra da jaque en la 7 y el rey tiene que subir. Después la primera torre remata en la 8. Escalón a escalón, sin que el rey participe.",
+        "sols": [
+          {
+            "from": "b1",
+            "to": "b7",
+            "san": "Rb7+",
+            "reply": {
+              "from": "g7",
+              "to": "f8",
+              "san": "Kf8"
+            },
+            "mate": {
+              "from": "a6",
+              "to": "a8",
+              "san": "Ra8#"
+            },
+            "lines": [
+              {
+                "reply": "Kh8",
+                "mate": "Ra8#",
+                "mateFrom": "a6",
+                "mateTo": "a8"
+              },
+              {
+                "reply": "Kg8",
+                "mate": "Ra8#",
+                "mateFrom": "a6",
+                "mateTo": "a8"
+              },
+              {
+                "reply": "Kf8",
+                "mate": "Ra8#",
+                "mateFrom": "a6",
+                "mateTo": "a8"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "n1ubk6vo",
+    "fen": "7k/8/5K2/8/8/8/8/Q7 w - - 0 1",
+    "orient": "w",
+    "tag": "Dama y rey: la espera",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 2. ¿Cuál es la primera jugada?",
+        "hint": "Busca el jaque que obliga.",
+        "why": "Al mover el rey se abre la diagonal de la dama: jaque descubierto. El rey rival solo tiene una casilla y la dama remata. Sin tu rey cerca no hay mate: acércalo siempre antes de buscar el jaque final.",
+        "sols": [
+          {
+            "from": "f6",
+            "to": "f7",
+            "san": "Kf7+",
+            "reply": {
+              "from": "h8",
+              "to": "h7",
+              "san": "Kh7"
+            },
+            "mate": {
+              "from": "a1",
+              "to": "g7",
+              "san": "Qg7#"
+            },
+            "lines": [
+              {
+                "reply": "Kh7",
+                "mate": "Qg7#",
+                "mateFrom": "a1",
+                "mateTo": "g7"
+              }
+            ]
+          },
+          {
+            "from": "f6",
+            "to": "g6",
+            "san": "Kg6+",
+            "reply": {
+              "from": "h8",
+              "to": "g8",
+              "san": "Kg8"
+            },
+            "mate": {
+              "from": "a1",
+              "to": "a8",
+              "san": "Qa8#"
+            },
+            "lines": [
+              {
+                "reply": "Kg8",
+                "mate": "Qa8#",
+                "mateFrom": "a1",
+                "mateTo": "a8"
+              }
+            ]
+          },
+          {
+            "from": "a1",
+            "to": "a7",
+            "san": "Qa7",
+            "reply": {
+              "from": "h8",
+              "to": "g8",
+              "san": "Kg8"
+            },
+            "mate": {
+              "from": "a7",
+              "to": "g7",
+              "san": "Qg7#"
+            },
+            "lines": [
+              {
+                "reply": "Kg8",
+                "mate": "Qg7#",
+                "mateFrom": "a7",
+                "mateTo": "g7"
+              }
+            ]
+          },
+          {
+            "from": "a1",
+            "to": "g1",
+            "san": "Qg1",
+            "reply": {
+              "from": "h8",
+              "to": "h7",
+              "san": "Kh7"
+            },
+            "mate": {
+              "from": "g1",
+              "to": "g7",
+              "san": "Qg7#"
+            },
+            "lines": [
+              {
+                "reply": "Kh7",
+                "mate": "Qg7#",
+                "mateFrom": "g1",
+                "mateTo": "g7"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "n17ors1",
+    "fen": "2r3k1/5ppp/8/3Q4/8/8/6PP/3R2K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Pasillo con sacrificio",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 2. ¿Cuál es la primera jugada?",
+        "hint": "Busca el jaque que obliga.",
+        "why": "La torre de c8 es lo único que protege la última fila. Qd8+ la obliga a capturar y la torre de d1 remata en la 8. Cuando un defensor está solo, quítalo.",
+        "sols": [
+          {
+            "from": "d5",
+            "to": "d8",
+            "san": "Qd8+",
+            "reply": {
+              "from": "c8",
+              "to": "d8",
+              "san": "Rxd8"
+            },
+            "mate": {
+              "from": "d1",
+              "to": "d8",
+              "san": "Rxd8#"
+            },
+            "lines": [
+              {
+                "reply": "Rxd8",
+                "mate": "Rxd8#",
+                "mateFrom": "d1",
+                "mateTo": "d8"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "n1phvrxt",
+    "fen": "7k/8/5N2/p7/8/8/8/3R2K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Mate árabe",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 2. ¿Cuál es la primera jugada?",
+        "hint": "Busca el jaque que obliga.",
+        "why": "El caballo de f6 quita g8 y h7. La torre sube a la séptima y el rey no puede moverse: a la siguiente jugada, Rh7 es mate. Caballo en f6 más torre es una pareja letal.",
+        "sols": [
+          {
+            "from": "d1",
+            "to": "d7",
+            "san": "Rd7",
+            "reply": {
+              "from": "a5",
+              "to": "a4",
+              "san": "a4"
+            },
+            "mate": {
+              "from": "d7",
+              "to": "h7",
+              "san": "Rh7#"
+            },
+            "lines": [
+              {
+                "reply": "a4",
+                "mate": "Rh7#",
+                "mateFrom": "d7",
+                "mateTo": "h7"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "n101ol3k",
+    "fen": "5r1k/6pp/7N/8/2Q5/8/8/6K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Mate ahogado (Philidor)",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 2. ¿Cuál es la primera jugada?",
+        "hint": "Busca el jaque que obliga.",
+        "why": "Qg8+ obliga a la torre a capturar (el rey no puede: el caballo de h6 protege g8) y el rey queda encerrado por sus propias piezas. Nf7 es mate: el caballo salta por encima de todo. Reconoce este patrón cuando tengas dama y caballo cerca de un rey enrocado.",
+        "sols": [
+          {
+            "from": "c4",
+            "to": "g8",
+            "san": "Qg8+",
+            "reply": {
+              "from": "f8",
+              "to": "g8",
+              "san": "Rxg8"
+            },
+            "mate": {
+              "from": "h6",
+              "to": "f7",
+              "san": "Nf7#"
+            },
+            "lines": [
+              {
+                "reply": "Rxg8",
+                "mate": "Nf7#",
+                "mateFrom": "h6",
+                "mateTo": "f7"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "n1rxfh4j",
+    "fen": "4r1k1/5ppp/8/3Q4/2B5/8/8/6K1 w - - 0 1",
+    "orient": "w",
+    "tag": "Dama y alfil contra f7",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Mate en 2. ¿Cuál es la primera jugada?",
+        "hint": "Busca el jaque que obliga.",
+        "why": "El alfil de c4 apunta a f7, que solo defiende el rey. Qxf7+ lo empuja a la esquina y la dama se come la torre con mate. Este es el ataque a f7 que sale de tu Italiana.",
+        "sols": [
+          {
+            "from": "d5",
+            "to": "f7",
+            "san": "Qxf7+",
+            "reply": {
+              "from": "g8",
+              "to": "h8",
+              "san": "Kh8"
+            },
+            "mate": {
+              "from": "f7",
+              "to": "e8",
+              "san": "Qxe8#"
+            },
+            "lines": [
+              {
+                "reply": "Kh8",
+                "mate": "Qxe8#",
+                "mateFrom": "f7",
+                "mateTo": "e8"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

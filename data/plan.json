@@ -1,0 +1,1296 @@
+[
+  {
+    "id": "pl_l_hist",
+    "plan": "londres",
+    "phase": "historia",
+    "title": "El ataque Ne5, de principio a fin",
+    "fen": "r1bq1rk1/p3bppp/1pn1pn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2Q1RK1 w - - 0 9",
+    "orient": "w",
+    "line": "Plan Sistema Londres · Historia",
+    "steps": [
+      {
+        "kind": "show",
+        "frames": [
+          {
+            "say": "Tu Londres está completo y enrocado. Mira la casilla e5: la controlan tu peón de d4, tu alfil de f4 y tu caballo de f3.",
+            "arrows": [
+              [
+                "d4",
+                "e5",
+                "g"
+              ],
+              [
+                "f4",
+                "e5",
+                "g"
+              ],
+              [
+                "f3",
+                "e5",
+                "g"
+              ]
+            ],
+            "marks": {
+              "target": [
+                "e5"
+              ]
+            }
+          },
+          {
+            "say": "Ningún peón negro puede echar a un caballo de e5, salvo ...f6, que deja a su rey sin protección. Por eso e5 es tu puesto de vigilancia.",
+            "arrows": [
+              [
+                "f7",
+                "f6",
+                "r"
+              ]
+            ],
+            "marks": {
+              "target": [
+                "e5"
+              ]
+            }
+          },
+          {
+            "say": "Y fíjate en tu alfil de d3: ya apunta a h7, al lado de su rey. Hoy lo defiende el caballo de f6.",
+            "arrows": [
+              [
+                "d3",
+                "h7",
+                "y"
+              ],
+              [
+                "f6",
+                "h7",
+                "r"
+              ]
+            ],
+            "marks": {
+              "target": [
+                "h7"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "move",
+        "ask": "Salta a tu puesto de vigilancia.",
+        "hint": "El caballo de f3 va al centro.",
+        "why": "Ne5: el caballo mira f7 y d7, y nadie lo puede echar con un peón sin debilitarse. Es la mejor jugada del motor (+0,7).",
+        "sols": [
+          {
+            "from": "f3",
+            "to": "e5",
+            "san": "Ne5"
+          }
+        ],
+        "opp": {
+          "from": "c6",
+          "to": "e5",
+          "san": "Nxe5"
+        }
+      },
+      {
+        "kind": "move",
+        "ask": "Recaptura.",
+        "hint": "¿Qué recaptura ataca algo?",
+        "ctx": "El negro lo cambia: ...Nxe5 (lo más común).",
+        "why": "dxe5 ataca al caballo de f6. Tiene que irse, y ese caballo era el mejor defensor de su rey.",
+        "sols": [
+          {
+            "from": "d4",
+            "to": "e5",
+            "san": "dxe5"
+          }
+        ],
+        "wrongs": [
+          {
+            "from": "f4",
+            "to": "e5",
+            "san": "Bxe5",
+            "why": "Bxe5 recupera la pieza pero no ataca nada. Recaptura con el peón."
+          }
+        ],
+        "opp": {
+          "from": "f6",
+          "to": "d7",
+          "san": "Nd7"
+        }
+      },
+      {
+        "kind": "square",
+        "ask": "¿Qué casilla de su enroque quedó defendida solo por el rey?",
+        "hint": "Mira hacia dónde apunta tu alfil de d3.",
+        "ctx": "El caballo se fue: ...Nd7.",
+        "why": "h7. El caballo de f6 ya no la cuida y tu alfil de d3 la apunta. Falta una pieza más.",
+        "answer": "h7",
+        "att": [
+          "d3"
+        ]
+      },
+      {
+        "kind": "move",
+        "ask": "Suma la pieza que falta contra h7.",
+        "hint": "La dama sale por d1-h5.",
+        "why": "Qh5 amenaza Qxh7 mate: dama y alfil contra una casilla que solo defiende el rey. Su mejor defensa (...f5 o ...g6) debilita su enroque para siempre. Motor: +0,7.",
+        "arrows": [
+          [
+            "h5",
+            "h7",
+            "g"
+          ],
+          [
+            "d3",
+            "h7",
+            "g"
+          ]
+        ],
+        "sols": [
+          {
+            "from": "d1",
+            "to": "h5",
+            "san": "Qh5"
+          }
+        ],
+        "alts": [
+          {
+            "from": "e3",
+            "to": "e4",
+            "san": "e4",
+            "why": "e4 también es muy buena (el motor la prefiere por poco), pero aquí practicas el ataque. Busca la jugada de dama."
+          }
+        ]
+      }
+    ],
+    "last": "b6"
+  },
+  {
+    "id": "pl_l_qe7",
+    "plan": "londres",
+    "phase": "momento",
+    "title": "El rival juega ...Qe7",
+    "fen": "r1b2rk1/pp2qppp/2nbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R w KQ - 7 9",
+    "orient": "w",
+    "line": "Plan Sistema Londres · ¿Es el momento?",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "El negro jugó ...Qe7. ¿Qué prepara?",
+        "why": "La dama en e7 apoya el avance ...e5. Si lo logra, su alfil de c8 respira y el centro se iguala.",
+        "arrows": [
+          [
+            "e6",
+            "e5",
+            "r"
+          ],
+          [
+            "e7",
+            "e5",
+            "r"
+          ]
+        ],
+        "options": [
+          {
+            "k": "e5",
+            "label": "...e5, para abrir el centro"
+          },
+          {
+            "k": "qb4",
+            "label": "...Qb4, para atacar b2"
+          },
+          {
+            "k": "nada",
+            "label": "Nada: es una jugada de espera"
+          }
+        ],
+        "answer": "e5"
+      },
+      {
+        "kind": "move",
+        "ask": "Adelántate a su plan.",
+        "hint": "Ocupa la casilla antes que su peón.",
+        "why": "Ne5 bloquea e5 antes de que llegue su peón. Es la mejor del motor (+0,3); con O-O o e4 su ...e5 iguala.",
+        "sols": [
+          {
+            "from": "f3",
+            "to": "e5",
+            "san": "Ne5"
+          }
+        ],
+        "wrongs": [
+          {
+            "from": "e1",
+            "to": "g1",
+            "san": "O-O",
+            "why": "Enrocar es natural, pero deja llegar ...e5. Primero ocupa la casilla."
+          }
+        ]
+      }
+    ],
+    "last": "Qe7",
+    "target": "e5"
+  },
+  {
+    "id": "pl_l_re8",
+    "plan": "londres",
+    "phase": "momento",
+    "title": "El rival juega ...Re8",
+    "fen": "r1bqr1k1/pp3ppp/2nbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R w KQ - 7 9",
+    "orient": "w",
+    "line": "Plan Sistema Londres · ¿Es el momento?",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "El negro jugó ...Re8. ¿Tu jugada?",
+        "hint": "¿Qué quiere hacer su torre en la columna e?",
+        "why": "La torre en e8 también prepara ...e5. Ne5 primero: es la mejor del motor (+0,5).",
+        "sols": [
+          {
+            "from": "f3",
+            "to": "e5",
+            "san": "Ne5"
+          }
+        ],
+        "wrongs": [
+          {
+            "from": "e1",
+            "to": "g1",
+            "san": "O-O",
+            "why": "Si enrocas, ...e5 llega y su juego se libera (motor: −0,1 contra +0,5)."
+          },
+          {
+            "from": "e3",
+            "to": "e4",
+            "san": "e4",
+            "why": "e4 abre el centro justo cuando su torre ya está en e8."
+          }
+        ]
+      }
+    ],
+    "last": "Re8",
+    "target": "e5"
+  },
+  {
+    "id": "pl_l_qc7",
+    "plan": "londres",
+    "phase": "momento",
+    "title": "El rival juega ...Qc7",
+    "fen": "r1b2rk1/ppq2ppp/2nbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R w KQ - 7 9",
+    "orient": "w",
+    "line": "Plan Sistema Londres · ¿Es el momento?",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Cuenta las piezas negras que miran e5.",
+        "hint": "Dama, alfil, caballo: revisa las tres.",
+        "why": "Tres: su dama de c7, su alfil de d6 y su caballo de c6 (en rojo). Tú defiendes e5 con dos: el peón de d4 y el alfil de g3 (en verde).",
+        "arrows": [
+          [
+            "c7",
+            "e5",
+            "r"
+          ],
+          [
+            "d6",
+            "e5",
+            "r"
+          ],
+          [
+            "c6",
+            "e5",
+            "r"
+          ],
+          [
+            "d4",
+            "e5",
+            "g"
+          ],
+          [
+            "g3",
+            "e5",
+            "g"
+          ]
+        ],
+        "options": [
+          {
+            "k": "1",
+            "label": "Una"
+          },
+          {
+            "k": "2",
+            "label": "Dos"
+          },
+          {
+            "k": "3",
+            "label": "Tres"
+          }
+        ],
+        "answer": "3",
+        "marks": {
+          "def": [
+            "c7",
+            "d6",
+            "c6"
+          ],
+          "att": [
+            "d4",
+            "g3"
+          ]
+        }
+      },
+      {
+        "kind": "choice",
+        "ask": "Entonces, ¿saltas con Ne5?",
+        "why": "No. Tras ...Nxe5 dxe5 Bxe5 pierdes un peón (motor −1,7). Con ...Qe7 o ...Re8 la dama no miraba e5; con ...Qc7 sí. Esa es la diferencia.",
+        "arrows": [
+          [
+            "c7",
+            "e5",
+            "r"
+          ],
+          [
+            "d6",
+            "e5",
+            "r"
+          ],
+          [
+            "c6",
+            "e5",
+            "r"
+          ],
+          [
+            "d4",
+            "e5",
+            "g"
+          ],
+          [
+            "g3",
+            "e5",
+            "g"
+          ]
+        ],
+        "options": [
+          {
+            "k": "si",
+            "label": "Sí"
+          },
+          {
+            "k": "no",
+            "label": "No"
+          }
+        ],
+        "answer": "no",
+        "bad": "Ne5",
+        "marks": {
+          "def": [
+            "c7",
+            "d6",
+            "c6"
+          ],
+          "att": [
+            "d4",
+            "g3"
+          ]
+        }
+      }
+    ],
+    "last": "Qc7",
+    "target": "e5"
+  },
+  {
+    "id": "pl_l_fork1",
+    "plan": "londres",
+    "phase": "castiga",
+    "title": "...Nxe5?? con alfil en d6",
+    "fen": "r1bqr1k1/pp3ppp/3bpn2/2ppn3/3P4/2PBP1B1/PP1N1PPP/R2QK2R w KQ - 0 10",
+    "orient": "w",
+    "line": "Plan Sistema Londres · Castiga",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "El negro cambió en e5. Castígalo.",
+        "hint": "Una recaptura que ataca dos piezas.",
+        "why": "dxe5 es un tenedor de peón: ataca a la vez el alfil de d6 y el caballo de f6. Solo puede salvar uno (motor +6).",
+        "arrows": [
+          [
+            "e5",
+            "d6",
+            "g"
+          ],
+          [
+            "e5",
+            "f6",
+            "g"
+          ]
+        ],
+        "sols": [
+          {
+            "from": "d4",
+            "to": "e5",
+            "san": "dxe5"
+          }
+        ],
+        "wrongs": [
+          {
+            "from": "g3",
+            "to": "e5",
+            "san": "Bxe5",
+            "why": "Bxe5 recupera la pieza, pero hay algo mucho mejor: recaptura con el peón."
+          }
+        ]
+      }
+    ],
+    "last": "Nxe5"
+  },
+  {
+    "id": "pl_l_fork2",
+    "plan": "londres",
+    "phase": "castiga",
+    "title": "...Nxe5?? con la dama en e7",
+    "fen": "r1b2rk1/pp2qppp/3bpn2/2ppn3/3P4/2PBP1B1/PP1N1PPP/R2QK2R w KQ - 0 10",
+    "orient": "w",
+    "line": "Plan Sistema Londres · Castiga",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Otra vez cambió en e5. ¿Cómo recapturas?",
+        "hint": "Mira qué piezas quedan delante del peón.",
+        "why": "dxe5: el peón ataca el alfil de d6 y el caballo de f6. Su dama en e7 no puede defender los dos y pierde una pieza (motor +6).",
+        "arrows": [
+          [
+            "e5",
+            "d6",
+            "g"
+          ],
+          [
+            "e5",
+            "f6",
+            "g"
+          ]
+        ],
+        "sols": [
+          {
+            "from": "d4",
+            "to": "e5",
+            "san": "dxe5"
+          }
+        ],
+        "wrongs": [
+          {
+            "from": "g3",
+            "to": "e5",
+            "san": "Bxe5",
+            "why": "Bxe5 solo recupera. El peón recaptura atacando dos piezas."
+          }
+        ]
+      }
+    ],
+    "last": "Nxe5"
+  },
+  {
+    "id": "pl_l_nxc6",
+    "plan": "londres",
+    "phase": "castiga",
+    "title": "...Nd7?? tapa a su dama",
+    "fen": "r1bqr1k1/pp1n1ppp/2nbp3/2ppN3/3P4/2PBP1B1/PP1N1PPP/R2QK2R w KQ - 9 10",
+    "orient": "w",
+    "line": "Plan Sistema Londres · Difícil",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Su caballo fue a d7. ¿Qué pieza negra quedó sin defensa?",
+        "hint": "La dama de d8 ya no ve d6.",
+        "why": "...Nd7 se puso entre su dama y su alfil de d6. Nxc6 bxc6 Bxd6 gana el alfil (motor +7). Bxh7+ también gana.",
+        "sols": [
+          {
+            "from": "e5",
+            "to": "c6",
+            "san": "Nxc6"
+          },
+          {
+            "from": "d3",
+            "to": "h7",
+            "san": "Bxh7+"
+          }
+        ]
+      }
+    ],
+    "last": "Nd7",
+    "tag": "Difícil"
+  },
+  {
+    "id": "pl_l_mate",
+    "plan": "londres",
+    "phase": "castiga",
+    "title": "Qh5 y ...Re8??",
+    "fen": "r1bqr1k1/p2nbppp/1p2p3/2ppP2Q/5B2/2PBP3/PP1N1PPP/R4RK1 w - - 3 12",
+    "orient": "w",
+    "line": "Plan Sistema Londres · Castiga",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Defendió mal la amenaza. Remata.",
+        "hint": "Empieza con jaque en h7.",
+        "why": "Qxh7+: la dama entra protegida por el alfil de d3.",
+        "arrows": [
+          [
+            "h5",
+            "h7",
+            "g"
+          ]
+        ],
+        "sols": [
+          {
+            "from": "h5",
+            "to": "h7",
+            "san": "Qxh7+"
+          }
+        ],
+        "opp": {
+          "from": "g8",
+          "to": "f8",
+          "san": "Kf8"
+        }
+      },
+      {
+        "kind": "move",
+        "ask": "Mate en una.",
+        "ctx": "El rey huye: ...Kf8.",
+        "why": "Qh8#. La torre de e8 le quitó al rey su única salida.",
+        "sols": [
+          {
+            "from": "h7",
+            "to": "h8",
+            "san": "Qh8#"
+          }
+        ]
+      }
+    ],
+    "last": "Re8"
+  },
+  {
+    "id": "pl_l_mate2",
+    "plan": "londres",
+    "phase": "castiga",
+    "title": "Qh5 y ...Bb7??",
+    "fen": "r2q1rk1/pb1nbppp/1p2p3/2ppP2Q/5B2/2PBP3/PP1N1PPP/R4RK1 w - - 3 12",
+    "orient": "w",
+    "line": "Plan Sistema Londres · Castiga",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Ignoró tu amenaza. Remata.",
+        "why": "Qxh7#: dama y alfil contra h7. Es el mate que amenazaba Qh5.",
+        "sols": [
+          {
+            "from": "h5",
+            "to": "h7",
+            "san": "Qxh7#"
+          },
+          {
+            "from": "d3",
+            "to": "h7",
+            "san": "Bxh7+"
+          }
+        ]
+      }
+    ],
+    "last": "Bb7"
+  },
+  {
+    "id": "pl_l_exf6",
+    "plan": "londres",
+    "phase": "castiga",
+    "title": "Qh5 y ...Nf6??",
+    "fen": "r1bq1rk1/p3bppp/1p2pn2/2ppP2Q/5B2/2PBP3/PP1N1PPP/R4RK1 w - - 3 12",
+    "orient": "w",
+    "line": "Plan Sistema Londres · Castiga",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Su caballo volvió a f6 para defender h7. ¿Qué haces?",
+        "hint": "¿Quién ataca f6?",
+        "why": "exf6: tu peón de e5 se come el caballo gratis. Por eso, después de dxe5, su caballo ya no puede volver a f6 (motor +9).",
+        "sols": [
+          {
+            "from": "e5",
+            "to": "f6",
+            "san": "exf6"
+          }
+        ]
+      }
+    ],
+    "last": "Nf6"
+  },
+  {
+    "id": "pl_l_bxh6",
+    "plan": "londres",
+    "phase": "castiga",
+    "title": "Qh5 y ...h6",
+    "fen": "r1bq1rk1/p2nbpp1/1p2p2p/2ppP2Q/5B2/2PBP3/PP1N1PPP/R4RK1 w - - 0 12",
+    "orient": "w",
+    "line": "Plan Sistema Londres · Difícil",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Tapó h7 con ...h6. Rompe su enroque.",
+        "hint": "Un sacrificio de alfil en h6.",
+        "why": "Bxh6: si ...gxh6, Qxh6 y su rey queda desnudo. El motor da +2,4. Si todavía no lo ves, tranquilo: es un patrón de 1200 para arriba.",
+        "sols": [
+          {
+            "from": "f4",
+            "to": "h6",
+            "san": "Bxh6"
+          }
+        ]
+      }
+    ],
+    "last": "h6",
+    "tag": "Difícil"
+  },
+  {
+    "id": "pl_l_qh5",
+    "plan": "londres",
+    "phase": "ejecuta",
+    "title": "Su caballo dejó f6",
+    "fen": "r1bq1rk1/p2nbppp/1p2p3/2ppP3/5B2/2PBP3/PP1N1PPP/R2Q1RK1 w - - 1 11",
+    "orient": "w",
+    "line": "Plan Sistema Londres · Ejecuta",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Su caballo dejó f6. Ataca h7.",
+        "hint": "Dama y alfil de d3.",
+        "why": "Qh5 amenaza Qxh7 mate. Motor +0,7.",
+        "arrows": [
+          [
+            "h5",
+            "h7",
+            "g"
+          ],
+          [
+            "d3",
+            "h7",
+            "g"
+          ]
+        ],
+        "sols": [
+          {
+            "from": "d1",
+            "to": "h5",
+            "san": "Qh5"
+          }
+        ],
+        "alts": [
+          {
+            "from": "e3",
+            "to": "e4",
+            "san": "e4",
+            "why": "e4 también es muy buena, pero aquí practicas el ataque: busca la jugada de dama."
+          }
+        ]
+      }
+    ],
+    "last": "Nd7",
+    "target": "h7"
+  },
+  {
+    "id": "pl_l_f4",
+    "plan": "londres",
+    "phase": "ejecuta",
+    "title": "Si no lo cambia: ...Qc7",
+    "fen": "r1b1r1k1/ppq2ppp/2nbpn2/2ppN3/3P4/2PBP1B1/PP1N1PPP/R2QK2R w KQ - 9 10",
+    "orient": "w",
+    "line": "Plan Sistema Londres · Ejecuta",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Su dama llegó a c7. ¿Cuántas piezas negras miran ahora e5?",
+        "why": "Tres: dama, alfil y caballo. Tú defiendes con dos (d4 y g3). Hay que sumar un defensor.",
+        "arrows": [
+          [
+            "c7",
+            "e5",
+            "r"
+          ],
+          [
+            "d6",
+            "e5",
+            "r"
+          ],
+          [
+            "c6",
+            "e5",
+            "r"
+          ],
+          [
+            "d4",
+            "e5",
+            "g"
+          ],
+          [
+            "g3",
+            "e5",
+            "g"
+          ]
+        ],
+        "options": [
+          {
+            "k": "2",
+            "label": "Dos"
+          },
+          {
+            "k": "3",
+            "label": "Tres"
+          }
+        ],
+        "answer": "3",
+        "marks": {
+          "def": [
+            "c7",
+            "d6",
+            "c6"
+          ],
+          "att": [
+            "d4",
+            "g3"
+          ]
+        }
+      },
+      {
+        "kind": "move",
+        "ask": "Suma un defensor a tu caballo.",
+        "hint": "Un peón.",
+        "why": "f4 sostiene el caballo con un peón: ya nadie lo puede cambiar con ventaja. Es la mejor del motor (+0,5).",
+        "arrows": [
+          [
+            "f4",
+            "e5",
+            "g"
+          ],
+          [
+            "d4",
+            "e5",
+            "g"
+          ],
+          [
+            "g3",
+            "e5",
+            "g"
+          ]
+        ],
+        "sols": [
+          {
+            "from": "f2",
+            "to": "f4",
+            "san": "f4"
+          }
+        ],
+        "wrongs": [
+          {
+            "from": "e1",
+            "to": "g1",
+            "san": "O-O",
+            "why": "Si enrocas ahora, ...Nxe5 dxe5 Bxe5 te gana un peón (motor −1,2)."
+          }
+        ]
+      }
+    ],
+    "last": "Qc7",
+    "target": "e5"
+  },
+  {
+    "id": "pl_l_bc2",
+    "plan": "londres",
+    "phase": "ejecuta",
+    "title": "...c4 contra tu Bd3",
+    "fen": "r1bq1rk1/p2nbppp/1p2p3/3pP3/2p1PB2/2PB4/PP1N1PPP/R2Q1RK1 w - - 0 12",
+    "orient": "w",
+    "line": "Plan Sistema Londres · Ejecuta",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Su peón ataca tu alfil de d3. ¿Dónde lo pones?",
+        "hint": "Que siga mirando h7.",
+        "why": "Bc2: sigue en la diagonal b1-h7, apuntando a su rey. Es la mejor del motor (+1,0).",
+        "arrows": [
+          [
+            "c2",
+            "h7",
+            "g"
+          ]
+        ],
+        "sols": [
+          {
+            "from": "d3",
+            "to": "c2",
+            "san": "Bc2"
+          }
+        ],
+        "wrongs": [
+          {
+            "from": "d3",
+            "to": "e2",
+            "san": "Be2",
+            "why": "Be2 deja de mirar h7. El alfil tiene que seguir en la diagonal de su rey."
+          },
+          {
+            "from": "d3",
+            "to": "b1",
+            "san": "Bb1",
+            "why": "Bb1 sigue en la diagonal, pero c2 es mejor (motor −0,6)."
+          }
+        ]
+      }
+    ],
+    "last": "c4"
+  },
+  {
+    "id": "pl_l_exd4",
+    "plan": "londres",
+    "phase": "ejecuta",
+    "title": "...cxd4 con tu caballo en e5",
+    "fen": "r1b2rk1/pp2qppp/2nbpn2/3pN3/3p4/2PBP1B1/PP1N1PPP/R2QK2R w KQ - 0 10",
+    "orient": "w",
+    "line": "Plan Sistema Londres · Ejecuta",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Cambió en d4. ¿Con qué recapturas?",
+        "hint": "Tu caballo necesita un peón en d4.",
+        "why": "exd4: el peón de d4 sigue sosteniendo tu caballo y se abre la columna e para tu torre. Es la mejor del motor (+0,5); con cxd4 la columna e sigue cerrada.",
+        "sols": [
+          {
+            "from": "e3",
+            "to": "d4",
+            "san": "exd4"
+          }
+        ]
+      }
+    ],
+    "last": "cxd4"
+  },
+  {
+    "id": "pl_e_hist",
+    "plan": "eslava",
+    "phase": "historia",
+    "title": "Él rompe con e4: tu respuesta",
+    "fen": "r2q1rk1/pp1nbppp/2p1pn2/3p4/2PP4/1PNQPN2/P4PPP/R1B2RK1 w - - 1 10",
+    "orient": "b",
+    "line": "Plan Eslava · Historia",
+    "steps": [
+      {
+        "kind": "show",
+        "frames": [
+          {
+            "say": "Tu muralla c6-d5-e6 está lista y enrocaste. Para atacarte, el blanco tiene que romperla. Su ruptura típica es e4.",
+            "arrows": [
+              [
+                "c6",
+                "d5",
+                "g"
+              ],
+              [
+                "e6",
+                "d5",
+                "g"
+              ],
+              [
+                "e3",
+                "e4",
+                "r"
+              ]
+            ]
+          },
+          {
+            "say": "Rompe con e4: su peón ataca tu peón de d5.",
+            "mv": {
+              "from": "e3",
+              "to": "e4",
+              "san": "e4"
+            },
+            "arrows": [
+              [
+                "e4",
+                "d5",
+                "r"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "move",
+        "ask": "¿Cómo respondes a su ruptura?",
+        "hint": "Cambia el peón que te ataca.",
+        "why": "...dxe4 cambia el peón que atacaba tu centro. El centro se abrió: es el momento de tus rupturas.",
+        "sols": [
+          {
+            "from": "d5",
+            "to": "e4",
+            "san": "dxe4"
+          }
+        ],
+        "alts": [
+          {
+            "from": "f6",
+            "to": "e4",
+            "san": "Nxe4",
+            "why": "Nxe4 también sirve, pero lo más claro es cambiar peones con ...dxe4."
+          }
+        ],
+        "opp": {
+          "from": "c3",
+          "to": "e4",
+          "san": "Nxe4"
+        }
+      },
+      {
+        "kind": "move",
+        "ask": "Ahora golpea su centro con un peón.",
+        "hint": "...c5 o ...e5.",
+        "ctx": "Recuperó con el caballo: Nxe4.",
+        "why": "...c5 ataca d4 (...e5 también vale). Cuando él abre el centro, tus rupturas llegan con fuerza; antes, no. Motor: igualdad total.",
+        "sols": [
+          {
+            "from": "c6",
+            "to": "c5",
+            "san": "c5"
+          },
+          {
+            "from": "e6",
+            "to": "e5",
+            "san": "e5"
+          }
+        ]
+      }
+    ],
+    "last": "O-O"
+  },
+  {
+    "id": "pl_e_noe5",
+    "plan": "eslava",
+    "phase": "momento",
+    "title": "¿...e5 ya?",
+    "fen": "r4rk1/ppqnbppp/2p1pn2/3p4/2PP4/1PNQPN2/PB3PPP/2R2RK1 b - - 4 11",
+    "orient": "b",
+    "line": "Plan Eslava · ¿Es el momento?",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Tu dama apoya e5. ¿Rompes ya con ...e5?",
+        "why": "No. Tu peón de e6 sostiene d5. Si lo empujas, el blanco cambia y gana un peón (motor −2,5). Espera a que él abra el centro.",
+        "arrows": [
+          [
+            "c4",
+            "d5",
+            "r"
+          ],
+          [
+            "e6",
+            "d5",
+            "g"
+          ]
+        ],
+        "options": [
+          {
+            "k": "si",
+            "label": "Sí"
+          },
+          {
+            "k": "no",
+            "label": "No"
+          }
+        ],
+        "answer": "no",
+        "bad": "e5"
+      },
+      {
+        "kind": "move",
+        "ask": "Mejora una pieza mientras esperas.",
+        "hint": "Una torre al centro, o un respiro para tu rey.",
+        "why": "...Rfe8, ...h6 o ...Rfd8: piezas mejores sin abrir nada. Son las primeras del motor (igualdad).",
+        "sols": [
+          {
+            "from": "f8",
+            "to": "e8",
+            "san": "Rfe8"
+          },
+          {
+            "from": "h7",
+            "to": "h6",
+            "san": "h6"
+          },
+          {
+            "from": "f8",
+            "to": "d8",
+            "san": "Rfd8"
+          },
+          {
+            "from": "c7",
+            "to": "a5",
+            "san": "Qa5"
+          }
+        ]
+      }
+    ],
+    "last": "Rac1"
+  },
+  {
+    "id": "pl_e_qb6",
+    "plan": "eslava",
+    "phase": "momento",
+    "title": "Alfiles frente a frente",
+    "fen": "r2q1rk1/pp3ppp/2nbpn2/2pp4/3P4/2PQPNB1/PP1N1PPP/R4RK1 b - - 6 10",
+    "orient": "b",
+    "line": "Plan Eslava · ¿Es el momento?",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "¿Juegas ...Qb6 para atacar b2?",
+        "why": "No. Tu dama es la que defiende el alfil de d6. Si se va a b6, Bxd6 gana una pieza (motor −7).",
+        "arrows": [
+          [
+            "g3",
+            "d6",
+            "r"
+          ],
+          [
+            "d8",
+            "d6",
+            "g"
+          ]
+        ],
+        "options": [
+          {
+            "k": "si",
+            "label": "Sí"
+          },
+          {
+            "k": "no",
+            "label": "No"
+          }
+        ],
+        "answer": "no",
+        "bad": "Qb6",
+        "marks": {
+          "def": [
+            "g3"
+          ],
+          "att": [
+            "d6",
+            "d8"
+          ]
+        }
+      },
+      {
+        "kind": "move",
+        "ask": "Primero, resuelve la tensión de los alfiles.",
+        "hint": "Cambia tú.",
+        "why": "...Bxg3 hxg3 y ahora sí ...Qb6: tu dama ya no tiene que cuidar d6. Es la línea del motor.",
+        "sols": [
+          {
+            "from": "d6",
+            "to": "g3",
+            "san": "Bxg3"
+          }
+        ],
+        "alts": [
+          {
+            "from": "b7",
+            "to": "b6",
+            "san": "b6",
+            "why": "...b6 también es buena, pero cambiar primero deja libre a tu dama."
+          },
+          {
+            "from": "a8",
+            "to": "c8",
+            "san": "Rc8",
+            "why": "...Rc8 también es buena, pero cambiar primero deja libre a tu dama."
+          },
+          {
+            "from": "h7",
+            "to": "h6",
+            "san": "h6",
+            "why": "...h6 también es buena, pero cambiar primero deja libre a tu dama."
+          }
+        ]
+      }
+    ],
+    "last": "O-O"
+  },
+  {
+    "id": "pl_e_bxe5",
+    "plan": "eslava",
+    "phase": "castiga",
+    "title": "Su Ne5 con tu alfil en d6",
+    "fen": "r2q1rk1/pp3ppp/2nbpn2/2ppN3/3P4/2PQP1B1/PP1N1PPP/R3K2R b KQ - 6 10",
+    "orient": "b",
+    "line": "Plan Eslava · Castiga",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Te pusieron un caballo en e5. ¿Lo cambias con tu caballo (...Nxe5)?",
+        "why": "No. Tras ...Nxe5 dxe5, el peón ataca a la vez tu alfil de d6 y tu caballo de f6, y su alfil de g3 defiende e5 (motor −5,5). Es el mismo tenedor que tú buscas con blancas.",
+        "arrows": [
+          [
+            "d4",
+            "e5",
+            "r"
+          ],
+          [
+            "g3",
+            "e5",
+            "r"
+          ]
+        ],
+        "options": [
+          {
+            "k": "si",
+            "label": "Sí"
+          },
+          {
+            "k": "no",
+            "label": "No"
+          }
+        ],
+        "answer": "no",
+        "bad": "Nxe5",
+        "marks": {
+          "def": [
+            "d4",
+            "g3"
+          ],
+          "att": [
+            "d6",
+            "f6"
+          ]
+        }
+      },
+      {
+        "kind": "move",
+        "ask": "Cambia sin perder nada.",
+        "hint": "Usa la otra pieza que mira e5.",
+        "why": "...Bxe5: tras Bxe5 Nxe5 dxe5 Nd7 no hay tenedor y tu posición es cómoda (motor +0,4 para ti).",
+        "sols": [
+          {
+            "from": "d6",
+            "to": "e5",
+            "san": "Bxe5"
+          }
+        ],
+        "wrongs": [
+          {
+            "from": "f6",
+            "to": "d7",
+            "san": "Nd7",
+            "why": "...Nd7 tapa la defensa de tu dama sobre d6: Nxc6 y Bxd6 te ganan el alfil."
+          }
+        ]
+      }
+    ],
+    "last": "Ne5",
+    "target": "e5"
+  },
+  {
+    "id": "pl_e_nxe5",
+    "plan": "eslava",
+    "phase": "castiga",
+    "title": "Su Ne5 sin su alfil oscuro",
+    "fen": "r2q1rk1/pp1n1ppp/2pbpn2/3pN2b/2PP4/3BP2P/PPQN1PP1/R1B2RK1 b - - 4 10",
+    "orient": "b",
+    "line": "Plan Eslava · Castiga",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Te pusieron un caballo en e5. Cuenta y decide.",
+        "hint": "¿Su alfil de c1 defiende e5?",
+        "why": "Cámbialo: tras ...Nxe5 dxe5 Bxe5 ganas un peón, porque su alfil de casillas oscuras sigue en c1 y no defiende e5 (motor +2,1).",
+        "arrows": [
+          [
+            "d7",
+            "e5",
+            "g"
+          ],
+          [
+            "d6",
+            "e5",
+            "g"
+          ]
+        ],
+        "sols": [
+          {
+            "from": "d7",
+            "to": "e5",
+            "san": "Nxe5"
+          }
+        ],
+        "alts": [
+          {
+            "from": "d6",
+            "to": "e5",
+            "san": "Bxe5",
+            "why": "...Bxe5 también gana el peón, pero ...Nxe5 es más precisa (motor +2,1 contra +1,8)."
+          }
+        ],
+        "wrongs": [
+          {
+            "from": "d8",
+            "to": "c7",
+            "san": "Qc7",
+            "why": "...Qc7 deja su caballo vivo. Aquí cambiar gana material."
+          }
+        ]
+      }
+    ],
+    "last": "Ne5",
+    "target": "e5"
+  },
+  {
+    "id": "pl_e_ne4",
+    "plan": "eslava",
+    "phase": "ejecuta",
+    "title": "Eslava abierta: Qe2",
+    "fen": "rn1q1rk1/pp3ppp/2p1pn2/5b2/PbBP4/2N1PN2/1P2QPPP/R1B2RK1 b - - 4 9",
+    "orient": "b",
+    "line": "Plan Eslava · Ejecuta",
+    "steps": [
+      {
+        "kind": "move",
+        "ask": "Su dama en e2 prepara e4. Frénalo.",
+        "hint": "Una pieza tuya a vigilar e4.",
+        "why": "...Ne4 pone tu caballo en la casilla que él quiere; ...Bg6 también la vigila y es la favorita del motor. Las dos dejan la igualdad.",
+        "arrows": [
+          [
+            "e2",
+            "e4",
+            "r"
+          ]
+        ],
+        "sols": [
+          {
+            "from": "f6",
+            "to": "e4",
+            "san": "Ne4"
+          },
+          {
+            "from": "f5",
+            "to": "g6",
+            "san": "Bg6"
+          }
+        ],
+        "alts": [
+          {
+            "from": "b8",
+            "to": "d7",
+            "san": "Nbd7",
+            "why": "...Nbd7 también es buena, pero no frena e4. Busca la que vigila esa casilla."
+          }
+        ]
+      }
+    ],
+    "last": "Qe2",
+    "target": "e4"
+  }
+]

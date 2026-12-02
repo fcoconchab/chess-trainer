@@ -1,0 +1,94 @@
+[
+  {
+    "clave": "REP",
+    "archivos": [
+      "repertorio/londres.json",
+      "repertorio/eslava.json",
+      "repertorio/escandinava.json",
+      "repertorio/otras_b.json"
+    ]
+  },
+  {
+    "clave": "LATER",
+    "archivos": [
+      "mas-adelante/espanola.json",
+      "mas-adelante/carokann.json",
+      "mas-adelante/italiana.json",
+      "mas-adelante/siciliana.json",
+      "mas-adelante/francesa.json",
+      "mas-adelante/escandinava_w.json",
+      "mas-adelante/carokann_w.json",
+      "mas-adelante/otras_w.json",
+      "mas-adelante/gambito.json",
+      "mas-adelante/otras_b_gdd.json"
+    ]
+  },
+  {
+    "clave": "RADAR",
+    "archivo": "radar.json"
+  },
+  {
+    "clave": "CONTAR",
+    "archivo": "contar.json"
+  },
+  {
+    "clave": "MOTIVOS",
+    "archivo": "motivos.json"
+  },
+  {
+    "clave": "MATE1",
+    "archivo": "mate1.json"
+  },
+  {
+    "clave": "MATE2",
+    "archivo": "mate2.json"
+  },
+  {
+    "clave": "DEFEND",
+    "archivo": "defend.json"
+  },
+  {
+    "clave": "THEMES",
+    "archivo": "themes.json"
+  },
+  {
+    "clave": "CONCEPTOS",
+    "archivo": "conceptos.json"
+  },
+  {
+    "clave": "SEGURA",
+    "archivo": "segura.json"
+  },
+  {
+    "clave": "ESCANEO",
+    "archivo": "escaneo.json"
+  },
+  {
+    "clave": "NADA",
+    "archivo": "nada.json"
+  },
+  {
+    "clave": "CASTIGA",
+    "archivo": "castiga.json"
+  },
+  {
+    "clave": "REMONTAR",
+    "archivo": "remontar.json"
+  },
+  {
+    "clave": "CONVERTIR",
+    "archivo": "convertir.json"
+  },
+  {
+    "clave": "KPK_START",
+    "archivo": "kpk_start.json"
+  },
+  {
+    "clave": "PLAN",
+    "archivo": "plan.json"
+  },
+  {
+    "clave": "PLAN_META",
+    "archivo": "plan_meta.json"
+  }
+]

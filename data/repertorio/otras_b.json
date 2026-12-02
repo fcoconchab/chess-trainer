@@ -1,0 +1,849 @@
+{
+  "key": "otras_b",
+  "name": "Otras primeras jugadas (1.c4, 1.Nf3)",
+  "color": "black",
+  "line": "1.c4 c6 / 1.Nf3 d5",
+  "concept": {
+    "idea": "Contra 1.c4 (Inglesa) y 1.Nf3 (Réti) armas exactamente el mismo esquema de la Eslava y la Escandinava: d5, c6, Nf6, Bf5 antes de e6, h6 de refugio y enroque corto.",
+    "setup": "c6, d5, Nf6, Bf5, e6, h6 (Regla D), Nbd7, Be7 o Bd6 y enroque corto.",
+    "trap": "Contra 1.c4 juega 1...c6 primero para evitar perder tiempos con la dama en d5. Y aplica la Regla D: juega h6 antes de que un caballo blanco salte a h4 a cazar tu alfil de f5.",
+    "signal": "Rey enrocado, estructura c6-d5-e6 sólida, alfil de f5 con refugio en h7 y ambos caballos fuera.",
+    "plan": [
+      "Conecta las torres y llévalas a e8 y c8.",
+      "Prepara la ruptura e5 o c5 para activar tus piezas en el centro.",
+      "Si el rival transpone a d4 con c4 o Nf3, sigues exactamente igual que en tu Eslava."
+    ]
+  },
+  "branches": [
+    {
+      "id": "ob_c4",
+      "name": "Contra Inglesa (1.c4 c6, Regla D: h6)",
+      "weight": 50,
+      "moves": [
+        {
+          "n": "c4",
+          "isUser": false,
+          "exp": "Apertura Inglesa: el blanco controla d5 desde el flanco.",
+          "mn": 1
+        },
+        {
+          "n": "c6",
+          "isUser": true,
+          "exp": "Juegas 1...c6 primero para responder 2...d5 con apoyo de peón (1...d5 directo regala tiempos tras cxd5 Qxd5 Nc3).",
+          "mn": 1,
+          "wrongs": [
+            {
+              "n": "g5",
+              "why": "g5? d4 y debilitas tu flanco de rey dejando el centro al blanco."
+            },
+            {
+              "n": "h5",
+              "why": "h5? d4 y pierdes un tiempo en el borde sin luchar por el centro."
+            }
+          ],
+          "alt": [
+            {
+              "n": "e5",
+              "why": "e5 también es buena según el motor. Tu repertorio juega c6."
+            },
+            {
+              "n": "c5",
+              "why": "c5 también es buena según el motor. Tu repertorio juega c6."
+            },
+            {
+              "n": "e6",
+              "why": "e6 también es buena según el motor. Tu repertorio juega c6."
+            }
+          ]
+        },
+        {
+          "n": "Nf3",
+          "isUser": false,
+          "exp": "El blanco desarrolla el caballo.",
+          "mn": 2
+        },
+        {
+          "n": "d5",
+          "isUser": true,
+          "exp": "Ocupas el centro formando ya tu base c6-d5 de la Eslava.",
+          "mn": 2,
+          "wrongs": [
+            {
+              "n": "g5",
+              "why": "g5? Nxg5 y regalas el peón."
+            },
+            {
+              "n": "e5",
+              "why": "e5? Nxe5 y regalas el peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Nf6",
+              "why": "Nf6 también es buena según el motor. Tu repertorio juega d5."
+            },
+            {
+              "n": "e6",
+              "why": "e6 también es buena según el motor. Tu repertorio juega d5."
+            }
+          ]
+        },
+        {
+          "n": "e3",
+          "isUser": false,
+          "exp": "El blanco sostiene c4.",
+          "mn": 3
+        },
+        {
+          "n": "Nf6",
+          "isUser": true,
+          "exp": "Desarrollas el caballo al centro.",
+          "mn": 3,
+          "wrongs": [
+            {
+              "n": "Bh3",
+              "why": "Bh3? gxh3 y pierdes el alfil."
+            },
+            {
+              "n": "b5",
+              "why": "b5? cxd5 y pierdes un peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "e6",
+              "why": "e6 también es buena según el motor. Tu repertorio juega Nf6."
+            },
+            {
+              "n": "g6",
+              "why": "g6 también es buena según el motor. Tu repertorio juega Nf6."
+            },
+            {
+              "n": "Nd7",
+              "why": "Nd7 también es buena según el motor. Tu repertorio juega Nf6."
+            }
+          ]
+        },
+        {
+          "n": "b3",
+          "isUser": false,
+          "exp": "El blanco prepara fianchettar su alfil en b2.",
+          "mn": 4
+        },
+        {
+          "n": "Bf5",
+          "isUser": true,
+          "exp": "Sacas tu alfil fuera de la cadena antes de jugar e6.",
+          "mn": 4,
+          "wrongs": [
+            {
+              "n": "Bh3",
+              "why": "Bh3? gxh3 y pierdes el alfil."
+            },
+            {
+              "n": "Kd7",
+              "why": "Kd7? cxd5 y pierdes un peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Bg4",
+              "why": "Bg4 también es buena según el motor. Tu repertorio juega Bf5."
+            }
+          ]
+        },
+        {
+          "n": "Bb2",
+          "isUser": false,
+          "exp": "El blanco coloca su alfil en la gran diagonal.",
+          "mn": 5
+        },
+        {
+          "n": "e6",
+          "isUser": true,
+          "exp": "Completas la pirámide c6-d5-e6 y abres tu alfil de f8.",
+          "mn": 5,
+          "wrongs": [
+            {
+              "n": "Bc2",
+              "why": "Bc2? Qxc2 y pierdes el alfil."
+            },
+            {
+              "n": "Bd3",
+              "why": "Bd3? Bxd3 y pierdes el alfil."
+            }
+          ],
+          "alt": [
+            {
+              "n": "h5",
+              "why": "h5 también es buena según el motor. Tu repertorio juega e6."
+            }
+          ]
+        },
+        {
+          "n": "Be2",
+          "isUser": false,
+          "exp": "El blanco prepara el enroque y despeja Nh4 para cazar tu alfil de f5.",
+          "mn": 6
+        },
+        {
+          "n": "h6",
+          "isUser": true,
+          "exp": "Regla D: creas el refugio h7 para tu alfil de f5 antes de que el caballo blanco salte a h4.",
+          "mn": 6,
+          "wrongs": [
+            {
+              "n": "Ba3",
+              "why": "Ba3? Nxa3 y pierdes el alfil."
+            },
+            {
+              "n": "Bc2",
+              "why": "Bc2? Qxc2 y pierdes el alfil."
+            }
+          ]
+        },
+        {
+          "n": "O-O",
+          "isUser": false,
+          "exp": "El blanco enroca corto.",
+          "mn": 7
+        },
+        {
+          "n": "Nbd7",
+          "isUser": true,
+          "exp": "Desarrollas el segundo caballo.",
+          "mn": 7,
+          "wrongs": [
+            {
+              "n": "Ba3",
+              "why": "Ba3? Nxa3 y pierdes el alfil."
+            },
+            {
+              "n": "Bc2",
+              "why": "Bc2? Qxc2 y pierdes el alfil."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Bd6",
+              "why": "Bd6 también es buena según el motor. Tu repertorio juega Nbd7."
+            },
+            {
+              "n": "a6",
+              "why": "a6 también es buena según el motor. Tu repertorio juega Nbd7."
+            },
+            {
+              "n": "Bb4",
+              "why": "Bb4 también es buena según el motor. Tu repertorio juega Nbd7."
+            }
+          ]
+        },
+        {
+          "n": "d4",
+          "isUser": false,
+          "exp": "El blanco transpone a una estructura central estándar.",
+          "mn": 8
+        },
+        {
+          "n": "Bd6",
+          "isUser": true,
+          "exp": "Colocas el alfil en una diagonal activa apuntando hacia h2.",
+          "mn": 8,
+          "wrongs": [
+            {
+              "n": "Ba3",
+              "why": "Ba3? Nxa3 y pierdes el alfil."
+            },
+            {
+              "n": "Bc2",
+              "why": "Bc2? Qxc2 y pierdes el alfil."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Bb4",
+              "why": "Bb4 también es buena según el motor. Tu repertorio juega Bd6."
+            },
+            {
+              "n": "a6",
+              "why": "a6 también es buena según el motor. Tu repertorio juega Bd6."
+            },
+            {
+              "n": "Ne4",
+              "why": "Ne4 también es buena según el motor. Tu repertorio juega Bd6."
+            }
+          ]
+        },
+        {
+          "n": "Nc3",
+          "isUser": false,
+          "exp": "El blanco desarrolla su último caballo.",
+          "mn": 9
+        },
+        {
+          "n": "O-O",
+          "isUser": true,
+          "exp": "Enrocas corto con el esquema Eslava completo y tu alfil de f5 a salvo.",
+          "mn": 9,
+          "wrongs": [
+            {
+              "n": "Bxh2+",
+              "why": "Bxh2+? Nxh2 y entregas el alfil por un peón."
+            },
+            {
+              "n": "Qb6",
+              "why": "Qb6? c5 Bxh2+ castiga el error y el rival queda con gran ventaja material."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Qe7",
+              "why": "Qe7 también es buena según el motor. Tu repertorio juega O-O."
+            },
+            {
+              "n": "Rc8",
+              "why": "Rc8 también es buena según el motor. Tu repertorio juega O-O."
+            },
+            {
+              "n": "a6",
+              "why": "a6 también es buena según el motor. Tu repertorio juega O-O."
+            }
+          ]
+        }
+      ],
+      "end": "Señal cumplida: rey enrocado, Regla D aplicada con h6 y estructura c6-d5-e6 intacta. Plan: retira el alfil a h7 si viene Nh4, lleva tus torres a e8 y c8 y busca la ruptura e5 o c5."
+    },
+    {
+      "id": "ob_nf3",
+      "name": "Contra Réti (1.Nf3 d5, Regla D: h6)",
+      "weight": 50,
+      "moves": [
+        {
+          "n": "Nf3",
+          "isUser": false,
+          "exp": "Apertura Réti: el blanco desarrolla el caballo sin definir aún sus peones centrales.",
+          "mn": 1
+        },
+        {
+          "n": "d5",
+          "isUser": true,
+          "exp": "Ocupas el centro de frente; si el blanco juega 2.d4, ya entras en tu repertorio de Eslava.",
+          "mn": 1,
+          "wrongs": [
+            {
+              "n": "g5",
+              "why": "g5? Nxg5 y regalas el peón."
+            },
+            {
+              "n": "e5",
+              "why": "e5? Nxe5 y regalas el peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "e6",
+              "why": "e6 también es buena según el motor. Tu repertorio juega d5."
+            },
+            {
+              "n": "Nf6",
+              "why": "Nf6 también es buena según el motor. Tu repertorio juega d5."
+            },
+            {
+              "n": "c6",
+              "why": "c6 también es buena según el motor. Tu repertorio juega d5."
+            }
+          ]
+        },
+        {
+          "n": "g3",
+          "isUser": false,
+          "exp": "El blanco prepara fianchettar su alfil en g2.",
+          "mn": 2
+        },
+        {
+          "n": "Nf6",
+          "isUser": true,
+          "exp": "Desarrollas tu caballo al centro.",
+          "mn": 2,
+          "wrongs": [
+            {
+              "n": "Bh3",
+              "why": "Bh3? Bxh3 y pierdes el alfil."
+            },
+            {
+              "n": "g5",
+              "why": "g5? Nxg5 y regalas el peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "g6",
+              "why": "g6 también es buena según el motor. Tu repertorio juega Nf6."
+            },
+            {
+              "n": "e6",
+              "why": "e6 también es buena según el motor. Tu repertorio juega Nf6."
+            },
+            {
+              "n": "c5",
+              "why": "c5 también es buena según el motor. Tu repertorio juega Nf6."
+            }
+          ]
+        },
+        {
+          "n": "Bg2",
+          "isUser": false,
+          "exp": "El alfil apunta al centro desde g2.",
+          "mn": 3
+        },
+        {
+          "n": "c6",
+          "isUser": true,
+          "exp": "Armas la base c6-d5 dejando libre tu alfil de c8.",
+          "mn": 3,
+          "wrongs": [
+            {
+              "n": "Bh3",
+              "why": "Bh3? Bxh3 y pierdes el alfil."
+            },
+            {
+              "n": "g5",
+              "why": "g5? Nxg5 y regalas el peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "c5",
+              "why": "c5 también es buena según el motor. Tu repertorio juega c6."
+            },
+            {
+              "n": "g6",
+              "why": "g6 también es buena según el motor. Tu repertorio juega c6."
+            }
+          ]
+        },
+        {
+          "n": "O-O",
+          "isUser": false,
+          "exp": "El blanco enroca rápido.",
+          "mn": 4
+        },
+        {
+          "n": "Bf5",
+          "isUser": true,
+          "exp": "Sacas el alfil fuera de la cadena antes de jugar e6.",
+          "mn": 4,
+          "wrongs": [
+            {
+              "n": "Bh3",
+              "why": "Bh3? Bxh3 y pierdes el alfil."
+            },
+            {
+              "n": "g5",
+              "why": "g5? Nxg5 y regalas el peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Bg4",
+              "why": "Bg4 también es buena según el motor. Tu repertorio juega Bf5."
+            },
+            {
+              "n": "g6",
+              "why": "g6 también es buena según el motor. Tu repertorio juega Bf5."
+            },
+            {
+              "n": "a5",
+              "why": "a5 también es buena según el motor. Tu repertorio juega Bf5."
+            }
+          ]
+        },
+        {
+          "n": "d3",
+          "isUser": false,
+          "exp": "El blanco prepara avanzar e4.",
+          "mn": 5
+        },
+        {
+          "n": "e6",
+          "isUser": true,
+          "exp": "Completas la pirámide c6-d5-e6 y abres tu alfil de f8.",
+          "mn": 5,
+          "wrongs": [
+            {
+              "n": "Bxd3",
+              "why": "Bxd3? exd3 y entregas el alfil por un peón."
+            },
+            {
+              "n": "Be4",
+              "why": "Be4? dxe4 y pierdes el alfil."
+            }
+          ],
+          "alt": [
+            {
+              "n": "h6",
+              "why": "h6 también es buena según el motor. Tu repertorio juega e6."
+            },
+            {
+              "n": "Bg6",
+              "why": "Bg6 también es buena según el motor. Tu repertorio juega e6."
+            },
+            {
+              "n": "a5",
+              "why": "a5 también es buena según el motor. Tu repertorio juega e6."
+            }
+          ]
+        },
+        {
+          "n": "Nbd2",
+          "isUser": false,
+          "exp": "El blanco desarrolla el caballo apoyando e4.",
+          "mn": 6
+        },
+        {
+          "n": "h6",
+          "isUser": true,
+          "exp": "Regla D: das refugio en h7 a tu alfil por si un caballo blanco intenta cazarlo en h4.",
+          "mn": 6,
+          "wrongs": [
+            {
+              "n": "Bxd3",
+              "why": "Bxd3? exd3 y entregas el alfil por un peón."
+            },
+            {
+              "n": "Ba3",
+              "why": "Ba3? bxa3 y pierdes el alfil."
+            }
+          ]
+        },
+        {
+          "n": "c4",
+          "isUser": false,
+          "exp": "El blanco golpea el centro en d5.",
+          "mn": 7
+        },
+        {
+          "n": "Nbd7",
+          "isUser": true,
+          "exp": "Desarrollas el caballo sosteniendo e5 y c5.",
+          "mn": 7,
+          "wrongs": [
+            {
+              "n": "Bxd3",
+              "why": "Bxd3? exd3 y entregas el alfil por un peón."
+            },
+            {
+              "n": "Qd6",
+              "why": "Qd6? cxd5 y pierdes un peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Be7",
+              "why": "Be7 también es buena según el motor. Tu repertorio juega Nbd7."
+            },
+            {
+              "n": "Bh7",
+              "why": "Bh7 también es buena según el motor. Tu repertorio juega Nbd7."
+            }
+          ]
+        },
+        {
+          "n": "b3",
+          "isUser": false,
+          "exp": "El blanco prepara sacar el alfil de c1 por b2.",
+          "mn": 8
+        },
+        {
+          "n": "Be7",
+          "isUser": true,
+          "exp": "Sacas tu último alfil listo para enrocar.",
+          "mn": 8,
+          "wrongs": [
+            {
+              "n": "Bxd3",
+              "why": "Bxd3? exd3 y entregas el alfil por un peón."
+            },
+            {
+              "n": "Qc8",
+              "why": "Qc8? cxd5 y pierdes un peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Bc5",
+              "why": "Bc5 también es buena según el motor. Tu repertorio juega Be7."
+            }
+          ]
+        },
+        {
+          "n": "Bb2",
+          "isUser": false,
+          "exp": "El blanco completa el doble fianchetto.",
+          "mn": 9
+        },
+        {
+          "n": "O-O",
+          "isUser": true,
+          "exp": "Enrocas corto con tu esquema Eslava firme y sin debilidades.",
+          "mn": 9,
+          "wrongs": [
+            {
+              "n": "Bxd3",
+              "why": "Bxd3? exd3 y entregas el alfil por un peón."
+            },
+            {
+              "n": "Ba3",
+              "why": "Ba3? Bxa3 y pierdes el alfil."
+            }
+          ]
+        }
+      ],
+      "end": "Señal cumplida: rey enrocado, Regla D aplicada con h6 y todas tus piezas coordinadas. Plan: coloca las torres en e8 y c8, retira Bh7 si viene Nh4 y busca contrajuego con e5 o a5."
+    },
+    {
+      "id": "ob_g3",
+      "name": "Contra 1.g3 y 5.Qb3 (Regla B: 5...Qb6)",
+      "weight": 15,
+      "moves": [
+        {
+          "n": "g3",
+          "isUser": false,
+          "exp": "El blanco abre preparando el fianchetto de rey.",
+          "mn": 1
+        },
+        {
+          "n": "c6",
+          "isUser": true,
+          "exp": "Igual que contra 1.c4, preparas ...d5 con apoyo de peón para entrar a tu esquema Eslava.",
+          "mn": 1,
+          "wrongs": [
+            {
+              "n": "g5",
+              "why": "g5? d4 y debilitas tu flanco de rey sin ocupar el centro."
+            }
+          ],
+          "alt": [
+            {
+              "n": "d5",
+              "why": "d5 también es buena según el motor. Tu repertorio juega c6."
+            },
+            {
+              "n": "e5",
+              "why": "e5 también es buena según el motor. Tu repertorio juega c6."
+            }
+          ]
+        },
+        {
+          "n": "Bg2",
+          "isUser": false,
+          "exp": "El blanco coloca el alfil en g2.",
+          "mn": 2
+        },
+        {
+          "n": "d5",
+          "isUser": true,
+          "exp": "Ocupas el centro formando ya tu base c6-d5 de la Eslava.",
+          "mn": 2,
+          "wrongs": [
+            {
+              "n": "g5",
+              "why": "g5? d4 y debilitas tu flanco de rey."
+            },
+            {
+              "n": "f6",
+              "why": "f6? e4 y cedes el centro abriendo la diagonal de tu rey."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Nf6",
+              "why": "Nf6 también es buena según el motor. Tu repertorio juega d5."
+            },
+            {
+              "n": "e5",
+              "why": "e5 también es buena según el motor. Tu repertorio juega d5."
+            }
+          ]
+        },
+        {
+          "n": "Nf3",
+          "isUser": false,
+          "exp": "El blanco desarrolla el caballo y transpone al esquema de ob_nf3.",
+          "mn": 3
+        },
+        {
+          "n": "Nf6",
+          "isUser": true,
+          "exp": "Desarrollas el caballo al centro completando tu base Eslava.",
+          "mn": 3,
+          "wrongs": [
+            {
+              "n": "g5",
+              "why": "g5? Nxg5 y regalas el peón."
+            },
+            {
+              "n": "Kd7",
+              "why": "Kd7? c4 y cedes clara ventaja al rival."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Bg4",
+              "why": "Bg4 también es buena según el motor. Tu repertorio juega Nf6."
+            },
+            {
+              "n": "Bf5",
+              "why": "Bf5 también es buena según el motor. Tu repertorio juega Nf6."
+            }
+          ]
+        },
+        {
+          "n": "c4",
+          "isUser": false,
+          "exp": "El blanco golpea d5 y abre paso a Qb3.",
+          "mn": 4
+        },
+        {
+          "n": "Bf5",
+          "isUser": true,
+          "exp": "Sacas el alfil fuera de la cadena antes de jugar e6.",
+          "mn": 4,
+          "wrongs": [
+            {
+              "n": "g5",
+              "why": "g5? Nxg5 y regalas el peón."
+            },
+            {
+              "n": "Kd7",
+              "why": "Kd7? O-O y pierdes el enroque encerrando tus piezas."
+            }
+          ],
+          "alt": [
+            {
+              "n": "dxc4",
+              "why": "dxc4 también es buena según el motor. Tu repertorio juega Bf5."
+            },
+            {
+              "n": "e6",
+              "why": "e6 también es buena según el motor. Tu repertorio juega Bf5."
+            }
+          ]
+        },
+        {
+          "n": "Qb3",
+          "isUser": false,
+          "exp": "Regla B: la dama blanca ataca b7 antes de que hayas jugado ...e6.",
+          "mn": 5
+        },
+        {
+          "n": "Qb6",
+          "isUser": true,
+          "exp": "Regla B: con tu peón de c6 sosteniendo d5, defiendes b7 con ...Qb6 ofreciendo cambio de damas.",
+          "mn": 5,
+          "wrongs": [
+            {
+              "n": "e6",
+              "why": "e6? Qxb7 y pierdes el peón de b7 con ataque a tu torre de a8."
+            },
+            {
+              "n": "Kd7",
+              "why": "Kd7? Qxb7 y pierdes el peón de b7 dejando tu rey en el centro."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Qc8",
+              "why": "Qc8 también es buena según el motor. Tu repertorio juega Qb6."
+            }
+          ]
+        },
+        {
+          "n": "O-O",
+          "isUser": false,
+          "exp": "El blanco enroca corto.",
+          "mn": 6
+        },
+        {
+          "n": "e6",
+          "isUser": true,
+          "exp": "Sostienes d5 y abres el camino para tu alfil de f8.",
+          "mn": 6,
+          "wrongs": [
+            {
+              "n": "g5",
+              "why": "g5? Nxg5 y regalas el peón."
+            },
+            {
+              "n": "Kd7",
+              "why": "Kd7? Ne5+ y pierdes el enroque."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Bg4",
+              "why": "Bg4 también es buena según el motor. Tu repertorio juega e6."
+            }
+          ]
+        },
+        {
+          "n": "d3",
+          "isUser": false,
+          "exp": "El blanco apoya e4 y prepara sacar sus piezas del flanco de dama.",
+          "mn": 7
+        },
+        {
+          "n": "Be7",
+          "isUser": true,
+          "exp": "Desarrollas el alfil para enrocar corto de inmediato.",
+          "mn": 7,
+          "wrongs": [
+            {
+              "n": "g5",
+              "why": "g5? Nxg5 y regalas el peón."
+            },
+            {
+              "n": "Bb4",
+              "why": "Bb4? a3 y pierdes tiempos."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Bg4",
+              "why": "Bg4 también es buena según el motor. Tu repertorio juega Be7."
+            }
+          ]
+        },
+        {
+          "n": "Nc3",
+          "isUser": false,
+          "exp": "El blanco desarrolla el caballo.",
+          "mn": 8
+        },
+        {
+          "n": "O-O",
+          "isUser": true,
+          "exp": "Enrocas corto y completas tu esquema con b7 defendido y posición sólida.",
+          "mn": 8,
+          "wrongs": [
+            {
+              "n": "g5",
+              "why": "g5? Nxg5 y regalas el peón."
+            },
+            {
+              "n": "Bxd3",
+              "why": "Bxd3? exd3 y regalas tu alfil de f5."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Nbd7",
+              "why": "Nbd7 también es buena según el motor. Tu repertorio juega O-O."
+            }
+          ]
+        }
+      ],
+      "end": "Señal cumplida: defendiste b7 con 5...Qb6, completaste tu desarrollo y enrocaste corto. Plan: sacar Nbd7 y disputar el centro con ...c5 o ...e5."
+    }
+  ]
+}

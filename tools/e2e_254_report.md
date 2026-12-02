@@ -1,4 +1,4 @@
-# Pruebas de extremo a extremo v2.5.4
+# Pruebas de extremo a extremo (suite U1 a U7 de la 2.5.4) sobre la versión 2.5.5
 
 Chrome con perfil de iPhone (390×844, táctil). 58 pruebas · todo OK
 
@@ -28,7 +28,7 @@ Chrome con perfil de iPhone (390×844, táctil). 58 pruebas · todo OK
 | Runner | última re-pregunta ofrece Ver resultado | **OK** |  |
 | Runner | resumen: puntaje 8/9 y lo fallado | **OK** | Regla B: 5.Qb3 con c6 sosteniendo d5 (5...Qb6) · 8/9 |
 | Runner | resumen: plan de medio juego y Jugar desde aquí | **OK** |  |
-| Runner | repaso: la fallada vuelve a caja 0 y mañana | **OK** | {'box': 0, 'due': 1796322018528, 'n': 1, 'ok': 0, 'f': 1, 'slow': 0, 'last': 1796235618528} |
+| Runner | repaso: la fallada vuelve a caja 0 y mañana | **OK** | {'box': 0, 'due': 1796329587624, 'n': 1, 'ok': 0, 'f': 1, 'slow': 0, 'last': 1796243187624} |
 | Runner | repaso: la consolidada sube a caja 4, la nueva a caja 1 | **OK** | (4, 1) |
 | Runner | la re-pregunta no cambia el repaso | **OK** |  |
 | Modos | Examen: sin pistas y sin el porqué del rival | **OK** | d4 Piensa qué amenaza antes de responder. |
@@ -60,5 +60,5 @@ Chrome con perfil de iPhone (390×844, táctil). 58 pruebas · todo OK
 | U5 SW | versión nueva publicada: aparece Hay una versión nueva | **OK** |  |
 | U5 SW | Actualizar recarga con la versión nueva y sin aviso | **OK** | 9.9.9 |
 | U5 SW | sin errores en consola (service worker) | **OK** | [] |
-| U5 SW | de la 2.5.3 a la 2.5.4: carga la nueva, sin aviso falso, solo caché nuevo | **OK** | ('2.5.3', '2.5.4', False, ['ajedrez-v2.5.4']) |
-| U5 SW | después del cambio ya abre desde la copia guardada | **OK** | 0.2 s |
+| U5 SW | de la 2.5.3 a la 2.5.5: carga la nueva, sin aviso falso, solo caché nuevo | **OK** | ('2.5.3', '2.5.5', False, ['ajedrez-v2.5.5']) |
+| U5 SW | después del cambio ya abre desde la copia guardada | **OK** | 0.3 s |

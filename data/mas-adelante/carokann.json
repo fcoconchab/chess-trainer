@@ -1,0 +1,285 @@
+{
+  "key": "carokann",
+  "name": "Caro-Kann (para más adelante)",
+  "color": "black",
+  "line": "1.e4 c6 2.d4 d5",
+  "concept": {
+    "idea": "d5 con apoyo y el alfil de c8 sale a f5 antes de e6.",
+    "setup": "c6, d5, dxe4, Bf5, Bg6, h6, Nd7, e6, Ngf6, Be7, Qc7, enroque.",
+    "trap": "h4 y h5 atrapan tu alfil de g6 si no juegas h6 a tiempo.",
+    "signal": "Alfiles cambiados, e6 jugado, enroque listo.",
+    "plan": [
+      "Ngf6 y Be7 o Bd6.",
+      "Qc7 y torres al centro.",
+      "Ruptura c5 contra d4."
+    ]
+  },
+  "branches": [
+    {
+      "id": "ck_main",
+      "name": "Principal",
+      "weight": 100,
+      "moves": [
+        {
+          "n": "e4",
+          "isUser": false,
+          "exp": "Peón al centro.",
+          "mn": 1
+        },
+        {
+          "n": "c6",
+          "isUser": true,
+          "exp": "Preparas d5 sin encerrar tu alfil de c8.",
+          "wrongs": [
+            {
+              "n": "f6",
+              "why": "f6 debilita tu rey y le quita f6 a tu caballo. Más de un peón peor según el motor."
+            },
+            {
+              "n": "Na6",
+              "why": "Caballo al borde: Bxa6 te rompe los peones. Un peón peor según el motor."
+            }
+          ],
+          "mn": 1,
+          "alt": [
+            {
+              "n": "e6",
+              "why": "Buena según el motor (Defensa Francesa). Tu repertorio contra 1.e4: Escandinava, y Caro-Kann más adelante."
+            },
+            {
+              "n": "d6",
+              "why": "Buena según el motor (Defensa Pirc). Tu repertorio contra 1.e4: Escandinava, y Caro-Kann más adelante."
+            }
+          ]
+        },
+        {
+          "n": "d4",
+          "isUser": false,
+          "exp": "Toma el centro.",
+          "mn": 2
+        },
+        {
+          "n": "d5",
+          "isUser": true,
+          "exp": "Atacas el centro con apoyo.",
+          "wrongs": [
+            {
+              "n": "e5",
+              "why": "e5? dxe5 y el peón no se recupera: 1,4 peor según el motor. d5 ataca el centro con apoyo."
+            }
+          ],
+          "mn": 2,
+          "alt": [
+            {
+              "n": "d6",
+              "why": "Jugable pero pasiva, casi medio peón peor que d5 según el motor. No cuenta como fallo."
+            }
+          ]
+        },
+        {
+          "n": "Nc3",
+          "isUser": false,
+          "exp": "Defiende e4.",
+          "mn": 3
+        },
+        {
+          "n": "dxe4",
+          "isUser": true,
+          "exp": "Cambias la tensión por estructura limpia.",
+          "wrongs": [
+            {
+              "n": "Nf6",
+              "why": "Nf6 e5 y el caballo tiene que volver a d7: 0,6 peor según el motor. dxe4."
+            }
+          ],
+          "mn": 3,
+          "alt": [
+            {
+              "n": "e6",
+              "why": "Jugable, pero encierra el alfil de c8: casi medio peón peor según el motor. No cuenta como fallo."
+            }
+          ]
+        },
+        {
+          "n": "Nxe4",
+          "isUser": false,
+          "exp": "Recupera.",
+          "mn": 4
+        },
+        {
+          "n": "Bf5",
+          "isUser": true,
+          "exp": "Alfil fuera y ataca el caballo.",
+          "wrongs": [
+            {
+              "n": "Bg4",
+              "why": "Bg4?? Qxg4 y pierdes el alfil: la diagonal d1-g4 está abierta."
+            }
+          ],
+          "mn": 4,
+          "alt": [
+            {
+              "n": "Nd7",
+              "why": "Buena según el motor (variante principal con Nd7 y Ngf6). Tu repertorio: Bf5."
+            }
+          ]
+        },
+        {
+          "n": "Ng3",
+          "isUser": false,
+          "exp": "Ataca tu alfil.",
+          "mn": 5
+        },
+        {
+          "n": "Bg6",
+          "isUser": true,
+          "exp": "Retiras a una casilla segura.",
+          "wrongs": [
+            {
+              "n": "Bd7",
+              "why": "Entierras tu mejor pieza. Bg6."
+            },
+            {
+              "n": "Bg4",
+              "why": "Bg4?? Qxg4 y pierdes el alfil: la diagonal d1-g4 está abierta."
+            }
+          ],
+          "mn": 5
+        },
+        {
+          "n": "h4",
+          "isUser": false,
+          "exp": "Amenaza h5 atrapando tu alfil.",
+          "mn": 6
+        },
+        {
+          "n": "h6",
+          "isUser": true,
+          "exp": "Le das h7 a tu alfil.",
+          "wrongs": [
+            {
+              "n": "Nf6",
+              "why": "Nf6 h5 y tu alfil solo tiene h7. h6 primero le da aire."
+            },
+            {
+              "n": "e6",
+              "why": "e6 h5 Bh7 y luego Nf3 con Bd3. h6."
+            }
+          ],
+          "mn": 6
+        },
+        {
+          "n": "Nf3",
+          "isUser": false,
+          "exp": "Desarrolla.",
+          "mn": 7
+        },
+        {
+          "n": "Nd7",
+          "isUser": true,
+          "exp": "Desarrolla. Prepara Ngf6.",
+          "wrongs": [
+            {
+              "n": "Qxd4",
+              "why": "Qxd4?? Nxd4 y pierdes la dama."
+            },
+            {
+              "n": "Bxc2",
+              "why": "Bxc2?? Qxc2 y pierdes el alfil."
+            }
+          ],
+          "mn": 7,
+          "alt": [
+            {
+              "n": "Nf6",
+              "why": "Jugable (también es línea principal), un poco peor que Nd7 según el motor: Ne5 molesta. No cuenta como fallo."
+            },
+            {
+              "n": "e6",
+              "why": "Buena según el motor. Tu repertorio: Nd7 primero."
+            }
+          ]
+        },
+        {
+          "n": "h5",
+          "isUser": false,
+          "exp": "Ataca tu alfil.",
+          "mn": 8
+        },
+        {
+          "n": "Bh7",
+          "isUser": true,
+          "exp": "Retiras.",
+          "wrongs": [
+            {
+              "n": "Bf5",
+              "why": "Nxf5 y perdiste el alfil. Bh7."
+            },
+            {
+              "n": "Bxh5",
+              "why": "Nxh5 y perdiste el alfil. Bh7."
+            }
+          ],
+          "mn": 8
+        },
+        {
+          "n": "Bd3",
+          "isUser": false,
+          "exp": "Ofrece el cambio de alfiles.",
+          "mn": 9
+        },
+        {
+          "n": "Bxd3",
+          "isUser": true,
+          "exp": "Cambias.",
+          "wrongs": [
+            {
+              "n": "e6",
+              "why": "Bxh7 Rxh7 y tu torre queda fuera de sitio: casi un peón peor según el motor. Cambia tú: Bxd3."
+            }
+          ],
+          "mn": 9,
+          "alt": [
+            {
+              "n": "Ngf6",
+              "why": "Buena según el motor: si Bxh7, recapturas Nxh7."
+            }
+          ]
+        },
+        {
+          "n": "Qxd3",
+          "isUser": false,
+          "exp": "Recaptura.",
+          "mn": 10
+        },
+        {
+          "n": "e6",
+          "isUser": true,
+          "exp": "Abres el alfil.",
+          "wrongs": [
+            {
+              "n": "g5",
+              "why": "g5?? hxg6 al paso y tu rey queda abierto: más de cuatro peones peor según el motor."
+            },
+            {
+              "n": "e5",
+              "why": "e5? dxe5 y pierdes un peón: tres peones peor según el motor."
+            }
+          ],
+          "mn": 10,
+          "alt": [
+            {
+              "n": "Ngf6",
+              "why": "Buena según el motor. Tu repertorio: e6 primero."
+            },
+            {
+              "n": "Qc7",
+              "why": "Buena: es la línea principal (Qc7 y después e6). Tu repertorio: e6 primero."
+            }
+          ]
+        }
+      ],
+      "end": "Sigue con Ngf6, Bd6 o Be7, Qc7 y enroque largo o corto según su plan. Estructura sana: cambia piezas."
+    }
+  ]
+}

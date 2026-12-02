@@ -1,0 +1,2271 @@
+[
+  {
+    "id": "rlekrrg",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "e5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es Nf3.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1vjtn67",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Nc6",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es Bb5.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1jwl1zj",
+    "fen": "rnb1kbnr/pppp1ppp/8/4p1q1/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Qg5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "g5",
+        "att": [
+          "f3"
+        ],
+        "why": "Su dama de g5 está mal defendida: con Nxg5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Nxg5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rylyvc2",
+    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Bc5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es c3.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rv22rwy",
+    "fen": "r1b1kbnr/pppp1ppp/2n5/4p3/2B1P2q/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Qh4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "e4",
+        "att": [
+          "h4"
+        ],
+        "why": "Tu peón de e4 está atacado y, si te lo comen, pierdes material. Aquí la solución es Bxf7+.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "h4",
+        "att": [
+          "f3"
+        ],
+        "why": "Su dama de h4 está mal defendida: con Nxh4 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Nxh4",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1k29u4e",
+    "fen": "r1bqkbnr/p1pp1ppp/2n5/1p2p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "b5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "c4",
+        "att": [
+          "b5"
+        ],
+        "why": "Tu alfil de c4 está atacado y, si te lo comen, pierdes material. Lo mejor es moverlo: Bxb5.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "b5",
+        "att": [
+          "c4"
+        ],
+        "why": "Su peón de b5 está mal defendido: con Bxb5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Bxb5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r881i2m",
+    "fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "d5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "c4",
+        "att": [
+          "d5"
+        ],
+        "why": "Tu alfil de c4 está atacado y, si te lo comen, pierdes material. Aquí la solución es exd5. Ojo: también está en peligro tu peón de e4.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "d5",
+        "att": [
+          "c4",
+          "e4"
+        ],
+        "why": "Su peón de d5 está mal defendido: con exd5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "exd5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1peeunm",
+    "fen": "r1bqkbnr/pppp1ppp/8/n3p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Na5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "c4",
+        "att": [
+          "a5"
+        ],
+        "why": "Tu alfil de c4 está atacado y, si te lo comen, pierdes material. Aquí la solución es Nxe5.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "e5",
+        "att": [
+          "f3"
+        ],
+        "why": "Su peón de e5 está mal defendido: con Nxe5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Nxe5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1qqg1sw",
+    "fen": "r1bqk1nr/pppp1ppp/2n5/4p3/2BbP3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Bd4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "d4",
+        "att": [
+          "f3",
+          "c3"
+        ],
+        "why": "Su alfil de d4 está mal defendido: con cxd4 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "cxd4",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1tiykds",
+    "fen": "r1bqk1nr/pppp1ppp/2n5/4p3/1bB1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Bb4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "b4",
+        "att": [
+          "c3"
+        ],
+        "why": "Su alfil de b4 está mal defendido: con cxb4 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "cxb4",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rq3o0hd",
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/2BbP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Bxd4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "e4",
+        "att": [
+          "f6"
+        ],
+        "why": "Tu peón de e4 está atacado y nadie lo defiende. Pero antes de defender mira lo gratis: cxd4 gana su alfil, y e4 lo arreglas después.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "d4",
+        "att": [
+          "f3",
+          "d1",
+          "c3"
+        ],
+        "why": "Su alfil de d4 está mal defendido: con cxd4 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "cxd4",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "roiwn1q",
+    "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+    "orient": "w",
+    "line": "Española",
+    "last": "a6",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "b5",
+        "att": [
+          "a6"
+        ],
+        "why": "Tu alfil de b5 está atacado y, si te lo comen, pierdes material. Lo mejor es moverlo: Ba4.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es Ba4.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rjd2wiq",
+    "fen": "r1b1kbnr/pppp1ppp/2n5/1B2p1q1/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+    "orient": "w",
+    "line": "Española",
+    "last": "Qg5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "g2",
+        "att": [
+          "g5"
+        ],
+        "why": "Tu peón de g2 está atacado y, si te lo comen, pierdes material. Aquí la solución es Nxg5.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "g5",
+        "att": [
+          "f3"
+        ],
+        "why": "Su dama de g5 está mal defendida: con Nxg5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Nxg5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rs113te",
+    "fen": "r1b1kbnr/pppp1ppp/2n5/1B2p3/4P2q/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+    "orient": "w",
+    "line": "Española",
+    "last": "Qh4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "e4",
+        "att": [
+          "h4"
+        ],
+        "why": "Tu peón de e4 está atacado y, si te lo comen, pierdes material. Aquí la solución es Nxh4.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "h4",
+        "att": [
+          "f3"
+        ],
+        "why": "Su dama de h4 está mal defendida: con Nxh4 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Nxh4",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rxfy6nj",
+    "fen": "r1bqkbnr/2pp1ppp/p1n5/1p2p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+    "orient": "w",
+    "line": "Española",
+    "last": "b5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "a4",
+        "att": [
+          "b5"
+        ],
+        "why": "Tu alfil de a4 está atacado y, si te lo comen, pierdes material. Lo mejor es moverlo: Bb3.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es Bb3.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rwhu414",
+    "fen": "r1bqkb1r/1ppp1ppp/p1n5/3np3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6",
+    "orient": "w",
+    "line": "Española",
+    "last": "Nd5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "d5",
+        "att": [
+          "e4"
+        ],
+        "why": "Su caballo de d5 está mal defendido: con exd5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "exd5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1gq68pi",
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "e4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es e5.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1kq2u2g",
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P1Q1/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Qg4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "g4",
+        "att": [
+          "c8"
+        ],
+        "why": "Su dama de g4 está mal defendida: con Bxg4 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Bxg4",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1f9h2gr",
+    "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Nc3",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "d5",
+        "att": [
+          "c3"
+        ],
+        "why": "Tu dama de d5 está atacada y, si te lo comen, pierdes material. Lo mejor es moverlo: Qd8.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es Qd8.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1d0avga",
+    "fen": "rnb1kbnr/ppp1pppp/8/3q4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "c4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "d5",
+        "att": [
+          "c4"
+        ],
+        "why": "Tu dama de d5 está atacada y, si te lo comen, pierdes material. Lo mejor es moverlo: Qe4+.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es Qe4+.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1hz5zdn",
+    "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/5Q2/PPPP1PPP/RNB1KBNR b KQkq - 1 3",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Qf3",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "d5",
+        "att": [
+          "f3"
+        ],
+        "why": "Tu dama de d5 está atacada y, si te lo comen, pierdes material. Lo mejor es moverlo: Qe6+.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es Qe6+.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r13g9wp7",
+    "fen": "rnb1kbnr/ppp1pppp/8/3q3Q/8/8/PPPP1PPP/RNB1KBNR b KQkq - 1 3",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Qh5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "d5",
+        "att": [
+          "h5"
+        ],
+        "why": "Tu dama de d5 está atacada y, si te lo comen, pierdes material. Lo mejor es moverlo: Qxh5.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "h5",
+        "att": [
+          "d5"
+        ],
+        "why": "Su dama de h5 está mal defendida: con Qxh5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Qxh5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1iv8hjv",
+    "fen": "rnb1kbnr/ppp1pppp/8/q7/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "d4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es Nf6.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1bvsdj2",
+    "fen": "rnb1kbnr/ppp1pppp/8/q7/N7/8/PPPP1PPP/R1BQKBNR b KQkq - 3 4",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Na4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "a4",
+        "att": [
+          "a5"
+        ],
+        "why": "Su caballo de a4 está mal defendido: con Qxa4 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Qxa4",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rvrsnxq",
+    "fen": "rnb1kbnr/ppp1pppp/8/q2N4/8/8/PPPP1PPP/R1BQKBNR b KQkq - 3 4",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Nd5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "d5",
+        "att": [
+          "a5"
+        ],
+        "why": "Su caballo de d5 está mal defendido: con Qxd5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Qxd5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rlsm6az",
+    "fen": "rnb1kbnr/ppp1pppp/8/q7/1P6/2N5/P1PP1PPP/R1BQKBNR b KQkq - 0 4",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "b4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "a5",
+        "att": [
+          "b4"
+        ],
+        "why": "Tu dama de a5 está atacada y, si te lo comen, pierdes material. Lo mejor es moverlo: Qxb4.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "b4",
+        "att": [
+          "a5"
+        ],
+        "why": "Su peón de b4 está mal defendido: con Qxb4 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Qxb4",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1bmft0e",
+    "fen": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Nf3",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es g6.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1c04hse",
+    "fen": "rnb1kb1r/ppp1pppp/5n2/q5B1/3P4/2N5/PPP2PPP/R2QKBNR b KQkq - 2 5",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Bg5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "g5",
+        "att": [
+          "a5"
+        ],
+        "why": "Su alfil de g5 está mal defendido: con Qxg5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Qxg5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r12js8on",
+    "fen": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+    "orient": "b",
+    "line": "Caro-Kann",
+    "last": "d4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es d5.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r16erjqw",
+    "fen": "rnbqkbnr/pp1ppppp/2p5/1B6/4P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+    "orient": "b",
+    "line": "Caro-Kann",
+    "last": "Bb5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "b5",
+        "att": [
+          "c6"
+        ],
+        "why": "Su alfil de b5 está mal defendido: con cxb5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "cxb5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rbt33pl",
+    "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+    "orient": "b",
+    "line": "Caro-Kann",
+    "last": "Nc3",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es dxe4.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r146fhvt",
+    "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP1Q1/8/PPP2PPP/RNB1KBNR b KQkq - 1 3",
+    "orient": "b",
+    "line": "Caro-Kann",
+    "last": "Qg4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "g4",
+        "att": [
+          "c8"
+        ],
+        "why": "Su dama de g4 está mal defendida: con Bxg4 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Bxg4",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rya8ivf",
+    "fen": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+    "orient": "b",
+    "line": "Caro-Kann",
+    "last": "Nxe4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es Nf6.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1bjovbf",
+    "fen": "rnbqkbnr/pp2pppp/2p5/1N6/3Pp3/8/PPP2PPP/R1BQKBNR b KQkq - 1 4",
+    "orient": "b",
+    "line": "Caro-Kann",
+    "last": "Nb5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "b5",
+        "att": [
+          "c6"
+        ],
+        "why": "Su caballo de b5 está mal defendido: con cxb5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "cxb5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1l731qz",
+    "fen": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2NQ4/PPP2PPP/R1B1KBNR b KQkq - 1 4",
+    "orient": "b",
+    "line": "Caro-Kann",
+    "last": "Qd3",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "e4",
+        "att": [
+          "d3",
+          "c3"
+        ],
+        "why": "Tu peón de e4 está atacado y, si te lo comen, pierdes material. Lo mejor es moverlo: exd3.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "d3",
+        "att": [
+          "e4"
+        ],
+        "why": "Su dama de d3 está mal defendida: con exd3 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "exd3",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r9qrphn",
+    "fen": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 1 4",
+    "orient": "b",
+    "line": "Caro-Kann",
+    "last": "Nf3",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "e4",
+        "att": [
+          "c3"
+        ],
+        "why": "Tu peón de e4 está atacado y, si te lo comen, pierdes material. Lo mejor es moverlo: exf3.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "f3",
+        "att": [
+          "e4"
+        ],
+        "why": "Su caballo de f3 está mal defendido: con exf3 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "exf3",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1olo3ke",
+    "fen": "rn1qkbnr/pp2pppp/2p5/5b2/3PN3/5Q2/PPP2PPP/R1B1KBNR b KQkq - 2 5",
+    "orient": "b",
+    "line": "Caro-Kann",
+    "last": "Qf3",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "f5",
+        "att": [
+          "f3"
+        ],
+        "why": "Tu alfil de f5 está atacado y, si te lo comen, pierdes material. Una forma de resolverlo es e6.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "Parece que puedes comer en d4 con Qxd4, pero después de Qxf5 sales perdiendo. No es gratis. Una buena jugada aquí es e6.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rknjvxy",
+    "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+    "orient": "b",
+    "line": "Gambito de Dama",
+    "last": "d4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es d5.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1b0wf16",
+    "fen": "rnbqkb1r/ppp2ppp/4pn2/3N4/2PP4/8/PP2PPPP/R1BQKBNR b KQkq - 0 4",
+    "orient": "b",
+    "line": "Gambito de Dama",
+    "last": "Nxd5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "d5",
+        "att": [
+          "d8",
+          "f6",
+          "e6"
+        ],
+        "why": "Su caballo de d5 está mal defendido: con exd5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "exd5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1ywyzcq",
+    "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 5",
+    "orient": "b",
+    "line": "Gambito de Dama",
+    "last": "e3",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es h6.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "riq8pxo",
+    "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "orient": "w",
+    "line": "Siciliana (trampa)",
+    "last": "c5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es Nf3.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r12z6s4w",
+    "fen": "rnb1kbnr/pp2pppp/8/2pq4/8/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 4",
+    "orient": "w",
+    "line": "Siciliana (trampa)",
+    "last": "Qxd5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es d4.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rdxy33k",
+    "fen": "r1bqkbnr/pp2pppp/2n5/2pP4/8/2P5/PP1P1PPP/RNBQKBNR w KQkq - 1 4",
+    "orient": "w",
+    "line": "Siciliana (trampa)",
+    "last": "Nc6",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "d5",
+        "att": [
+          "d8"
+        ],
+        "why": "Tu peón de d5 está atacado y, si te lo comen, pierdes material. Lo mejor es moverlo: dxc6.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "c6",
+        "att": [
+          "d5"
+        ],
+        "why": "Su caballo de c6 está mal defendido: con dxc6 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "dxc6",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "ris4j0w",
+    "fen": "rn1qkbnr/pp2pppp/4b3/2pP4/8/2P5/PP1P1PPP/RNBQKBNR w KQkq - 1 4",
+    "orient": "w",
+    "line": "Siciliana (trampa)",
+    "last": "Be6",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "d5",
+        "att": [
+          "d8",
+          "e6"
+        ],
+        "why": "Tu peón de d5 está atacado y, si te lo comen, pierdes material. Lo mejor es moverlo: dxe6.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "e6",
+        "att": [
+          "d5"
+        ],
+        "why": "Su alfil de e6 está mal defendido: con dxe6 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "dxe6",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rthh2wg",
+    "fen": "rn1qkbnr/pp2pppp/8/2pP4/6b1/2P5/PP1P1PPP/RNBQKBNR w KQkq - 1 4",
+    "orient": "w",
+    "line": "Siciliana (trampa)",
+    "last": "Bg4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "d1",
+        "att": [
+          "g4"
+        ],
+        "why": "Tu dama de d1 está atacada y, si te lo comen, pierdes material. Lo mejor es moverlo: Qxg4. Ojo: también está en peligro tu peón de d5.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "g4",
+        "att": [
+          "d1"
+        ],
+        "why": "Su alfil de g4 está mal defendido: con Qxg4 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Qxg4",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r5xf182",
+    "fen": "rnb1kb1r/pp2pppp/5n2/2pq4/3P4/2P5/PP3PPP/RNBQKBNR w KQkq - 1 5",
+    "orient": "w",
+    "line": "Siciliana (trampa)",
+    "last": "Nf6",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es Nf3.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rq6vrv6",
+    "fen": "rn2kbnr/pp2pppp/8/2pq4/3P4/2P4b/PP3PPP/RNBQKBNR w KQkq - 1 5",
+    "orient": "w",
+    "line": "Siciliana (trampa)",
+    "last": "Bh3",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "g2",
+        "att": [
+          "d5",
+          "h3"
+        ],
+        "why": "Tu peón de g2 está atacado y, si te lo comen, pierdes material. Aquí la solución es Nxh3.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "h3",
+        "att": [
+          "g1",
+          "g2"
+        ],
+        "why": "Su alfil de h3 está mal defendido: con Nxh3 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Nxh3",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rih7ltu",
+    "fen": "rnb1kbnr/pp2pppp/8/2p5/3q4/2P5/PP3PPP/RNBQKBNR w KQkq - 0 5",
+    "orient": "w",
+    "line": "Siciliana (trampa)",
+    "last": "Qxd4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "d4",
+        "att": [
+          "d1",
+          "c3"
+        ],
+        "why": "Su dama de d4 está mal defendida: con cxd4 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "cxd4",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rbvep3g",
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "orient": "w",
+    "line": "Francesa (trampa)",
+    "last": "e6",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es d4.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rr7dpm6",
+    "fen": "rnb1kbnr/pppp1ppp/4p3/6q1/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "orient": "w",
+    "line": "Francesa (trampa)",
+    "last": "Qg5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "g5",
+        "att": [
+          "c1"
+        ],
+        "why": "Su dama de g5 está mal defendida: con Bxg5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Bxg5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rkrbpv2",
+    "fen": "rnbqk1nr/pppp1ppp/4p3/2b5/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "orient": "w",
+    "line": "Francesa (trampa)",
+    "last": "Bc5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "c5",
+        "att": [
+          "d4"
+        ],
+        "why": "Su alfil de c5 está mal defendido: con dxc5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "dxc5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1vlqie6",
+    "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+    "orient": "w",
+    "line": "Francesa (trampa)",
+    "last": "c5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es c3.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1gjiar3",
+    "fen": "rnb1kbnr/ppp2ppp/4pq2/3pP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 1 4",
+    "orient": "w",
+    "line": "Francesa (trampa)",
+    "last": "Qf6",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "f6",
+        "att": [
+          "e5"
+        ],
+        "why": "Su dama de f6 está mal defendida: con exf6 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "exf6",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1kq0ckv",
+    "fen": "rnb1kbnr/ppp2ppp/3qp3/3pP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 1 4",
+    "orient": "w",
+    "line": "Francesa (trampa)",
+    "last": "Qd6",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "d6",
+        "att": [
+          "e5"
+        ],
+        "why": "Su dama de d6 está mal defendida: con exd6 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "exd6",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "ri6e80f",
+    "fen": "rnbqk1nr/ppp2ppp/3bp3/3pP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 1 4",
+    "orient": "w",
+    "line": "Francesa (trampa)",
+    "last": "Bd6",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "d6",
+        "att": [
+          "e5"
+        ],
+        "why": "Su alfil de d6 está mal defendido: con exd6 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "exd6",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1dsqy5s",
+    "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR w KQkq - 1 5",
+    "orient": "w",
+    "line": "Francesa (trampa)",
+    "last": "Nc6",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es Nf3.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1d1433z",
+    "fen": "r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+    "orient": "w",
+    "line": "Italiana (ataque a f7)",
+    "last": "d5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "c4",
+        "att": [
+          "d5"
+        ],
+        "why": "Tu alfil de c4 está atacado y, si te lo comen, pierdes material. Aquí la solución es exd5. Ojo: también está en peligro tu peón de e4.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es exd5.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r17liotb",
+    "fen": "r1bqkb1r/p1pp1ppp/2n2n2/1p2p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+    "orient": "w",
+    "line": "Italiana (ataque a f7)",
+    "last": "b5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "c4",
+        "att": [
+          "b5"
+        ],
+        "why": "Tu alfil de c4 está atacado y, si te lo comen, pierdes material. Lo mejor es moverlo: Bxf7+.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "f7",
+        "att": [
+          "g5",
+          "c4"
+        ],
+        "why": "Su peón de f7 está mal defendido: con Bxf7+ ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Bxf7+",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r11egxm7",
+    "fen": "r1bqkb1r/pppp1pp1/2n2n1p/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+    "orient": "w",
+    "line": "Italiana (ataque a f7)",
+    "last": "h6",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "g5",
+        "att": [
+          "h6"
+        ],
+        "why": "Tu caballo de g5 está atacado y, si te lo comen, pierdes material. Lo mejor es moverlo: Nxf7.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "f7",
+        "att": [
+          "g5",
+          "c4"
+        ],
+        "why": "Su peón de f7 está mal defendido: con Nxf7 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Nxf7",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1kfv6fp",
+    "fen": "r1bqkb1r/pppp1ppp/5n2/n3p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 6 5",
+    "orient": "w",
+    "line": "Italiana (ataque a f7)",
+    "last": "Na5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "c4",
+        "att": [
+          "a5"
+        ],
+        "why": "Tu alfil de c4 está atacado y, si te lo comen, pierdes material. Lo mejor es moverlo: Bxf7+.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "f7",
+        "att": [
+          "g5",
+          "c4"
+        ],
+        "why": "Su peón de f7 está mal defendido: con Bxf7+ ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Bxf7+",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rtz2e6a",
+    "fen": "r1b1kb1r/ppp2ppp/2n2n2/3qp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "orient": "w",
+    "line": "Italiana (ataque a f7)",
+    "last": "Qxd5",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "c4",
+        "att": [
+          "d5"
+        ],
+        "why": "Tu alfil de c4 está atacado y, si te lo comen, pierdes material. Lo mejor es moverlo: Bxd5. Ojo: también está en peligro tu peón de g2.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "d5",
+        "att": [
+          "c4"
+        ],
+        "why": "Su dama de d5 está mal defendida: con Bxd5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Bxd5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1hjdw1q",
+    "fen": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPPB1PPP/R2QKBNR b KQkq - 2 5",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Bd2",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es Qb6.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rc0rtco",
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R b KQkq - 1 2",
+    "orient": "b",
+    "line": "Contra el London",
+    "last": "Nf3",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es e6.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1ltcigr",
+    "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/5N2/PPP1PPPP/RN1QKB1R b KQkq - 3 3",
+    "orient": "b",
+    "line": "Contra el London",
+    "last": "Bf4",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es c5.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r167m2p7",
+    "fen": "rnbqkb1r/ppp1pppp/5n1B/3p4/3P4/5N2/PPP1PPPP/RN1QKB1R b KQkq - 3 3",
+    "orient": "b",
+    "line": "Contra el London",
+    "last": "Bh6",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "h6",
+        "att": [
+          "g7"
+        ],
+        "why": "Su alfil de h6 está mal defendido: con gxh6 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "gxh6",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "r1emopg9",
+    "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 0 4",
+    "orient": "b",
+    "line": "Contra el London",
+    "last": "e3",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es c5.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "rjai7ve",
+    "fen": "rnbqkb1r/ppB2ppp/4pn2/3p4/3P4/5N2/PPP1PPPP/RN1QKB1R b KQkq - 0 4",
+    "orient": "b",
+    "line": "Contra el London",
+    "last": "Bxc7",
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "d8",
+        "att": [
+          "c7"
+        ],
+        "why": "Tu dama de d8 está atacada y, si te lo comen, pierdes material. Lo mejor es moverlo: Qxc7.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "c7",
+        "att": [
+          "d8"
+        ],
+        "why": "Su alfil de c7 está mal defendido: con Qxc7 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Qxc7",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "c14s6ozy",
+    "fen": "r1bqk2r/pppp1ppp/2n5/2b5/2BPP1n1/P4N2/1P3PPP/RNBQK2R b KQkq - 0 7",
+    "orient": "b",
+    "line": "Italiana",
+    "last": null,
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza.",
+        "none": "Ninguna, todo seguro",
+        "answer": "c5",
+        "att": [
+          "d4"
+        ],
+        "why": "Tu alfil de c5 está atacado y, si te lo comen, pierdes material. Una forma de resolverlo es d5.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es d5.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "cscxd51",
+    "fen": "r1bqk2r/p1pp1ppp/2n2n2/1p6/2BbP3/P4N2/1P3PPP/RNBQK2R w KQkq - 0 8",
+    "orient": "w",
+    "line": "Italiana",
+    "last": null,
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza.",
+        "none": "Ninguna, todo seguro",
+        "answer": "c4",
+        "att": [
+          "b5"
+        ],
+        "why": "Tu alfil de c4 está atacado y, si te lo comen, pierdes material. Lo mejor es moverlo: Bxb5. Ojo: también está en peligro tu peón de e4.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": "b5",
+        "att": [
+          "c4"
+        ],
+        "why": "Su peón de b5 está mal defendido: con Bxb5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Bxb5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "c1xqenrm",
+    "fen": "rnbq1rk1/ppp1bppp/4pn1B/8/2pP4/2N1P3/PP2NPPP/R2QKB1R b KQ - 1 7",
+    "orient": "b",
+    "line": "Gambito de Dama",
+    "last": null,
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza.",
+        "none": "Nada gratis",
+        "answer": "h6",
+        "att": [
+          "g7"
+        ],
+        "why": "Su alfil de h6 está mal defendido: con gxh6 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "gxh6",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "c1ogq5e2",
+    "fen": "rn1k1bnr/pp2pppp/1qB3b1/8/3P4/6N1/PPP2PPP/R1BQK1NR w KQ - 1 8",
+    "orient": "w",
+    "line": "Caro-Kann",
+    "last": null,
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza.",
+        "none": "Ninguna, todo seguro",
+        "answer": "c6",
+        "att": [
+          "b8",
+          "b6",
+          "b7"
+        ],
+        "why": "Tu alfil de c6 está atacado y, si te lo comen, pierdes material. Lo mejor es moverlo: Ba4.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es Ba4.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "c1vugl76",
+    "fen": "rn1qkb1r/p3pppp/2p3bn/1Q3N2/3P4/8/PPP2PPP/R1B1KBNR b KQkq - 2 8",
+    "orient": "b",
+    "line": "Caro-Kann",
+    "last": null,
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza.",
+        "none": "Nada gratis",
+        "answer": "b5",
+        "att": [
+          "c6"
+        ],
+        "why": "Su dama de b5 está mal defendida: con cxb5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "cxb5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "cx4x7ys",
+    "fen": "rn2kb1r/ppp1pppp/5n2/q3N1B1/3P4/2Nb4/PPP2PPP/R2QKB1R b KQkq - 6 7",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": null,
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza.",
+        "none": "Ninguna, todo seguro",
+        "answer": "d3",
+        "att": [
+          "e5",
+          "f1",
+          "d1",
+          "c2"
+        ],
+        "why": "Tu alfil de d3 está atacado y, si te lo comen, pierdes material. Lo mejor es moverlo: Bxf1.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es Bxf1.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "cj37hui",
+    "fen": "rn1k1b1r/1pp1pp1p/p4n2/q4bp1/1P1P4/2NB1N2/P1P2PPP/R1BQ1RK1 w - - 0 9",
+    "orient": "w",
+    "line": "Escandinava",
+    "last": null,
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": "b4",
+        "att": [
+          "a5"
+        ],
+        "why": "Tu peón de b4 está atacado y, si te lo comen, pierdes material. Lo mejor es moverlo: bxa5.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza.",
+        "none": "Nada gratis",
+        "answer": "a5",
+        "att": [
+          "b4"
+        ],
+        "why": "Su dama de a5 está mal defendida: con bxa5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "bxa5",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "c1ko6iob",
+    "fen": "r1bq1rk1/pppnbppp/4p3/3p4/2PP1Bn1/2N1PQ2/PP3PPP/R3KBNR w KQ - 5 8",
+    "orient": "w",
+    "line": "Gambito de Dama",
+    "last": null,
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza en peligro, o dime que ninguna.",
+        "none": "Ninguna, todo seguro",
+        "answer": null,
+        "att": [],
+        "why": "Ninguna pieza tuya está atacada sin defensa suficiente. Puedes seguir con tu plan.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza.",
+        "none": "Nada gratis",
+        "answer": "g4",
+        "att": [
+          "f3"
+        ],
+        "why": "Su caballo de g4 está mal defendido: con Qxg4 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
+        "take": "Qxg4",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  },
+  {
+    "id": "ctw3voq",
+    "fen": "r3kb1r/pppnpppp/5n2/q7/3P2b1/2N5/PPP2PPP/1RBQKBNR w Kkq - 7 8",
+    "orient": "w",
+    "line": "Escandinava",
+    "last": null,
+    "steps": [
+      {
+        "kind": "square",
+        "hint": "Toca la pieza.",
+        "none": "Ninguna, todo seguro",
+        "answer": "d1",
+        "att": [
+          "g4"
+        ],
+        "why": "Tu dama de d1 está atacada y, si te lo comen, pierdes material. Una forma de resolverlo es Be2.",
+        "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
+      },
+      {
+        "kind": "square",
+        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "none": "Nada gratis",
+        "answer": null,
+        "att": [],
+        "why": "No hay nada gratis: lo que parece atacable está defendido. Una buena jugada aquí es Be2.",
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+      }
+    ]
+  }
+]

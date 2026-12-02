@@ -1,0 +1,275 @@
+{
+  "key": "espanola",
+  "name": "Española (para más adelante)",
+  "color": "white",
+  "line": "1.e4 e5 2.Nf3 Nc6 3.Bb5",
+  "concept": {
+    "idea": "Presión lenta sobre e5 a través del caballo de c6.",
+    "setup": "e4, Nf3, Bb5, Ba4, O-O, Re1, Bb3, c3, h3, d4.",
+    "trap": "Nxe4 tras el enroque no gana peón: Re1 lo recupera.",
+    "signal": "Rey enrocado, torre en e1, c3 y h3 jugados.",
+    "plan": [
+      "d4 con calma.",
+      "Caballo de b1 por d2 y f1 a g3.",
+      "Cuando todo esté listo, rompe con f4."
+    ]
+  },
+  "branches": [
+    {
+      "id": "esp_main",
+      "name": "Principal",
+      "weight": 100,
+      "moves": [
+        {
+          "n": "e4",
+          "isUser": true,
+          "exp": "Peón al centro. Abres las diagonales del alfil de f1 y de la dama.",
+          "wrongs": [
+            {
+              "n": "f3",
+              "why": "f3 le quita la mejor casilla a tu caballo (f3) y abre la diagonal de tu rey. Un peón peor según el motor."
+            },
+            {
+              "n": "Na3",
+              "why": "Caballo al borde: controla pocas casillas y no ayuda a pelear por el centro."
+            }
+          ],
+          "mn": 1,
+          "alt": [
+            {
+              "n": "d4",
+              "why": "Igual de buena según el motor. Tu repertorio empieza siempre con e4."
+            },
+            {
+              "n": "Nf3",
+              "why": "Igual de buena según el motor. Tu repertorio empieza siempre con e4."
+            }
+          ]
+        },
+        {
+          "n": "e5",
+          "isUser": false,
+          "exp": "No amenaza nada. Ocupa el centro y abre su alfil de f8.",
+          "mn": 1
+        },
+        {
+          "n": "Nf3",
+          "isUser": true,
+          "exp": "Ataca el peón de e5 y desarrolla. Piezas menores antes que la dama.",
+          "wrongs": [
+            {
+              "n": "f4",
+              "why": "Gambito de Rey: exf4 y, tras Qh4+, tu rey pierde el enroque. Casi un peón peor según el motor."
+            }
+          ],
+          "mn": 2,
+          "alt": [
+            {
+              "n": "Nc3",
+              "why": "Buena según el motor (Apertura Vienesa). Tu repertorio sigue con Nf3."
+            }
+          ]
+        },
+        {
+          "n": "Nc6",
+          "isUser": false,
+          "exp": "Defiende e5. No amenaza nada.",
+          "mn": 2
+        },
+        {
+          "n": "Bb5",
+          "isUser": true,
+          "exp": "Presionas el caballo que defiende e5. La Española es presión lenta.",
+          "wrongs": [
+            {
+              "n": "Nxe5",
+              "why": "Nxe5? Nxe5 y pierdes un caballo por un peón."
+            },
+            {
+              "n": "Ng5",
+              "why": "Ng5? Qxg5 y pierdes el caballo."
+            }
+          ],
+          "mn": 3,
+          "alt": [
+            {
+              "n": "Bc4",
+              "why": "Buena: es la Italiana, tu apertura principal. Aquí practicas la Española, Bb5."
+            },
+            {
+              "n": "d4",
+              "why": "Buena según el motor (Apertura Escocesa). Tu repertorio: Bb5."
+            }
+          ]
+        },
+        {
+          "n": "a6",
+          "isUser": false,
+          "exp": "Pregunta a tu alfil. Amenaza axb5.",
+          "mn": 3
+        },
+        {
+          "n": "Ba4",
+          "isUser": true,
+          "exp": "Retiras sin soltar la presión sobre c6.",
+          "wrongs": [
+            {
+              "n": "Ng5",
+              "why": "Ng5? Tu alfil de b5 sigue atacado: axb5 y pierdes una pieza."
+            },
+            {
+              "n": "Bd3",
+              "why": "Bd3 tapa tu peón de d2 y encierra el alfil de c1: f5 y el motor lo da 1,5 peor."
+            }
+          ],
+          "mn": 4,
+          "alt": [
+            {
+              "n": "Bxc6",
+              "why": "Jugable (Variante del Cambio: le dejas peones doblados), unos 0,4 peor que Ba4 según el motor. No cuenta como fallo."
+            },
+            {
+              "n": "Bc4",
+              "why": "Jugable, pero le regalas el tiempo de a6: unos 0,45 peor que Ba4 según el motor. No cuenta como fallo."
+            }
+          ]
+        },
+        {
+          "n": "Nf6",
+          "isUser": false,
+          "exp": "Ataca e4. Nxe4 no gana un peón: tras Re1 o d4 lo recuperas.",
+          "mn": 4
+        },
+        {
+          "n": "O-O",
+          "isUser": true,
+          "exp": "Enrocas. e4 está indirectamente defendido.",
+          "wrongs": [
+            {
+              "n": "Nxe5",
+              "why": "Nxe5? Nxe5 y pierdes un caballo por un peón."
+            },
+            {
+              "n": "g4",
+              "why": "g4? Abres tu propio rey: b5, Bb3 y d5, o simplemente Nxe4. Más de dos peones peor según el motor."
+            }
+          ],
+          "mn": 5,
+          "alt": [
+            {
+              "n": "d3",
+              "why": "Buena según el motor (sistema tranquilo con d3). Tu repertorio enroca primero."
+            },
+            {
+              "n": "Nc3",
+              "why": "Buena según el motor. Tu repertorio enroca primero."
+            }
+          ]
+        },
+        {
+          "n": "Be7",
+          "isUser": false,
+          "exp": "Prepara el enroque.",
+          "mn": 5
+        },
+        {
+          "n": "Re1",
+          "isUser": true,
+          "exp": "Defiende e4 y pone la torre en la columna e.",
+          "wrongs": [
+            {
+              "n": "Nxe5",
+              "why": "Nxe5? Nxe5 y pierdes un caballo por un peón."
+            },
+            {
+              "n": "Ng5",
+              "why": "Ng5? h6 y el caballo tiene que volver a f3: pierdes dos tiempos. Un peón peor según el motor."
+            }
+          ],
+          "mn": 6,
+          "alt": [
+            {
+              "n": "d4",
+              "why": "Jugable (Ataque central), unos 0,4 peor según el motor: exd4 e5 Ne4 y se complica. Tu línea: Re1."
+            },
+            {
+              "n": "Nc3",
+              "why": "Buena según el motor. Tu repertorio: Re1."
+            }
+          ]
+        },
+        {
+          "n": "b5",
+          "isUser": false,
+          "exp": "Ataca tu alfil.",
+          "mn": 6
+        },
+        {
+          "n": "Bb3",
+          "isUser": true,
+          "exp": "Retiras. El alfil mira f7.",
+          "wrongs": [
+            {
+              "n": "Bxb5",
+              "why": "axb5 y perdiste el alfil por un peón. Retira a b3."
+            },
+            {
+              "n": "Nc3",
+              "why": "Deja el alfil atacado: bxa4 y perdiste una pieza. Retira a b3."
+            }
+          ],
+          "mn": 7
+        },
+        {
+          "n": "d6",
+          "isUser": false,
+          "exp": "Defiende e5.",
+          "mn": 7
+        },
+        {
+          "n": "c3",
+          "isUser": true,
+          "exp": "Preparas d4 y das c2 al alfil.",
+          "wrongs": [
+            {
+              "n": "d4",
+              "why": "d4? Nxd4 Nxd4 exd4 y de momento tienes un peón menos: casi un peón peor según el motor. Primero c3."
+            }
+          ],
+          "mn": 8,
+          "alt": [
+            {
+              "n": "a4",
+              "why": "Buena según el motor (a4 contra b5 es línea principal). Tu repertorio: c3."
+            }
+          ]
+        },
+        {
+          "n": "O-O",
+          "isUser": false,
+          "exp": "Enroca.",
+          "mn": 8
+        },
+        {
+          "n": "h3",
+          "isUser": true,
+          "exp": "Evitas Bg4 antes de d4.",
+          "wrongs": [
+            {
+              "n": "Na3",
+              "why": "Caballo al borde no. h3 y luego Nbd2."
+            }
+          ],
+          "mn": 9,
+          "alt": [
+            {
+              "n": "d4",
+              "why": "Buena según el motor (línea principal con d4 Bg4). Tu repertorio: h3 primero."
+            }
+          ]
+        }
+      ],
+      "end": "Rey enrocado, torre en e1, alfil en b3. Plan: d4, Nbd2, y la maniobra del caballo de b1: d2, f1, g3. Cambiar en c6 no es un error, pero no es tu plan."
+    }
+  ]
+}
