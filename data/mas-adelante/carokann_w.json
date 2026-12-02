@@ -1,0 +1,485 @@
+{
+  "key": "carokann_w",
+  "name": "Contra la Caro-Kann: Cambio (para más adelante)",
+  "color": "white",
+  "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3",
+  "concept": {
+    "idea": "Cambias en d5 y desarrollas rápido: Bd3, c3, Bf4, Nf3, O-O. Sin teoría.",
+    "setup": "e4, d4, exd5, Bd3, c3, Bf4, Nd2 y Ngf3, Qb3 si b7 queda débil, O-O.",
+    "trap": "No comas b7 con la dama: Rb8 y tu dama queda encerrada. Y Nf3 antes de Bf4 permite Bg4.",
+    "signal": "Rey enrocado, menores fuera, torres conectadas.",
+    "plan": [
+      "Ne5 apoyado en d4.",
+      "Rac1 y control de la columna c.",
+      "Si cambia en f3, recaptura con el caballo de d2."
+    ]
+  },
+  "branches": [
+    {
+      "id": "ckw_bg4",
+      "name": "6...Bg4",
+      "weight": 55,
+      "moves": [
+        {
+          "n": "e4",
+          "isUser": true,
+          "exp": "Peón al centro. Abres las diagonales del alfil de f1 y de la dama.",
+          "wrongs": [
+            {
+              "n": "d4",
+              "why": "d4 también es bueno, pero tu repertorio es 1.e4 siempre. Una sola primera jugada para todo."
+            },
+            {
+              "n": "Nf3",
+              "why": "Primero peones al centro, después piezas. Si sacas el caballo antes, el rival gana espacio con d5."
+            }
+          ],
+          "mn": 1
+        },
+        {
+          "n": "c6",
+          "isUser": false,
+          "exp": "Caro-Kann. Prepara d5 con apoyo sin encerrar su alfil de c8.",
+          "mn": 1
+        },
+        {
+          "n": "d4",
+          "isUser": true,
+          "exp": "Dos peones en el centro.",
+          "wrongs": [
+            {
+              "n": "Nc3",
+              "why": "Nc3 d5 y no tienes d4 apoyado. Centro primero."
+            },
+            {
+              "n": "d3",
+              "why": "Pasivo. Toma el centro."
+            }
+          ],
+          "mn": 2
+        },
+        {
+          "n": "d5",
+          "isUser": false,
+          "exp": "Ataca e4 con apoyo del peón de c6.",
+          "mn": 2
+        },
+        {
+          "n": "exd5",
+          "isUser": true,
+          "exp": "Cambias. Variante del cambio: simple y sin teoría.",
+          "wrongs": [
+            {
+              "n": "e5",
+              "why": "Es la del avance: mucha teoría y su alfil sale a f5. Cambia."
+            },
+            {
+              "n": "Nc3",
+              "why": "Nc3 dxe4 Nxe4 Bf5 es la línea principal, con teoría. Cambia."
+            }
+          ],
+          "mn": 3
+        },
+        {
+          "n": "cxd5",
+          "isUser": false,
+          "exp": "Recaptura con el peón. Ahora d5 y d4 se enfrentan. No amenaza nada.",
+          "mn": 3
+        },
+        {
+          "n": "Bd3",
+          "isUser": true,
+          "exp": "Desarrolla el alfil a su mejor diagonal, mirando h7 y f5. Impide Bf5.",
+          "wrongs": [
+            {
+              "n": "Nf3",
+              "why": "Nf3 Bg4 y clava. Bd3 primero para impedir Bf5 y preparar todo."
+            },
+            {
+              "n": "c4",
+              "why": "c4 Nf6 y entras en el Ataque Panov, otra apertura. Bd3."
+            }
+          ],
+          "mn": 4
+        },
+        {
+          "n": "Nc6",
+          "isUser": false,
+          "exp": "Desarrolla y mira d4 y e5. No amenaza nada.",
+          "mn": 4
+        },
+        {
+          "n": "c3",
+          "isUser": true,
+          "exp": "Sostienes d4 y das b3 a la dama. Nc3 no: quieres c3 para el peón.",
+          "wrongs": [
+            {
+              "n": "Nf3",
+              "why": "Nf3 Bg4 y clava. c3 primero y luego Bf4 y Qb3."
+            },
+            {
+              "n": "Nc3",
+              "why": "Tapa el peón c. Tu plan es c3, Bf4 y Qb3."
+            }
+          ],
+          "mn": 5
+        },
+        {
+          "n": "Nf6",
+          "isUser": false,
+          "exp": "Desarrolla. Mira e4 y g4.",
+          "mn": 5
+        },
+        {
+          "n": "Bf4",
+          "isUser": true,
+          "exp": "El alfil sale antes de Nf3, así no lo tapa. Controla e5 y c7.",
+          "wrongs": [
+            {
+              "n": "Nf3",
+              "why": "Nf3 Bg4 y clava. Bf4 primero."
+            },
+            {
+              "n": "Bg5",
+              "why": "Bg5 e6 y pierdes tiempo. Bf4."
+            }
+          ],
+          "mn": 6
+        },
+        {
+          "n": "Bg4",
+          "isUser": false,
+          "exp": "Saca el alfil. Quiere Bxf3 más adelante. No amenaza nada ahora.",
+          "mn": 6
+        },
+        {
+          "n": "Qb3",
+          "isUser": true,
+          "exp": "Ataca b7 y d5 a la vez. Le obligas a defender.",
+          "wrongs": [
+            {
+              "n": "Nf3",
+              "why": "Nf3 e6 y no ganas nada. Qb3 crea dos amenazas."
+            },
+            {
+              "n": "h3",
+              "why": "h3 Bh5 y sigue. Qb3."
+            }
+          ],
+          "mn": 7
+        },
+        {
+          "n": "Qd7",
+          "isUser": false,
+          "exp": "Defiende b7 y d5 a la vez con la dama.",
+          "mn": 7
+        },
+        {
+          "n": "Nd2",
+          "isUser": true,
+          "exp": "Desarrolla y prepara Ngf3. Deja f3 para el otro caballo.",
+          "wrongs": [
+            {
+              "n": "Nf3",
+              "why": "Nf3 Bxf3 gxf3 y abres tu rey. Nd2 y luego Ngf3 con h3 si hace falta."
+            },
+            {
+              "n": "Qxb7",
+              "why": "Qxb7 Rb8 y luego Rxb2: tu dama queda en peligro. No comas b7."
+            }
+          ],
+          "mn": 8
+        },
+        {
+          "n": "e6",
+          "isUser": false,
+          "exp": "Abre su alfil de f8. Prepara Be7 y enroque.",
+          "mn": 8
+        },
+        {
+          "n": "Ngf3",
+          "isUser": true,
+          "exp": "Desarrolla. Si cambia en f3, recapturas con el caballo de d2.",
+          "wrongs": [
+            {
+              "n": "h3",
+              "why": "h3 Bh5 y pierdes tiempo. Ngf3."
+            },
+            {
+              "n": "Ne2",
+              "why": "Ne2 tapa tu alfil de d3. Ngf3."
+            }
+          ],
+          "mn": 9
+        },
+        {
+          "n": "Be7",
+          "isUser": false,
+          "exp": "Prepara el enroque.",
+          "mn": 9
+        },
+        {
+          "n": "O-O",
+          "isUser": true,
+          "exp": "Rey seguro. Menores fuera, torres conectadas.",
+          "wrongs": [
+            {
+              "n": "Ne5",
+              "why": "Ne5 Nxe5 Bxe5 y cambiaste. Enroca."
+            },
+            {
+              "n": "h3",
+              "why": "Puede esperar. Enroca."
+            }
+          ],
+          "mn": 10
+        },
+        {
+          "n": "O-O",
+          "isUser": false,
+          "exp": "Enroca.",
+          "mn": 10
+        },
+        {
+          "n": "Rfe1",
+          "isUser": true,
+          "exp": "Torre a e1: mira e6 y prepara Ne5.",
+          "wrongs": [
+            {
+              "n": "Rae1",
+              "why": "Vale también, pero Rfe1 deja la de a1 para c1."
+            },
+            {
+              "n": "Ne5",
+              "why": "Ne5 Nxe5 dxe5 y cambias. Torre primero."
+            }
+          ],
+          "mn": 11
+        }
+      ],
+      "end": "Señal cumplida: rey enrocado, menores fuera, torres conectadas. Plan: Ne5, Rac1 y presión en la columna c. Si cambia en f3, Nxf3."
+    },
+    {
+      "id": "ckw_e6",
+      "name": "6...e6",
+      "weight": 45,
+      "moves": [
+        {
+          "n": "e4",
+          "isUser": true,
+          "exp": "Peón al centro. Abres las diagonales del alfil de f1 y de la dama.",
+          "wrongs": [
+            {
+              "n": "d4",
+              "why": "d4 también es bueno, pero tu repertorio es 1.e4 siempre. Una sola primera jugada para todo."
+            },
+            {
+              "n": "Nf3",
+              "why": "Primero peones al centro, después piezas. Si sacas el caballo antes, el rival gana espacio con d5."
+            }
+          ],
+          "mn": 1
+        },
+        {
+          "n": "c6",
+          "isUser": false,
+          "exp": "Caro-Kann. Prepara d5 con apoyo sin encerrar su alfil de c8.",
+          "mn": 1
+        },
+        {
+          "n": "d4",
+          "isUser": true,
+          "exp": "Dos peones en el centro.",
+          "wrongs": [
+            {
+              "n": "Nc3",
+              "why": "Nc3 d5 y no tienes d4 apoyado. Centro primero."
+            },
+            {
+              "n": "d3",
+              "why": "Pasivo. Toma el centro."
+            }
+          ],
+          "mn": 2
+        },
+        {
+          "n": "d5",
+          "isUser": false,
+          "exp": "Ataca e4 con apoyo del peón de c6.",
+          "mn": 2
+        },
+        {
+          "n": "exd5",
+          "isUser": true,
+          "exp": "Cambias. Variante del cambio: simple y sin teoría.",
+          "wrongs": [
+            {
+              "n": "e5",
+              "why": "Es la del avance: mucha teoría y su alfil sale a f5. Cambia."
+            },
+            {
+              "n": "Nc3",
+              "why": "Nc3 dxe4 Nxe4 Bf5 es la línea principal, con teoría. Cambia."
+            }
+          ],
+          "mn": 3
+        },
+        {
+          "n": "cxd5",
+          "isUser": false,
+          "exp": "Recaptura con el peón. Ahora d5 y d4 se enfrentan. No amenaza nada.",
+          "mn": 3
+        },
+        {
+          "n": "Bd3",
+          "isUser": true,
+          "exp": "Desarrolla el alfil a su mejor diagonal, mirando h7 y f5. Impide Bf5.",
+          "wrongs": [
+            {
+              "n": "Nf3",
+              "why": "Nf3 Bg4 y clava. Bd3 primero para impedir Bf5 y preparar todo."
+            },
+            {
+              "n": "c4",
+              "why": "c4 Nf6 y entras en el Ataque Panov, otra apertura. Bd3."
+            }
+          ],
+          "mn": 4
+        },
+        {
+          "n": "Nc6",
+          "isUser": false,
+          "exp": "Desarrolla y mira d4 y e5. No amenaza nada.",
+          "mn": 4
+        },
+        {
+          "n": "c3",
+          "isUser": true,
+          "exp": "Sostienes d4 y das b3 a la dama. Nc3 no: quieres c3 para el peón.",
+          "wrongs": [
+            {
+              "n": "Nf3",
+              "why": "Nf3 Bg4 y clava. c3 primero y luego Bf4 y Qb3."
+            },
+            {
+              "n": "Nc3",
+              "why": "Tapa el peón c. Tu plan es c3, Bf4 y Qb3."
+            }
+          ],
+          "mn": 5
+        },
+        {
+          "n": "Nf6",
+          "isUser": false,
+          "exp": "Desarrolla. Mira e4 y g4.",
+          "mn": 5
+        },
+        {
+          "n": "Bf4",
+          "isUser": true,
+          "exp": "El alfil sale antes de Nf3, así no lo tapa. Controla e5 y c7.",
+          "wrongs": [
+            {
+              "n": "Nf3",
+              "why": "Nf3 Bg4 y clava. Bf4 primero."
+            },
+            {
+              "n": "Bg5",
+              "why": "Bg5 e6 y pierdes tiempo. Bf4."
+            }
+          ],
+          "mn": 6
+        },
+        {
+          "n": "e6",
+          "isUser": false,
+          "exp": "Abre su alfil de f8 antes de sacar el de c8. No amenaza nada.",
+          "mn": 6
+        },
+        {
+          "n": "Nf3",
+          "isUser": true,
+          "exp": "Desarrolla. Prepara O-O y Qb3.",
+          "wrongs": [
+            {
+              "n": "Qb3",
+              "why": "Qb3 Qb6 y cambia damas. Desarrolla."
+            },
+            {
+              "n": "Ne2",
+              "why": "Tapa el alfil. Nf3."
+            }
+          ],
+          "mn": 7
+        },
+        {
+          "n": "Bd6",
+          "isUser": false,
+          "exp": "Ataca tu alfil de f4. Quiere cambiarlo.",
+          "mn": 7
+        },
+        {
+          "n": "Bxd6",
+          "isUser": true,
+          "exp": "Cambias. Su dama recaptura y queda en la columna d.",
+          "wrongs": [
+            {
+              "n": "Bg3",
+              "why": "Bg3 Bxg3 hxg3 y peones doblados. Cambia tú."
+            },
+            {
+              "n": "Ne5",
+              "why": "Ne5 Bxf4 y perdiste el alfil. Cambia."
+            }
+          ],
+          "mn": 8
+        },
+        {
+          "n": "Qxd6",
+          "isUser": false,
+          "exp": "Recaptura con la dama.",
+          "mn": 8
+        },
+        {
+          "n": "O-O",
+          "isUser": true,
+          "exp": "Rey seguro.",
+          "wrongs": [
+            {
+              "n": "Nbd2",
+              "why": "Enroca primero."
+            },
+            {
+              "n": "Qe2",
+              "why": "Enroca primero."
+            }
+          ],
+          "mn": 9
+        },
+        {
+          "n": "O-O",
+          "isUser": false,
+          "exp": "Enroca.",
+          "mn": 9
+        },
+        {
+          "n": "Nbd2",
+          "isUser": true,
+          "exp": "Desarrolla el último caballo. Torres casi conectadas.",
+          "wrongs": [
+            {
+              "n": "Re1",
+              "why": "Re1 Bd7 y bien. Nbd2 primero."
+            },
+            {
+              "n": "Na3",
+              "why": "En el borde no. Nbd2."
+            }
+          ],
+          "mn": 10
+        }
+      ],
+      "end": "Rey enrocado, menores fuera, torres a1 y f1 (falta mover la dama). Plan: Qe2 o Qc2, Rfe1 y Ne5. Posición simétrica: gana quien no cuelgue nada."
+    }
+  ]
+}

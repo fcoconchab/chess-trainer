@@ -1,0 +1,72 @@
+[
+  {
+    "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+    "name": "Rey en la sexta",
+    "why": "Tu rey en la sexta fila, delante del peón: ganada aunque te toque mover y no tengas la oposición. Kd6 o Kf6 y el peón corona.",
+    "tip": "Con el rey delante del peón, quien NO tiene que mover gana la oposición.",
+    "result": 1
+  },
+  {
+    "fen": "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1",
+    "name": "Oposición en contra",
+    "why": "Rey delante del peón pero te toca mover con los reyes enfrentados: él tiene la oposición. Tablas con juego perfecto.",
+    "tip": "Si te toca mover con los reyes enfrentados, no tienes la oposición: el peón no pasa.",
+    "result": 2
+  },
+  {
+    "fen": "8/8/8/8/8/k7/P7/K7 w - - 0 1",
+    "name": "Peón de torre",
+    "why": "Peón de torre con el rey rival delante: tablas. Nunca sale de la esquina.",
+    "tip": "El peón de torre casi siempre es tablas si el rey rival llega a la esquina.",
+    "result": 2
+  },
+  {
+    "fen": "8/8/8/8/2k5/8/3P4/K7 w - - 0 1",
+    "name": "Regla del cuadrado",
+    "why": "El peón está en d2 y su rey en c4. Cuenta el cuadrado del peón: si su rey ya está dentro, llega a tiempo.",
+    "tip": "Regla del cuadrado: si el rey rival entra en el cuadrado del peón, lo alcanza.",
+    "result": 2
+  },
+  {
+    "fen": "8/8/8/3k4/8/8/3P4/3K4 w - - 0 1",
+    "name": "Rey detrás del peón",
+    "why": "Tu rey detrás del peón y el suyo delante, lejos: no hay tiempo de pasar. Tablas con juego perfecto. Aun así, empujar solo regala el peón: primero acerca el rey.",
+    "tip": "Con el rey detrás del peón, empujar solo pierde el peón. Primero el rey.",
+    "result": 2
+  },
+  {
+    "fen": "8/8/8/8/8/2k5/2P5/2K5 w - - 0 1",
+    "name": "Peón bloqueado",
+    "why": "Rey rival delante del peón y tu rey detrás: tablas.",
+    "tip": "Rey delante del peón rival = tablas casi siempre.",
+    "result": 2
+  },
+  {
+    "fen": "8/8/4k3/8/8/4K3/4P3/8 w - - 0 1",
+    "name": "Casillas clave",
+    "why": "Tu rey puede ir delante del peón antes que el suyo. Busca las casillas clave (dos filas por delante del peón).",
+    "tip": "Casillas clave: si tu rey las ocupa, el peón corona pase lo que pase.",
+    "result": 1
+  },
+  {
+    "fen": "8/8/8/8/1k6/8/1P6/1K6 w - - 0 1",
+    "name": "Rey delante, rey detrás",
+    "why": "Tu rey detrás del peón y el suyo delante, bien colocado: tablas. Con peón de caballo tampoco hay truco.",
+    "tip": "Te toca mover con los reyes enfrentados: el rey rival no cede.",
+    "result": 2
+  },
+  {
+    "fen": "8/8/8/8/8/8/1k1P4/3K4 w - - 0 1",
+    "name": "Rey rival muy cerca",
+    "why": "Su rey ya está pegado a tu peón. ¿Lo defiendes o corres?",
+    "tip": "Cuando el rey rival ya toca el peón, cuenta antes de mover.",
+    "result": 1
+  },
+  {
+    "fen": "8/3k4/8/8/8/8/3PK3/8 w - - 0 1",
+    "name": "Peón en casa",
+    "why": "Todo por hacer: el peón en d2 y los reyes lejos. Regla: primero el rey delante, después el peón.",
+    "tip": "Con el peón atrás, el rey manda: llévalo delante del peón antes de empujar.",
+    "result": 1
+  }
+]

@@ -1,0 +1,573 @@
+[
+  {
+    "id": "esc_55ce2f19",
+    "fen": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "Nf6",
+    "checks": [
+      "b5"
+    ],
+    "caps": [],
+    "att": [
+      "c3"
+    ]
+  },
+  {
+    "id": "esc_400ffbbb",
+    "fen": "r1b2rk1/pp1nqppp/2p1p3/3n4/2BP4/2N1PN2/PP3PPP/2RQ1RK1 b - - 1 11",
+    "orient": "b",
+    "line": "GDD",
+    "last": "O-O",
+    "checks": [],
+    "caps": [
+      "c3",
+      "e3"
+    ],
+    "att": [
+      "d5"
+    ]
+  },
+  {
+    "id": "esc_c6b0e93b",
+    "fen": "r1bqkb1r/pp2pppp/1nn5/1B2p3/3P4/5N2/PP3PPP/RNBQK2R w KQkq - 0 9",
+    "orient": "w",
+    "line": "Alapin",
+    "last": "dxe5",
+    "checks": [
+      "c6"
+    ],
+    "caps": [
+      "c6",
+      "e5"
+    ],
+    "att": []
+  },
+  {
+    "id": "esc_c04fc751",
+    "fen": "rn2k2r/pp3ppp/2p1pn2/q4b2/2BP4/P1b2N2/1PPBQPPP/R3K2R w KQkq - 0 10",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "Bxc3",
+    "checks": [
+      "e6"
+    ],
+    "caps": [
+      "c3",
+      "e6"
+    ],
+    "att": [
+      "d2"
+    ]
+  },
+  {
+    "id": "esc_e9d785b1",
+    "fen": "rn1qkb1r/ppp1pppp/5n2/8/3P2b1/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "Bg4",
+    "checks": [
+      "b5"
+    ],
+    "caps": [],
+    "att": [
+      "f3"
+    ]
+  },
+  {
+    "id": "esc_f96b6382",
+    "fen": "r1bq1rk1/pp1nBppp/2p1p3/3n4/2BP4/2N1PN2/PP3PPP/2RQK2R b K - 0 10",
+    "orient": "b",
+    "line": "GDD",
+    "last": "Bxe7",
+    "checks": [],
+    "caps": [
+      "c3",
+      "e3",
+      "e7"
+    ],
+    "att": [
+      "d5",
+      "d8",
+      "f8"
+    ]
+  },
+  {
+    "id": "esc_7fea6501",
+    "fen": "r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/2RQKB1R b K - 4 7",
+    "orient": "b",
+    "line": "GDD",
+    "last": "Rc1",
+    "checks": [],
+    "caps": [
+      "c4"
+    ],
+    "att": [
+      "f6"
+    ]
+  },
+  {
+    "id": "esc_ba604faa",
+    "fen": "rn2kb1r/ppp1pppp/5n2/3q1b2/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Nc3",
+    "checks": [
+      "e4",
+      "e5",
+      "e6"
+    ],
+    "caps": [
+      "a2",
+      "c2",
+      "d4",
+      "f3"
+    ],
+    "att": [
+      "d5"
+    ]
+  },
+  {
+    "id": "esc_e5b37542",
+    "fen": "rn1qk2r/ppp1bppp/4p3/3n4/3P2b1/5N2/PPP1BPPP/RNBQ1RK1 w kq - 2 7",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "Be7",
+    "checks": [
+      "b5"
+    ],
+    "caps": [],
+    "att": [
+      "f3"
+    ]
+  },
+  {
+    "id": "esc_87fdaefe",
+    "fen": "r1bq1rk1/ppp1bppp/2np1n2/8/3P4/3B1N2/PPP2PPP/RNBQ1RK1 w - - 5 9",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Nc6",
+    "checks": [
+      "h7"
+    ],
+    "caps": [
+      "h7"
+    ],
+    "att": []
+  },
+  {
+    "id": "esc_9dc7bcb6",
+    "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/5N2/PP1B1PPP/RN1QK2R w KQkq - 0 8",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Nxe4",
+    "checks": [
+      "f7"
+    ],
+    "caps": [
+      "b4",
+      "f7"
+    ],
+    "att": [
+      "d2"
+    ]
+  },
+  {
+    "id": "esc_d96f2a10",
+    "fen": "r1bqkb1r/pp3ppp/2p2n2/nB1Pp1N1/8/8/PPPP1PPP/RNBQK2R w KQkq - 0 7",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "c6",
+    "checks": [
+      "c6"
+    ],
+    "caps": [
+      "c6",
+      "f7",
+      "h7"
+    ],
+    "att": [
+      "b5"
+    ]
+  },
+  {
+    "id": "esc_34f840ed",
+    "fen": "rnbq1rk1/ppp1bppp/3p1n2/8/2BNP3/2N5/PPP2PPP/R1BQK2R w KQ - 5 7",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "O-O",
+    "checks": [
+      "f7"
+    ],
+    "caps": [
+      "f7"
+    ],
+    "att": []
+  },
+  {
+    "id": "esc_e76d1067",
+    "fen": "rnb1kb1r/pp2pppp/2p2n2/q7/3P4/2N2N2/PPPB1PPP/R2QKB1R b KQkq - 1 6",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Nf3",
+    "checks": [
+      "e5"
+    ],
+    "caps": [
+      "a2",
+      "c3"
+    ],
+    "att": []
+  },
+  {
+    "id": "esc_fdc2d96d",
+    "fen": "r1bqk2r/pp3ppp/2nbpn2/3p4/3P1B2/2PB1N2/PP3PPP/RN1QK2R w KQkq - 2 8",
+    "orient": "w",
+    "line": "Vs Caro-Kann",
+    "last": "Bd6",
+    "checks": [],
+    "caps": [
+      "d6",
+      "h7"
+    ],
+    "att": [
+      "f4"
+    ]
+  },
+  {
+    "id": "esc_dffc6206",
+    "fen": "rn2k2r/pp3ppp/2p1pn2/q4b2/1bBP4/P1N2N2/1PPBQPPP/R3K2R b KQkq - 0 9",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "a3",
+    "checks": [],
+    "caps": [
+      "a3",
+      "c2",
+      "c3"
+    ],
+    "att": [
+      "b4"
+    ]
+  },
+  {
+    "id": "esc_b5ed8efc",
+    "fen": "r1bqkb1r/p4ppp/2p2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R w KQkq - 0 8",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "bxc6",
+    "checks": [
+      "c6"
+    ],
+    "caps": [
+      "c6",
+      "f7",
+      "h7"
+    ],
+    "att": [
+      "b5"
+    ]
+  },
+  {
+    "id": "esc_ded490c2",
+    "fen": "r1bq1b1r/ppp3pp/4k3/3np3/1nB5/2N2Q2/PPPP1PPP/R1B1K2R w KQ - 4 9",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Ncb4",
+    "checks": [
+      "d5",
+      "f5",
+      "f6",
+      "f7",
+      "g4",
+      "h3"
+    ],
+    "caps": [
+      "d5",
+      "f8"
+    ],
+    "att": [
+      "c3"
+    ]
+  },
+  {
+    "id": "esc_6c6d5d8f",
+    "fen": "rn2kb1r/ppp1pppp/5n2/q4b2/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "Bf5",
+    "checks": [
+      "b5"
+    ],
+    "caps": [],
+    "att": [
+      "c3"
+    ]
+  },
+  {
+    "id": "esc_e8792858",
+    "fen": "r3k2r/ppqn1ppp/2p1pn2/5b2/2BP4/P1B2N2/1PP1QPPP/R4RK1 w kq - 3 12",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "Nbd7",
+    "checks": [
+      "e6"
+    ],
+    "caps": [
+      "e6"
+    ],
+    "att": []
+  },
+  {
+    "id": "esc_055407f0",
+    "fen": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+    "orient": "b",
+    "line": "Escandinava",
+    "last": "Nf3",
+    "checks": [
+      "c3",
+      "e5"
+    ],
+    "caps": [
+      "a2",
+      "c3"
+    ],
+    "att": []
+  },
+  {
+    "id": "esc_46e039ff",
+    "fen": "r1bq1rk1/ppp1bppp/2np1n2/8/2BNP3/2N5/PPP2PPP/R1BQ1RK1 w - - 7 8",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Nc6",
+    "checks": [
+      "f7"
+    ],
+    "caps": [
+      "c6",
+      "f7"
+    ],
+    "att": [
+      "d4"
+    ]
+  },
+  {
+    "id": "esc_3cb4c34b",
+    "fen": "r1b2rk1/pp3ppp/2nqpn2/3p4/3P4/2PB1N2/PP3PPP/RN1Q1RK1 w - - 2 10",
+    "orient": "w",
+    "line": "Vs Caro-Kann",
+    "last": "O-O",
+    "checks": [
+      "h7"
+    ],
+    "caps": [
+      "h7"
+    ],
+    "att": []
+  },
+  {
+    "id": "esc_31ab61b6",
+    "fen": "rnb1kb1r/pp2pppp/5n2/2pq4/3P4/2P5/PP3PPP/RNBQKBNR w KQkq - 1 5",
+    "orient": "w",
+    "line": "Alapin",
+    "last": "Nf6",
+    "checks": [
+      "a4",
+      "b5"
+    ],
+    "caps": [
+      "c5"
+    ],
+    "att": []
+  },
+  {
+    "id": "esc_e479b4f9",
+    "fen": "rn1qkb1r/ppp1pppp/5n2/8/3P4/2N2b1P/PPP2PP1/R1BQKB1R w KQkq - 0 7",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "Bxf3",
+    "checks": [
+      "b5"
+    ],
+    "caps": [
+      "f3"
+    ],
+    "att": [
+      "d1"
+    ]
+  },
+  {
+    "id": "esc_22ee7138",
+    "fen": "r3kb1r/pp3ppp/2n1pn2/2pq4/3P2b1/2P2N2/PP2BPPP/RNBQ1RK1 w kq - 2 8",
+    "orient": "w",
+    "line": "Alapin",
+    "last": "Nc6",
+    "checks": [],
+    "caps": [
+      "c5"
+    ],
+    "att": [
+      "f3"
+    ]
+  },
+  {
+    "id": "esc_3c448cbe",
+    "fen": "rn2kb1r/ppp1pppp/8/3q4/6b1/5N2/PPPP1PPP/R1BQKB1R w KQkq - 2 6",
+    "orient": "w",
+    "line": "Otras (blancas)",
+    "last": "Bg4",
+    "checks": [
+      "b5"
+    ],
+    "caps": [],
+    "att": [
+      "f3"
+    ]
+  },
+  {
+    "id": "esc_4e3f792d",
+    "fen": "r1bq1rk1/pp1nBppp/2p1p3/3n4/2BP4/2N1PN2/PP3PPP/R2Q1RK1 b - - 0 10",
+    "orient": "b",
+    "line": "GDD",
+    "last": "Bxe7",
+    "checks": [],
+    "caps": [
+      "c3",
+      "e3",
+      "e7"
+    ],
+    "att": [
+      "d5",
+      "d8",
+      "f8"
+    ]
+  },
+  {
+    "id": "esc_a020bcce",
+    "fen": "r1b2rk1/pp1nqppp/2p1p3/3n4/2BP4/2N1PN2/PPQ2PPP/R4RK1 b - - 1 11",
+    "orient": "b",
+    "line": "GDD",
+    "last": "O-O",
+    "checks": [],
+    "caps": [
+      "c3",
+      "e3"
+    ],
+    "att": [
+      "d5"
+    ]
+  },
+  {
+    "id": "esc_b2311a1e",
+    "fen": "r2qkb1r/pp2pppp/2n2n2/3p4/3P1Bb1/2PB4/PP3PPP/RN1QK1NR w KQkq - 3 7",
+    "orient": "w",
+    "line": "Vs Caro-Kann",
+    "last": "Bg4",
+    "checks": [],
+    "caps": [
+      "g4",
+      "h7"
+    ],
+    "att": [
+      "d1"
+    ]
+  },
+  {
+    "id": "esc_b1fa7499",
+    "fen": "r1b2rk1/pp3ppp/2n1pn2/q1bp4/2P2B2/P1N1PN2/1PQ2PPP/3RKB1R b K - 2 10",
+    "orient": "b",
+    "line": "GDD",
+    "last": "Rd1",
+    "checks": [
+      "c3"
+    ],
+    "caps": [
+      "a3",
+      "c3",
+      "c4",
+      "e3"
+    ],
+    "att": []
+  },
+  {
+    "id": "esc_e458a026",
+    "fen": "rn1qkb1r/pp2pppp/2p2n2/8/3P4/2N2Q1P/PPP2PP1/R1B1KB1R w KQkq - 0 8",
+    "orient": "w",
+    "line": "Vs Escandinava",
+    "last": "c6",
+    "checks": [
+      "c6"
+    ],
+    "caps": [
+      "c6",
+      "f6"
+    ],
+    "att": []
+  },
+  {
+    "id": "esc_8f04a5ec",
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Nf6",
+    "checks": [
+      "f7"
+    ],
+    "caps": [
+      "e5",
+      "f7"
+    ],
+    "att": []
+  },
+  {
+    "id": "esc_070e4a68",
+    "fen": "r3k2r/pp1qbppp/2n1pn2/3p4/3P1Bb1/1QPB1N2/PP1N1PPP/R3K2R w KQkq - 2 10",
+    "orient": "w",
+    "line": "Vs Caro-Kann",
+    "last": "Be7",
+    "checks": [],
+    "caps": [
+      "b7",
+      "d5",
+      "h7"
+    ],
+    "att": [
+      "f3"
+    ]
+  },
+  {
+    "id": "esc_1f93b8f1",
+    "fen": "r1bqk2r/p4pp1/2pb1n1p/n3N3/4p3/8/PPPPBPPP/RNBQK2R w KQkq - 2 11",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Bd6",
+    "checks": [],
+    "caps": [
+      "c6",
+      "f7"
+    ],
+    "att": [
+      "e5"
+    ]
+  },
+  {
+    "id": "esc_b9ed4233",
+    "fen": "r1bq1b1r/ppp3pp/2n1k3/3np3/2B5/5Q2/PPPP1PPP/RNB1K2R w KQ - 2 8",
+    "orient": "w",
+    "line": "Italiana",
+    "last": "Ke6",
+    "checks": [
+      "d5",
+      "f5",
+      "f6",
+      "f7",
+      "g4",
+      "h3"
+    ],
+    "caps": [
+      "d5",
+      "f8"
+    ],
+    "att": []
+  }
+]

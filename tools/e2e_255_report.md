@@ -1,0 +1,20 @@
+# Pruebas de extremo a extremo v2.5.5 (datos fuera de index.html)
+
+Chrome con perfil de iPhone. 14 pruebas · todo OK
+
+| Grupo | Prueba | Estado | Detalle |
+|---|---|---|---|
+| Coherencia | sw.js y index.html declaran la misma versión | **OK** | ('2.5.5', '2.5.5') |
+| Coherencia | index.html ya no trae DATA adentro | **OK** | 350066 bytes |
+| Coherencia | índice completo y todos los archivos en formato estándar (indentados) | **OK** | [] |
+| Coherencia | ningún archivo de datos va en una sola línea | **OK** | [] |
+| Igualdad | Python: data/ rearmado es byte a byte la línea DATA de la 2.5.4 | **OK** | 652943 bytes |
+| Igualdad | navegador: loadData() es idéntico a DATA de la 2.5.4 (mismo orden) | **OK** | {'same': True, 'keys': 19} |
+| Igualdad | navegador: DATA ya arrancada la app es idéntico en 2.5.4 y en la actual | **OK** | 670989 caracteres |
+| Igualdad | sin errores en consola | **OK** | [] |
+| Paso 2.5.4 → actual | con la 2.5.4 abierta aparece Hay una versión nueva | **OK** | ('2.5.4', '2.5.4') |
+| Paso 2.5.4 → actual | Actualizar carga la 2.5.5 completa, sin aviso y solo con su caché | **OK** | {'v': '2.5.5', 'keys': 19, 'lines': 14, 'on': False, 'caches': ['ajedrez-v2.5.5']} |
+| Paso 2.5.4 → actual | la copia guardada tiene index.html y los 32 archivos de datos con ?v=2.5.5 | **OK** | 32 datos |
+| Paso 2.5.4 → actual | sin conexión abre igual (index y datos desde la copia guardada) | **OK** | {'v': '2.5.5', 'keys': 19} |
+| Paso 2.5.4 → actual | sin errores en consola | **OK** | [] |
+| Falla de datos | si falta un archivo: mensaje claro y Reintentar (no pantalla en blanco) | **OK** | No pude cargar los datos de la appRevisa la conexión y vuelve a abrir. (radar.json: 404)Reintentar |

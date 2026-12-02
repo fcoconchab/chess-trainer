@@ -1,0 +1,535 @@
+[
+  {
+    "id": "cnv_53adb0a9",
+    "fen": "K7/8/8/8/1k3q2/8/8/8 b - - 0 1",
+    "orient": "b",
+    "line": "Convertir",
+    "tag": "¿Esta jugada ahoga?",
+    "cat": "ahogado",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Rey y dama contra rey. Una de estas dos jugadas ahoga. ¿Cuál es la buena?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar Qc7"
+          },
+          {
+            "k": "2",
+            "label": "Jugar Qc4"
+          }
+        ],
+        "answer": "2",
+        "why": "Qc7 ahoga: el rey rival no tendría jugadas ni estaría en jaque, tablas. Qc4 acerca el mate dejándole siempre una casilla."
+      }
+    ]
+  },
+  {
+    "id": "cnv_2a4714cf",
+    "fen": "7K/8/1q6/8/6k1/8/8/8 b - - 0 1",
+    "orient": "b",
+    "line": "Convertir",
+    "tag": "¿Esta jugada ahoga?",
+    "cat": "ahogado",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Rey y dama contra rey. Una de estas dos jugadas ahoga. ¿Cuál es la buena?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar Qg6"
+          },
+          {
+            "k": "1",
+            "label": "Jugar Qf6+"
+          }
+        ],
+        "answer": "1",
+        "why": "Qg6 ahoga: el rey rival no tendría jugadas ni estaría en jaque, tablas. Qf6+ acerca el mate dejándole siempre una casilla."
+      }
+    ]
+  },
+  {
+    "id": "cnv_f16072b5",
+    "fen": "8/3q4/8/8/8/1k6/8/2K5 b - - 0 1",
+    "orient": "b",
+    "line": "Convertir",
+    "tag": "¿Esta jugada ahoga?",
+    "cat": "ahogado",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Rey y dama contra rey. Una de estas dos jugadas ahoga. ¿Cuál es la buena?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar Qd5"
+          },
+          {
+            "k": "2",
+            "label": "Jugar Qd3"
+          }
+        ],
+        "answer": "0",
+        "why": "Qd3 ahoga: el rey rival no tendría jugadas ni estaría en jaque, tablas. Qd5 acerca el mate dejándole siempre una casilla."
+      }
+    ]
+  },
+  {
+    "id": "cnv_0a2be97b",
+    "fen": "3K4/8/1k6/8/2q5/8/8/8 b - - 0 1",
+    "orient": "b",
+    "line": "Convertir",
+    "tag": "¿Esta jugada ahoga?",
+    "cat": "ahogado",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Rey y dama contra rey. Una de estas dos jugadas ahoga. ¿Cuál es la buena?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar Qf7"
+          },
+          {
+            "k": "1",
+            "label": "Jugar Qe6"
+          }
+        ],
+        "answer": "0",
+        "why": "Qe6 ahoga: el rey rival no tendría jugadas ni estaría en jaque, tablas. Qf7 acerca el mate dejándole siempre una casilla."
+      }
+    ]
+  },
+  {
+    "id": "cnv_579817ca",
+    "fen": "8/8/8/4K3/8/8/4Q3/7k w - - 0 1",
+    "orient": "w",
+    "line": "Convertir",
+    "tag": "¿Esta jugada ahoga?",
+    "cat": "ahogado",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Rey y dama contra rey. Una de estas dos jugadas ahoga. ¿Cuál es la buena?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar Qf2"
+          },
+          {
+            "k": "1",
+            "label": "Jugar Kf4"
+          }
+        ],
+        "answer": "1",
+        "why": "Qf2 ahoga: el rey rival no tendría jugadas ni estaría en jaque, tablas. Kf4 acerca el mate dejándole siempre una casilla."
+      }
+    ]
+  },
+  {
+    "id": "cnv_fd34976b",
+    "fen": "8/k7/8/8/8/8/3q4/K7 b - - 0 1",
+    "orient": "b",
+    "line": "Convertir",
+    "tag": "¿Esta jugada ahoga?",
+    "cat": "ahogado",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Rey y dama contra rey. Una de estas dos jugadas ahoga. ¿Cuál es la buena?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar Ka6"
+          },
+          {
+            "k": "1",
+            "label": "Jugar Qc2"
+          }
+        ],
+        "answer": "0",
+        "why": "Qc2 ahoga: el rey rival no tendría jugadas ni estaría en jaque, tablas. Ka6 acerca el mate dejándole siempre una casilla."
+      }
+    ]
+  },
+  {
+    "id": "cnv_02c96bc1",
+    "fen": "8/1q6/8/8/8/2k5/8/4K3 b - - 0 1",
+    "orient": "b",
+    "line": "Convertir",
+    "tag": "¿Esta jugada ahoga?",
+    "cat": "ahogado",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Rey y dama contra rey. Una de estas dos jugadas ahoga. ¿Cuál es la buena?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar Qf3"
+          },
+          {
+            "k": "1",
+            "label": "Jugar Qg2"
+          }
+        ],
+        "answer": "1",
+        "why": "Qf3 ahoga: el rey rival no tendría jugadas ni estaría en jaque, tablas. Qg2 acerca el mate dejándole siempre una casilla."
+      }
+    ]
+  },
+  {
+    "id": "cnv_f3b17de3",
+    "fen": "3K4/3pp2r/1P4q1/8/8/4Q3/5P2/6k1 b - - 0 1",
+    "orient": "b",
+    "line": "Convertir",
+    "tag": "¿Cómo evito el perpetuo?",
+    "cat": "perpetuo",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Vas ganando pero su dama ronda a tu rey. ¿Qué haces?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar Rh8+"
+          },
+          {
+            "k": "1",
+            "label": "Comer el peón: Qxb6+"
+          }
+        ],
+        "answer": "0",
+        "why": "Comer el peón deja a tu rey sin refugio y su dama da jaques sin fin: perpetuo o algo peor. Rh8+ primero quita los jaques o cambia la dama; después cobras."
+      }
+    ]
+  },
+  {
+    "id": "cnv_5bd92a32",
+    "fen": "8/p7/5P2/p7/8/P3k3/2K3p1/8 b - - 0 1",
+    "orient": "b",
+    "line": "Convertir",
+    "tag": "¿Rey o peón?",
+    "cat": "rey",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Final de peones. ¿Activas el rey o empujas el peón?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar Kd4"
+          },
+          {
+            "k": "1",
+            "label": "Jugar Kf4"
+          },
+          {
+            "k": "2",
+            "label": "Jugar g1=Q"
+          }
+        ],
+        "answer": "2",
+        "why": "El peón pasado corre: g1=Q gana el tiempo que el rey rival necesitaba. La otra opción deja escapar la victoria."
+      }
+    ]
+  },
+  {
+    "id": "cnv_91119f2e",
+    "fen": "8/1p6/8/7p/4P3/P1K5/5P2/k7 w - - 0 1",
+    "orient": "w",
+    "line": "Convertir",
+    "tag": "¿Rey o peón?",
+    "cat": "rey",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Final de peones. ¿Activas el rey o empujas el peón?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar Kd4"
+          },
+          {
+            "k": "1",
+            "label": "Jugar f3"
+          }
+        ],
+        "answer": "0",
+        "why": "En los finales el rey es una pieza más: Kd4 lo activa antes de empujar. La otra opción deja escapar la victoria."
+      }
+    ]
+  },
+  {
+    "id": "cnv_52a2521a",
+    "fen": "8/8/P2p3P/3k4/K7/8/2P1p3/8 w - - 0 1",
+    "orient": "w",
+    "line": "Convertir",
+    "tag": "¿Rey o peón?",
+    "cat": "rey",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Final de peones. ¿Activas el rey o empujas el peón?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar Kb3"
+          },
+          {
+            "k": "1",
+            "label": "Jugar a7"
+          },
+          {
+            "k": "2",
+            "label": "Jugar Ka3"
+          }
+        ],
+        "answer": "1",
+        "why": "El peón pasado corre: a7 gana el tiempo que el rey rival necesitaba. La otra opción deja escapar la victoria."
+      }
+    ]
+  },
+  {
+    "id": "cnv_6c9625b7",
+    "fen": "8/4K3/P2p4/1P6/P6k/4p3/8/8 w - - 0 1",
+    "orient": "w",
+    "line": "Convertir",
+    "tag": "¿Rey o peón?",
+    "cat": "rey",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Final de peones. ¿Activas el rey o empujas el peón?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar Kxd6"
+          },
+          {
+            "k": "1",
+            "label": "Jugar a7"
+          }
+        ],
+        "answer": "1",
+        "why": "El peón pasado corre: a7 gana el tiempo que el rey rival necesitaba. La otra opción deja escapar la victoria."
+      }
+    ]
+  },
+  {
+    "id": "cnv_60d56e84",
+    "fen": "8/1p6/8/3P4/2k1P3/1p3P2/8/4K3 w - - 0 1",
+    "orient": "w",
+    "line": "Convertir",
+    "tag": "¿Rey o peón?",
+    "cat": "rey",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Final de peones. ¿Activas el rey o empujas el peón?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar e5"
+          },
+          {
+            "k": "1",
+            "label": "Jugar Kf2"
+          },
+          {
+            "k": "2",
+            "label": "Jugar Kd1"
+          }
+        ],
+        "answer": "2",
+        "why": "En los finales el rey es una pieza más: Kd1 lo activa antes de empujar. La otra opción deja escapar la victoria."
+      }
+    ]
+  },
+  {
+    "id": "cnv_cc0d255f",
+    "fen": "8/5P2/p5P1/1p1k1K2/8/8/2p5/8 b - - 0 1",
+    "orient": "b",
+    "line": "Convertir",
+    "tag": "¿Rey o peón?",
+    "cat": "rey",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Final de peones. ¿Activas el rey o empujas el peón?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar c1=Q"
+          },
+          {
+            "k": "1",
+            "label": "Jugar c1=N"
+          },
+          {
+            "k": "2",
+            "label": "Jugar Kc4"
+          }
+        ],
+        "answer": "0",
+        "why": "El peón pasado corre: c1=Q gana el tiempo que el rey rival necesitaba. La otra opción deja escapar la victoria."
+      }
+    ]
+  },
+  {
+    "id": "cnv_7e42abb3",
+    "fen": "8/8/k7/8/K7/4q3/8/8 b - - 0 1",
+    "orient": "b",
+    "line": "Convertir",
+    "tag": "¿Esta jugada ahoga?",
+    "cat": "ahogado",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Rey y dama contra rey. Una de estas dos jugadas ahoga. ¿Cuál es la buena?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar Qc3"
+          },
+          {
+            "k": "1",
+            "label": "Jugar Qd4+"
+          }
+        ],
+        "answer": "1",
+        "why": "Qc3 ahoga: el rey rival no tendría jugadas ni estaría en jaque, tablas. Qd4+ acerca el mate dejándole siempre una casilla."
+      }
+    ]
+  },
+  {
+    "id": "cnv_73df9426",
+    "fen": "5q2/8/8/8/7k/8/8/7K b - - 0 1",
+    "orient": "b",
+    "line": "Convertir",
+    "tag": "¿Esta jugada ahoga?",
+    "cat": "ahogado",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Rey y dama contra rey. Una de estas dos jugadas ahoga. ¿Cuál es la buena?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar Qb4"
+          },
+          {
+            "k": "1",
+            "label": "Jugar Qf2"
+          }
+        ],
+        "answer": "0",
+        "why": "Qf2 ahoga: el rey rival no tendría jugadas ni estaría en jaque, tablas. Qb4 acerca el mate dejándole siempre una casilla."
+      }
+    ]
+  },
+  {
+    "id": "cnv_cf979544",
+    "fen": "k7/8/8/2Q4K/8/8/8/8 w - - 0 1",
+    "orient": "w",
+    "line": "Convertir",
+    "tag": "¿Esta jugada ahoga?",
+    "cat": "ahogado",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Rey y dama contra rey. Una de estas dos jugadas ahoga. ¿Cuál es la buena?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar Qd5+"
+          },
+          {
+            "k": "1",
+            "label": "Jugar Qc7"
+          }
+        ],
+        "answer": "0",
+        "why": "Qc7 ahoga: el rey rival no tendría jugadas ni estaría en jaque, tablas. Qd5+ acerca el mate dejándole siempre una casilla."
+      }
+    ]
+  },
+  {
+    "id": "cnv_6174df2e",
+    "fen": "8/8/8/8/8/k7/4Q3/2K5 w - - 0 1",
+    "orient": "w",
+    "line": "Convertir",
+    "tag": "¿Esta jugada ahoga?",
+    "cat": "ahogado",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Rey y dama contra rey. Una de estas dos jugadas ahoga. ¿Cuál es la buena?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "1",
+            "label": "Jugar Qc4"
+          },
+          {
+            "k": "2",
+            "label": "Jugar Qb5"
+          }
+        ],
+        "answer": "2",
+        "why": "Qc4 ahoga: el rey rival no tendría jugadas ni estaría en jaque, tablas. Qb5 acerca el mate dejándole siempre una casilla."
+      }
+    ]
+  },
+  {
+    "id": "cnv_9c77a62c",
+    "fen": "8/7p/8/2K1p3/3p1P2/2P5/8/5k2 b - - 0 1",
+    "orient": "b",
+    "line": "Convertir",
+    "tag": "¿Rey o peón?",
+    "cat": "rey",
+    "steps": [
+      {
+        "kind": "choice",
+        "ask": "Final de peones. ¿Activas el rey o empujas el peón?",
+        "hint": "Tienes ventaja. Lo importante es no complicarte.",
+        "options": [
+          {
+            "k": "0",
+            "label": "Jugar Kg2"
+          },
+          {
+            "k": "1",
+            "label": "Jugar dxc3"
+          },
+          {
+            "k": "2",
+            "label": "Jugar h6"
+          }
+        ],
+        "answer": "1",
+        "why": "El peón pasado corre: dxc3 gana el tiempo que el rey rival necesitaba. La otra opción deja escapar la victoria."
+      }
+    ]
+  }
+]

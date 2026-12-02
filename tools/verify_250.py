@@ -47,13 +47,9 @@ def find_stockfish():
 
 
 def load_data(html_path):
-    with open(html_path, "r", encoding="utf-8") as f:
-        for line in f:
-            if line.strip().startswith("const DATA = "):
-                m = re.match(r"\s*const DATA = (\{.*\});?\s*$", line)
-                if m:
-                    return json.loads(m.group(1))
-    raise ValueError("No se encontró 'const DATA = {...}' en index.html")
+    # v2.5.5: DATA vive en data/ (ver tools/datos.py); datos.load_data también lee el formato viejo de index.html
+    from datos import load_data as _load
+    return _load(html_path)
 
 
 def key4(board):

@@ -30,6 +30,11 @@ APP_FILES = ["index.html", "sw.js", "manifest.webmanifest", "icon-192.png", "ico
 BASE_253 = "faaaf07"  # commit de la 2.5.3 publicada (merge del PR #10), para probar el paso real a la 2.5.4
 
 
+def current_version():
+    import re
+    return re.search(r'const APP_VERSION = "([^"]+)";', open(os.path.join(REPO, "index.html"), encoding="utf-8").read()).group(1)
+
+
 def touch_future(path):
     """El servidor local valida por fecha con resolución de 1 s: la copia nueva queda con fecha posterior para no recibir un 304 viejo."""
     t = time.time() + 10
@@ -39,6 +44,8 @@ def touch_future(path):
 def copy_app(root):
     for f in APP_FILES:
         shutil.copy(os.path.join(REPO, f), os.path.join(root, f))
+    if os.path.isdir(os.path.join(REPO, "data")):  # v2.5.5+: datos fuera de index.html
+        shutil.copytree(os.path.join(REPO, "data"), os.path.join(root, "data"))
     try:
         os.symlink(os.path.join(REPO, "sf"), os.path.join(root, "sf"))
     except OSError:  # Windows sin permiso para enlaces
@@ -426,7 +433,10 @@ async def test_sw(p, chrome, R):
         srv.slow = 0.0
         await page.wait_for_timeout(8500)  # deja terminar la revalidación lenta en segundo plano
         # se publica una versión nueva
-        for f, a, z in (("index.html", 'const APP_VERSION = "2.5.4";', 'const APP_VERSION = "9.9.9";'), ("sw.js", "'ajedrez-v2.5.4'", "'ajedrez-v9.9.9'")):
+        cur = current_version()
+        sw_old = "const VERSION = '%s';" % cur if "const VERSION = '" in open(os.path.join(root, "sw.js"), encoding="utf-8").read() else "'ajedrez-v%s'" % cur
+        sw_new = sw_old.replace(cur, "9.9.9")
+        for f, a, z in (("index.html", 'const APP_VERSION = "%s";' % cur, 'const APP_VERSION = "9.9.9";'), ("sw.js", sw_old, sw_new)):
             s = open(os.path.join(root, f), encoding="utf-8").read()
             assert a in s, (f, a)
             open(os.path.join(root, f), "w", encoding="utf-8").write(s.replace(a, z))
@@ -467,19 +477,20 @@ async def test_sw_upgrade(p, chrome, R):
         ks = []
         for _ in range(40):
             ks = await page.evaluate("caches.keys()")
-            if ks == ["ajedrez-v2.5.4"]:
+            if ks == ["ajedrez-v" + current_version()]:
                 break
             await page.wait_for_timeout(250)
         await page.wait_for_timeout(500)
         v1 = await page.evaluate("APP_VERSION")
         on = await page.evaluate("document.getElementById('upd').classList.contains('on')")
-        R.check(G, "de la 2.5.3 a la 2.5.4: carga la nueva, sin aviso falso, solo caché nuevo", v0 == "2.5.3" and v1 == "2.5.4" and not on and ks == ["ajedrez-v2.5.4"], (v0, v1, on, ks))
+        cur = current_version()
+        R.check(G, "de la 2.5.3 a la %s: carga la nueva, sin aviso falso, solo caché nuevo" % cur, v0 == "2.5.3" and v1 == cur and not on and ks == ["ajedrez-v" + cur], (v0, v1, on, ks))
         srv.slow = 8.0
         t0 = time.time()
         await page.reload(wait_until="domcontentloaded", timeout=20000)
         await page.wait_for_function("document.querySelector('#tabbar button')", timeout=20000)
         dt = time.time() - t0
-        R.check(G, "después del cambio ya abre desde la copia guardada", dt < 3 and await page.evaluate("APP_VERSION") == "2.5.4", "%.1f s" % dt)
+        R.check(G, "después del cambio ya abre desde la copia guardada", dt < 3 and await page.evaluate("APP_VERSION") == current_version(), "%.1f s" % dt)
         srv.slow = 0.0
         await page.wait_for_timeout(8500)
     finally:
@@ -514,7 +525,7 @@ async def main():
             except Exception as e:
                 R.check(fn.__name__, "la prueba terminó sin excepción", False, repr(e)[:300])
     srv.close()
-    L = ["# Pruebas de extremo a extremo v2.5.4", "",
+    L = ["# Pruebas de extremo a extremo (suite U1 a U7 de la 2.5.4) sobre la versión " + current_version(), "",
          "Chrome con perfil de iPhone (390×844, táctil). %d pruebas · %s" % (len(R.rows), "todo OK" if not R.fails else "%d con falla" % R.fails), "",
          "| Grupo | Prueba | Estado | Detalle |", "|---|---|---|---|"]
     L += ["| %s | %s | **%s** | %s |" % (g, n, "OK" if ok else "FALLA", d.replace("|", "/")[:160]) for g, n, ok, d in R.rows]

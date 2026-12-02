@@ -1,0 +1,183 @@
+{
+  "londres": {
+    "title": "El ataque Ne5",
+    "op": "Sistema Londres",
+    "color": "w",
+    "simple": "Piensa en e5 como un puesto de vigilancia en su campo. Tu caballo se instala ahí apoyado por el peón de d4 y tu alfil. Si el rival lo cambia, el peón que recaptura echa a su caballo de f6, que es el guardaespaldas de su rey. Sin ese guardaespaldas, tu dama llega a h5 y, junto con el alfil de d3, apunta a h7.",
+    "pro": "Es el plan típico del Londres cuando el negro no presiona tu centro a tiempo. La clave no es saltar siempre: es contar quién controla e5 y adelantarte cuando el rival prepara ...e5.",
+    "rules": [
+      [
+        "Casilla e5",
+        "Si tu peón d4 y tu alfil (f4 o g3) controlan e5 y no dejas nada colgando, salta: Ne5."
+      ],
+      [
+        "Se adelanta a ...e5",
+        "Si el rival prepara ...e5 con ...Qe7 o ...Re8, juega Ne5 de inmediato."
+      ],
+      [
+        "Cuenta antes de saltar",
+        "Si más piezas negras miran e5 que piezas tuyas la defienden (por ejemplo ...Qc7 + ...Bd6 + ...Nc6), no saltes."
+      ],
+      [
+        "Si lo cambia",
+        "Recaptura con el peón: dxe5 echa a su caballo de f6. Si además tiene el alfil en d6, el peón ataca dos piezas."
+      ],
+      [
+        "Si no lo cambia",
+        "Si su dama se suma contra e5 (...Qc7), refuerza con f4."
+      ],
+      [
+        "Sin caballo en f6",
+        "Qh5 amenaza Qxh7 mate con la ayuda del alfil de d3."
+      ],
+      [
+        "...c4 contra tu Bd3",
+        "Retírate a c2: el alfil sigue mirando h7."
+      ],
+      [
+        "...cxd4",
+        "Recaptura exd4: tu peón sigue sosteniendo el caballo y abres la columna e."
+      ]
+    ],
+    "diagram": {
+      "fen": "r1bq1rk1/p3bppp/1pn1pn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2Q1RK1 w - - 0 9",
+      "arrows": [
+        [
+          "d4",
+          "e5",
+          "g"
+        ],
+        [
+          "f4",
+          "e5",
+          "g"
+        ],
+        [
+          "f3",
+          "e5",
+          "g"
+        ],
+        [
+          "d3",
+          "h7",
+          "y"
+        ]
+      ],
+      "marks": {
+        "target": [
+          "e5"
+        ]
+      },
+      "caption": "Tres piezas tuyas controlan e5 y tu alfil de d3 ya apunta a h7."
+    },
+    "phases": [
+      [
+        "historia",
+        "Mira la historia",
+        "El plan completo, paso a paso, con flechas."
+      ],
+      [
+        "momento",
+        "¿Es el momento?",
+        "Cuándo saltar a e5 y cuándo no. Se decide contando."
+      ],
+      [
+        "castiga",
+        "Castiga sus errores",
+        "Lo que pasa cuando el rival se defiende mal."
+      ],
+      [
+        "ejecuta",
+        "Ejecuta el plan",
+        "Las jugadas del plan contra varias defensas."
+      ]
+    ]
+  },
+  "eslava": {
+    "title": "Muralla y rupturas",
+    "op": "Eslava",
+    "color": "b",
+    "simple": "Tu cadena c6-d5-e6 es una muralla: el blanco tiene que romperla para atacarte. No abras tú la puerta antes de tiempo. Espera a que él rompa con e4 y contesta con tus propias rupturas (...c5 o ...e5). Y si te mete un caballo en e5, haz la misma cuenta que haces con blancas.",
+    "pro": "Es el plan de las estructuras eslavas: solidez primero, contraataque en el centro cuando el blanco se compromete, y cuidado con el tenedor del peón en e5 cuando tu alfil está en d6.",
+    "rules": [
+      [
+        "No rompas antes de tiempo",
+        "Tu peón e6 sostiene d5. Si lo empujas a e5 antes de tiempo, el blanco cambia y gana un peón."
+      ],
+      [
+        "Si él rompe con e4",
+        "Cambia con ...dxe4 y golpea con ...c5 (o ...e5): ahora tus rupturas llegan con fuerza."
+      ],
+      [
+        "Su caballo en e5",
+        "Cuenta. Si su alfil oscuro defiende e5 y tú tienes alfil en d6 y caballo en f6, no cambies con el caballo (dxe5 ataca dos piezas): cambia con el alfil."
+      ],
+      [
+        "Si nada suyo defiende e5",
+        "Cambia y gana el peón: ...Nxe5 dxe5 Bxe5."
+      ],
+      [
+        "Tu alfil en d6",
+        "Si tu dama lo defiende, no la saques (...Qb6?? Bxd6). Cambia primero los alfiles."
+      ],
+      [
+        "Eslava abierta con Qe2",
+        "Su dama prepara e4: frénalo con ...Ne4 o ...Bg6."
+      ]
+    ],
+    "diagram": {
+      "fen": "r2q1rk1/pp1nbppp/2p1pn2/3p4/2PP4/1PNQPN2/P4PPP/R1B2RK1 w - - 1 10",
+      "arrows": [
+        [
+          "c6",
+          "d5",
+          "g"
+        ],
+        [
+          "e6",
+          "d5",
+          "g"
+        ],
+        [
+          "e3",
+          "e4",
+          "r"
+        ],
+        [
+          "c6",
+          "c5",
+          "y"
+        ],
+        [
+          "e6",
+          "e5",
+          "y"
+        ]
+      ],
+      "marks": {},
+      "caption": "Verde: tu muralla. Rojo: su ruptura e4. Amarillo: tus rupturas, cuando llegue el momento."
+    },
+    "phases": [
+      [
+        "historia",
+        "Mira la historia",
+        "Cuando el blanco rompe con e4: tu respuesta."
+      ],
+      [
+        "momento",
+        "¿Es el momento?",
+        "Cuándo romper y cuándo esperar."
+      ],
+      [
+        "castiga",
+        "Su caballo en e5",
+        "¿Cambias o no? La cuenta decide."
+      ],
+      [
+        "ejecuta",
+        "Ejecuta el plan",
+        "Frena sus planes con la jugada justa."
+      ]
+    ]
+  }
+}
