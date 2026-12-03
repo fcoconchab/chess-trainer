@@ -89,6 +89,8 @@ button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .board.shake{animation:shake .35s}
 @keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
 @media (prefers-reduced-motion:reduce){.board.shake{animation:none}.pc.moving{transition:none}}
+.board-wrap.point{background:var(--mark)} /* modo señalar: borde ámbar en vez del marco verde */
+.ptag{display:inline-block;background:var(--mark);color:#1B1E19;font-size:.7rem;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:1px 8px;margin-right:6px;vertical-align:1px}
 .board-foot{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--ink-soft);margin:-4px 0 8px;min-height:20px}
 .board-foot b{color:var(--ink);font-weight:600}
 
@@ -194,6 +196,7 @@ textarea{min-height:80px;resize:vertical}
 .plan-hero .legend{justify-content:center}
 .mini-wrap{background:var(--frame);border-radius:8px;padding:5px;max-width:300px;margin:0 auto 10px;box-shadow:0 1px 2px rgba(0,0,0,.18),0 8px 18px rgba(0,0,0,.12)}
 .mini{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1/1;position:relative;border-radius:2px;overflow:hidden}
+.mini .sq .c{font-size:.5rem}
 .card .idea{font-size:.98rem;color:var(--ink);line-height:1.55;margin-top:4px}
 .rule{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--rule);align-items:flex-start}
 .rule:first-of-type{margin-top:8px}
@@ -2219,7 +2222,7 @@ return exports;})();
 const Chess = ChessLib.Chess;
 </script>
 <script>
-const APP_VERSION = "2.5.5";
+const APP_VERSION = "2.5.6";
 /* ═══════════ DATOS (v2.5.5) ═══════════
    Viven en data/: un JSON legible por apertura o módulo, y data/indice.json con el orden de DATA.
    Se piden con ?v=APP_VERSION, así un index.html nuevo nunca se mezcla con datos guardados de otra versión.
@@ -2294,6 +2297,7 @@ function dayRec(k) { k = k || dayKey(); if (!S.days[k]) S.days[k] = { n: 0, ok: 
 function logItem(id, ok, ms) {
   const it = S.items[id] || (S.items[id] = { n: 0, ok: 0, f: 0, last: 0 });
   it.n++; if (ok) it.ok++; else it.f++; it.last = Date.now();
+  it.cs = ok ? (it.cs || 0) + 1 : 0; // aciertos limpios seguidos (v2.5.6): con 3 el ejercicio está consolidado
   if (ms != null) { it.t = (it.t || 0) + ms; it.tl = ms; }
   const d = dayRec(); d.n++; if (ok) d.ok++;
   save();
@@ -2323,8 +2327,8 @@ function beep(kind) {
 
 /* ═══════════ BOARD ═══════════ */
 const Board = (() => {
-  let el = null, orient = "w", pos = null, marks = {}, mode = "none", canPick = () => false, targetsOf = () => [], onMove = null, onTap = null;
-  let sel = null, drag = null, ghost = null, cells = [], arrowEl = null;
+  let el = null, orient = "w", pos = null, marks = {}, mode = "none", canPick = () => false, targetsOf = () => [], onMove = null, onTap = null, onDrag = null, onMiss = null;
+  let sel = null, drag = null, ghost = null, cells = [], arrowEl = null, tap = null;
   function arrows(list) {
     if (!el) return;
     if (!arrowEl) { arrowEl = document.createElementNS("http://www.w3.org/2000/svg", "svg"); arrowEl.setAttribute("class", "arrows"); arrowEl.setAttribute("viewBox", "0 0 8 8"); el.appendChild(arrowEl); }
@@ -2346,7 +2350,14 @@ const Board = (() => {
   }
   function set(fen, o) { pos = Array.isArray(fen) ? fen.map(r => r.slice()) : boardFromFen(fen); if (o) orient = o; sel = null; marks = {}; render(); if (arrowEl) arrowEl.innerHTML = ""; }
   function setMarks(m) { marks = m || {}; render(); }
-  function setMode(m, opts) { mode = m; opts = opts || {}; canPick = opts.canPick || (() => false); targetsOf = opts.targetsOf || (() => []); onMove = opts.onMove || null; onTap = opts.onTap || null; sel = null; render(); }
+  // modos: "none", "move" (jugada: dos toques o arrastre) y "tap" (señalar: el tablero cambia de borde).
+  // onDrag: en "tap", arrastrar en vez de tocar. onMiss: en "move", tocar algo que no se puede mover sin pieza elegida.
+  function setMode(m, opts) {
+    mode = m; opts = opts || {}; canPick = opts.canPick || (() => false); targetsOf = opts.targetsOf || (() => []);
+    onMove = opts.onMove || null; onTap = opts.onTap || null; onDrag = opts.onDrag || null; onMiss = opts.onMiss || null; sel = null; tap = null;
+    if (el && el.parentElement) el.parentElement.classList.toggle("point", m === "tap");
+    render();
+  }
   function sqAt(e) {
     const r = el.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top;
     if (x < 0 || y < 0 || x >= r.width || y >= r.height) return null;
@@ -2383,20 +2394,31 @@ const Board = (() => {
     if (mode === "none") return;
     const sq = sqAt(e); if (!sq) return;
     e.preventDefault();
-    if (mode === "tap") { onTap && onTap(sq); return; }
+    if (mode === "tap") {
+      // señalar: cuenta al soltar y solo si no hubo arrastre (arrastrar no es una respuesta)
+      tap = { sq, id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      return;
+    }
     if (sel && sel !== sq && !canPick(sq)) { const f = sel; sel = null; render(); onMove && onMove(f, sq); return; }
     if (canPick(sq)) {
       sel = sq; drag = { from: sq, id: e.pointerId, moved: false };
       try { el.setPointerCapture(e.pointerId); } catch (err) {}
       render();
-    } else { sel = null; render(); }
+    } else { sel = null; render(); onMiss && onMiss(sq); }
   }
   function onMoveEv(e) {
+    if (tap && e.pointerId === tap.id) { if (Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > el.getBoundingClientRect().width / 16) tap.moved = true; return; }
     if (!drag || e.pointerId !== drag.id) return;
     if (!ghost) { ghost = document.createElement("div"); ghost.className = "drag pc " + pieceAt(drag.from); const r = el.getBoundingClientRect(); ghost.style.width = ghost.style.height = (r.width / 8 * 1.15) + "px"; document.body.appendChild(ghost); drag.moved = true; render(); }
     ghost.style.left = e.clientX + "px"; ghost.style.top = e.clientY + "px";
   }
   function onUp(e) {
+    if (tap && e.pointerId === tap.id) {
+      const t = tap; tap = null; const sq = sqAt(e);
+      if (!t.moved && sq === t.sq) { onTap && onTap(sq); } else { onDrag && onDrag(); }
+      return;
+    }
     if (!drag || e.pointerId !== drag.id) return;
     const sq = sqAt(e); const from = drag.from, moved = drag.moved;
     if (ghost) { ghost.remove(); ghost = null; }
@@ -2404,7 +2426,7 @@ const Board = (() => {
     if (moved && sq && sq !== from) { sel = null; render(); onMove && onMove(from, sq); return; }
     render(); // tap: keep selection
   }
-  function onCancel() { if (ghost) { ghost.remove(); ghost = null; } drag = null; render(); }
+  function onCancel() { if (ghost) { ghost.remove(); ghost = null; } drag = null; tap = null; render(); }
   function move(from, to, extra) {
     const f = rcOf(from), t = rcOf(to); pos[t[0]][t[1]] = pos[f[0]][f[1]]; pos[f[0]][f[1]] = null;
     if (extra && extra.rook) { const rf = rcOf(extra.rook[0]), rt = rcOf(extra.rook[1]); pos[rt[0]][rt[1]] = pos[rf[0]][rf[1]]; pos[rf[0]][rf[1]] = null; }
@@ -2632,7 +2654,7 @@ SCREENS.finales = v => {
 SCREENS.ajustes = v => {
   header("Ajustes", { back: () => go("hoy") });
   const tg = (k, label, sub) => '<div class="toggle"><div><div style="font-weight:600">' + label + '</div><div class="tiny">' + sub + '</div></div><button class="sw" role="switch" data-k="' + k + '" aria-checked="' + !!S.set[k] + '"></button></div>';
-  v.innerHTML = '<div class="card">' + tg("auto", "Avance automático", "Tras acertar, pasa solo a la siguiente posición. En aperturas solo lo hace en jugadas que ya dominas; en las nuevas o falladas avanzas tú con Siguiente.") + tg("sound", "Sonido", "Un tono corto al acertar o fallar.") + "</div>" +
+  v.innerHTML = '<div class="card">' + tg("auto", "Avance automático", "Tras acertar, pasa solo a la siguiente posición, pero solo en lo que ya dominas: ejercicios con 3 aciertos limpios seguidos y jugadas de apertura consolidadas. En lo nuevo o fallado avanzas tú con Siguiente, tocando la explicación o con Enter.") + tg("sound", "Sonido", "Un tono corto al acertar o fallar.") + "</div>" +
     '<div class="card"><h3>Tu progreso</h3><p>Se guarda en este dispositivo. Exporta una copia de vez en cuando.</p>' +
     '<div class="row" style="margin-top:10px"><button class="act sec" id="exp">Exportar</button><button class="act sec" id="imp">Importar</button></div>' +
     '<textarea id="impBox" class="hidden" placeholder="Pega aquí el texto exportado"></textarea><button class="act hidden" id="impGo">Cargar progreso</button></div>' +
@@ -2650,6 +2672,12 @@ SCREENS.ajustes = v => {
 };
 
 /* ═══════════ RUNNER DE MAZOS ═══════════ */
+// v2.5.6: una sola versión de SCREENS.drill, drillStep, finishStep, advance, judgeSquare y judgeMove (antes había
+// 1, 2, 6, 1, 0 y 1 envoltorios encima de cada una). Aquí viven todos los tipos de pregunta (square, take, choice,
+// move, safe, multi, mixed y show), el avance manual (Siguiente justo bajo la explicación, toque en el panel o Enter;
+// automático solo en ejercicios consolidados), el modo señalar, el tiempo por respuesta, los ciclos, la visualización,
+// las tarjetas de Mis errores y el plan de juego (flechas al responder y respuesta del rival entre preguntas).
+const DECK_CONSOLIDADO = 3; // aciertos limpios seguidos desde los que un ejercicio está consolidado y puede avanzar solo
 function startDeck(key, opts) {
   opts = opts || {};
   const d = DECKS[key] || opts.deck;
@@ -2661,92 +2689,258 @@ function startDeck(key, opts) {
 function curItem() { return run.items[run.pos]; }
 function curSteps() { return run.extraSteps || curItem().steps; }
 function curStep() { return curSteps()[run.step]; }
+function consolidated(id) { const s = S.items[id]; return !!s && (s.cs || 0) >= DECK_CONSOLIDADO; }
 SCREENS.drill = v => {
-  const it = curItem(); const st = curStep();
+  const it = curItem();
   header(run.title, { back: () => exitDrill(), meta: (run.pos + 1) + "/" + run.items.length + (session ? "  " + sessionClock() : "") });
   v.innerHTML = '<div class="progress"><i style="width:' + ((run.pos + (run.step / curSteps().length)) / run.items.length * 100) + '%"></i></div>' +
     '<div id="boardHost"></div>' +
-    '<div class="board-foot"><span>Juegas con <b>' + (it.orient === "w" ? "blancas" : "negras") + "</b>" + (it.last ? " · acaba de jugar <b class=\"mono\">" + esc(it.last) + "</b>" : "") + "</span><span>" + esc(it.line || it.tag || "") + "</span></div>" +
+    '<div class="board-foot"><span>Juegas con <b>' + (it.orient === "w" ? "blancas" : "negras") + "</b>" + (it.last ? " · acaba de jugar <b class=\"mono\">" + esc(it.last) + "</b>" : "") + "</span><span>" + (it.hide ? "" : esc(it.line || it.tag || "")) + "</span></div>" +
     '<div class="panel" id="panel"></div><div class="opts" id="opts"></div><div id="act"></div>';
   Board.mount($("boardHost"));
-  if (run.step === 0 && !run.extraSteps) { run.ch = null; run.t0 = Date.now(); try { run.ch = new Chess(it.fen); } catch (e) { run.ch = null; } Board.set(it.fen, it.orient); }
-  else Board.set(Board.getPos(), it.orient);
+  if (run.step === 0 && !run.extraSteps) {
+    // posición nueva: reloj, estado consolidado (antes de esta respuesta) y limpieza del ítem entero
+    run.ch = null; run.t0 = Date.now(); run.cons = consolidated(it.id); run.itemClean = true; run.itemWhy = null; run.visPlayed = false;
+    try { run.ch = new Chess(it.fen); } catch (e) { run.ch = null; }
+    Board.set(it.fen, it.orient);
+  } else Board.set(Board.getPos(), it.orient);
   if (it.target) Board.setMarks({ target: [it.target] });
   drillStep();
 };
+// Panel de la pregunta. En las preguntas de señalar lleva el aviso "Señala, no muevas" (y el tablero cambia de borde).
+const PTAG = '<span class="ptag">Señala, no muevas</span>';
+function drillAsk(ctx, ask, hint, point) {
+  return '<div class="ctx">' + (point ? PTAG : "") + esc(ctx || "") + '</div><div class="ask">' + esc(ask) + (hint ? "<small>" + esc(hint) + "</small>" : "") + '</div><div class="fb" id="fb"></div>';
+}
+// Aviso bajo la pregunta (la pregunta sigue a la vista). bad: además el panel se pone rojo (intento gastado).
+function drillFb(msg, bad) { const f = $("fb"); if (f) f.textContent = msg || ""; if (bad) $("panel").className = "panel bad"; }
+// Señalar: qué casillas pueden ser la respuesta. Tocar otra cosa (o arrastrar) solo muestra un aviso, no gasta intento.
+const PICK_MSG = {
+  mine: "Señala una pieza tuya: la respuesta no puede estar ahí.",
+  theirs: "Señala una pieza del rival: la respuesta no puede estar ahí.",
+  notmine: "Ahí hay una pieza tuya: la respuesta está en otra casilla.",
+  nottheirs: "Ahí hay una pieza del rival: la respuesta está en una casilla vacía o en una pieza tuya.",
+  piece: "Esa casilla está vacía: señala una pieza."
+};
+function pickRule(st) {
+  if (st.pick) return st.pick;
+  if (!st.answer) return "mine"; // "¿alguna pieza tuya...?" sin respuesta: solo tus piezas pueden serlo
+  const pc = Board.pieceAt(st.answer);
+  return pc && pc[0] === curItem().orient ? "mine" : "notmine";
+}
+function pickOk(rule, sq) {
+  const pc = Board.pieceAt(sq), mine = !!pc && pc[0] === curItem().orient;
+  return rule === "mine" ? mine : rule === "theirs" ? !!pc && !mine : rule === "notmine" ? !mine : rule === "nottheirs" ? !pc || mine : rule === "piece" ? !!pc : true;
+}
+function pointDrag() { if (run && !run.answered) drillFb("Aquí no se mueve: toca la casilla para señalarla."); }
 function drillStep() {
-  const it = curItem(), st = curStep();
-  run.answered = false; run.attempts = 0;
-  $("panel").className = "panel";
-  $("panel").innerHTML = '<div class="ctx">' + esc(st.ctx || (curSteps().length > 1 ? "Pregunta " + (run.step + 1) + " de " + curSteps().length : "")) + '</div><div class="ask">' + esc(st.ask) + (st.hint ? "<small>" + esc(st.hint) + "</small>" : "") + "</div>";
-  $("act").innerHTML = "";
-  const opts = $("opts"); opts.innerHTML = "";
+  const R = run, it = curItem(), st = curStep();
+  if (R.planPos !== R.pos) { R.planPos = R.pos; R.lastMv = null; R.lastSan = null; R.showAt = -1; }
+  clearTimeout(R.timer);
+  R.answered = false; R.attempts = 0; R.sel = [];
+  const p = $("panel"); p.className = "panel"; p.onclick = null; p.innerHTML = "";
+  $("act").innerHTML = ""; const opts = $("opts"); opts.innerHTML = "";
+  if (st.kind === "show") { planShowStep(); planFoot(); return; }
+  const mk = (cls, html, fn) => { const b = document.createElement("button"); b.className = cls; b.innerHTML = html; b.onclick = () => fn(b); opts.appendChild(b); return b; };
+  const my = it.orient, ch = R.ch;
+  const moveMode = (onMove, onMiss) => Board.setMode("move", {
+    canPick: sq => { const pc = Board.pieceAt(sq); return !!pc && pc[0] === my; },
+    targetsOf: sq => ch ? ch.moves({ square: sq, verbose: true }).map(m => m.to) : [],
+    onMove, onMiss
+  });
+  const ctxN = st.ctx || (curSteps().length > 1 ? "Pregunta " + (R.step + 1) + " de " + curSteps().length : "");
   if (st.kind === "square") {
-    Board.setMode("tap", { onTap: sq => judgeSquare(sq) });
-    if (st.none) { const b = document.createElement("button"); b.className = "opt ghost"; b.textContent = st.none; b.onclick = () => judgeSquare(null); opts.appendChild(b); }
+    p.innerHTML = drillAsk(ctxN, st.ask, st.hint, true);
+    Board.setMode("tap", { onTap: sq => judgeSquare(sq), onDrag: pointDrag });
+    if (st.none) mk("opt ghost", esc(st.none), () => judgeSquare(null));
+  } else if (st.kind === "take") {
+    // Radar 2: jugada real (dos toques o arrastre), como en la partida
+    p.innerHTML = drillAsk(ctxN, st.ask, st.hint, false);
+    moveMode((f, t) => judgeTake(f, t), sq => { if (!R.answered && Board.pieceAt(sq)) drillFb("Para comer, toca tu pieza y después la que te comes (o arrástrala)."); });
+    mk("opt ghost", esc(st.none || "Nada gratis"), () => judgeTake(null, null));
   } else if (st.kind === "choice") {
+    p.innerHTML = drillAsk(ctxN, st.ask, st.hint, false);
     Board.setMode("none");
-    st.options.forEach((o, i) => { const b = document.createElement("button"); b.className = "opt"; b.innerHTML = '<span class="k">' + (i + 1) + "</span>" + esc(o.label); b.onclick = () => judgeChoice(o.k, b); opts.appendChild(b); });
+    st.options.forEach((o, i) => mk("opt", '<span class="k">' + (i + 1) + "</span>" + esc(o.label), b => judgeChoice(o.k, b)));
   } else if (st.kind === "move") {
-    const ch = run.ch; const my = it.orient;
-    Board.setMode("move", {
-      canPick: sq => { const p = Board.pieceAt(sq); return !!p && p[0] === my; },
-      targetsOf: sq => ch ? ch.moves({ square: sq, verbose: true }).map(m => m.to) : [],
-      onMove: (from, to) => judgeMove(from, to)
-    });
+    p.innerHTML = drillAsk(ctxN, st.ask, st.hint, false);
+    moveMode((f, t) => judgeMove(f, t));
+  } else if (st.kind === "safe") {
+    Board.arrow(it.mv.from, it.mv.to); Board.setMode("none");
+    p.innerHTML = drillAsk((it.last ? "Acaba de jugar " + it.last + " · " : "") + "Tu candidata: " + it.mv.san, "¿Es segura o regala algo?", "Antes de mover, mira qué queda sin defensa y qué línea abres.", false);
+    mk("opt", "Segura", () => judgeSafe(true)); mk("opt", "Regala algo", () => judgeSafe(false));
+  } else if (st.kind === "multi") {
+    p.innerHTML = drillAsk("Pregunta " + (R.step + 1) + " de 3" + (it.last ? " · acaba de jugar " + it.last : ""), st.ask, st.hint, true);
+    Board.setMode("tap", { onDrag: pointDrag, onTap: sq => {
+      if (R.answered) return;
+      const i = R.sel.indexOf(sq);
+      if (i < 0 && !pickOk(pickRule(st), sq)) { drillFb(PICK_MSG[pickRule(st)]); return; }
+      drillFb("");
+      if (i >= 0) R.sel.splice(i, 1); else R.sel.push(sq);
+      Board.setMarks({ target: R.sel.slice() });
+      const b = $("multiGo"); if (b) b.textContent = R.sel.length ? "Listo (" + R.sel.length + ")" : st.none;
+    } });
+    mk("opt", esc(st.none), () => judgeMulti()).id = "multiGo";
+  } else if (st.kind === "mixed") {
+    p.innerHTML = drillAsk(it.last ? "Acaba de jugar " + it.last : "Te toca", "¿Hay algo? Si hay golpe, juégalo. Si no, dilo.", "Regla 1 y 2: ¿me comen algo? ¿como algo gratis? ¿hay mate?", false);
+    moveMode((f, t) => judgeMixed(f, t));
+    mk("opt ghost", "No hay nada: juego normal", () => judgeMixed(null, null));
   }
+  planFoot();
+  if (R.lastMv) Board.setMarks(Object.assign({ last: R.lastMv }, it.target ? { target: [it.target] } : {}));
+  if (tiempoActivo()) startAnswerClock();
 }
 function finishStep(ok, title, text, extra) {
-  run.answered = true;
-  const p = $("panel"); p.className = "panel " + (ok ? "good" : "bad");
-  p.innerHTML = '<div class="verdict"><h3>' + esc(title) + "</h3>" + (text ? "<p>" + esc(text) + "</p>" : "") + "</div>";
-  $("opts").querySelectorAll("button").forEach(b => b.disabled = true);
+  extra = extra || {};
+  const R = run, it = curItem(), st = curStep();
+  const last = R.step + 1 >= curSteps().length && !extra.noCount;
+  const clean = ok && R.attempts === 0;
+  if (!clean) { R.itemClean = false; if (R.itemWhy == null) R.itemWhy = text; }
+  const ms = Date.now() - R.t0;
+  const plan = /^plan_/.test(R.key || "");
+  const slow = last && clean && R.itemClean && ms > goalOf(R.key);
+  if (last) lastAnswerSlow = slow;
+  R.answered = true; clearTimeout(R.timer);
+  if (last && R.key === "errores" && it.card) schedule(it.card, R.itemClean);
+  const p = $("panel"); p.className = "panel " + (ok ? "good" : "bad"); p.onclick = null;
+  p.innerHTML = '<div class="verdict"><h3>' + esc(title) + "</h3>" + (text ? "<p>" + esc(text) + "</p>" : "") +
+    (last && !plan ? '<p class="tiny mono">⏱ ' + Math.round(ms / 1000) + " s · meta " + Math.round(goalOf(R.key) / 1000) + " s" + (slow ? " · correcta pero lenta" : "") + "</p>" : "") + "</div>";
+  $("opts").innerHTML = ""; // las opciones se van: Siguiente queda justo bajo la explicación
   Board.setMode("none");
   beep(ok ? "ok" : "bad");
-  const last = run.step + 1 >= curSteps().length && !(extra && extra.noCount);
-  if (last) { run.total++; const ms = Date.now() - run.t0; run.time += ms; const clean = ok && run.attempts === 0; if (clean) run.ok++; logItem(curItem().id, clean, ms); if (!clean) run.misses.push({ it: curItem(), why: text }); }
-  if (extra && extra.then) { extra.then(); return; }
-  const label = last ? (run.pos + 1 >= run.items.length ? "Ver resultado" : "Siguiente") : "Siguiente pregunta";
+  if (last) {
+    // una posición cuenta como limpia solo si todas sus preguntas salieron a la primera
+    const good = R.itemClean;
+    R.total++; R.time += ms; if (good) R.ok++;
+    logItem(it.id, good, ms);
+    if (slow) { const s = S.items[it.id]; s.slow = (s.slow || 0) + 1; save(); }
+    if (!good) R.misses.push({ it, why: R.itemWhy || text });
+    if (R.key === "ciclo") cycleMs += ms;
+  }
+  if (plan) { // plan de juego: flechas y marcas que explican la respuesta
+    if (st.marks) Board.setMarks(Object.assign(it.target ? { target: [it.target] } : {}, st.marks));
+    if (st.arrows) Board.arrows(st.arrows);
+  }
+  if (extra.then) { extra.then(); return; }
+  const label = last ? (R.pos + 1 >= R.items.length ? "Ver resultado" : "Siguiente") : "Siguiente pregunta";
   $("act").innerHTML = '<button class="act" id="next">' + label + "</button>";
   $("next").onclick = advance;
-  if (ok && S.set.auto && run.attempts === 0) run.timer = setTimeout(() => { if (run && run.answered) advance(); }, last ? 1800 : 1400);
+  p.classList.add("tap"); p.onclick = advance;
+  if (last && it.card && it.card.src === "imp") {
+    // tarjeta importada de una partida: marcar falso positivo o jugar la posición en Lichess
+    const a = $("act");
+    a.insertAdjacentHTML("beforeend", '<button class="act sec" id="notErr" style="margin-top:8px">No es error</button>');
+    $("notErr").onclick = () => { notError(it.card.id); $("notErr").disabled = true; $("notErr").textContent = "Registrado como falso positivo"; };
+    a.insertAdjacentHTML("beforeend", '<a id="playHere" class="chip" href="' + esc(lichessLink(it.fen)) + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;text-decoration:none">Jugar desde aquí en Lichess</a>');
+  }
+  // avance automático: solo si el ejercicio ya estaba consolidado (3 aciertos limpios seguidos) y respondiste limpio
+  const auto = clean && R.itemClean && S.set.auto && R.cons;
+  if (it.vis && !R.visPlayed) { R.visPlayed = true; visReplay(it, auto); return; }
+  if (auto) R.timer = setTimeout(() => { if (run === R && R.answered) advance(); }, 1600);
+}
+// Visualización: después de responder se animan las jugadas leídas
+function visReplay(it, auto) {
+  const R = run, at = R.pos, ch = new Chess(it.fen); let i = 0;
+  const alive = () => run === R && R.pos === at;
+  const step = () => {
+    if (!alive()) return;
+    if (i >= it.seq.length) { if (auto) R.timer = setTimeout(() => { if (alive() && R.answered) advance(); }, 1600); return; }
+    const m = ch.move(it.seq[i++]); if (!m) return;
+    Board.animate(m.from, m.to, () => { if (!alive()) return; Board.move(m.from, m.to, moveExtra(m)); setTimeout(step, 350); });
+  };
+  setTimeout(step, 500);
 }
 function advance() {
-  if (!run) return; clearTimeout(run.timer);
-  if (run.step + 1 < curSteps().length) { run.step++; render(); return; }
-  run.extraSteps = null; run.step = 0; run.pos++;
-  if (run.pos >= run.items.length) deckFinish(); else render();
+  const R = run; if (!R || !R.answered || R.busy) return;
+  clearTimeout(R.timer);
+  const st = curStep();
+  if (st && st.opp && R.step + 1 < curSteps().length) {
+    // plan de juego: el rival responde antes de la pregunta siguiente
+    R.busy = true; const o = st.opp;
+    $("act").innerHTML = ""; const p = $("panel"); p.onclick = null; p.classList.remove("tap");
+    let m = null; try { m = R.ch ? R.ch.move({ from: o.from, to: o.to, promotion: "q" }) : null; } catch (e) { m = null; }
+    setTimeout(() => {
+      if (run !== R) return;
+      Board.animate(o.from, o.to, () => {
+        if (run !== R) return;
+        Board.move(o.from, o.to, m ? moveExtra(m) : null); beep("move"); R.lastMv = [o.from, o.to]; R.lastSan = o.san;
+        setTimeout(() => { if (run !== R) return; R.busy = false; nextStep(R); }, 450);
+      });
+    }, 150);
+    return;
+  }
+  nextStep(R);
+}
+function nextStep(R) {
+  if (R.step + 1 < curSteps().length) { R.step++; render(); return; }
+  R.extraSteps = null; R.step = 0; R.pos++;
+  if (R.pos >= R.items.length) deckFinish(); else render();
 }
 function judgeSquare(sq) {
   if (run.answered) return;
-  const st = curStep(); const it = curItem();
+  const st = curStep(), it = curItem();
+  if (sq !== null) { const rule = pickRule(st); if (!pickOk(rule, sq)) { drillFb(PICK_MSG[rule]); return; } }
+  const tgt = it.target ? { target: [it.target] } : {};
   const ok = (sq === st.answer) || (sq === null && st.answer === null);
-  if (ok) { Board.setMarks(Object.assign({}, st.answer ? { good: [st.answer], att: st.att || [] } : {}, it.target ? { target: [it.target] } : {})); finishStep(true, st.answer ? "Correcto · " + st.answer : "Correcto: nada", st.why); return; }
+  if (ok) { Board.setMarks(Object.assign({}, st.answer ? { good: [st.answer], att: st.att || [] } : {}, tgt)); finishStep(true, st.answer ? "Correcto · " + st.answer : "Correcto: nada", st.why); return; }
   run.attempts++;
-  if (sq) Board.setMarks({ bad: [sq] }); Board.shake();
-  if (run.attempts < 2 && st.answer) { $("panel").className = "panel bad"; $("panel").innerHTML = '<div class="verdict"><h3>' + (sq ? "Esa no" : "Sí hay algo") + '</h3><p>Te queda un intento.</p></div>'; return; }
+  if (sq) Board.setMarks(Object.assign({ bad: [sq] }, tgt)); Board.shake();
+  if (run.attempts < 2 && st.answer) { drillFb((sq ? "Esa no." : "Sí hay algo.") + " Te queda un intento.", true); return; }
   Board.setMarks(st.answer ? { good: [st.answer], bad: sq ? [sq] : [], att: st.att || [] } : { bad: sq ? [sq] : [] });
   finishStep(false, st.answer ? "Era " + st.answer : "No había nada", st.why);
+}
+// Radar 2: la correcta es `take`; otra captura de la misma pieza vale si el motor confirmó que también gana (takeAlso)
+function judgeTake(from, to) {
+  if (run.answered) return;
+  const st = curStep(), ch = run.ch;
+  const plain = s => String(s || "").replace(/[+#]/g, "");
+  const moves = ch ? ch.moves({ verbose: true }) : [];
+  const sol = st.take ? moves.find(m => plain(m.san) === plain(st.take)) : null;
+  const play = m => { const mv = ch ? ch.move({ from: m.from, to: m.to, promotion: "q" }) : null; Board.move(m.from, m.to, mv ? moveExtra(mv) : null); };
+  const reveal = txt => { if (sol) { play(sol); Board.setMarks({ good: [sol.from, sol.to], att: st.att || [] }); } finishStep(false, "Era " + st.take, txt); };
+  Board.clearSel();
+  if (from === null) {
+    if (!st.answer) { finishStep(true, "Correcto: nada gratis", st.why); return; }
+    run.attempts++; Board.shake();
+    if (run.attempts < 2) { drillFb("Sí hay algo gratis. Te queda un intento.", true); return; }
+    reveal(st.why); return;
+  }
+  const legal = moves.find(m => m.from === from && m.to === to);
+  if (!legal) { drillFb("Esa jugada no es legal. Prueba de nuevo."); return; }
+  if (!legal.flags.includes("c") && !legal.flags.includes("e")) { drillFb("La pregunta es qué te comes: juega una captura o toca \"" + (st.none || "Nada gratis") + "\"."); return; }
+  const same = x => x.from === from && x.to === to;
+  if (sol && same(sol)) { play(legal); Board.setMarks({ good: [from, to] }); beep("move"); finishStep(true, "Correcto · " + sol.san, st.why); return; }
+  const also = (st.takeAlso || []).find(same);
+  if (also) { play(legal); Board.setMarks({ good: [from, to] }); beep("move"); finishStep(true, "Correcto · " + legal.san, legal.san + " también gana. La mejor según el motor es " + st.take + ". " + st.why); return; }
+  run.attempts++; Board.shake(); Board.setMarks({ bad: [from, to] });
+  if (!st.answer) { finishStep(false, "No había nada gratis", legal.san + " no es gratis. " + st.why); return; }
+  const lose = (st.takeLose || []).find(same);
+  if (run.attempts < 2) { drillFb((lose ? lose.why : "Esa no.") + " Te queda un intento.", true); return; }
+  reveal((lose ? lose.why + " " : "") + st.why);
 }
 function judgeChoice(k, btn) {
   if (run.answered) return;
   const st = curStep(); const ok = k === st.answer;
-  $("opts").querySelectorAll(".opt").forEach(b => { if (b === btn) b.classList.add(ok ? "ok" : "no"); });
   if (!ok) { Board.shake(); run.attempts++; }
-  const it = curItem();
+  const it = curItem(); const right = st.options.find(o => o.k === st.answer);
   Board.setMarks({ target: [it.target], att: st.att || [], def: st.def || [] });
-  finishStep(ok, ok ? "Correcto" : "No", st.why + (st.att ? " Atacantes: " + st.att.length + " · defensores: " + (st.def || []).length + "." : ""));
+  finishStep(ok, ok ? "Correcto" : "No" + (right ? ". Era: " + right.label : ""), st.why + (st.att ? " Atacantes: " + st.att.length + " · defensores: " + (st.def || []).length + "." : ""));
 }
 function judgeMove(from, to) {
-  if (run.answered) return;
-  const st = curStep(); const it = curItem();
+  if (!run || run.answered) return;
+  const st = curStep();
+  // plan de juego: alternativas buenas (no cuentan como error) y errores con explicación propia
+  const a = (st.alts || []).find(x => x.from === from && x.to === to);
+  if (a) { Board.clearSel(); Board.setMarks({ good: [from, to] }); beep("move"); drillFb(a.san + " es buena, pero busca la del plan. " + a.why); return; }
+  const w = (st.wrongs || []).find(x => x.from === from && x.to === to);
+  if (w && run.attempts === 0) { run.attempts++; Board.clearSel(); Board.shake(); Board.setMarks({ bad: [from, to] }); beep("bad"); drillFb(w.san + " no. " + w.why + " Te queda un intento.", true); return; }
   const sol = st.sols.find(s => s.from === from && s.to === to);
   if (sol) {
     const ch = run.ch; let extra = null;
     if (ch) { const m = ch.move({ from, to, promotion: "q" }); if (m) extra = moveExtra(m); }
     Board.move(from, to, extra); Board.setMarks({ good: [from, to] }); beep("move");
     if (sol.reply) {
-      // el rival responde y sigue otra pregunta
+      // mate en 2: el rival responde y sigue la segunda pregunta (con las dos jugadas a la vista)
       finishStep(true, "Bien · " + sol.san, "Ahora responde " + sol.reply.san + ". Remata.", { noCount: true, then: () => {
         const R = run;
         setTimeout(() => {
@@ -2755,8 +2949,8 @@ function judgeMove(from, to) {
           Board.animate(sol.reply.from, sol.reply.to, () => {
             if (run !== R) return;
             Board.move(sol.reply.from, sol.reply.to, null);
-            run.extraSteps = curSteps().slice(0, run.step + 1).concat([{ kind: "move", ask: "Mate. ¿Cuál es la jugada?", sols: [sol.mate], why: st.why }]);
-            run.step++; run.answered = false; run.attempts = 0; drillStep();
+            run.extraSteps = curSteps().slice(0, run.step + 1).concat([{ kind: "move", ctx: "Jugaste " + sol.san + " · respondió " + sol.reply.san, ask: "Mate. ¿Cuál es la jugada?", sols: [sol.mate], why: st.why }]);
+            run.step++; drillStep();
           });
         }, 500);
       } });
@@ -2766,7 +2960,7 @@ function judgeMove(from, to) {
   }
   run.attempts++; Board.shake(); Board.setMarks({ bad: [from, to].filter(Boolean) });
   const legal = run.ch ? run.ch.moves({ verbose: true }).find(m => m.from === from && m.to === to) : null;
-  if (run.attempts < 2) { $("panel").className = "panel bad"; $("panel").innerHTML = '<div class="verdict"><h3>' + (legal ? "No es esa" : "Esa jugada no es legal") + "</h3><p>Te queda un intento.</p></div>"; return; }
+  if (run.attempts < 2) { drillFb((legal ? "No es esa." : "Esa jugada no es legal.") + " Te queda un intento.", true); return; }
   const s0 = st.sols[0];
   if (run.ch) { const m = run.ch.move({ from: s0.from, to: s0.to, promotion: "q" }); if (m) { Board.move(s0.from, s0.to, moveExtra(m)); } } else Board.move(s0.from, s0.to, null);
   Board.setMarks({ good: [s0.from, s0.to] });
@@ -3168,12 +3362,6 @@ function startReview(opts) {
     steps: [{ kind: "move", ask: "¿Cuál era la jugada correcta?", hint: (CATS.find(x => x[0] === c.cat) || ["", ""])[1], sols: [{ from: c.from, to: c.to, san: c.san || c.from + "-" + c.to }], why: c.note || "" }] }));
   startDeck("errores", { deck: { title: "Mis errores", items }, items, onDone: r => { if (opts.onDone) opts.onDone(r); else { scr = { name: "deckdone", r: Object.assign({ key: "errores", title: "Mis errores", misses: [] }, r) }; render(); } } });
 }
-// al terminar cada tarjeta, reprograma
-const _finishStep = finishStep;
-finishStep = function (ok, title, text, extra) {
-  if (run && run.key === "errores") { const it = curItem(); if (it.card) schedule(it.card, ok && run.attempts === 0); }
-  return _finishStep(ok, title, text, extra);
-};
 
 /* ── Añadir una posición ── */
 function startCompose() { comp = { stage: "src", fen: null, orient: "w", from: null, to: null, san: null, cat: "suelta", note: "", pgnMoves: null, ch: null }; go("compose"); }
@@ -3468,9 +3656,9 @@ function seguraItem(raw) {
 }
 function escaneoItem(raw) {
   return Object.assign({}, raw, { steps: [
-    { kind: "multi", ask: "Toca TODAS las casillas donde puedes dar jaque.", hint: "Después pulsa Listo. Si no hay ninguno, pulsa Ninguno.", answer: raw.checks, none: "Ninguno", why: raw.checks.length ? "Jaques posibles: " + raw.checks.join(", ") + "." : "No tienes ningún jaque." },
-    { kind: "multi", ask: "Toca TODAS las piezas o peones rivales que puedes comer.", hint: "Comer no siempre es bueno, pero hay que verlo.", answer: raw.caps, none: "Ninguna", why: raw.caps.length ? "Capturas posibles: " + raw.caps.join(", ") + "." : "No puedes comer nada." },
-    { kind: "multi", ask: "Toca TODAS tus piezas atacadas (no peones).", hint: "Atacada es atacada, aunque esté defendida.", answer: raw.att, none: "Ninguna", why: raw.att.length ? "Piezas tuyas atacadas: " + raw.att.join(", ") + "." : "No tienes ninguna pieza atacada." }
+    { kind: "multi", ask: "Toca TODAS las casillas donde puedes dar jaque.", hint: "Después pulsa Listo. Si no hay ninguno, pulsa Ninguno.", answer: raw.checks, pick: "notmine", none: "Ninguno", why: raw.checks.length ? "Jaques posibles: " + raw.checks.join(", ") + "." : "No tienes ningún jaque." },
+    { kind: "multi", ask: "Toca TODAS las piezas o peones rivales que puedes comer.", hint: "Comer no siempre es bueno, pero hay que verlo.", answer: raw.caps, pick: "theirs", none: "Ninguna", why: raw.caps.length ? "Capturas posibles: " + raw.caps.join(", ") + "." : "No puedes comer nada." },
+    { kind: "multi", ask: "Toca TODAS tus piezas atacadas (no peones).", hint: "Atacada es atacada, aunque esté defendida.", answer: raw.att, pick: "mine", none: "Ninguna", why: raw.att.length ? "Piezas tuyas atacadas: " + raw.att.join(", ") + "." : "No tienes ninguna pieza atacada." }
   ] });
 }
 function partidaItems(n) {
@@ -3485,30 +3673,6 @@ DATA.SEGURA.forEach(it => { it.steps = [{ kind: "safe" }]; });
 DATA.ESCANEO.forEach(it => { Object.assign(it, escaneoItem(it)); });
 function tiempoActivo() { return !!(session && session.timed); }
 
-/* ── Extensión del runner: kinds safe, multi, mixed ── */
-const _drillStep = drillStep;
-drillStep = function () {
-  const st = curStep(); const it = curItem();
-  if (!st || !["safe", "multi", "mixed"].includes(st.kind)) { _drillStep(); if (tiempoActivo()) startAnswerClock(); return; }
-  run.answered = false; run.attempts = 0; run.sel = [];
-  const p = $("panel"); p.className = "panel"; $("act").innerHTML = ""; const opts = $("opts"); opts.innerHTML = "";
-  const mk = (cls, txt, fn) => { const b = document.createElement("button"); b.className = cls; b.textContent = txt; b.onclick = fn; opts.appendChild(b); return b; };
-  if (st.kind === "safe") {
-    Board.arrow(it.mv.from, it.mv.to); Board.setMode("none");
-    p.innerHTML = '<div class="ctx">' + (it.last ? "Acaba de jugar " + esc(it.last) + " · " : "") + 'Tu candidata: ' + esc(it.mv.san) + '</div><div class="ask">¿Es segura o regala algo?<small>Antes de mover, mira qué queda sin defensa y qué línea abres.</small></div>';
-    mk("opt", "Segura", () => judgeSafe(true)); mk("opt", "Regala algo", () => judgeSafe(false));
-  } else if (st.kind === "multi") {
-    p.innerHTML = '<div class="ctx">Pregunta ' + (run.step + 1) + " de 3" + (it.last ? " · acaba de jugar " + esc(it.last) : "") + '</div><div class="ask">' + esc(st.ask) + "<small>" + esc(st.hint) + "</small></div>";
-    Board.setMode("tap", { onTap: sq => { if (run.answered) return; const i = run.sel.indexOf(sq); if (i >= 0) run.sel.splice(i, 1); else run.sel.push(sq); Board.setMarks({ target: run.sel.slice() }); const b = $("multiGo"); if (b) b.textContent = run.sel.length ? "Listo (" + run.sel.length + ")" : st.none; } });
-    const b = mk("opt", st.none, () => judgeMulti()); b.id = "multiGo";
-  } else if (st.kind === "mixed") {
-    const ch = run.ch; const my = it.orient;
-    p.innerHTML = '<div class="ctx">' + (it.last ? "Acaba de jugar " + esc(it.last) : "Te toca") + '</div><div class="ask">¿Hay algo? Si hay golpe, juégalo. Si no, dilo.<small>Regla 1 y 2: ¿me comen algo? ¿como algo gratis? ¿hay mate?</small></div>';
-    Board.setMode("move", { canPick: sq => { const pc = Board.pieceAt(sq); return !!pc && pc[0] === my; }, targetsOf: sq => ch ? ch.moves({ square: sq, verbose: true }).map(m => m.to) : [], onMove: (f, t) => judgeMixed(f, t) });
-    mk("opt ghost", "No hay nada: juego normal", () => judgeMixed(null, null));
-  }
-  if (tiempoActivo()) startAnswerClock();
-};
 function startAnswerClock() {
   clearInterval(run.clk); const t0 = Date.now(); const foot = document.querySelector(".board-foot span:last-child"); if (!foot) return;
   const el = document.createElement("span"); el.className = "mono"; el.id = "aclock"; el.textContent = "⏱ 0 s de 20"; foot.textContent = ""; foot.appendChild(el);
@@ -3523,14 +3687,15 @@ function judgeSafe(saidSafe) {
     return;
   }
   if (saidSafe) { run.attempts++; Board.shake(); Board.setMarks({ bad: [it.mv.to], att: it.accept }); finishStep(false, "Regalaba algo", it.why); return; }
-  // paso 2: señalar la casilla o la jugada que castiga
-  $("opts").querySelectorAll("button").forEach(b => b.disabled = true);
-  const p = $("panel"); p.className = "panel"; p.innerHTML = '<div class="ctx">Bien: regala algo</div><div class="ask">Toca la pieza que queda colgada, o la pieza rival que la castiga.</div>';
-  Board.setMode("tap", { onTap: sq => {
+  // paso 2: señalar la pieza que queda colgada o la que la castiga (modo señalar: tocar una casilla vacía no gasta intento)
+  $("opts").innerHTML = "";
+  const p = $("panel"); p.className = "panel"; p.innerHTML = drillAsk("Bien: regala algo", "Toca la pieza que queda colgada, o la pieza rival que la castiga.", "", true);
+  Board.setMode("tap", { onDrag: pointDrag, onTap: sq => {
     if (run.answered) return;
+    if (!Board.pieceAt(sq) && sq !== it.mv.to) { drillFb(PICK_MSG.piece); return; }
     if (it.accept.includes(sq)) { Board.setMarks({ good: it.accept, bad: [it.mv.to] }); finishStep(true, "Correcto · " + it.punish.san, it.why); return; }
     run.attempts++; Board.setMarks({ bad: [sq] }); Board.shake();
-    if (run.attempts < 2) { p.className = "panel bad"; p.innerHTML = '<div class="verdict"><h3>Esa no</h3><p>Te queda un intento. Busca qué come el rival después de ' + esc(it.mv.san) + '.</p></div>'; return; }
+    if (run.attempts < 2) { drillFb("Esa no. Te queda un intento. Busca qué come el rival después de " + it.mv.san + ".", true); return; }
     Board.setMarks({ good: it.accept, bad: [sq] }); finishStep(false, "Era " + it.punish.san, it.why);
   } });
 }
@@ -3550,20 +3715,17 @@ function judgeMixed(from, to) {
   if (!st.sols) {
     if (from === null) { finishStep(true, "Correcto: no hay nada", st.why); return; }
     run.attempts++; Board.shake(); Board.setMarks({ bad: [from, to] });
-    if (run.attempts < 2) { const p = $("panel"); p.className = "panel bad"; p.innerHTML = '<div class="verdict"><h3>No era un golpe</h3><p>Te queda un intento. Si no ves nada claro, di que no hay nada.</p></div>'; Board.clearSel(); return; }
+    if (run.attempts < 2) { drillFb("No era un golpe. Te queda un intento. Si no ves nada claro, di que no hay nada.", true); Board.clearSel(); return; }
     finishStep(false, "No había nada", st.why); return;
   }
   if (from === null) { run.attempts += 2; Board.shake(); const s0 = st.sols[0]; if (run.ch) { const m = run.ch.move({ from: s0.from, to: s0.to, promotion: "q" }); if (m) Board.move(s0.from, s0.to, moveExtra(m)); } Board.setMarks({ good: [s0.from, s0.to] }); finishStep(false, "Sí había algo: " + s0.san, st.why); return; }
   const sol = st.sols.find(s => s.from === from && s.to === to);
   if (sol) { if (run.ch) { const m = run.ch.move({ from, to, promotion: "q" }); if (m) Board.move(from, to, moveExtra(m)); } else Board.move(from, to, null); Board.setMarks({ good: [from, to] }); beep("move"); finishStep(true, "Correcto · " + sol.san, st.why); return; }
   run.attempts++; Board.shake(); Board.setMarks({ bad: [from, to] });
-  if (run.attempts < 2) { const p = $("panel"); p.className = "panel bad"; p.innerHTML = '<div class="verdict"><h3>No es esa</h3><p>Te queda un intento.</p></div>'; Board.clearSel(); return; }
+  if (run.attempts < 2) { drillFb("No es esa. Te queda un intento.", true); Board.clearSel(); return; }
   const s0 = st.sols[0]; if (run.ch) { const m = run.ch.move({ from: s0.from, to: s0.to, promotion: "q" }); if (m) Board.move(s0.from, s0.to, moveExtra(m)); } else Board.move(s0.from, s0.to, null);
   Board.setMarks({ good: [s0.from, s0.to] }); finishStep(false, "Era " + s0.san, st.why);
 }
-// la pantalla de drill limpia la flecha al cambiar de posición
-const _drillScreen = SCREENS.drill;
-SCREENS.drill = v => { _drillScreen(v); const it = curItem(); if (it.hide) { const f = v.querySelector(".board-foot span:last-child"); if (f) Array.from(f.childNodes).forEach(n => { if (n.nodeType === 3) n.remove(); }); } };
 
 /* ── Tarjetas importadas en Mis errores ── */
 const _startReview = startReview;
@@ -3580,7 +3742,7 @@ function cardItem(c) {
   const base = { id: "card:" + c.id, orient: c.orient, line: c.gameId ? "Tu partida · jugada " + (c.mn || "") : "Tu partida", card: c };
   if (c.from && c.to) return Object.assign(base, { fen: c.fen, last: c.last || null, steps: [{ kind: "move", ask: "¿Cuál era la jugada correcta?", hint: catName + (c.played ? " · jugaste " + c.played : ""), sols: [{ from: c.from, to: c.to, san: c.san || c.from + "-" + c.to }], why: c.note || "" }] });
   // sin jugada correcta conocida: la pregunta es ver la amenaza tras mi jugada
-  return Object.assign(base, { fen: c.fenAfter || c.fen, last: c.played || null, steps: [{ kind: "square", ask: c.cat === "mate" ? "Jugaste " + (c.played || "") + ". El rival tiene mate en 1. ¿Dónde?" : "Jugaste " + (c.played || "") + ". ¿Qué pieza tuya queda regalada?", hint: catName, answer: c.threatTo, none: null, why: c.note || "" }] });
+  return Object.assign(base, { fen: c.fenAfter || c.fen, last: c.played || null, steps: [{ kind: "square", ask: c.cat === "mate" ? "Jugaste " + (c.played || "") + ". El rival tiene mate en 1. ¿Dónde?" : "Jugaste " + (c.played || "") + ". ¿Qué pieza tuya queda regalada?", hint: catName, answer: c.threatTo, pick: c.cat === "mate" ? "nottheirs" : "mine", none: null, why: c.note || "" }] });
 }
 
 /* ── Importación desde Lichess ── */
@@ -4095,19 +4257,6 @@ SCREENS.lecciones = v => {
   header("Mis lecciones", { back: () => go("errores") });
   v.innerHTML = (S.lessons.length ? S.lessons.slice().reverse().map(l => { const d = new Date(l.t); return '<div class="card"><p>' + esc(l.text) + '</p><p class="tiny">' + pad2(d.getDate()) + "/" + pad2(d.getMonth() + 1) + "</p></div>"; }).join("") : '<div class="card"><p>Todavía no hay lecciones. Se escriben al terminar la revisión de una partida importada.</p></div>');
 };
-// "No es error" dentro del mazo de revisión y de errores
-const _finishStep24 = finishStep;
-finishStep = function (ok, title, text, extra) {
-  const r = _finishStep24(ok, title, text, extra);
-  try {
-    const it = run && curItem(); const last = run && run.answered && run.step + 1 >= curSteps().length;
-    if (it && it.card && it.card.src === "imp" && last) {
-      const a = $("act"); if (a && !$("notErr")) { a.insertAdjacentHTML("beforeend", '<button class="act sec" id="notErr" style="margin-top:8px">No es error</button>'); $("notErr").onclick = () => { notError(it.card.id); $("notErr").disabled = true; $("notErr").textContent = "Registrado como falso positivo"; }; }
-      if (a && !$("playHere")) { a.insertAdjacentHTML("beforeend", '<a id="playHere" class="chip" href="' + esc(lichessLink(it.fen)) + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;text-decoration:none">Jugar desde aquí en Lichess</a>'); }
-    }
-  } catch (e) {}
-  return r;
-};
 
 /* ── Mazos nuevos de la Parte 0B ── */
 DECKS.castiga = { title: "Castiga su apertura", sub: "Dama temprana, rey sin enrocar, peones de flanco, misma pieza dos veces. ¿Cómo lo aprovechas?", items: DATA.CASTIGA || [], n: 4 };
@@ -4123,20 +4272,6 @@ metricsOf = function (gs) { const m = _metricsOf24(gs); if (m) m.earlyResign = g
 const GOAL_MS = { remates: 10000, segura: 15000, radar: 10000, contar: 15000, motivos: 20000, mate2: 20000, defiende: 20000, escaneo: 30000, partida: 20000, castiga: 20000, remontar: 25000, convertir: 20000, ciclo: 15000, default: 20000 };
 function goalOf(key) { return GOAL_MS[key] || GOAL_MS.default; }
 let lastAnswerSlow = false;
-const _finishStep24b = finishStep;
-finishStep = function (ok, title, text, extra) {
-  const isLast = run && run.step + 1 >= curSteps().length && !(extra && extra.noCount);
-  let ms = null, slow = false;
-  if (isLast) { ms = Date.now() - run.t0; slow = ok && run.attempts === 0 && ms > goalOf(run.key); lastAnswerSlow = slow; }
-  const r = _finishStep24b(ok, title, text, extra);
-  if (isLast && ms != null) {
-    const it = S.items[curItem().id]; if (it && slow) it.slow = (it.slow || 0) + 1;
-    const p = $("panel"); const v = p && p.querySelector(".verdict");
-    if (v) v.insertAdjacentHTML("beforeend", '<p class="tiny mono">⏱ ' + Math.round(ms / 1000) + " s · meta " + Math.round(goalOf(run.key) / 1000) + " s" + (slow ? " · correcta pero lenta" : "") + "</p>");
-    save();
-  }
-  return r;
-};
 // tarjetas de Errores: correcta pero lenta no sube de caja
 const _schedule24 = schedule;
 schedule = function (c, ok) { if (ok && lastAnswerSlow) { c.due = Date.now() + STEPS[Math.max(0, (c.box || 1) - 1)] * DAY; c.slow = (c.slow || 0) + 1; save(); return; } return _schedule24(c, ok); };
@@ -4161,8 +4296,6 @@ function startCycle(opts) {
     if (opts.onDone) opts.onDone(r); else go("ciclos");
   } });
 }
-const _finishStep24c = finishStep;
-finishStep = function (ok, title, text, extra) { const isLast = run && run.step + 1 >= curSteps().length && !(extra && extra.noCount); const t0 = run ? run.t0 : 0; const r = _finishStep24c(ok, title, text, extra); if (isLast && run && run.key === "ciclo") cycleMs += Date.now() - t0; return r; };
 SCREENS.ciclos = v => {
   header("Ciclos", { back: () => go("tactica") });
   const h = S.cycles.hist; const last = h[h.length - 1]; const last4 = h.slice(-4);
@@ -4405,14 +4538,6 @@ DECKS.visual = { title: "Visualización", sub: "Lee 1 a 3 jugadas sin mover las 
 const STAGE_DECKS = { 1: ["castiga", "remontar", "convertir"], 2: ["matesn", "reyseg", "torre", "candidatas", "cambios", "visual"], 3: ["planes"] };
 // Visualización: la pregunta se responde sin mover; después se animan las jugadas
 function visItems(n, level) { let pool = DATA.VISUAL || []; if (level) pool = pool.filter(it => it.seq.length === level); return selectItems(pool, n).map(raw => { const st = Object.assign({}, raw.steps[0]); st.ask = "Lee: " + raw.seq.join(" ") + ". Sin mover las piezas: " + st.ask; return Object.assign({}, raw, { steps: [st], vis: true, line: "Visualización · " + raw.seq.length + (raw.seq.length === 1 ? " jugada" : " jugadas") }); }); }
-const _finishStep24d = finishStep;
-finishStep = function (ok, title, text, extra) {
-  const r = _finishStep24d(ok, title, text, extra);
-  try { const it = run && curItem(); if (it && it.vis && run.answered && !run.visPlayed) { run.visPlayed = true; clearTimeout(run.timer); const ch = new Chess(it.fen); let i = 0; const R = run;
-    const step = () => { if (run !== R || i >= it.seq.length) { if (run === R && ok && S.set.auto) run.timer = setTimeout(() => { if (run && run.answered) advance(); }, 1200); return; } const m = ch.move(it.seq[i++]); if (!m) return; Board.animate(m.from, m.to, () => { if (run !== R) return; Board.move(m.from, m.to, moveExtra(m)); setTimeout(step, 350); }); };
-    setTimeout(step, 500); } } catch (e) {}
-  return r;
-};
 
 /* ── Sesión adaptativa v2.4 ── */
 FOCUS_NAMES.conversion = "convertir la ventaja"; FOCUS_NAMES.remontar = "remontar";
@@ -5062,7 +5187,9 @@ function miniBoardHtml(fen, orient, arrows, marks) {
     let cls = "sq " + ((rc[0] + rc[1]) % 2 === 0 ? "lt" : "dk");
     ["target", "good", "bad", "att", "def"].forEach(m => { if (marks[m] && marks[m].includes(sq)) cls += " " + m; });
     const p = b[rc[0]][rc[1]];
-    h += '<div class="' + cls + '">' + (p ? '<div class="pc ' + p + '"></div>' : "") + "</div>";
+    // coordenadas a-h y 1-8, igual que en el tablero grande
+    const co = (dc === 0 ? '<span class="c r">' + (8 - rc[0]) + "</span>" : "") + (dr === 7 ? '<span class="c f">' + FILES[rc[1]] + "</span>" : "");
+    h += '<div class="' + cls + '">' + co + (p ? '<div class="pc ' + p + '"></div>' : "") + "</div>";
   }
   return '<div class="mini-wrap"><div class="mini">' + h + '<svg class="arrows" viewBox="0 0 8 8">' + arrowPaths(arrows, orient) + "</svg></div></div>";
 }
@@ -5107,32 +5234,6 @@ function planShowStep() {
   };
   if (R.frameDone < 0) go2(R.frame || 0); else paint(R.frame);
 }
-const _drillStep252 = drillStep;
-drillStep = function () {
-  if (run && run.planPos !== run.pos) { run.planPos = run.pos; run.lastMv = null; run.lastSan = null; run.showAt = -1; }
-  const st = curStep();
-  if (st && st.kind === "show") { planShowStep(); planFoot(); return; }
-  _drillStep252(); planFoot();
-  try {
-    const it = curItem();
-    if (run && run.lastMv && st && st.kind !== "show") Board.setMarks(Object.assign({ last: run.lastMv }, it.target ? { target: [it.target] } : {}));
-  } catch (e) {}
-};
-// al responder, flechas que explican la respuesta (cuenta de e5, tenedor, diagonal a h7...)
-const _finishStep252 = finishStep;
-finishStep = function (ok, title, text, extra) {
-  const st = run && curStep();
-  const r = _finishStep252(ok, title, text, extra);
-  try {
-    if (st && run && /^plan_/.test(run.key || "")) {
-      const it = curItem();
-      if (st.marks) Board.setMarks(Object.assign(it.target ? { target: [it.target] } : {}, st.marks));
-      if (st.arrows) Board.arrows(st.arrows);
-      const sp = document.querySelector("#panel .verdict p.tiny.mono"); if (sp) sp.remove(); // el plan no es de velocidad
-    }
-  } catch (e) {}
-  return r;
-};
 // pie del tablero: muestra la última jugada real, también la del rival dentro de una historia
 function planFoot() {
   try {
@@ -5140,49 +5241,6 @@ function planFoot() {
     f.innerHTML = "Juegas con <b>" + (it.orient === "w" ? "blancas" : "negras") + '</b> · acaba de jugar <b class="mono">' + esc(run.lastSan) + "</b>";
   } catch (e) {}
 }
-// después de acertar (o de ver la solución), el rival responde antes de la siguiente pregunta
-const _advance252 = advance;
-advance = function () {
-  if (!run) return;
-  const st = curStep();
-  if (st && st.opp && run.answered && !run.oppBusy && run.step + 1 < curSteps().length) {
-    clearTimeout(run.timer); run.oppBusy = true; const R = run, o = st.opp;
-    $("act").innerHTML = "";
-    let m = null; try { m = R.ch ? R.ch.move({ from: o.from, to: o.to, promotion: "q" }) : null; } catch (e) { m = null; }
-    setTimeout(() => {
-      if (run !== R) return;
-      Board.animate(o.from, o.to, () => {
-        if (run !== R) return;
-        Board.move(o.from, o.to, m ? moveExtra(m) : null); beep("move"); R.lastMv = [o.from, o.to]; R.lastSan = o.san;
-        setTimeout(() => { if (run !== R) return; R.oppBusy = false; _advance252(); }, 450);
-      });
-    }, 150);
-    return;
-  }
-  return _advance252();
-};
-// alternativas buenas (no cuentan como error) y errores con explicación propia
-const _judgeMove252 = judgeMove;
-judgeMove = function (from, to) {
-  if (!run || run.answered) return;
-  const st = curStep();
-  if (st && st.kind === "move") {
-    const a = (st.alts || []).find(x => x.from === from && x.to === to);
-    if (a) {
-      Board.clearSel(); Board.setMarks({ good: [from, to] }); beep("move");
-      $("panel").className = "panel"; $("panel").innerHTML = '<div class="verdict"><h3>' + esc(a.san) + " es buena, pero busca la del plan</h3><p>" + esc(a.why) + "</p></div>";
-      return;
-    }
-    const w = (st.wrongs || []).find(x => x.from === from && x.to === to);
-    if (w && run.attempts === 0) {
-      run.attempts++; Board.clearSel(); Board.shake(); Board.setMarks({ bad: [from, to] }); beep("bad");
-      $("panel").className = "panel bad"; $("panel").innerHTML = '<div class="verdict"><h3>' + esc(w.san) + " no</h3><p>" + esc(w.why) + " Te queda un intento.</p></div>";
-      return;
-    }
-  }
-  return _judgeMove252(from, to);
-};
-
 /* ── Pantalla del plan ── */
 function startPlan(k, phase) {
   const items = phase ? planItems(k, phase) : null;

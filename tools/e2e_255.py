@@ -21,6 +21,9 @@ from playwright.async_api import async_playwright
 REPO = E.REPO
 REPORT = os.path.join(REPO, "tools", "e2e_255_report.md")
 BASE_254 = "606c439"  # main con la 2.5.4 publicada (merge del PR #11)
+# Claves de DATA que cambiaron a propósito después de la 2.5.5 (su cambio se prueba en el e2e de esa versión).
+# 2.5.6: RADAR (pregunta 2 como jugada real, ver tools/radar_256.py y tools/e2e_256.py).
+CHANGED = ["RADAR"]
 
 
 def git_show(rev, path):
@@ -61,20 +64,28 @@ async def test_equal(p, chrome, R):
     G = "Igualdad"
     old = old_data_text()
     D = datos.load_data(REPO)
-    R.check(G, "Python: data/ rearmado es byte a byte la línea DATA de la 2.5.4", datos.compact(D) == old, "%d bytes" % len(old.encode()))
+    O = json.loads(old)
+    D2 = dict(D)
+    for k in CHANGED: D2[k] = O[k]
+    R.check(G, "Python: data/ rearmado es byte a byte la línea DATA de la 2.5.4 (salvo %s, cambiadas después)" % ", ".join(CHANGED), datos.compact(D2) == old, "%d bytes" % len(old.encode()))
     srv = E.Server(REPO)
     root = root_254()
     srv_old = E.Server(root)
     b, ctx, page, errs = await E.new_ctx(p, chrome)
     try:
         await E.boot(page, srv.url())
-        raw = await page.evaluate("async old => { const D = await loadData(); return { same: JSON.stringify(D) === JSON.stringify(JSON.parse(old)), keys: Object.keys(D).length }; }", old)
-        R.check(G, "navegador: loadData() es idéntico a DATA de la 2.5.4 (mismo orden)", raw["same"] and raw["keys"] == 19, raw)
+        raw = await page.evaluate("async a => { const D = await loadData(); const O = JSON.parse(a.old); a.ch.forEach(k => { D[k] = O[k]; }); return { same: JSON.stringify(D) === JSON.stringify(O), keys: Object.keys(D).length }; }", {"old": old, "ch": CHANGED})
+        R.check(G, "navegador: loadData() es idéntico a DATA de la 2.5.4 (mismo orden, salvo %s)" % ", ".join(CHANGED), raw["same"] and raw["keys"] == 19, raw)
         live_new = await page.evaluate("JSON.stringify(DATA)")
         await E.boot(page, srv_old.url())
         v_old = await page.evaluate("APP_VERSION")
         live_old = await page.evaluate("JSON.stringify(DATA)")
-        R.check(G, "navegador: DATA ya arrancada la app es idéntico en 2.5.4 y en la actual", v_old == "2.5.4" and live_new == live_old, "%d caracteres" % len(live_new))
+        Ln, Lo = json.loads(live_new), json.loads(live_old)
+        for k in CHANGED: Ln[k] = Lo[k]
+        # 2.5.6: al arrancar, Escaneo agrega a cada pregunta qué casillas se pueden señalar (pick); no es un dato
+        for it in Ln.get("ESCANEO", []):
+            for st in it.get("steps", []): st.pop("pick", None)
+        R.check(G, "navegador: DATA ya arrancada la app es idéntico en 2.5.4 y en la actual (salvo %s)" % ", ".join(CHANGED), v_old == "2.5.4" and json.dumps(Ln, ensure_ascii=False) == json.dumps(Lo, ensure_ascii=False), "%d caracteres" % len(live_new))
         R.check(G, "sin errores en consola", not errs, errs[:3])
     finally:
         await b.close()

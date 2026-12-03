@@ -6,3 +6,4 @@ tools/verify_253_cache.json
 tools/ext_253_*.json
 __pycache__/
 tools/verify_254_cache.json
+tools/radar_256_cache.json

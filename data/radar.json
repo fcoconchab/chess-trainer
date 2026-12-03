@@ -16,8 +16,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -43,8 +43,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -70,8 +70,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "g5",
         "att": [
@@ -100,8 +100,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -129,8 +129,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "h4",
         "att": [
@@ -161,8 +161,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "b5",
         "att": [
@@ -193,8 +193,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "d5",
         "att": [
@@ -203,7 +203,14 @@
         ],
         "why": "Su peón de d5 está mal defendido: con exd5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
         "take": "exd5",
-        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?",
+        "takeAlso": [
+          {
+            "from": "c4",
+            "to": "d5",
+            "san": "Bxd5"
+          }
+        ]
       }
     ]
   },
@@ -226,8 +233,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "e5",
         "att": [
@@ -256,8 +263,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "d4",
         "att": [
@@ -266,7 +273,15 @@
         ],
         "why": "Su alfil de d4 está mal defendido: con cxd4 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
         "take": "cxd4",
-        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?",
+        "takeLose": [
+          {
+            "from": "f3",
+            "to": "d4",
+            "san": "Nxd4",
+            "why": "Nxd4 no: exd4 te recaptura el caballo y solo cambias caballo por alfil. Gratis es con el peón: cxd4."
+          }
+        ]
       }
     ]
   },
@@ -287,8 +302,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "b4",
         "att": [
@@ -319,8 +334,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "d4",
         "att": [
@@ -330,7 +345,21 @@
         ],
         "why": "Su alfil de d4 está mal defendido: con cxd4 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
         "take": "cxd4",
-        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?",
+        "takeLose": [
+          {
+            "from": "f3",
+            "to": "d4",
+            "san": "Nxd4",
+            "why": "Nxd4 no: exd4 te recaptura el caballo y solo cambias caballo por alfil. Gratis es con el peón: cxd4."
+          },
+          {
+            "from": "d1",
+            "to": "d4",
+            "san": "Qxd4",
+            "why": "Qxd4 no: el peón de e5 defiende d4 y exd4 te come la dama. Gratis es con el peón: cxd4."
+          }
+        ]
       }
     ]
   },
@@ -353,8 +382,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -382,8 +411,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "g5",
         "att": [
@@ -414,8 +443,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "h4",
         "att": [
@@ -446,8 +475,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -473,8 +502,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "d5",
         "att": [
@@ -503,8 +532,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -530,8 +559,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "g4",
         "att": [
@@ -562,8 +591,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -591,8 +620,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -620,8 +649,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -649,8 +678,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "h5",
         "att": [
@@ -679,8 +708,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -706,8 +735,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "a4",
         "att": [
@@ -736,8 +765,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "d5",
         "att": [
@@ -768,8 +797,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "b4",
         "att": [
@@ -798,8 +827,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -825,8 +854,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "g5",
         "att": [
@@ -855,8 +884,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -882,8 +911,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "b5",
         "att": [
@@ -912,8 +941,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -939,8 +968,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "g4",
         "att": [
@@ -969,8 +998,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -996,8 +1025,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "b5",
         "att": [
@@ -1029,8 +1058,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "d3",
         "att": [
@@ -1061,8 +1090,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "f3",
         "att": [
@@ -1093,8 +1122,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -1120,8 +1149,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -1147,8 +1176,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "d5",
         "att": [
@@ -1158,7 +1187,21 @@
         ],
         "why": "Su caballo de d5 está mal defendido: con exd5 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
         "take": "exd5",
-        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?",
+        "takeLose": [
+          {
+            "from": "d8",
+            "to": "d5",
+            "san": "Qxd5",
+            "why": "Qxd5 no: cxd5 te come la dama. Gratis es con el peón: exd5."
+          },
+          {
+            "from": "f6",
+            "to": "d5",
+            "san": "Nxd5",
+            "why": "Nxd5 no: cxd5 te recaptura el caballo y solo cambias caballo por caballo. Gratis es con el peón: exd5."
+          }
+        ]
       }
     ]
   },
@@ -1179,8 +1222,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -1206,8 +1249,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -1233,8 +1276,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -1262,8 +1305,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "c6",
         "att": [
@@ -1295,8 +1338,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "e6",
         "att": [
@@ -1327,8 +1370,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "g4",
         "att": [
@@ -1357,8 +1400,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -1387,8 +1430,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "h3",
         "att": [
@@ -1397,7 +1440,15 @@
         ],
         "why": "Su alfil de h3 está mal defendido: con Nxh3 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
         "take": "Nxh3",
-        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?",
+        "takeLose": [
+          {
+            "from": "g2",
+            "to": "h3",
+            "san": "gxh3",
+            "why": "gxh3 no: el peón de g2 deja de tapar la diagonal y Qxh1 se come tu torre. Con Nxh3 comes sin abrir nada."
+          }
+        ]
       }
     ]
   },
@@ -1418,8 +1469,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "d4",
         "att": [
@@ -1428,7 +1479,15 @@
         ],
         "why": "Su dama de d4 está mal defendida: con cxd4 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
         "take": "cxd4",
-        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?",
+        "takeLose": [
+          {
+            "from": "d1",
+            "to": "d4",
+            "san": "Qxd4",
+            "why": "Qxd4 no: cxd4 te recaptura y solo cambias damas. Con cxd4 el peón se come la dama gratis."
+          }
+        ]
       }
     ]
   },
@@ -1449,8 +1508,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -1476,8 +1535,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "g5",
         "att": [
@@ -1506,8 +1565,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "c5",
         "att": [
@@ -1536,8 +1595,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -1563,8 +1622,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "f6",
         "att": [
@@ -1593,8 +1652,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "d6",
         "att": [
@@ -1623,8 +1682,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "d6",
         "att": [
@@ -1653,8 +1712,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -1682,8 +1741,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -1711,8 +1770,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "f7",
         "att": [
@@ -1721,7 +1780,14 @@
         ],
         "why": "Su peón de f7 está mal defendido: con Bxf7+ ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
         "take": "Bxf7+",
-        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?",
+        "takeAlso": [
+          {
+            "from": "g5",
+            "to": "f7",
+            "san": "Nxf7"
+          }
+        ]
       }
     ]
   },
@@ -1744,8 +1810,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "f7",
         "att": [
@@ -1754,7 +1820,15 @@
         ],
         "why": "Su peón de f7 está mal defendido: con Nxf7 ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
         "take": "Nxf7",
-        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?",
+        "takeLose": [
+          {
+            "from": "c4",
+            "to": "f7",
+            "san": "Bxf7",
+            "why": "Bxf7+ no: tras Ke7 el peón de h6 ataca tu caballo de g5 y pierdes una pieza. Con Nxf7 el caballo sale del ataque y además ataca dama y torre."
+          }
+        ]
       }
     ]
   },
@@ -1777,8 +1851,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "f7",
         "att": [
@@ -1787,7 +1861,14 @@
         ],
         "why": "Su peón de f7 está mal defendido: con Bxf7+ ganas material. Cuenta siempre atacantes y defensores, también con los peones.",
         "take": "Bxf7+",
-        "ask": "¿Puedes comerte algo gratis (pieza o peón)?"
+        "ask": "¿Puedes comerte algo gratis (pieza o peón)?",
+        "takeAlso": [
+          {
+            "from": "g5",
+            "to": "f7",
+            "san": "Nxf7"
+          }
+        ]
       }
     ]
   },
@@ -1810,8 +1891,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "d5",
         "att": [
@@ -1840,8 +1921,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -1867,8 +1948,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -1894,8 +1975,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -1921,8 +2002,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "h6",
         "att": [
@@ -1951,8 +2032,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -1980,8 +2061,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "c7",
         "att": [
@@ -2012,8 +2093,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -2041,8 +2122,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "b5",
         "att": [
@@ -2071,8 +2152,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "h6",
         "att": [
@@ -2105,8 +2186,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -2132,8 +2213,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "b5",
         "att": [
@@ -2167,8 +2248,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
@@ -2196,8 +2277,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "a5",
         "att": [
@@ -2226,8 +2307,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": "g4",
         "att": [
@@ -2258,8 +2339,8 @@
         "ask": "¿Alguna pieza o peón tuyo está atacado y mal defendido?"
       },
       {
-        "kind": "square",
-        "hint": "Toca la pieza rival que puedes comer, o dime que nada.",
+        "kind": "take",
+        "hint": "Juega la captura en el tablero, o dime que nada.",
         "none": "Nada gratis",
         "answer": null,
         "att": [],
