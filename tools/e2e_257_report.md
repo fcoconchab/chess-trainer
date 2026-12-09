@@ -5,7 +5,7 @@ Chrome con perfil de iPhone. 28 pruebas · todo OK
 | Grupo | Prueba | Estado | Detalle |
 |---|---|---|---|
 | Datos | respecto de la 2.5.6 solo cambian los 4 archivos esperados | **OK** | ['repertorio/londres.json', 'repertorio/escandinava.json', 'plan.json', 'plan_meta.json'] |
-| Datos | tools/contenido_257.py sobre la 2.5.6 reproduce exactamente data/ | **OK** |  |
+| Datos | tools/contenido_257.py (y lo posterior) sobre la 2.5.6 reproduce exactamente data/ | **OK** |  |
 | Aperturas | lon_main: termina en tu O-O y al final ofrece el plan (El ataque e4-e5) | **OK** | ({'last': 'O-O', 'user': True}, 'El ataque empezó. ¿Cómo sigue?Tu peón de e5 es una cuña clavada en su campo: le quita la casilla f6 a su caballo, que es el que |
 | Aperturas | lon_qb6: termina en tu O-O y al final ofrece el plan (El ataque e4-e5) | **OK** | ({'last': 'O-O', 'user': True}, 'El ataque empezó. ¿Cómo sigue?Tu peón de e5 es una cuña clavada en su campo: le quita la casilla f6 a su caballo, que es el que |
 | Aperturas | lon_2c5: termina en tu O-O y al final ofrece el plan (El ataque e4-e5) | **OK** | ({'last': 'O-O', 'user': True}, 'El ataque empezó. ¿Cómo sigue?Tu peón de e5 es una cuña clavada en su campo: le quita la casilla f6 a su caballo, que es el que |
@@ -29,6 +29,6 @@ Chrome con perfil de iPhone. 28 pruebas · todo OK
 | General | recorre pantallas, fichas, planes y una sesión sin errores | **OK** | [] |
 | General | sin errores en consola en las pruebas de interfaz | **OK** | [] |
 | Paso 2.5.6 → actual | con la 2.5.6 abierta aparece Hay una versión nueva | **OK** | ('2.5.6', 'Hay una versión nueva de la app.Actualizar') |
-| Paso 2.5.6 → actual | Actualizar carga la 2.5.7 con su caché, los planes nuevos y el progreso intacto | **OK** | {'v': '2.5.7', 'caches': ['ajedrez-v2.5.7'], 'plans': ['londres', 'eslava', 'escandinava'], 'title': 'El ataque e4-e5', 'item': {'n': 2, 'ok': 2, 'f': 0, 'last' |
-| Paso 2.5.6 → actual | sin conexión abre la 2.5.7 y el plan de la Escandinava | **OK** |  |
+| Paso 2.5.6 → actual | Actualizar carga la 2.5.8 con su caché, los planes nuevos y el progreso intacto | **OK** | {'v': '2.5.8', 'caches': ['ajedrez-v2.5.8'], 'plans': ['londres', 'eslava', 'escandinava'], 'title': 'El ataque e4-e5', 'item': {'n': 2, 'ok': 2, 'f': 0, 'last' |
+| Paso 2.5.6 → actual | sin conexión abre la 2.5.8 y el plan de la Escandinava | **OK** |  |
 | Paso 2.5.6 → actual | sin errores en consola | **OK** | [] |

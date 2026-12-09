@@ -4965,5 +4965,57 @@
       ],
       "end": "Señal de ataque: cadena e5 y h4 en marcha contra su flanco de rey. Plan: sigue con h5 para ganar espacio y que su enroque corto sea peligroso."
     }
-  ]
+  ],
+  "mapa": {
+    "tronco": {
+      "jugadas": "1.d4 d5 2.Bf4 Nf6 3.e3",
+      "texto": "Peón a d4 y alfil a f4 antes de cerrar con e3. Contra casi todo se juega igual."
+    },
+    "pregunta": "¿Juega ...c5 y su dama ataca tu peón de b2 con ...Qb6?",
+    "variantes": [
+      {
+        "rama": "lon_main",
+        "si": "No: juega ...e6, ...c5, ...Nc6 y ...Bd6",
+        "tu": "Nd2, c3 y Ngf3. Si su alfil va a d6, Bg3. Después Bd3, rompes con e4-e5 y enrocas.",
+        "porque": "Su alfil de d6 quiere cambiar tu alfil de f4: Bg3 lo evita, y si cambia en g3, recapturas con hxg3 hacia el centro. Tu dama se queda en d1.",
+        "flechas": [
+          [
+            "d6",
+            "f4",
+            "r"
+          ],
+          [
+            "f4",
+            "g3",
+            "g"
+          ]
+        ],
+        "pie": "Su alfil de d6 quiere cambiar el tuyo: Bg3.",
+        "fen": "r1bqk2r/pp3ppp/2nbpn2/2pp4/3P1B2/2P1PN2/PP1N1PPP/R2QKB1R w KQkq - 3 7"
+      },
+      {
+        "rama": "lon_qb6",
+        "si": "Sí: juega ...c5, ...Nc6 y ...Qb6",
+        "tu": "Qb3: defiendes b2 y ofreces cambiar damas. Si juega ...c4, la dama vuelve a c2. Después e4, Ngf3, Be2, e5 y enroque.",
+        "porque": "Tu alfil salió de c1 y dejó b2 sin defensa: su dama lo ataca. Qb3 lo defiende, y si cambia damas, axb3 te abre la columna a.",
+        "nota": "Si juega ...c5 ya en la jugada 2, es la misma idea: Qb3 cuando su dama vaya a b6.",
+        "flechas": [
+          [
+            "b6",
+            "b2",
+            "r"
+          ],
+          [
+            "d1",
+            "b3",
+            "g"
+          ]
+        ],
+        "pie": "Su dama ataca b2: Qb3 lo defiende.",
+        "fen": "r1b1kb1r/pp2pppp/1qn2n2/2pp4/3P1B2/2P1P3/PP1N1PPP/R2QKBNR w KQkq - 3 6"
+      }
+    ],
+    "diferencia": "Lo único que cambia es tu dama: si no te ataca b2, se queda en d1; si te ataca b2 con ...Qb6, va a b3.",
+    "final": "Las dos terminan igual en lo importante: peón en e5, su caballo echado de f6 y tu rey enrocado. Ahí empieza el plan de medio juego."
+  }
 }

@@ -204,6 +204,22 @@ textarea{min-height:80px;resize:vertical}
 .rule b{display:block;font-size:.93rem}
 .rule span{display:block;font-size:.88rem;color:var(--ink-soft);line-height:1.45}
 .plan-link{border-left:4px solid var(--mark)}
+.mapa h3{margin-bottom:2px}
+.mp-box{border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;font-size:.92rem;line-height:1.4}
+.mp-box .mp-k,.mp-vh .mp-tag{font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
+.mp-trunk{background:var(--card-2)}
+.mp-q{background:color-mix(in srgb,var(--mark) 22%,transparent)}
+.mp-diff{background:color-mix(in srgb,var(--mark) 12%,transparent);margin-top:10px}
+.mp-end{background:color-mix(in srgb,#3E8E4F 16%,transparent)}
+.mp-end .item{margin:8px 0 0}
+.mp-arrow{width:2px;height:16px;background:var(--rule);margin:4px auto;position:relative}
+.mp-arrow::after{content:"";position:absolute;left:-5px;bottom:-4px;border:6px solid transparent;border-top-color:var(--rule);border-bottom:0}
+.mp-var{border:1px solid var(--rule);border-radius:12px;padding:10px 10px 12px;margin-top:10px}
+.mp-vh{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.mp-var .cap{font-size:.85rem;text-align:center;margin:0}
+.mp-var .legend{justify-content:center}
+.mp-do{margin-top:8px;font-size:.95rem}
+.mp-why{font-size:.85rem;color:var(--ink-soft);margin:4px 0 8px}
 .plan-link .item{margin:10px 0 0}
 @media (prefers-color-scheme:dark){ .rule .n{background:var(--rule);color:var(--ink)} .arrows g.g path{stroke:#7FC489}.arrows g.g .hd,.legend i.g{fill:#7FC489;background:#7FC489} .arrows g.r path{stroke:#E58C7F}.arrows g.r .hd,.legend i.r{fill:#E58C7F;background:#E58C7F} }
 </style>
@@ -2222,7 +2238,7 @@ return exports;})();
 const Chess = ChessLib.Chess;
 </script>
 <script>
-const APP_VERSION = "2.5.7";
+const APP_VERSION = "2.5.8";
 /* ═══════════ DATOS (v2.5.5) ═══════════
    Viven en data/: un JSON legible por apertura o módulo, y data/indice.json con el orden de DATA.
    Se piden con ?v=APP_VERSION, así un index.html nuevo nunca se mezcla con datos guardados de otra versión.
@@ -2615,15 +2631,35 @@ function conceptHtml(op, endNote, br) {
     (endNote ? '<div class="kv" style="display:block"><span class="tiny">Dónde terminó esta rama</span><div>' + esc(endNote) + '</div></div>' : "") +
     '<div style="margin-top:6px"><span class="tiny">Plan para después</span><ol class="plan">' + c.plan.map(p => "<li>" + esc(p) + "</li>").join("") + "</ol></div></div>";
 }
+// Mapa de la apertura (v2.5.8, datos en op.mapa): tronco común, el único momento de decidir, las dos variantes
+// principales con su tablero y flechas, la diferencia en una frase y el final común que lleva al plan.
+function mapaHtml(op) {
+  const M = op.mapa; if (!M) return "";
+  const col = op.color === "white" ? "w" : "b";
+  const k = PLAN_FOR[op.key]; const plan = k && PLAN_META[k] ? planItemHtml(k) : "";
+  const arrow = '<div class="mp-arrow" aria-hidden="true"></div>';
+  return '<div class="card mapa"><h3>Mapa de tu apertura</h3><p class="tiny">Una sola decisión. Todo lo demás se juega igual.</p>' +
+    '<div class="mp-box mp-trunk"><span class="mp-k">1 · Siempre igual</span><b class="mono">' + esc(M.tronco.jugadas) + "</b><span>" + esc(M.tronco.texto) + "</span></div>" + arrow +
+    '<div class="mp-box mp-q"><span class="mp-k">2 · El momento de decidir</span><b>' + esc(M.pregunta) + "</b></div>" + arrow +
+    M.variantes.map((x, i) => '<div class="mp-var"><div class="mp-vh"><span class="mp-tag">' + (i ? "Variante B" : "Variante A") + "</span><b>" + esc(x.si) + "</b></div>" +
+      miniBoardHtml(x.fen, col, x.flechas) + '<p class="cap">' + esc(x.pie) + "</p>" + legendHtml(x.flechas) +
+      '<div class="mp-do"><b>Tú:</b> ' + esc(x.tu) + "</div>" + '<p class="mp-why">' + esc(x.porque) + "</p>" +
+      (x.nota ? '<p class="tiny">' + esc(x.nota) + "</p>" : "") +
+      '<button class="act sec" data-mapa-b="' + esc(x.rama) + '">Practicar la variante ' + (i ? "B" : "A") + "</button></div>").join("") +
+    '<div class="mp-box mp-diff"><span class="mp-k">La diferencia en una frase</span><span>' + esc(M.diferencia) + "</span></div>" + arrow +
+    '<div class="mp-box mp-end"><span class="mp-k">3 · Las dos terminan igual</span><span>' + esc(M.final) + "</span>" + plan + "</div></div>";
+}
 SCREENS.linecard = v => {
   const op = ALL_LINES[scr.key]; if (!op) { go("aperturas"); return; }
   header(op.name, { back: () => go("aperturas") });
-  v.innerHTML = conceptHtml(op) +
+  v.innerHTML = mapaHtml(op) + conceptHtml(op) +
     '<button class="act" id="playRand" style="margin-bottom:10px">Practicar (rama al azar)</button>' +
     '<div class="h2" style="font-size:1.05rem">Ramas</div>' +
     op.branches.map(b => '<button class="item" data-b="' + b.id + '">' + ringHtml(branchMastery(b.id)) + '<div class="t"><b>' + esc(b.name) + '</b><span>' + b.moves.filter(m => m.isUser).length + ' jugadas tuyas · hasta la ' + b.moves[b.moves.length - 1].mn + '</span></div><span class="chev">›</span></button>').join("");
   $("playRand").onclick = () => startLine(op.key, { branch: pickBranch(op) });
   v.querySelectorAll("[data-b]").forEach(b => b.onclick = () => startLine(op.key, { branch: op.branches.find(x => x.id === b.dataset.b) }));
+  v.querySelectorAll("[data-mapa-b]").forEach(b => b.onclick = () => startLine(op.key, { branch: op.branches.find(x => x.id === b.dataset.mapaB) }));
+  if (op.mapa) bindPlanLinks(v);
 };
 SCREENS.tactica = v => {
   header("Táctica");
@@ -5307,6 +5343,7 @@ const _linecard252 = SCREENS.linecard;
 SCREENS.linecard = v => {
   _linecard252(v);
   const k = PLAN_FOR[scr.key]; if (!k || !PLAN_META[k]) return;
+  if (ALL_LINES[scr.key] && ALL_LINES[scr.key].mapa) return; // el mapa ya termina en el plan
   const first = v.querySelector(".card"); const html = '<div class="card plan-link"><h3>Plan de medio juego</h3><p>Lo que viene después de esta apertura: ' + esc(PLAN_META[k].title) + ".</p>" + planItemHtml(k) + "</div>";
   if (first) first.insertAdjacentHTML("afterend", html); else v.insertAdjacentHTML("afterbegin", html);
   bindPlanLinks(v);

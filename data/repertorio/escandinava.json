@@ -5468,5 +5468,66 @@
       "end": "Posición jugable: tu alfil de e4 es muy activo. Plan: Bb4 o Be7 y enroque, y presión sobre su torre de h1 y su peón de c2.",
       "extra": true
     }
-  ]
+  ],
+  "mapa": {
+    "tronco": {
+      "jugadas": "1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5 4.d4 Nf6",
+      "texto": "Comes con la dama, la llevas a a5 (lejos de sus piezas) y sacas el caballo."
+    },
+    "pregunta": "En la jugada 5, ¿saca el caballo (5.Nf3) o el alfil (5.Bd2)?",
+    "variantes": [
+      {
+        "rama": "sc_nf3",
+        "si": "5.Nf3",
+        "tu": "Bf5 primero. Después e6, c6, Bb4, Qc7, Nbd7 y enroque corto.",
+        "porque": "Si juegas e6 antes de sacar el alfil, tu alfil de c8 queda encerrado detrás de tus peones.",
+        "flechas": [
+          [
+            "c8",
+            "f5",
+            "g"
+          ],
+          [
+            "e7",
+            "e6",
+            "y"
+          ]
+        ],
+        "pie": "Primero el alfil afuera; después e6.",
+        "fen": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5"
+      },
+      {
+        "rama": "sc_bd2c6",
+        "si": "5.Bd2",
+        "tu": "c6 primero. Después Bf5 y e6: llegas a la misma posición que contra 5.Nf3.",
+        "porque": "Su alfil de d2 está detrás de su caballo, apuntando a tu dama: si el caballo salta a b5 o d5, destapa el ataque. c6 le quita esas casillas. Y si sacas Bf5 primero, Qf3 ataca a la vez tu alfil y tu peón de b7.",
+        "flechas": [
+          [
+            "c3",
+            "b5",
+            "r"
+          ],
+          [
+            "c3",
+            "d5",
+            "r"
+          ],
+          [
+            "d2",
+            "a5",
+            "r"
+          ],
+          [
+            "c7",
+            "c6",
+            "g"
+          ]
+        ],
+        "pie": "Su caballo puede saltar y destapar el alfil contra tu dama: c6 lo frena.",
+        "fen": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPPB1PPP/R2QKBNR b KQkq - 2 5"
+      }
+    ],
+    "diferencia": "Lo único que cambia es el orden: contra 5.Nf3, primero el alfil (Bf5); contra 5.Bd2, primero el peón (c6).",
+    "final": "Por los dos caminos llegas a la misma posición y terminas enrocado con tu casa c6-e6. Si después su caballo salta a e4 o d5, retira la dama a d8 y nunca comas. Ahí empieza el plan de medio juego."
+  }
 }
