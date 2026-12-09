@@ -1,60 +1,75 @@
 {
   "londres": {
-    "title": "El ataque Ne5",
+    "title": "El ataque e4-e5",
     "op": "Sistema Londres",
     "color": "w",
-    "simple": "Piensa en e5 como un puesto de vigilancia en su campo. Tu caballo se instala ahí apoyado por el peón de d4 y tu alfil. Si el rival lo cambia, el peón que recaptura echa a su caballo de f6, que es el guardaespaldas de su rey. Sin ese guardaespaldas, tu dama llega a h5 y, junto con el alfil de d3, apunta a h7.",
-    "pro": "Es el plan típico del Londres cuando el negro no presiona tu centro a tiempo. La clave no es saltar siempre: es contar quién controla e5 y adelantarte cuando el rival prepara ...e5.",
+    "for": [
+      "londres"
+    ],
+    "simple": "Tu peón de e5 es una cuña clavada en su campo: le quita la casilla f6 a su caballo, que es el que mejor defiende a su rey. Tu alfil de d3 ya apunta a h7. El plan es simple: rey a salvo, mantener la cuña, ganar espacio y sumar piezas cerca de su rey.",
+    "pro": "Es la estructura de tus dos líneas principales (con ...e6 y ...Bd6, y con ...Qb6 y ...c4). El motor da ventaja leve en la primera (+0,1 a +0,4) y clara en la segunda (+0,8 a +1,1). No hay mate forzado: la ventaja sale de responder bien a sus rupturas (...c4, ...cxd4, ...f5) y de no regalar tu alfil de d3.",
     "rules": [
       [
-        "Casilla e5",
-        "Si tu peón d4 y tu alfil (f4 o g3) controlan e5 y no dejas nada colgando, salta: Ne5."
+        "Tu cuña en e5",
+        "El peón de e5 le quita f6 a su caballo y tu alfil de d3 apunta a h7. Mantenlos."
       ],
       [
-        "Se adelanta a ...e5",
-        "Si el rival prepara ...e5 con ...Qe7 o ...Re8, juega Ne5 de inmediato."
+        "Si cambia con ...Nxg3",
+        "Recaptura hxg3 y gana espacio con g4 antes de que juegue ...h5. Después, dama a e2."
       ],
       [
-        "Cuenta antes de saltar",
-        "Si más piezas negras miran e5 que piezas tuyas la defienden (por ejemplo ...Qc7 + ...Bd6 + ...Nc6), no saltes."
+        "Si juega ...c4",
+        "Alfil a c2 (o b1): tiene que seguir mirando h7. Nunca a e2."
       ],
       [
-        "Si lo cambia",
-        "Recaptura con el peón: dxe5 echa a su caballo de f6. Si además tiene el alfil en d6, el peón ataca dos piezas."
+        "Si cambia en d4",
+        "Recaptura con el caballo: Nxd4 destapa tu dama contra su caballo de h5."
       ],
       [
-        "Si no lo cambia",
-        "Si su dama se suma contra e5 (...Qc7), refuerza con f4."
+        "Si juega ...f5",
+        "Come al paso: exf6. Tu peón come el de f5 como si hubiera avanzado una sola casilla."
       ],
       [
-        "Sin caballo en f6",
-        "Qh5 amenaza Qxh7 mate con la ayuda del alfil de d3."
+        "Contra ...Qb6 y ...c4",
+        "Torre a e1 y caballo de d2 a f1 (y después a g3): más piezas cerca de su rey."
       ],
       [
-        "...c4 contra tu Bd3",
-        "Retírate a c2: el alfil sigue mirando h7."
+        "Si come en e5",
+        "Cuenta: tu peón de d4, tu caballo de f3 y tu alfil defienden e5. Si come con un caballo, recupera y ganas una pieza."
       ],
       [
-        "...cxd4",
-        "Recaptura exd4: tu peón sigue sosteniendo el caballo y abres la columna e."
+        "Plan B",
+        "Si el rival no te deja jugar e4, el plan es el salto Ne5: está en la última fase."
+      ]
+    ],
+    "phases": [
+      [
+        "historia",
+        "Mira la historia",
+        "Del final de tu apertura al ataque, paso a paso y con flechas."
+      ],
+      [
+        "ejecuta",
+        "Ejecuta el plan",
+        "Tus respuestas a lo que juegue el rival: ...Nxg3, ...c4, ...cxd4, ...f5."
+      ],
+      [
+        "castiga",
+        "Castiga sus errores",
+        "Cuando come en e5 o deja una pieza suelta."
+      ],
+      [
+        "planb",
+        "Plan B: el salto Ne5",
+        "Otra estructura: cuando el rival no te deja jugar e4."
       ]
     ],
     "diagram": {
-      "fen": "r1bq1rk1/p3bppp/1pn1pn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2Q1RK1 w - - 0 9",
+      "fen": "r1bq1rk1/p3bppp/1pn1p3/2ppP2n/3P4/2PB1NB1/PP1N1PPP/R2Q1RK1 b - - 2 11",
       "arrows": [
         [
-          "d4",
           "e5",
-          "g"
-        ],
-        [
-          "f4",
-          "e5",
-          "g"
-        ],
-        [
-          "f3",
-          "e5",
+          "f6",
           "g"
         ],
         [
@@ -65,33 +80,12 @@
       ],
       "marks": {
         "target": [
-          "e5"
+          "f6",
+          "h7"
         ]
       },
-      "caption": "Tres piezas tuyas controlan e5 y tu alfil de d3 ya apunta a h7."
-    },
-    "phases": [
-      [
-        "historia",
-        "Mira la historia",
-        "El plan completo, paso a paso, con flechas."
-      ],
-      [
-        "momento",
-        "¿Es el momento?",
-        "Cuándo saltar a e5 y cuándo no. Se decide contando."
-      ],
-      [
-        "castiga",
-        "Castiga sus errores",
-        "Lo que pasa cuando el rival se defiende mal."
-      ],
-      [
-        "ejecuta",
-        "Ejecuta el plan",
-        "Las jugadas del plan contra varias defensas."
-      ]
-    ]
+      "caption": "Tu peón de e5 le quita f6 a su caballo y tu alfil de d3 apunta a h7."
+    }
   },
   "eslava": {
     "title": "Muralla y rupturas",
@@ -178,6 +172,97 @@
         "Ejecuta el plan",
         "Frena sus planes con la jugada justa."
       ]
+    ],
+    "for": [
+      "eslava",
+      "otras_b"
     ]
+  },
+  "escandinava": {
+    "title": "Torre a d8 y la ruptura c5",
+    "op": "Escandinava",
+    "color": "b",
+    "for": [
+      "escandinava"
+    ],
+    "simple": "Tus peones c6 y e6 forman una casa firme. Con el rey ya enrocado, primero llevas una torre a la columna d y recién entonces rompes con c5. Si él quiere cambiar piezas, cambia: con menos piezas, menos ataque contra tu rey.",
+    "pro": "Con ...Bf5 fuera de la cadena y ...Bxc3, tu estructura es muy sólida. El blanco tiene un poco más de espacio (+0,2 a +0,3 según el motor) y la ruptura ...c5 con la torre en d8 iguala. Lo que no puedes hacer es apurar ...c5 sin esa preparación.",
+    "rules": [
+      [
+        "Tu casa c6-e6",
+        "Tus peones c6 y e6 frenan sus piezas. No los muevas sin motivo."
+      ],
+      [
+        "Primero una torre a d8",
+        "Así la columna d queda tuya y la ruptura llega con apoyo."
+      ],
+      [
+        "Después, c5",
+        "Con la torre en d8, c5 golpea su centro. Antes de eso, dxc5 y él queda mejor."
+      ],
+      [
+        "Si su caballo va a h4",
+        "Alfil a e4: no le dejes doblarte los peones con Nxf5."
+      ],
+      [
+        "Si pone el alfil en d3",
+        "Cambia: Bxd3. Menos piezas, menos ataque contra tu rey."
+      ],
+      [
+        "Si su caballo salta a e5",
+        "Cámbialo: Nxe5."
+      ],
+      [
+        "Si rompe con d5 antes de tiempo",
+        "Come: exd5 (o cxd5). Quedas mejor."
+      ],
+      [
+        "Si te regala algo",
+        "Revisa siempre: un peón en g4 o un alfil en e6 sin defensa se comen."
+      ]
+    ],
+    "phases": [
+      [
+        "historia",
+        "Mira la historia",
+        "Del final de tu apertura a la ruptura c5."
+      ],
+      [
+        "momento",
+        "¿Es el momento de c5?",
+        "Primero la torre, después la ruptura."
+      ],
+      [
+        "ejecuta",
+        "Ejecuta el plan",
+        "Tus respuestas a lo que juegue el rival."
+      ],
+      [
+        "castiga",
+        "Castiga sus errores",
+        "Cuando rompe antes de tiempo o deja algo suelto."
+      ]
+    ],
+    "diagram": {
+      "fen": "r4rk1/ppqn1ppp/2p1pn2/5b2/2BP4/P1B2N2/1PP1QPPP/R3R1K1 w - - 5 13",
+      "arrows": [
+        [
+          "f8",
+          "d8",
+          "g"
+        ],
+        [
+          "c6",
+          "c5",
+          "y"
+        ]
+      ],
+      "marks": {
+        "target": [
+          "d4"
+        ]
+      },
+      "caption": "Torre a d8 y después la ruptura c5 contra su peón de d4. Tu casa c6-e6 aguanta."
+    }
   }
 }

@@ -239,7 +239,7 @@
         {
           "n": "c6",
           "isUser": true,
-          "exp": "Le quitas b5 a su caballo y le das a tu dama la salida a c7. Si igual salta Nd5, no lo comas (cxd5 deja tu dama colgada de su alfil): retírala con Qd8.",
+          "exp": "Le quitas b5 y d5 a su caballo y le das a tu dama la salida a c7. Si igual salta Nd5 o Ne4, no lo comas: tu dama está a tiro de su alfil de d2. Retírala con Qd8.",
           "mn": 7,
           "wrongs": [
             {
@@ -272,7 +272,7 @@
           "wrongs": [
             {
               "n": "e5",
-              "why": "e5? Nxe5: pierdes el peón y además Nxf7 ataca tu torre de h8. Pierdes material."
+              "why": "e5? Nxe5: pierdes el peón y además Bxf7+ gana otro con jaque. Pierdes material."
             },
             {
               "n": "Bc5",
@@ -358,7 +358,7 @@
             },
             {
               "n": "g6",
-              "why": "g6? Ne5: su caballo cambia el tuyo de d7 y después d5 abre el centro con tu rey todavía en e8."
+              "why": "g6? d5: tu peón de g7 ya no defiende tu caballo de f6 y, al abrirse la diagonal, Bxf6 lo gana. Pierdes una pieza."
             }
           ],
           "alt": [
@@ -602,7 +602,7 @@
             },
             {
               "n": "b5",
-              "why": "b5? Nxb5: su caballo come el peón y destapa su alfil de d2 contra tu dama (si cxb5, Bxa5). Pierdes un peón."
+              "why": "b5? Nxb5: su caballo come el peón y destapa su alfil de d2 contra tu dama (si cxb5, Bxa5). Tu dama tiene que huir y él queda muy adelantado en desarrollo."
             }
           ],
           "alt": [
@@ -641,7 +641,597 @@
           ]
         }
       ],
-      "end": "Llegaste a la misma posición que contra 5.Nf3: sigue igual con Bb4, Qc7, Nbd7 y enroque corto. Si salta Nd5, no lo comas (cxd5 deja tu dama colgada de su alfil de d2): retira la dama a d8."
+      "end": "Llegaste a la misma posición que contra 5.Nf3: sigue igual con Bb4, Qc7, Nbd7 y enroque corto. Si salta Nd5 o Ne4, no comas (tu dama está a tiro de su alfil de d2): retírala con Qd8."
+    },
+    {
+      "id": "sc_8nd5",
+      "name": "8.Nd5 (salta al centro)",
+      "weight": 6,
+      "extra": true,
+      "moves": [
+        {
+          "n": "e4",
+          "isUser": false,
+          "exp": "Peón al centro.",
+          "mn": 1
+        },
+        {
+          "n": "d5",
+          "isUser": true,
+          "exp": "Escandinava: atacas su peón de e4 desde la primera jugada.",
+          "mn": 1,
+          "wrongs": [
+            {
+              "n": "b5",
+              "why": "b5? Bxb5 y pierdes un peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "e5",
+              "why": "Buena según el motor. Tu repertorio contra 1.e4 es d5."
+            },
+            {
+              "n": "c5",
+              "why": "Buena según el motor. Tu repertorio contra 1.e4 es d5."
+            },
+            {
+              "n": "c6",
+              "why": "Buena según el motor (es la Caro-Kann, para más adelante). Tu repertorio ahora es d5."
+            },
+            {
+              "n": "Nc6",
+              "why": "Igual de buena según el motor."
+            },
+            {
+              "n": "e6",
+              "why": "Buena según el motor. Tu repertorio contra 1.e4 es d5."
+            }
+          ]
+        },
+        {
+          "n": "exd5",
+          "isUser": false,
+          "exp": "Come tu peón. Es lo más común.",
+          "mn": 2
+        },
+        {
+          "n": "Qxd5",
+          "isUser": true,
+          "exp": "Recuperas el peón con la dama. Que la dama salga pronto es la idea de esta apertura.",
+          "mn": 2,
+          "wrongs": [
+            {
+              "n": "b5",
+              "why": "b5? Bxb5+ Bd7 y pierdes un peón."
+            },
+            {
+              "n": "Nc6",
+              "why": "Nc6? dxc6 y pierdes el caballo."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Nf6",
+              "why": "Nf6 también es buena: recupera el peón más tarde. Tu línea es Qxd5."
+            },
+            {
+              "n": "c6",
+              "why": "Igual de buena según el motor."
+            }
+          ]
+        },
+        {
+          "n": "Nc3",
+          "isUser": false,
+          "exp": "Ataca tu dama y desarrolla al mismo tiempo.",
+          "mn": 3
+        },
+        {
+          "n": "Qa5",
+          "isUser": true,
+          "exp": "La dama va a a5, lejos de sus peones y piezas menores. Cuando él juegue d4, desde ahí clavará su caballo de c3 contra su rey.",
+          "mn": 3,
+          "wrongs": [
+            {
+              "n": "Nf6",
+              "why": "Nf6? Nxd5 Nxd5 y entregas la dama por un caballo."
+            },
+            {
+              "n": "e6",
+              "why": "e6? Nxd5 exd5 y entregas la dama por un caballo."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Qd6",
+              "why": "Qd6 también es buena según el motor. Tu línea es Qa5."
+            },
+            {
+              "n": "Qd8",
+              "why": "Qd8 también es buena según el motor. Tu línea es Qa5."
+            }
+          ]
+        },
+        {
+          "n": "d4",
+          "isUser": false,
+          "exp": "Toma el centro. Ahora tu dama clava su caballo de c3 contra su rey.",
+          "mn": 4
+        },
+        {
+          "n": "Nf6",
+          "isUser": true,
+          "exp": "Desarrollas el caballo: controla e4 y d5 y prepara el enroque.",
+          "mn": 4,
+          "wrongs": [
+            {
+              "n": "b5",
+              "why": "b5? Bxb5+ c6 y pierdes un peón."
+            },
+            {
+              "n": "Bh3",
+              "why": "Bh3? Nxh3 y pierdes el alfil."
+            }
+          ],
+          "alt": [
+            {
+              "n": "c6",
+              "why": "Igual de buena según el motor."
+            },
+            {
+              "n": "Bf5",
+              "why": "Igual de buena según el motor."
+            }
+          ]
+        },
+        {
+          "n": "Nf3",
+          "isUser": false,
+          "exp": "Desarrolla el caballo.",
+          "mn": 5
+        },
+        {
+          "n": "Bf5",
+          "isUser": true,
+          "exp": "Sacas el alfil antes de jugar e6. Si juegas e6 primero, el alfil de c8 queda encerrado detrás de tus peones.",
+          "mn": 5,
+          "wrongs": [
+            {
+              "n": "e5",
+              "why": "e5? dxe5 y pierdes un peón."
+            },
+            {
+              "n": "b5",
+              "why": "b5? Bxb5+ c6 y pierdes un peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "c6",
+              "why": "Igual de buena según el motor."
+            }
+          ]
+        },
+        {
+          "n": "Bc4",
+          "isUser": false,
+          "exp": "Desarrolla el alfil apuntando a f7.",
+          "mn": 6
+        },
+        {
+          "n": "e6",
+          "isUser": true,
+          "exp": "Ahora sí e6: tu alfil ya está fuera, y abres el camino del alfil de f8.",
+          "mn": 6,
+          "wrongs": [
+            {
+              "n": "b5",
+              "why": "b5? Bxb5+ c6 y pierdes un peón."
+            },
+            {
+              "n": "g5",
+              "why": "g5? Bxg5 y pierdes un peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Nbd7",
+              "why": "Igual de buena según el motor."
+            },
+            {
+              "n": "c6",
+              "why": "Igual de buena según el motor."
+            }
+          ]
+        },
+        {
+          "n": "Bd2",
+          "isUser": false,
+          "exp": "Desclava su caballo y prepara Nb5 o Nd5: al moverse el caballo, su alfil de d2 atacaría tu dama y el caballo amenazaría c7.",
+          "mn": 7
+        },
+        {
+          "n": "c6",
+          "isUser": true,
+          "exp": "Le quitas b5 y d5 a su caballo y le das a tu dama la salida a c7. Si igual salta Nd5 o Ne4, no lo comas: tu dama está a tiro de su alfil de d2. Retírala con Qd8.",
+          "mn": 7,
+          "wrongs": [
+            {
+              "n": "Nbd7",
+              "why": "Nbd7? Nd5!: su caballo destapa el alfil de d2 contra tu dama y, desde d5, ataca c7 y f6. Pierdes material."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Bb4",
+              "why": "Bb4 también es buena (el motor la pone apenas por encima). Tu línea es c6, más sólida."
+            },
+            {
+              "n": "Qb6",
+              "why": "Igual de buena según el motor."
+            }
+          ]
+        },
+        {
+          "n": "Nd5",
+          "isUser": false,
+          "mn": 8,
+          "exp": "Su caballo salta a d5 y destapa su alfil de d2 contra tu dama."
+        },
+        {
+          "n": "Qd8",
+          "isUser": true,
+          "mn": 8,
+          "exp": "Retiras la dama: estaba a tiro de su alfil de d2. No comas el caballo: si cxd5, Bxa5 y pierdes la dama.",
+          "wrongs": [
+            {
+              "n": "cxd5",
+              "why": "cxd5? Bxa5: su alfil de d2 te come la dama a cambio de un caballo."
+            },
+            {
+              "n": "Nxd5",
+              "why": "Nxd5? Bxa5: su alfil de d2 te come la dama."
+            }
+          ]
+        },
+        {
+          "n": "Nxf6+",
+          "isUser": false,
+          "mn": 9,
+          "exp": "Cambia caballos con jaque."
+        },
+        {
+          "n": "Qxf6",
+          "isUser": true,
+          "mn": 9,
+          "exp": "Recuperas con la dama: queda activa en f6 y tus peones del enroque siguen sanos.",
+          "alt": [
+            {
+              "n": "gxf6",
+              "why": "gxf6 también es buena según el motor, pero deja los peones de tu enroque corto rotos. Tu línea es Qxf6."
+            }
+          ]
+        }
+      ],
+      "end": "Cambiaste caballos y tu dama quedó activa en f6. Plan: Nd7 y Be7 para enrocar corto. Si 8.Ne4 Qd8 9.Nxf6+ Qxf6, llegas a esta misma posición."
+    },
+    {
+      "id": "sc_8ne4",
+      "name": "8.Ne4 (la favorita del motor)",
+      "weight": 8,
+      "extra": true,
+      "moves": [
+        {
+          "n": "e4",
+          "isUser": false,
+          "exp": "Peón al centro.",
+          "mn": 1
+        },
+        {
+          "n": "d5",
+          "isUser": true,
+          "exp": "Escandinava: atacas su peón de e4 desde la primera jugada.",
+          "mn": 1,
+          "wrongs": [
+            {
+              "n": "b5",
+              "why": "b5? Bxb5 y pierdes un peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "e5",
+              "why": "Buena según el motor. Tu repertorio contra 1.e4 es d5."
+            },
+            {
+              "n": "c5",
+              "why": "Buena según el motor. Tu repertorio contra 1.e4 es d5."
+            },
+            {
+              "n": "c6",
+              "why": "Buena según el motor (es la Caro-Kann, para más adelante). Tu repertorio ahora es d5."
+            },
+            {
+              "n": "Nc6",
+              "why": "Igual de buena según el motor."
+            },
+            {
+              "n": "e6",
+              "why": "Buena según el motor. Tu repertorio contra 1.e4 es d5."
+            }
+          ]
+        },
+        {
+          "n": "exd5",
+          "isUser": false,
+          "exp": "Come tu peón. Es lo más común.",
+          "mn": 2
+        },
+        {
+          "n": "Qxd5",
+          "isUser": true,
+          "exp": "Recuperas el peón con la dama. Que la dama salga pronto es la idea de esta apertura.",
+          "mn": 2,
+          "wrongs": [
+            {
+              "n": "b5",
+              "why": "b5? Bxb5+ Bd7 y pierdes un peón."
+            },
+            {
+              "n": "Nc6",
+              "why": "Nc6? dxc6 y pierdes el caballo."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Nf6",
+              "why": "Nf6 también es buena: recupera el peón más tarde. Tu línea es Qxd5."
+            },
+            {
+              "n": "c6",
+              "why": "Igual de buena según el motor."
+            }
+          ]
+        },
+        {
+          "n": "Nc3",
+          "isUser": false,
+          "exp": "Ataca tu dama y desarrolla al mismo tiempo.",
+          "mn": 3
+        },
+        {
+          "n": "Qa5",
+          "isUser": true,
+          "exp": "La dama va a a5, lejos de sus peones y piezas menores. Cuando él juegue d4, desde ahí clavará su caballo de c3 contra su rey.",
+          "mn": 3,
+          "wrongs": [
+            {
+              "n": "Nf6",
+              "why": "Nf6? Nxd5 Nxd5 y entregas la dama por un caballo."
+            },
+            {
+              "n": "e6",
+              "why": "e6? Nxd5 exd5 y entregas la dama por un caballo."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Qd6",
+              "why": "Qd6 también es buena según el motor. Tu línea es Qa5."
+            },
+            {
+              "n": "Qd8",
+              "why": "Qd8 también es buena según el motor. Tu línea es Qa5."
+            }
+          ]
+        },
+        {
+          "n": "d4",
+          "isUser": false,
+          "exp": "Toma el centro. Ahora tu dama clava su caballo de c3 contra su rey.",
+          "mn": 4
+        },
+        {
+          "n": "Nf6",
+          "isUser": true,
+          "exp": "Desarrollas el caballo: controla e4 y d5 y prepara el enroque.",
+          "mn": 4,
+          "wrongs": [
+            {
+              "n": "b5",
+              "why": "b5? Bxb5+ c6 y pierdes un peón."
+            },
+            {
+              "n": "Bh3",
+              "why": "Bh3? Nxh3 y pierdes el alfil."
+            }
+          ],
+          "alt": [
+            {
+              "n": "c6",
+              "why": "Igual de buena según el motor."
+            },
+            {
+              "n": "Bf5",
+              "why": "Igual de buena según el motor."
+            }
+          ]
+        },
+        {
+          "n": "Nf3",
+          "isUser": false,
+          "exp": "Desarrolla el caballo.",
+          "mn": 5
+        },
+        {
+          "n": "Bf5",
+          "isUser": true,
+          "exp": "Sacas el alfil antes de jugar e6. Si juegas e6 primero, el alfil de c8 queda encerrado detrás de tus peones.",
+          "mn": 5,
+          "wrongs": [
+            {
+              "n": "e5",
+              "why": "e5? dxe5 y pierdes un peón."
+            },
+            {
+              "n": "b5",
+              "why": "b5? Bxb5+ c6 y pierdes un peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "c6",
+              "why": "Igual de buena según el motor."
+            }
+          ]
+        },
+        {
+          "n": "Bc4",
+          "isUser": false,
+          "exp": "Desarrolla el alfil apuntando a f7.",
+          "mn": 6
+        },
+        {
+          "n": "e6",
+          "isUser": true,
+          "exp": "Ahora sí e6: tu alfil ya está fuera, y abres el camino del alfil de f8.",
+          "mn": 6,
+          "wrongs": [
+            {
+              "n": "b5",
+              "why": "b5? Bxb5+ c6 y pierdes un peón."
+            },
+            {
+              "n": "g5",
+              "why": "g5? Bxg5 y pierdes un peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Nbd7",
+              "why": "Igual de buena según el motor."
+            },
+            {
+              "n": "c6",
+              "why": "Igual de buena según el motor."
+            }
+          ]
+        },
+        {
+          "n": "Bd2",
+          "isUser": false,
+          "exp": "Desclava su caballo y prepara Nb5 o Nd5: al moverse el caballo, su alfil de d2 atacaría tu dama y el caballo amenazaría c7.",
+          "mn": 7
+        },
+        {
+          "n": "c6",
+          "isUser": true,
+          "exp": "Le quitas b5 y d5 a su caballo y le das a tu dama la salida a c7. Si igual salta Nd5 o Ne4, no lo comas: tu dama está a tiro de su alfil de d2. Retírala con Qd8.",
+          "mn": 7,
+          "wrongs": [
+            {
+              "n": "Nbd7",
+              "why": "Nbd7? Nd5!: su caballo destapa el alfil de d2 contra tu dama y, desde d5, ataca c7 y f6. Pierdes material."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Bb4",
+              "why": "Bb4 también es buena (el motor la pone apenas por encima). Tu línea es c6, más sólida."
+            },
+            {
+              "n": "Qb6",
+              "why": "Igual de buena según el motor."
+            }
+          ]
+        },
+        {
+          "n": "Ne4",
+          "isUser": false,
+          "mn": 8,
+          "exp": "Su caballo ataca tu caballo de f6 y destapa su alfil de d2 contra tu dama."
+        },
+        {
+          "n": "Qd8",
+          "isUser": true,
+          "mn": 8,
+          "exp": "Retiras la dama: estaba a tiro de su alfil de d2. Es la misma retirada que contra Nd5.",
+          "wrongs": [
+            {
+              "n": "Nxe4",
+              "why": "Nxe4? Bxa5: su alfil de d2 te come la dama a cambio de un caballo."
+            },
+            {
+              "n": "Bb4",
+              "why": "Bb4? tapa a tu dama, pero Nd6+ da jaque y después Nxb7: pierdes un peón y el enroque."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Qb6",
+              "why": "Qb6 también sirve según el motor. Tu línea es Qd8, la misma retirada que contra Nd5."
+            }
+          ]
+        },
+        {
+          "n": "Ng3",
+          "isUser": false,
+          "mn": 9,
+          "exp": "Su caballo ataca tu alfil de f5."
+        },
+        {
+          "n": "Bg6",
+          "isUser": true,
+          "mn": 9,
+          "exp": "Retiras el alfil a g6: sigue mirando su lado de dama y no te deja peones doblados.",
+          "wrongs": [
+            {
+              "n": "Bxc2",
+              "why": "Bxc2? Qxc2 y entregas el alfil por un peón."
+            },
+            {
+              "n": "Bh3",
+              "why": "Bh3? gxh3 y pierdes el alfil."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Be4",
+              "why": "Be4 también es buena según el motor. Tu línea es Bg6."
+            },
+            {
+              "n": "Bg4",
+              "why": "Bg4 también es buena según el motor. Tu línea es Bg6."
+            }
+          ]
+        },
+        {
+          "n": "h4",
+          "isUser": false,
+          "mn": 10,
+          "exp": "Avanza el peón de h para perseguir tu alfil con h5."
+        },
+        {
+          "n": "Nh5",
+          "isUser": true,
+          "mn": 10,
+          "exp": "Tu caballo va a h5: frena su peón de h y tu alfil queda a salvo en g6.",
+          "wrongs": [
+            {
+              "n": "h5",
+              "why": "h5? Ne5 ataca tu alfil y lo manda a h7; tu peón de h5 queda débil y pierdes tiempo."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Nbd7",
+              "why": "Nbd7 también sirve según el motor. Tu línea es Nh5."
+            }
+          ]
+        }
+      ],
+      "end": "Tu alfil quedó a salvo y tu caballo frena su peón de h. Plan: Nd7, Be7 y enroque; si cambia en h5 o en g6, recupera y sigue igual."
     },
     {
       "id": "sc_nf3_3",
