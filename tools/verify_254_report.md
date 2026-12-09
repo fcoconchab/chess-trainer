@@ -1,6 +1,6 @@
 # Verificación v2.5.4 · Regla B, rama 5.Qb3 Qb6 y textos
 
-Stockfish 17.1 Lite WASM prof. 22 · 397 posiciones con jugada tuya en todo DATA.REP · 5 jugadas nuevas · 10 wrongs · 2 alts · todo OK
+Stockfish 17.1 Lite WASM prof. 22 · 404 posiciones con jugada tuya en todo DATA.REP · 5 jugadas nuevas · 10 wrongs · 2 alts · todo OK
 
 Estructura de todo DATA.REP: legalidad, turnos, final en jugada tuya, transposiciones y textos sin raya larga.
 

@@ -1,4 +1,4 @@
-const VERSION = '2.5.6'; // igual a APP_VERSION de index.html
+const VERSION = '2.5.7'; // igual a APP_VERSION de index.html
 const CACHE = 'ajedrez-v' + VERSION;
 const ENGINE_CACHE = 'ajedrez-motor-17.1-lite'; // el motor (7 MB) se guarda aparte y no se borra al actualizar la app
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];

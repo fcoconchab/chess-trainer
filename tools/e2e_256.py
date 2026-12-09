@@ -26,6 +26,8 @@ from playwright.async_api import async_playwright
 REPO = E.REPO
 REPORT = os.path.join(REPO, "tools", "e2e_256_report.md")
 BASE_255 = "1ddaf92"  # main con la 2.5.5 publicada (merge del PR #12)
+# archivos de datos que cambian a propósito en versiones posteriores (se prueban en su propio e2e)
+LATER = {"repertorio/londres.json", "repertorio/escandinava.json", "plan.json", "plan_meta.json"}  # 2.5.7
 CHROME = "/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else ""
 
 
@@ -327,13 +329,13 @@ def test_static(R):
     cur = json.load(open(os.path.join(REPO, "data", "radar.json"), encoding="utf-8"))
     D5 = {}
     for f in datos.files_of(datos.load_index(REPO)):
-        if f == "radar.json":
+        if f == "radar.json" or f in LATER:
             continue
         a = subprocess.check_output(["git", "-C", REPO, "show", BASE_255 + ":data/" + f])
         b = open(os.path.join(REPO, "data", f), "rb").read()
         if a != b:
             D5[f] = True
-    R.check(G, "datos: fuera de radar.json todo idéntico a la 2.5.5", not D5, list(D5)[:3])
+    R.check(G, "datos: fuera de radar.json (y de lo que cambia la 2.5.7) todo idéntico a la 2.5.5", not D5, list(D5)[:3])
     diff_ok, n_take, n_also, n_lose, probs = True, 0, 0, 0, []
     for o, c in zip(old, cur):
         if o["steps"][0] != c["steps"][0] or {k: v for k, v in o.items() if k != "steps"} != {k: v for k, v in c.items() if k != "steps"}:

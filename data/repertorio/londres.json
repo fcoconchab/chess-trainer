@@ -163,7 +163,7 @@
             },
             {
               "n": "Qg4",
-              "why": "Qg4? Bb4+ llega con jaque y te cuesta material."
+              "why": "Qg4? Nxg4: su caballo de f6 te come la dama."
             }
           ],
           "alt": [
@@ -242,10 +242,6 @@
             {
               "n": "Bg3",
               "why": "Bg3 también es buena según el motor. Tu repertorio juega Ngf3."
-            },
-            {
-              "n": "Be2",
-              "why": "Be2 también es buena según el motor. Tu repertorio juega Ngf3."
             }
           ]
         },
@@ -263,7 +259,7 @@
           "wrongs": [
             {
               "n": "Qb1",
-              "why": "Qb1? Bxf4 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qb1? Bxf4 exf4: te quedan peones doblados y tu peón de d4 se debilita (después cxd4 y Qb6 lo atacan). El rival toma ventaja."
             },
             {
               "n": "Ba6",
@@ -280,7 +276,7 @@
         {
           "n": "Bd3",
           "isUser": true,
-          "exp": "Colocas el alfil apuntando a h7 y controlando e4; aquí tu dama ya no está tapada si el rival cambia en g3.",
+          "exp": "Colocas el alfil apuntando a h7 y controlando e4. Con tus piezas menores fuera, ya puedes romper con e4.",
           "mn": 8,
           "wrongs": [
             {
@@ -311,7 +307,7 @@
             },
             {
               "n": "Qb3",
-              "why": "Qb3? Bxg3 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qb3? c4: el peón ataca a la vez tu dama y tu alfil de d3. Pierdes tiempo y después cae tu peón de d4."
             }
           ],
           "alt": []
@@ -343,9 +339,41 @@
               "why": "Bb5 también es buena según el motor. Tu repertorio juega e5."
             }
           ]
+        },
+        {
+          "n": "Be7",
+          "isUser": false,
+          "mn": 10,
+          "exp": "Retira el alfil que atacaba tu peón de e5."
+        },
+        {
+          "n": "O-O",
+          "isUser": true,
+          "mn": 11,
+          "exp": "Enroque: tu rey queda a salvo y la torre se acerca al centro. Ahora empieza el medio juego con tu peón de e5 y tu alfil de d3 apuntando a h7.",
+          "wrongs": [
+            {
+              "n": "Bxh7+",
+              "why": "Bxh7+? Kxh7 y después Ng5+ no funciona: su alfil de e7 controla g5. Entregas el alfil por un peón."
+            },
+            {
+              "n": "Qb3",
+              "why": "Qb3? c4: el peón ataca a la vez tu dama y tu alfil de d3. Pierdes material."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Ng5",
+              "why": "Ng5 es un poco mejor según el motor, pero deja tu rey en el centro. Tu línea enroca primero."
+            },
+            {
+              "n": "Qe2",
+              "why": "Qe2 también es buena según el motor. Tu línea enroca primero."
+            }
+          ]
         }
       ],
-      "end": "Señal de ataque: e5 echó a su alfil de d6 y su caballo de h5 quedó en el borde. Plan: enroca y suma dama, alfil y caballo contra su enroque."
+      "end": "Señal de ataque: rey enrocado, peón en e5 y tu alfil de d3 apuntando a h7. Plan: si cambia con Nxg3, recaptura hxg3 y gana espacio con g4 antes de que juegue h5; si juega c4, alfil a c2; si cambia en d4, Nxd4; si juega f5, come al paso con exf6."
     },
     {
       "id": "lon_qb6",
@@ -468,7 +496,7 @@
           "wrongs": [
             {
               "n": "Qf3",
-              "why": "Qf3? Qb6 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qf3? Qb6: su dama ataca tu peón de b2 y la tuya ocupa la casilla de tu caballo. Tienes que volver con Qd1 y pierdes tiempo."
             },
             {
               "n": "Qg4",
@@ -504,7 +532,7 @@
           "wrongs": [
             {
               "n": "Qf3",
-              "why": "Qf3? Bg4 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qf3? Bg4: su alfil ataca tu dama con ganancia de tiempo y la saca de su sitio."
             },
             {
               "n": "Qg4",
@@ -627,7 +655,7 @@
         {
           "n": "Be2",
           "isUser": true,
-          "exp": "Sacas el alfil en una casilla sólida para completar el desarrollo y enrocar corto en la siguiente.",
+          "exp": "Sacas el alfil a una casilla sólida: completas el desarrollo y preparas el enroque corto.",
           "mn": 10,
           "wrongs": [
             {
@@ -673,9 +701,37 @@
               "why": "O-O también es buena según el motor. Tu repertorio juega e5."
             }
           ]
+        },
+        {
+          "n": "Nd7",
+          "isUser": false,
+          "mn": 11,
+          "exp": "El caballo se aparta del ataque de tu peón."
+        },
+        {
+          "n": "O-O",
+          "isUser": true,
+          "mn": 12,
+          "exp": "Enroque: tu rey queda a salvo. Su caballo ya no está en f6 y empieza tu plan contra su flanco de rey.",
+          "wrongs": [
+            {
+              "n": "Qh7+",
+              "why": "Qh7+? Kxh7 y entregas la dama por un peón."
+            },
+            {
+              "n": "Bxc4",
+              "why": "Bxc4? dxc4 y entregas el alfil por un peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "h4",
+              "why": "h4 también es fuerte según el motor (gana espacio contra su rey), pero tu línea enroca primero."
+            }
+          ]
         }
       ],
-      "end": "Señal de ataque: e5 echó a su caballo de f6, el mejor defensor de su rey. Plan: enroca y lleva tus piezas hacia su flanco de rey."
+      "end": "Señal de ataque: rey enrocado y su caballo fuera de f6. Plan: torre a e1 y caballo de d2 a f1 (y después a g3) para sumar piezas cerca de su rey; si juega f5, come al paso con exf6."
     },
     {
       "id": "lon_sym",
@@ -2263,7 +2319,7 @@
             },
             {
               "n": "Qg4",
-              "why": "Qg4? Bb4+ llega con jaque y te cuesta material."
+              "why": "Qg4? Nxg4: su caballo de f6 te come la dama."
             }
           ],
           "alt": [
@@ -2342,10 +2398,6 @@
             {
               "n": "Bg3",
               "why": "Bg3 también es buena según el motor. Tu repertorio juega Ngf3."
-            },
-            {
-              "n": "Be2",
-              "why": "Be2 también es buena según el motor. Tu repertorio juega Ngf3."
             }
           ]
         },
@@ -2575,7 +2627,7 @@
             },
             {
               "n": "Qg4",
-              "why": "Qg4? Bb4+ llega con jaque y te cuesta material."
+              "why": "Qg4? Nxg4: su caballo de f6 te come la dama."
             }
           ],
           "alt": [
@@ -3187,7 +3239,7 @@
           "wrongs": [
             {
               "n": "Qf3",
-              "why": "Qf3? Qb6 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qf3? Qb6: su dama ataca tu peón de b2 y la tuya ocupa la casilla de tu caballo. Tienes que volver con Qd1 y pierdes tiempo."
             },
             {
               "n": "Qg4",
@@ -3250,12 +3302,12 @@
           "mn": 6,
           "wrongs": [
             {
-              "n": "Qa4+",
-              "why": "Qa4+? Bd7 y tu dama queda incómoda mientras el negro gana tiempos."
+              "n": "Qxc4",
+              "why": "Qxc4? dxc4 y entregas la dama por un peón."
             },
             {
-              "n": "Qb4",
-              "why": "Qb4? e5 y pierdes una pieza por ataque descubierto."
+              "n": "Bxc4",
+              "why": "Bxc4? dxc4 y entregas el alfil por un peón."
             }
           ],
           "alt": []
@@ -3348,7 +3400,7 @@
         {
           "n": "Be2",
           "isUser": true,
-          "exp": "Sacas el alfil en una casilla sólida para completar el desarrollo y enrocar corto en la siguiente.",
+          "exp": "Sacas el alfil a una casilla sólida: completas el desarrollo y preparas el enroque corto.",
           "mn": 10,
           "wrongs": [
             {
@@ -3394,9 +3446,37 @@
               "why": "O-O también es buena según el motor. Tu repertorio juega e5."
             }
           ]
+        },
+        {
+          "n": "Nd7",
+          "isUser": false,
+          "mn": 11,
+          "exp": "El caballo se aparta del ataque de tu peón."
+        },
+        {
+          "n": "O-O",
+          "isUser": true,
+          "mn": 12,
+          "exp": "Enroque: tu rey queda a salvo. Su caballo ya no está en f6 y empieza tu plan contra su flanco de rey.",
+          "wrongs": [
+            {
+              "n": "Qh7+",
+              "why": "Qh7+? Kxh7 y entregas la dama por un peón."
+            },
+            {
+              "n": "Bxc4",
+              "why": "Bxc4? dxc4 y entregas el alfil por un peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "h4",
+              "why": "h4 también es fuerte según el motor (gana espacio contra su rey), pero tu línea enroca primero."
+            }
+          ]
         }
       ],
-      "end": "Señal de ataque: e5 echó a su caballo de f6, el mejor defensor de su rey. Plan: enroca y lleva tus piezas hacia su flanco de rey.",
+      "end": "Señal de ataque: rey enrocado y su caballo fuera de f6. Plan: torre a e1 y caballo de d2 a f1 (y después a g3) para sumar piezas cerca de su rey; si juega f5, come al paso con exf6.",
       "transposesTo": "lon_qb6"
     },
     {
@@ -3789,7 +3869,7 @@
             },
             {
               "n": "Qg4",
-              "why": "Qg4? Bb4+ llega con jaque y te cuesta material."
+              "why": "Qg4? Nxg4: su caballo de f6 te come la dama."
             }
           ],
           "alt": [

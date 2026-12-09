@@ -1,4 +1,4 @@
-# Pruebas de extremo a extremo (suite U1 a U7 de la 2.5.4) sobre la versión 2.5.6
+# Pruebas de extremo a extremo (suite U1 a U7 de la 2.5.4) sobre la versión 2.5.7
 
 Chrome con perfil de iPhone (390×844, táctil). 58 pruebas · todo OK
 
@@ -28,7 +28,7 @@ Chrome con perfil de iPhone (390×844, táctil). 58 pruebas · todo OK
 | Runner | última re-pregunta ofrece Ver resultado | **OK** |  |
 | Runner | resumen: puntaje 8/9 y lo fallado | **OK** | Regla B: 5.Qb3 con c6 sosteniendo d5 (5...Qb6) · 8/9 |
 | Runner | resumen: plan de medio juego y Jugar desde aquí | **OK** |  |
-| Runner | repaso: la fallada vuelve a caja 0 y mañana | **OK** | {'box': 0, 'due': 1796349710065, 'n': 1, 'ok': 0, 'f': 1, 'slow': 0, 'last': 1796263310065} |
+| Runner | repaso: la fallada vuelve a caja 0 y mañana | **OK** | {'box': 0, 'due': 1796944035323, 'n': 1, 'ok': 0, 'f': 1, 'slow': 0, 'last': 1796857635323} |
 | Runner | repaso: la consolidada sube a caja 4, la nueva a caja 1 | **OK** | (4, 1) |
 | Runner | la re-pregunta no cambia el repaso | **OK** |  |
 | Modos | Examen: sin pistas y sin el porqué del rival | **OK** | d4 Piensa qué amenaza antes de responder. |
@@ -56,9 +56,9 @@ Chrome con perfil de iPhone (390×844, táctil). 58 pruebas · todo OK
 | U6 oscuro | racha (día hecho) se distingue de la tarjeta (3:1) | **OK** | 3.02 |
 | U6 oscuro | sin errores en consola (modo oscuro) | **OK** | [] |
 | U5 SW | primera visita: sin aviso de versión nueva | **OK** |  |
-| U5 SW | con la red lenta abre al instante desde la copia guardada | **OK** | 0.2 s (red: 8 s) |
+| U5 SW | con la red lenta abre al instante desde la copia guardada | **OK** | 0.3 s (red: 8 s) |
 | U5 SW | versión nueva publicada: aparece Hay una versión nueva | **OK** |  |
 | U5 SW | Actualizar recarga con la versión nueva y sin aviso | **OK** | 9.9.9 |
 | U5 SW | sin errores en consola (service worker) | **OK** | [] |
-| U5 SW | de la 2.5.3 a la 2.5.6: carga la nueva, sin aviso falso, solo caché nuevo | **OK** | ('2.5.3', '2.5.6', False, ['ajedrez-v2.5.6']) |
+| U5 SW | de la 2.5.3 a la 2.5.7: carga la nueva, sin aviso falso, solo caché nuevo | **OK** | ('2.5.3', '2.5.7', False, ['ajedrez-v2.5.7']) |
 | U5 SW | después del cambio ya abre desde la copia guardada | **OK** | 0.4 s |

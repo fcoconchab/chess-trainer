@@ -2222,7 +2222,7 @@ return exports;})();
 const Chess = ChessLib.Chess;
 </script>
 <script>
-const APP_VERSION = "2.5.6";
+const APP_VERSION = "2.5.7";
 /* ═══════════ DATOS (v2.5.5) ═══════════
    Viven en data/: un JSON legible por apertura o módulo, y data/indice.json con el orden de DATA.
    Se piden con ?v=APP_VERSION, así un index.html nuevo nunca se mezcla con datos guardados de otra versión.
@@ -5149,14 +5149,17 @@ function treeExit(sans, my) {
 
 /* ═══════════ v2.5.2 · PLAN DE JUEGO: QUÉ HACER CUANDO TERMINA LA APERTURA ═══════════ */
 // Mazo "Plan de juego" (DATA.PLAN): historias guiadas con flechas, ¿es el momento?, castiga y ejecuta.
-// Cada jugada pedida está comprobada con Stockfish 19 a profundidad 22 (tools/verify_252.py).
+// Cada jugada pedida está comprobada con Stockfish a profundidad 22 (tools/verify_252.py; planes de v2.5.7: tools/verify_257.py).
 const PLAN_META = DATA.PLAN_META || {};
 const PLAN_ITEMS = DATA.PLAN || [];
+// qué plan sigue a cada apertura: lo dicen los datos (PLAN_META[k].for); sin ese campo, el mapa de siempre
 const PLAN_FOR = { londres: "londres", eslava: "eslava", otras_b: "eslava" };
+Object.keys(PLAN_META).forEach(k => (PLAN_META[k].for || []).forEach(o => { PLAN_FOR[o] = k; }));
 const PLAN_PHASES = ["historia", "momento", "castiga", "ejecuta"];
 const ARROW_LBL = { g: "verde: tu plan", r: "rojo: el rival", y: "amarillo: la idea" };
 const planItems = (k, phase) => PLAN_ITEMS.filter(it => it.plan === k && (!phase || it.phase === phase));
-const planPractice = k => PLAN_ITEMS.filter(it => it.plan === k && it.phase !== "historia");
+// práctica mixta y sesión: el plan principal (sin la historia ni el plan B de otra estructura, que se entrenan aparte)
+const planPractice = k => PLAN_ITEMS.filter(it => it.plan === k && it.phase !== "historia" && it.phase !== "planb");
 Object.keys(PLAN_META).forEach(k => {
   DECKS["plan_" + k] = { title: "Plan · " + PLAN_META[k].op, sub: PLAN_META[k].title, items: planPractice(k), n: 6 };
   GOAL_MS["plan_" + k] = 45000;
@@ -5267,7 +5270,7 @@ SCREENS.plan = v => {
       M.rules.map((r, i) => '<div class="rule"><span class="n">' + (i + 1) + "</span><div><b>" + esc(r[0]) + "</b><span>" + esc(r[1]) + "</span></div></div>").join("") + "</div>" +
     '<div class="h2" style="font-size:1.15rem;margin-top:16px">Entrena, en este orden</div><div class="sub">' + seen + " de " + tot + " vistas. Las que fallas vuelven antes.</div>" + ph +
     '<button class="act" id="planMix" style="margin-top:4px">Ronda mixta · 6 posiciones</button>' +
-    '<p class="tiny" style="padding:10px 4px 4px">Cada jugada que te pide este plan está comprobada con Stockfish 19 a profundidad 22: es la mejor o está a 0,30 o menos de la mejor. Cuando hayas visto la historia, entran 2 posiciones por día en tu sesión.</p>';
+    '<p class="tiny" style="padding:10px 4px 4px">Cada jugada que te pide este plan está comprobada con Stockfish a profundidad 22: es la mejor o está a 0,30 o menos de la mejor. Cuando hayas visto la historia, entran 2 posiciones por día en tu sesión.</p>';
   v.querySelectorAll("[data-ph]").forEach(b => b.onclick = () => startPlan(k, b.dataset.ph));
   $("planMix").onclick = () => startPlan(k);
 };
