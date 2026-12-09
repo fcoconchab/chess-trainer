@@ -14,11 +14,11 @@ Chrome con perfil de iPhone. 50 pruebas · todo OK
 | Avance | tocar la explicación avanza | **OK** |  |
 | Avance | última pregunta de la posición: tampoco se va sola | **OK** | {'pos': 0, 'step': 1, 'answered': True, 'attempts': 0, 'panel': 'panel good tap', 'fb': None, 'next': True, 'opts': 0, 'point': False, 'ptag': False} |
 | Avance | Enter avanza | **OK** |  |
-| Avance | posición limpia: suma 1 a los aciertos limpios seguidos | **OK** | {'n': 1, 'ok': 1, 'f': 0, 'last': 1796857889416, 'cs': 1, 't': 2874, 'tl': 2874} |
+| Avance | posición limpia: suma 1 a los aciertos limpios seguidos | **OK** | {'n': 1, 'ok': 1, 'f': 0, 'last': 1796859625078, 'cs': 1, 't': 2899, 'tl': 2899} |
 | Avance | consolidado y limpio: avanza solo (pregunta 1 y 2) | **OK** | 3.3 s |
 | Avance | consolidado pero fallado: no avanza solo | **OK** | {'pos': 0, 'step': 0, 'answered': True, 'attempts': 1, 'panel': 'panel bad tap', 'fb': None, 'next': True, 'opts': 0, 'point': False, 'ptag': False} |
 | Avance | y la pregunta 2 bien tampoco avanza sola (la posición ya no es limpia) | **OK** | {'pos': 0, 'step': 1, 'answered': True, 'attempts': 0, 'panel': 'panel good tap', 'fb': None, 'next': True, 'opts': 0, 'point': False, 'ptag': False} |
-| Avance | pregunta 1 fallada y 2 bien: la posición cuenta como fallada y reinicia los seguidos | **OK** | ({'ok': 0, 'total': 1, 'pct': 0}, {'n': 4, 'ok': 3, 'f': 1, 'last': 1796857898276, 'cs': 0, 't': 2781, 'tl': 2781}) |
+| Avance | pregunta 1 fallada y 2 bien: la posición cuenta como fallada y reinicia los seguidos | **OK** | ({'ok': 0, 'total': 1, 'pct': 0}, {'n': 4, 'ok': 3, 'f': 1, 'last': 1796859633924, 'cs': 0, 't': 2765, 'tl': 2765}) |
 | Avance | Plan: tras acertar, la explicación sigue y el rival no ha respondido (2,6 s) | **OK** | Correcto · Qxh7+Qxh7+: la dama entra protegida por el alfil de d3. |
 | Avance | Plan: al seguir, el rival responde (Kf8) y llega la pregunta siguiente | **OK** |  |
 | Avance | Sesión: la última explicación de una parte espera (no pasa a la siguiente parte sola) | **OK** |  |
@@ -49,8 +49,8 @@ Chrome con perfil de iPhone. 50 pruebas · todo OK
 | General | recorre pantallas, fichas, planes y una sesión sin errores | **OK** | [] |
 | General | sin errores en consola en todas las pruebas de interfaz | **OK** | [] |
 | Paso 2.5.5 → actual | con la 2.5.5 abierta aparece Hay una versión nueva | **OK** | ('2.5.5', 'Hay una versión nueva de la app.Actualizar') |
-| Paso 2.5.5 → actual | Actualizar carga la 2.5.7, sin aviso y solo con su caché | **OK** | {'v': '2.5.7', 'on': False, 'caches': ['ajedrez-v2.5.7'], 'kind': 'take', 'item': {'n': 2, 'ok': 2, 'f': 0, 'last': 1}, 'day': {'n': 9, 'ok': 7}} |
-| Paso 2.5.5 → actual | con los datos nuevos (Radar 2 como jugada) y el progreso intacto | **OK** | {'v': '2.5.7', 'on': False, 'caches': ['ajedrez-v2.5.7'], 'kind': 'take', 'item': {'n': 2, 'ok': 2, 'f': 0, 'last': 1}, 'day': {'n': 9, 'ok': 7}} |
-| Paso 2.5.5 → actual | tras actualizar, Radar se juega y el contador de seguidos parte desde el progreso viejo | **OK** | ('Correcto · Nxg5', {'n': 3, 'ok': 3, 'f': 0, 'last': 1796857931374, 'cs': 1, 't': 261, 'tl': 261}) |
-| Paso 2.5.5 → actual | sin conexión abre la 2.5.7 | **OK** |  |
+| Paso 2.5.5 → actual | Actualizar carga la 2.5.8, sin aviso y solo con su caché | **OK** | {'v': '2.5.8', 'on': False, 'caches': ['ajedrez-v2.5.8'], 'kind': 'take', 'item': {'n': 2, 'ok': 2, 'f': 0, 'last': 1}, 'day': {'n': 9, 'ok': 7}} |
+| Paso 2.5.5 → actual | con los datos nuevos (Radar 2 como jugada) y el progreso intacto | **OK** | {'v': '2.5.8', 'on': False, 'caches': ['ajedrez-v2.5.8'], 'kind': 'take', 'item': {'n': 2, 'ok': 2, 'f': 0, 'last': 1}, 'day': {'n': 9, 'ok': 7}} |
+| Paso 2.5.5 → actual | tras actualizar, Radar se juega y el contador de seguidos parte desde el progreso viejo | **OK** | ('Correcto · Nxg5', {'n': 3, 'ok': 3, 'f': 0, 'last': 1796859666821, 'cs': 1, 't': 248, 'tl': 248}) |
+| Paso 2.5.5 → actual | sin conexión abre la 2.5.8 | **OK** |  |
 | Paso 2.5.5 → actual | sin errores en consola | **OK** | [] |

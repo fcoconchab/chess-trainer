@@ -170,8 +170,13 @@ def test_static(R):
         for f in ("datos.py", "contenido_257.py", "planes_257.py"):
             os.makedirs(os.path.join(work, "tools"), exist_ok=True); shutil.copy(os.path.join(REPO, "tools", f), os.path.join(work, "tools", f))
         subprocess.run([sys.executable, os.path.join(work, "tools", "contenido_257.py")], check=True, capture_output=True)
+        # Versiones posteriores que tocan estos archivos se aplican encima, en orden (2.5.8: mapa de la apertura).
+        for later in ("mapa_258.py",):
+            if os.path.exists(os.path.join(REPO, "tools", later)):
+                shutil.copy(os.path.join(REPO, "tools", later), os.path.join(work, "tools", later))
+                subprocess.run([sys.executable, os.path.join(work, "tools", later)], check=True, capture_output=True)
         same = all(open(os.path.join(work, "data", f), "rb").read() == before[f] for f in CHANGED_FILES)
-        R.check(G, "tools/contenido_257.py sobre la 2.5.6 reproduce exactamente data/", same)
+        R.check(G, "tools/contenido_257.py (y lo posterior) sobre la 2.5.6 reproduce exactamente data/", same)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
