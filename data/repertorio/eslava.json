@@ -156,12 +156,12 @@
           "mn": 4,
           "wrongs": [
             {
-              "n": "Bh3",
-              "why": "Bh3? gxh3 y pierdes el alfil."
-            },
-            {
               "n": "Nfd7",
               "why": "Nfd7? cxd5 y pierdes un peón."
+            },
+            {
+              "n": "e5",
+              "why": "e5? dxe5: su peón de d4 se come tu peón."
             }
           ],
           "alt": [
@@ -260,12 +260,12 @@
           "mn": 7,
           "wrongs": [
             {
-              "n": "Ba3",
-              "why": "Ba3? bxa3 y pierdes el alfil."
-            },
-            {
               "n": "Bc5",
               "why": "Bc5? dxc5 y pierdes el alfil."
+            },
+            {
+              "n": "e5",
+              "why": "e5? dxe5: su peón de d4 se come tu peón."
             }
           ],
           "alt": [
@@ -296,12 +296,12 @@
           "mn": 8,
           "wrongs": [
             {
-              "n": "Ba3",
-              "why": "Ba3? bxa3 y pierdes el alfil."
-            },
-            {
               "n": "Bc5",
               "why": "Bc5? dxc5 y pierdes el alfil."
+            },
+            {
+              "n": "Nc5",
+              "why": "Nc5? dxc5 y al final pierdes dos peones."
             }
           ],
           "alt": [
@@ -332,12 +332,12 @@
           "mn": 9,
           "wrongs": [
             {
-              "n": "Ba3",
-              "why": "Ba3? Bxa3 y pierdes el alfil."
-            },
-            {
               "n": "Bc5",
               "why": "Bc5? dxc5 y pierdes el alfil."
+            },
+            {
+              "n": "Ne5",
+              "why": "Ne5? Nxe5: atacas la dama, pero su caballo de f3 se come tu caballo."
             }
           ],
           "alt": [
@@ -540,12 +540,12 @@
           "mn": 4,
           "wrongs": [
             {
-              "n": "Bh3",
-              "why": "Bh3? gxh3 y pierdes el alfil."
-            },
-            {
               "n": "Nfd7",
               "why": "Nfd7? cxd5 y pierdes un peón."
+            },
+            {
+              "n": "c5",
+              "why": "c5? dxc5: su peón de d4 se come tu peón."
             }
           ],
           "alt": [
@@ -1140,12 +1140,12 @@
           "mn": 5,
           "wrongs": [
             {
-              "n": "Bh3",
-              "why": "Bh3? gxh3 y pierdes el alfil."
-            },
-            {
               "n": "Nfd7",
               "why": "Nfd7? Nxd5 y pierdes un peón."
+            },
+            {
+              "n": "Bh3",
+              "why": "Bh3? gxh3 y pierdes el alfil."
             }
           ],
           "alt": [
@@ -1438,12 +1438,12 @@
           "mn": 4,
           "wrongs": [
             {
-              "n": "Bh3",
-              "why": "Bh3? gxh3 y pierdes el alfil."
+              "n": "e5",
+              "why": "e5? dxe5: su peón de d4 se come tu peón."
             },
             {
-              "n": "b5",
-              "why": "b5? cxd5 y pierdes un peón."
+              "n": "Bh3",
+              "why": "Bh3? gxh3 y pierdes el alfil."
             }
           ],
           "alt": [
@@ -1542,12 +1542,12 @@
           "mn": 7,
           "wrongs": [
             {
-              "n": "Ba3",
-              "why": "Ba3? bxa3 y pierdes el alfil."
-            },
-            {
               "n": "Bc5",
               "why": "Bc5? dxc5 y pierdes el alfil."
+            },
+            {
+              "n": "e5",
+              "why": "e5? dxe5: su peón de d4 se come tu peón."
             }
           ],
           "alt": [
@@ -1578,12 +1578,12 @@
           "mn": 8,
           "wrongs": [
             {
-              "n": "Ba3",
-              "why": "Ba3? bxa3 y pierdes el alfil."
-            },
-            {
               "n": "Bc5",
               "why": "Bc5? dxc5 y pierdes el alfil."
+            },
+            {
+              "n": "Nc5",
+              "why": "Nc5? dxc5 y al final pierdes dos peones."
             }
           ],
           "alt": [
@@ -1614,12 +1614,12 @@
           "mn": 9,
           "wrongs": [
             {
-              "n": "Ba3",
-              "why": "Ba3? Bxa3 y pierdes el alfil."
-            },
-            {
               "n": "Bc5",
               "why": "Bc5? dxc5 y pierdes el alfil."
+            },
+            {
+              "n": "Ne5",
+              "why": "Ne5? Nxe5: atacas la dama, pero su caballo de f3 se come tu caballo."
             }
           ],
           "alt": [
@@ -1859,8 +1859,8 @@
               "why": "Qd6? Bxd6 y pierdes la dama."
             },
             {
-              "n": "Ba3",
-              "why": "Ba3? Nxa3 y pierdes el alfil."
+              "n": "e5",
+              "why": "e5? dxe5: su peón de d4 se come tu peón."
             }
           ],
           "alt": [
@@ -1895,8 +1895,8 @@
               "why": "Qd6? Bxd6 y pierdes la dama."
             },
             {
-              "n": "Ba3",
-              "why": "Ba3? Qxa3 y pierdes el alfil."
+              "n": "e5",
+              "why": "e5? Bxe5: su alfil de f4 se come tu peón."
             }
           ],
           "alt": [
@@ -2143,12 +2143,12 @@
           "mn": 4,
           "wrongs": [
             {
-              "n": "Bh3",
-              "why": "Bh3? gxh3 y pierdes el alfil."
-            },
-            {
               "n": "Nfd7",
               "why": "Nfd7? cxd5 y pierdes un peón."
+            },
+            {
+              "n": "e5",
+              "why": "e5? dxe5: su peón de d4 se come tu peón."
             }
           ],
           "alt": [
@@ -2257,12 +2257,12 @@
           "mn": 8,
           "wrongs": [
             {
-              "n": "Ba3",
-              "why": "Ba3? Qxa3 y pierdes el alfil."
-            },
-            {
               "n": "Bb4",
               "why": "Bb4? Qxb4 y pierdes el alfil."
+            },
+            {
+              "n": "Bc5",
+              "why": "Bc5? dxc5: su peón de d4 se come tu alfil."
             }
           ],
           "alt": [
@@ -2289,12 +2289,12 @@
           "mn": 9,
           "wrongs": [
             {
-              "n": "Ba3",
-              "why": "Ba3? Qxa3 y pierdes el alfil."
-            },
-            {
               "n": "Bb4",
               "why": "Bb4? Qxb4 y pierdes el alfil."
+            },
+            {
+              "n": "Bd7",
+              "why": "Bd7? Qxb7: tu alfil cuidaba b7 y, al moverlo, nadie más lo defiende."
             }
           ],
           "alt": [
@@ -2429,12 +2429,12 @@
           "mn": 4,
           "wrongs": [
             {
-              "n": "Bh3",
-              "why": "Bh3? gxh3 y pierdes el alfil."
-            },
-            {
               "n": "Nfd7",
               "why": "Nfd7? cxd5 y pierdes un peón."
+            },
+            {
+              "n": "e5",
+              "why": "e5? dxe5: su peón de d4 se come tu peón."
             }
           ],
           "alt": [
@@ -2689,12 +2689,12 @@
           "mn": 4,
           "wrongs": [
             {
-              "n": "Bh3",
-              "why": "Bh3? gxh3 y pierdes el alfil."
+              "n": "e5",
+              "why": "e5? dxe5: su peón de d4 se come tu peón."
             },
             {
-              "n": "b5",
-              "why": "b5? cxd5 y pierdes un peón."
+              "n": "Bh3",
+              "why": "Bh3? gxh3 y pierdes el alfil."
             }
           ],
           "alt": [
@@ -2965,12 +2965,12 @@
           "mn": 4,
           "wrongs": [
             {
-              "n": "Bh3",
-              "why": "Bh3? gxh3 y pierdes el alfil."
-            },
-            {
               "n": "Nfd7",
               "why": "Nfd7? cxd5 y pierdes un peón."
+            },
+            {
+              "n": "c5",
+              "why": "c5? dxc5: su peón de d4 se come tu peón."
             }
           ],
           "alt": [
@@ -3133,12 +3133,12 @@
           "mn": 10,
           "wrongs": [
             {
-              "n": "Ba6",
-              "why": "Ba6? Bxa6 y pierdes el alfil."
-            },
-            {
               "n": "e5",
               "why": "e5? dxe5 y el rival toma una clara ventaja."
+            },
+            {
+              "n": "Qxd4",
+              "why": "Qxd4? exd4: su peón de e3 te recupera y entregas tu dama por un peón."
             }
           ],
           "alt": [
@@ -3313,12 +3313,12 @@
           "mn": 4,
           "wrongs": [
             {
-              "n": "Bh3",
-              "why": "Bh3? gxh3 y pierdes el alfil."
-            },
-            {
               "n": "Nfd7",
               "why": "Nfd7? cxd5 y pierdes un peón."
+            },
+            {
+              "n": "c5",
+              "why": "c5? dxc5: su peón de d4 se come tu peón."
             }
           ],
           "alt": [
@@ -3967,12 +3967,12 @@
           "mn": 5,
           "wrongs": [
             {
-              "n": "Ba3",
-              "why": "Ba3? bxa3 y regalas tu alfil de casillas oscuras."
+              "n": "Bc2",
+              "why": "Bc2? Qxc2: atacas la dama, pero nada defiende tu alfil."
             },
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y regalas un peón abriendo tu rey."
+              "n": "Qd6",
+              "why": "Qd6? Bxd6 y al final pierdes mucho material."
             }
           ],
           "alt": []
@@ -3994,8 +3994,8 @@
               "why": "c6? Qb3 y ataca b7 con ventaja blanca."
             },
             {
-              "n": "Ba3",
-              "why": "Ba3? bxa3 y regalas tu alfil de casillas oscuras."
+              "n": "Qd6",
+              "why": "Qd6? Bxd6 y al final pierdes mucho material."
             }
           ],
           "alt": []
@@ -4013,12 +4013,12 @@
           "mn": 7,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y regalas un peón."
-            },
-            {
               "n": "c5",
               "why": "c5? dxc5 y dejas tu centro expuesto sin enrocar."
+            },
+            {
+              "n": "Qd6",
+              "why": "Qd6? Bxd6 y al final pierdes mucho material."
             }
           ],
           "alt": [
@@ -4041,12 +4041,12 @@
           "mn": 8,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y regalas un peón."
+              "n": "Be5",
+              "why": "Be5? dxe5: su peón de d4 se come tu alfil."
             },
             {
-              "n": "Ba3",
-              "why": "Ba3? bxa3 y regalas tu alfil de casillas oscuras."
+              "n": "g5",
+              "why": "g5? Bxg5 y regalas un peón."
             }
           ],
           "alt": [
@@ -4181,12 +4181,12 @@
           "mn": 3,
           "wrongs": [
             {
-              "n": "Bh3",
-              "why": "Bh3? gxh3 y pierdes el alfil."
+              "n": "e5",
+              "why": "e5? dxe5: su peón de d4 se come tu peón."
             },
             {
-              "n": "b5",
-              "why": "b5? Bxb5+ y regalas el peón."
+              "n": "Bh3",
+              "why": "Bh3? gxh3 y pierdes el alfil."
             }
           ],
           "alt": [
@@ -4221,8 +4221,8 @@
               "why": "Qd6? Bxf5 y te comen el alfil."
             },
             {
-              "n": "Bh3",
-              "why": "Bh3? gxh3 y pierdes el alfil."
+              "n": "Nbd7",
+              "why": "Nbd7? Bxf5: tu alfil de f5 ya estaba atacado y no lo salvaste."
             }
           ],
           "alt": [
@@ -4285,12 +4285,12 @@
           "mn": 6,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Nxg5 y regalas el peón."
-            },
-            {
               "n": "e5",
               "why": "e5? dxe5 y regalas el peón."
+            },
+            {
+              "n": "c5",
+              "why": "c5? dxc5: su peón de d4 se come tu peón."
             }
           ],
           "alt": [
@@ -4321,12 +4321,12 @@
           "mn": 7,
           "wrongs": [
             {
-              "n": "Ba3",
-              "why": "Ba3? Qxa3 y pierdes el alfil."
-            },
-            {
               "n": "Bc5",
               "why": "Bc5? dxc5 y pierdes el alfil."
+            },
+            {
+              "n": "e5",
+              "why": "e5? dxe5: su peón de d4 se come tu peón."
             }
           ],
           "alt": [
@@ -4357,12 +4357,12 @@
           "mn": 8,
           "wrongs": [
             {
-              "n": "Ba3",
-              "why": "Ba3? bxa3 y pierdes el alfil."
-            },
-            {
               "n": "Bc5",
               "why": "Bc5? dxc5 y pierdes el alfil."
+            },
+            {
+              "n": "e5",
+              "why": "e5? dxe5: su peón de d4 se come tu peón."
             }
           ],
           "alt": [
@@ -4393,12 +4393,12 @@
           "mn": 9,
           "wrongs": [
             {
-              "n": "Ba3",
-              "why": "Ba3? bxa3 y pierdes el alfil."
-            },
-            {
               "n": "g5",
               "why": "g5? Nxg5 y el rival toma una clara ventaja."
+            },
+            {
+              "n": "Qd6",
+              "why": "Qd6? e5 y al final pierdes dos peones."
             }
           ],
           "alt": [
@@ -4487,12 +4487,12 @@
           "mn": 2,
           "wrongs": [
             {
-              "n": "Bh3",
-              "why": "Bh3? Nxh3 y pierdes el alfil."
-            },
-            {
               "n": "e5",
               "why": "e5? Bxd8 y pierdes la dama."
+            },
+            {
+              "n": "e6",
+              "why": "e6? Bxd8 y pierdes mucho material."
             }
           ],
           "alt": [
@@ -4527,8 +4527,8 @@
               "why": "Bg4? Qxg4 y pierdes el alfil."
             },
             {
-              "n": "Bh3",
-              "why": "Bh3? Nxh3 y pierdes el alfil."
+              "n": "e6",
+              "why": "e6? Bxd8 y pierdes mucho material."
             }
           ],
           "alt": [
@@ -4695,12 +4695,12 @@
           "mn": 8,
           "wrongs": [
             {
-              "n": "Ba3",
-              "why": "Ba3? bxa3 y pierdes el alfil."
-            },
-            {
               "n": "Bc5",
               "why": "Bc5? dxc5 y pierdes el alfil."
+            },
+            {
+              "n": "Ne5",
+              "why": "Ne5? Nxe5: atacas la dama, pero su caballo de f3 se come tu caballo."
             }
           ],
           "alt": [
@@ -4731,12 +4731,12 @@
           "mn": 9,
           "wrongs": [
             {
-              "n": "Ba3",
-              "why": "Ba3? Qxa3 y pierdes el alfil."
-            },
-            {
               "n": "Bc5",
               "why": "Bc5? dxc5 y pierdes el alfil."
+            },
+            {
+              "n": "Ne5",
+              "why": "Ne5? dxe5: atacas la dama, pero su peón de d4 se come tu caballo."
             }
           ],
           "alt": [
@@ -4865,12 +4865,12 @@
           "mn": 3,
           "wrongs": [
             {
-              "n": "Na6",
-              "why": "Na6? Nxe4 y pierdes un peón."
+              "n": "Qxd4",
+              "why": "Qxd4? Qxd4: su dama de d1 te recupera y entregas tu dama por un peón."
             },
             {
-              "n": "h6",
-              "why": "h6? Nxe4 y pierdes un peón."
+              "n": "Bg4",
+              "why": "Bg4? Qxg4: atacas la dama, pero nada defiende tu alfil."
             }
           ]
         },
@@ -4909,12 +4909,12 @@
           "mn": 5,
           "wrongs": [
             {
-              "n": "b5",
-              "why": "b5? Bxb5+ c6 y pierdes un peón."
+              "n": "Qxd4",
+              "why": "Qxd4? Nxd4: su caballo de f3 te recupera y entregas tu dama por un peón."
             },
             {
-              "n": "g5",
-              "why": "g5? Bc4 Bg7 Bxg5 y pierdes un peón."
+              "n": "Qd5",
+              "why": "Qd5? Nxd5 y al final pierdes mucho material."
             }
           ],
           "alt": [
@@ -4941,8 +4941,8 @@
               "why": "Nd5? Nxd5 Qxd5 Bxc7 y pierdes un peón."
             },
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y pierdes un peón."
+              "n": "Qxd4",
+              "why": "Qxd4? Nxd4: su caballo de f3 te recupera y entregas tu dama por un peón."
             }
           ],
           "alt": [
@@ -4965,12 +4965,12 @@
           "mn": 7,
           "wrongs": [
             {
-              "n": "b5",
-              "why": "b5? Bxb5+ c6 y pierdes un peón."
+              "n": "Qxd4",
+              "why": "Qxd4? Nxd4: su caballo de f3 te recupera y entregas tu dama por un peón."
             },
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y pierdes un peón."
+              "n": "Ne4",
+              "why": "Ne4? Nxe4: atacas la dama, pero su caballo de c3 se come tu caballo."
             }
           ],
           "alt": [
@@ -5009,8 +5009,8 @@
               "why": "Nfd7? Nd5 O-O Bxc7 y pierdes un peón."
             },
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y pierdes un peón."
+              "n": "Qxd4",
+              "why": "Qxd4? Nxd4: su caballo de f3 te recupera y entregas tu dama por un peón."
             }
           ],
           "alt": [
@@ -5037,12 +5037,12 @@
           "mn": 9,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y pierdes un peón."
+              "n": "Qxd4",
+              "why": "Qxd4? Nxd4: su caballo de f3 te recupera y entregas tu dama por un peón."
             },
             {
-              "n": "h6",
-              "why": "h6? Bxh6 y pierdes un peón."
+              "n": "Ne4",
+              "why": "Ne4? Nxe4: atacas la dama, pero su caballo de c3 se come tu caballo."
             }
           ],
           "alt": [
@@ -5069,8 +5069,8 @@
               "why": "e5? Bxg7 Kxg7 dxe5 y pierdes un peón."
             },
             {
-              "n": "g5",
-              "why": "g5? Qxg5 y pierdes un peón."
+              "n": "Ne5",
+              "why": "Ne5? Nxe5: su caballo de f3 se come tu caballo."
             }
           ],
           "alt": [
@@ -5195,12 +5195,12 @@
           "mn": 3,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y regalas un peón abriendo tu rey."
-            },
-            {
               "n": "Bf5",
               "why": "Bf5? Qxb7 y pierdes el peón de b7 con ataque a tu torre de a8."
+            },
+            {
+              "n": "Be6",
+              "why": "Be6? Qxb7: tu alfil cuidaba b7 y, al moverlo, nadie más lo defiende."
             }
           ],
           "alt": [
@@ -5259,8 +5259,8 @@
               "why": "Nd5? Nxd5 y pierdes el peón de c6."
             },
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y regalas un peón."
+              "n": "Qxd4",
+              "why": "Qxd4? Qxd4: su dama de c4 te recupera y entregas tu dama por un peón."
             }
           ],
           "alt": []
@@ -5282,8 +5282,8 @@
               "why": "e5? dxe5 y regalas un peón cambiando damas en mala posición."
             },
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y pierdes un peón quedando en clara desventaja."
+              "n": "Qxd4",
+              "why": "Qxd4? Qxd4: su dama de d3 te recupera y entregas tu dama por un peón."
             }
           ],
           "alt": [
@@ -5310,12 +5310,12 @@
           "mn": 7,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Nxg5 y regalas un peón."
+              "n": "Qxd4",
+              "why": "Qxd4? Nxd4: su caballo de f3 te recupera y entregas tu dama por un peón."
             },
             {
-              "n": "Ba3",
-              "why": "Ba3? bxa3 y regalas el alfil sin compensación."
+              "n": "Qd5",
+              "why": "Qd5? Nxd5 y al final pierdes mucho material."
             }
           ],
           "alt": [
@@ -5365,12 +5365,12 @@
           "mn": 9,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y regalas un peón."
-            },
-            {
               "n": "Nxe4",
               "why": "Nxe4? Qxe4 y regalas el caballo."
+            },
+            {
+              "n": "Ne5",
+              "why": "Ne5? Nxe5: atacas la dama, pero su caballo de f3 se come tu caballo."
             }
           ],
           "alt": [
@@ -5401,8 +5401,8 @@
               "why": "Nxe4? Qxe4 y regalas el caballo."
             },
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y regalas un peón."
+              "n": "Ba6",
+              "why": "Ba6? Qxa6 y al final pierdes dos peones."
             }
           ],
           "alt": [
@@ -5434,7 +5434,7 @@
             },
             {
               "n": "Ba6",
-              "why": "Ba6? Qxa6 y pierdes el alfil."
+              "why": "Ba6? Qxa6 y al final pierdes dos peones."
             }
           ],
           "alt": [
@@ -5597,8 +5597,8 @@
               "why": "Nd5? Nxd5 y pierdes el peón de c6."
             },
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y regalas un peón."
+              "n": "Qxd4",
+              "why": "Qxd4? Qxd4: su dama de c4 te recupera y entregas tu dama por un peón."
             }
           ],
           "alt": []
@@ -5620,8 +5620,8 @@
               "why": "e5? dxe5 y regalas un peón cambiando damas en mala posición."
             },
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y pierdes un peón quedando en clara desventaja."
+              "n": "Qxd4",
+              "why": "Qxd4? Qxd4: su dama de d3 te recupera y entregas tu dama por un peón."
             }
           ],
           "alt": [
@@ -5648,12 +5648,12 @@
           "mn": 7,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Nxg5 y regalas un peón."
+              "n": "Qxd4",
+              "why": "Qxd4? Nxd4: su caballo de f3 te recupera y entregas tu dama por un peón."
             },
             {
-              "n": "Ba3",
-              "why": "Ba3? bxa3 y regalas el alfil sin compensación."
+              "n": "Qd5",
+              "why": "Qd5? Nxd5 y al final pierdes mucho material."
             }
           ],
           "alt": [
@@ -5703,12 +5703,12 @@
           "mn": 9,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y regalas un peón."
-            },
-            {
               "n": "Nxe4",
               "why": "Nxe4? Qxe4 y regalas el caballo."
+            },
+            {
+              "n": "Ne5",
+              "why": "Ne5? Nxe5: atacas la dama, pero su caballo de f3 se come tu caballo."
             }
           ],
           "alt": [
@@ -5739,8 +5739,8 @@
               "why": "Nxe4? Qxe4 y regalas el caballo."
             },
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y regalas un peón."
+              "n": "Ba6",
+              "why": "Ba6? Qxa6 y al final pierdes dos peones."
             }
           ],
           "alt": [
@@ -5772,7 +5772,7 @@
             },
             {
               "n": "Ba6",
-              "why": "Ba6? Qxa6 y pierdes el alfil."
+              "why": "Ba6? Qxa6 y al final pierdes dos peones."
             }
           ],
           "alt": [
@@ -5840,8 +5840,8 @@
               "why": "g5? h4 y debilitas tu rey sin desarrollar."
             },
             {
-              "n": "b5",
-              "why": "b5? Bxb5+ y pierdes el peón de b5 sin compensación."
+              "n": "Bg4",
+              "why": "Bg4? Qxg4: atacas la dama, pero nada defiende tu alfil."
             }
           ],
           "alt": [
@@ -5868,12 +5868,12 @@
           "mn": 3,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Nxg5 y regalas el peón."
-            },
-            {
               "n": "Kd7",
               "why": "Kd7? c4 y cedes clara ventaja al rival."
+            },
+            {
+              "n": "g5",
+              "why": "g5? Nxg5 y regalas el peón."
             }
           ],
           "alt": [
@@ -5900,8 +5900,8 @@
               "why": "Bf5? Bxf5 y regalas el alfil porque nada recaptura en f5."
             },
             {
-              "n": "g5",
-              "why": "g5? Nxg5 y regalas el peón debilitando el rey."
+              "n": "e5",
+              "why": "e5? dxe5: su peón de d4 se come tu peón."
             }
           ],
           "alt": [
@@ -5928,12 +5928,12 @@
           "mn": 5,
           "wrongs": [
             {
-              "n": "g6",
-              "why": "g6? hxg4 y regalas el alfil de g4."
-            },
-            {
               "n": "Bxh3",
               "why": "Bxh3? Rxh3 y regalas el alfil sin compensación."
+            },
+            {
+              "n": "Nbd7",
+              "why": "Nbd7? hxg4 y pierdes dos peones."
             }
           ],
           "alt": []
@@ -6174,12 +6174,12 @@
           "mn": 3,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Nxg5 y regalas el peón."
-            },
-            {
               "n": "e5",
               "why": "e5? dxe5 y pierdes el peón de e5 sin compensación."
+            },
+            {
+              "n": "Bh3",
+              "why": "Bh3? Bxh3: su alfil de f1 se come tu alfil."
             }
           ],
           "alt": [
@@ -6206,12 +6206,12 @@
           "mn": 4,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Nxg5 y regalas el peón."
-            },
-            {
               "n": "e5",
               "why": "e5? dxe5 y pierdes el peón de e5 sin compensación."
+            },
+            {
+              "n": "Bh3",
+              "why": "Bh3? Bxh3: su alfil de g2 se come tu alfil."
             }
           ],
           "alt": [
@@ -6234,12 +6234,12 @@
           "mn": 5,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Nxg5 y regalas el peón."
-            },
-            {
               "n": "Ng4",
               "why": "Ng4? cxd5 y pierdes el peón de d5 sin compensación."
+            },
+            {
+              "n": "Bc2",
+              "why": "Bc2? Qxc2: atacas la dama, pero nada defiende tu alfil."
             }
           ],
           "alt": []
@@ -6285,12 +6285,12 @@
           "mn": 7,
           "wrongs": [
             {
-              "n": "Bh3",
-              "why": "Bh3? cxb6 y pierdes la dama quedando en clara desventaja."
+              "n": "Qb4+",
+              "why": "Qb4+? Qxb4: pones tu dama frente a la suya y nada la defiende."
             },
             {
-              "n": "h5",
-              "why": "h5? cxb6 y pierdes la dama quedando en clara desventaja."
+              "n": "Bxc5",
+              "why": "Bxc5? dxc5: su peón de d4 te recupera y entregas tu alfil por un peón."
             }
           ],
           "alt": []
@@ -6308,12 +6308,12 @@
           "mn": 8,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Nxg5 y regalas el peón."
-            },
-            {
               "n": "e5",
               "why": "e5? Nxe5 y pierdes el peón de e5 sin compensación."
+            },
+            {
+              "n": "Bxc5",
+              "why": "Bxc5? dxc5: su peón de d4 te recupera y entregas tu alfil por un peón."
             }
           ],
           "alt": [
@@ -6336,12 +6336,12 @@
           "mn": 9,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Nxg5 y regalas un peón."
-            },
-            {
               "n": "e5",
               "why": "e5? Nxe5 y pierdes el peón de e5 sin compensación."
+            },
+            {
+              "n": "Bxc5",
+              "why": "Bxc5? dxc5: su peón de d4 te recupera y entregas tu alfil por un peón."
             }
           ],
           "alt": []
@@ -6471,12 +6471,12 @@
           "mn": 3,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Nxg5 y regalas el peón."
-            },
-            {
               "n": "e5",
               "why": "e5? dxe5 y pierdes el peón de e5 sin compensación."
+            },
+            {
+              "n": "Bh3",
+              "why": "Bh3? Bxh3: su alfil de f1 se come tu alfil."
             }
           ],
           "alt": [
@@ -6503,12 +6503,12 @@
           "mn": 4,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Nxg5 y regalas el peón."
-            },
-            {
               "n": "e5",
               "why": "e5? dxe5 y pierdes el peón de e5 sin compensación."
+            },
+            {
+              "n": "Bh3",
+              "why": "Bh3? Bxh3: su alfil de g2 se come tu alfil."
             }
           ],
           "alt": [
@@ -6535,8 +6535,8 @@
               "why": "Nbd7? Nxf5 y pierdes la pareja de alfiles y tiempos."
             },
             {
-              "n": "h5",
-              "why": "h5? Nxf5 y regalas el alfil sin compensación."
+              "n": "Bxc2",
+              "why": "Bxc2? Qxc2: su dama de d1 te recupera y entregas tu alfil por un peón."
             }
           ],
           "alt": [
@@ -6567,8 +6567,8 @@
               "why": "Nh5? e4 y cedes clara ventaja al rival."
             },
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y pierdes un peón quedando en clara desventaja."
+              "n": "Bf5",
+              "why": "Bf5? Nxf5: su caballo de h4 se come tu alfil."
             }
           ],
           "alt": [
@@ -6591,12 +6591,12 @@
           "mn": 7,
           "wrongs": [
             {
-              "n": "Bh3",
-              "why": "Bh3? Bxh3 y regalas el alfil."
-            },
-            {
               "n": "c5",
               "why": "c5? Nc3 y cedes clara ventaja al rival."
+            },
+            {
+              "n": "Bh6",
+              "why": "Bh6? Bxh6 y al final pierdes dos peones."
             }
           ],
           "alt": []
@@ -6614,12 +6614,12 @@
           "mn": 8,
           "wrongs": [
             {
-              "n": "Bh3",
-              "why": "Bh3? Bxh3 y regalas el alfil."
-            },
-            {
               "n": "Nh5",
               "why": "Nh5? Qb3 y cedes clara ventaja al rival."
+            },
+            {
+              "n": "c5",
+              "why": "c5? dxc5: su peón de d4 se come tu peón."
             }
           ],
           "alt": [
@@ -6718,12 +6718,12 @@
           "mn": 2,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y regalas el peón."
-            },
-            {
               "n": "f6",
               "why": "f6? e4 y cedes todo el centro."
+            },
+            {
+              "n": "Bd7",
+              "why": "Bd7? Nxd5 y pierdes un peón."
             }
           ],
           "alt": [
@@ -6746,12 +6746,12 @@
           "mn": 3,
           "wrongs": [
             {
-              "n": "b5",
-              "why": "b5? Nxb5 y regalas el peón de b5 sin compensación."
-            },
-            {
               "n": "Kd7",
               "why": "Kd7? e4 y pierdes el enroque cediendo el centro."
+            },
+            {
+              "n": "Bd7",
+              "why": "Bd7? Bxf6 y pierdes un peón."
             }
           ],
           "alt": [
@@ -6810,8 +6810,8 @@
               "why": "g6? Bxf5 y te destruye el flanco de rey."
             },
             {
-              "n": "h5",
-              "why": "h5? Bxf5 y regalas el alfil sin compensación."
+              "n": "Qa5",
+              "why": "Qa5? Bxf5: tu alfil de f5 ya estaba atacado y no lo salvaste."
             }
           ],
           "alt": [
@@ -6958,8 +6958,8 @@
               "why": "Ne5? dxe5 y pierdes el caballo."
             },
             {
-              "n": "Ba3",
-              "why": "Ba3? bxa3 y pierdes el alfil."
+              "n": "f4",
+              "why": "f4? exf4: su peón de e3 se come tu peón."
             }
           ],
           "alt": [
@@ -7098,12 +7098,12 @@
           "mn": 4,
           "wrongs": [
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y regalas el peón."
-            },
-            {
               "n": "b6",
               "why": "b6? cxd5 y debilitas tus casillas claras."
+            },
+            {
+              "n": "Bc2",
+              "why": "Bc2? Qxc2: atacas la dama, pero nada defiende tu alfil."
             }
           ],
           "alt": [
@@ -7130,8 +7130,8 @@
               "why": "Be7? Qxb7 y pierdes el peón de b7 con ataque a a8."
             },
             {
-              "n": "g5",
-              "why": "g5? Bxg5 y pierdes un peón quedando en clara desventaja."
+              "n": "Bb4+",
+              "why": "Bb4+? Qxb4: su dama de b3 se come tu alfil."
             }
           ],
           "alt": []

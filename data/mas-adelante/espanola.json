@@ -234,6 +234,10 @@
             {
               "n": "d4",
               "why": "d4? Nxd4 Nxd4 exd4 y de momento tienes un peón menos: casi un peón peor según el motor. Primero c3."
+            },
+            {
+              "n": "Bxf7+",
+              "why": "Bxf7+? Kxf7: su rey de e8 te recupera y entregas tu alfil por un peón."
             }
           ],
           "mn": 8,
@@ -258,6 +262,10 @@
             {
               "n": "Na3",
               "why": "Caballo al borde no. h3 y luego Nbd2."
+            },
+            {
+              "n": "Bxf7+",
+              "why": "Bxf7+? Rxf7: su torre de f8 te recupera y entregas tu alfil por un peón."
             }
           ],
           "mn": 9,

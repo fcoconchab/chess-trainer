@@ -998,6 +998,10 @@
             {
               "n": "Bxd6",
               "why": "Bxd6? Bxd6: el peón de d6 estaba defendido. Pierdes el alfil por un peón."
+            },
+            {
+              "n": "e5",
+              "why": "e5? Nxe5: su caballo de c6 se come tu peón."
             }
           ],
           "alt": [
@@ -1901,6 +1905,10 @@
             {
               "n": "Bxd5",
               "why": "Bxd5? Qxd5: su dama come tu alfil."
+            },
+            {
+              "n": "Re8+",
+              "why": "Re8+? Qxe8 y al final pierdes una pieza."
             }
           ],
           "alt": [
@@ -2089,6 +2097,10 @@
             {
               "n": "e5",
               "why": "e5 empuja su caballo a d5 o e4, donde se planta en el centro con tempo. Defiende e4."
+            },
+            {
+              "n": "Qg4",
+              "why": "Qg4? Nxg4: su caballo de f6 se come tu dama."
             }
           ],
           "alt": [
@@ -2121,6 +2133,10 @@
             {
               "n": "Bg5",
               "why": "La trampa clásica: Bg5? Nxe4! Bxd8 Bxf2+ Ke2 Bg4 es mate."
+            },
+            {
+              "n": "Qh5",
+              "why": "Qh5? Nxh5: su caballo de f6 se come tu dama."
             }
           ]
         },
@@ -2735,6 +2751,10 @@
             {
               "n": "d3",
               "why": "d3 es lenta: su dama se retira tranquila. Re1 pone la torre detrás de tu alfil y prepara el jaque descubierto."
+            },
+            {
+              "n": "Ng5",
+              "why": "Ng5? fxg5: atacas la dama, pero su peón de f6 se come tu caballo."
             }
           ],
           "alt": [
@@ -2787,6 +2807,10 @@
             {
               "n": "Nc3",
               "why": "Nc3 deja pasar el momento: Ne5 ataca tu caballo de f3 y tu alfil de d3. Cobra la dama ya con Rxe6+."
+            },
+            {
+              "n": "Re5",
+              "why": "Re5? Nxe5: atacas la dama, pero su caballo de c6 se come tu torre."
             }
           ],
           "alt": [

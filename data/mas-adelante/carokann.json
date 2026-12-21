@@ -66,6 +66,10 @@
             {
               "n": "e5",
               "why": "e5? dxe5 y el peón no se recupera: 1,4 peor según el motor. d5 ataca el centro con apoyo."
+            },
+            {
+              "n": "c5",
+              "why": "c5? dxc5: su peón de d4 se come tu peón."
             }
           ],
           "mn": 2,
@@ -90,6 +94,10 @@
             {
               "n": "Nf6",
               "why": "Nf6 e5 y el caballo tiene que volver a d7: 0,6 peor según el motor. dxe4."
+            },
+            {
+              "n": "Bg4",
+              "why": "Bg4? Qxg4 y al final pierdes dos peones."
             }
           ],
           "mn": 3,
@@ -114,6 +122,10 @@
             {
               "n": "Bg4",
               "why": "Bg4?? Qxg4 y pierdes el alfil: la diagonal d1-g4 está abierta."
+            },
+            {
+              "n": "Qxd4",
+              "why": "Qxd4? Qxd4: su dama de d1 te recupera y entregas tu dama por un peón."
             }
           ],
           "mn": 4,
@@ -236,6 +248,10 @@
             {
               "n": "e6",
               "why": "Bxh7 Rxh7 y tu torre queda fuera de sitio: casi un peón peor según el motor. Cambia tú: Bxd3."
+            },
+            {
+              "n": "Bg6",
+              "why": "Bg6? hxg6: su peón de h5 se come tu alfil."
             }
           ],
           "mn": 9,

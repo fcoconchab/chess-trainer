@@ -53,12 +53,14 @@ def test_static(R):
     r = subprocess.run([sys.executable, os.path.join(REPO, "tools", "rama_259.py"), "--check"], capture_output=True, text=True)
     R.check(G, "rama_259.py --check: data/ tiene la rama tal cual", r.returncode == 0, r.stdout.strip())
     changed = subprocess.check_output(["git", "-C", REPO, "diff", "--name-only", BASE_258, "--", "data"], text=True).split()
-    R.check(G, "respecto de la 2.5.8 solo cambia data/repertorio/escandinava.json", changed == ["data/repertorio/escandinava.json"], changed)
+    later = subprocess.check_output(["git", "-C", REPO, "diff", "--name-only", "765c533", "--", "data"], text=True).split()  # versiones posteriores
+    R.check(G, "respecto de la 2.5.8 solo cambia data/repertorio/escandinava.json (más lo de versiones posteriores)", "data/repertorio/escandinava.json" in changed and set(changed) <= {"data/repertorio/escandinava.json"} | set(later), changed)
     old = json.loads(git_show(BASE_258, "data/repertorio/escandinava.json"))
     new = json.load(open(os.path.join(REPO, "data", "repertorio", "escandinava.json"), encoding="utf-8"))
+    nw = lambda bs: [dict(b, moves=[{k: v for k, v in m.items() if k != "wrongs"} for m in b["moves"]]) for b in bs]  # 2.6.1 cambió errores
     rest = [b for b in new["branches"] if b["id"] != BID]
-    same = rest == old["branches"] and {k: v for k, v in new.items() if k != "branches"} == {k: v for k, v in old.items() if k != "branches"}
-    R.check(G, "las demás ramas, el concepto y el mapa de la Escandinava quedan iguales", same)
+    same = nw(rest) == nw(old["branches"]) and {k: v for k, v in new.items() if k != "branches"} == {k: v for k, v in old.items() if k != "branches"}
+    R.check(G, "las demás ramas, el concepto y el mapa de la Escandinava quedan iguales (salvo errores de la 2.6.1)", same)
     br = next(b for b in new["branches"] if b["id"] == BID)
     moves = " ".join(m["n"] for m in br["moves"])
     R.check(G, "la rama es 1.e4 d5 2.Qf3 dxe4 ... y termina en tu 7...Nc6, como extra",
