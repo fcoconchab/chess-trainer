@@ -9,3 +9,5 @@ tools/verify_254_cache.json
 tools/radar_256_cache.json
 tools/verify_257_cache.json
 tools/verify_257_cache_deep.json
+tools/verify_259_cache.json
+tools/verify_259_cache_deep.json

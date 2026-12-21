@@ -2238,7 +2238,7 @@ return exports;})();
 const Chess = ChessLib.Chess;
 </script>
 <script>
-const APP_VERSION = "2.5.8";
+const APP_VERSION = "2.5.9";
 /* ═══════════ DATOS (v2.5.5) ═══════════
    Viven en data/: un JSON legible por apertura o módulo, y data/indice.json con el orden de DATA.
    Se piden con ?v=APP_VERSION, así un index.html nuevo nunca se mezcla con datos guardados de otra versión.
@@ -3256,7 +3256,7 @@ function lineFinish() {
   // plan de medio juego de esta apertura (v2.5.2) y "Jugar desde aquí" (v2.4)
   const k = PLAN_FOR[L.key]; const head = /^Señal de (contra)?ataque/.test(L.br.end || "") ? "El ataque empezó. ¿Cómo sigue?" : "Terminó la apertura. ¿Y ahora?";
   $("finish").innerHTML =
-    (k && PLAN_META[k] ? '<div class="card plan-link"><h3>' + head + "</h3><p>" + esc(PLAN_META[k].simple.split(". ")[0]) + ".</p>" + planItemHtml(k) + "</div>" : "") +
+    (k && PLAN_META[k] && !L.br.ownPlan ? '<div class="card plan-link"><h3>' + head + "</h3><p>" + esc(PLAN_META[k].simple.split(". ")[0]) + ".</p>" + planItemHtml(k) + "</div>" : "") +
     (L.misses.length ? '<div class="card"><h3>Lo que fallaste</h3>' + L.misses.map(m => '<div class="miss"><b>' + esc(m.san) + (m.played ? " (jugaste " + esc(m.played) + ")" : " (con ayuda)") + "</b>" + esc(m.exp) + "</div>").join("") + "</div>" : "") +
     conceptHtml(L.op, L.br.end, L.br) +
     '<div class="row"><button class="act sec" id="again">Otra vez</button><button class="act" id="done">Listo</button></div>' +

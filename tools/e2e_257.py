@@ -170,8 +170,8 @@ def test_static(R):
         for f in ("datos.py", "contenido_257.py", "planes_257.py"):
             os.makedirs(os.path.join(work, "tools"), exist_ok=True); shutil.copy(os.path.join(REPO, "tools", f), os.path.join(work, "tools", f))
         subprocess.run([sys.executable, os.path.join(work, "tools", "contenido_257.py")], check=True, capture_output=True)
-        # Versiones posteriores que tocan estos archivos se aplican encima, en orden (2.5.8: mapa de la apertura).
-        for later in ("mapa_258.py",):
+        # Versiones posteriores que tocan estos archivos se aplican encima, en orden (2.5.8: mapa de la apertura; 2.5.9: rama 2.Qf3).
+        for later in ("mapa_258.py", "rama_259.py"):
             if os.path.exists(os.path.join(REPO, "tools", later)):
                 shutil.copy(os.path.join(REPO, "tools", later), os.path.join(work, "tools", later))
                 subprocess.run([sys.executable, os.path.join(work, "tools", later)], check=True, capture_output=True)
