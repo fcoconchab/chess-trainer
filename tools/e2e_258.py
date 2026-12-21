@@ -75,7 +75,8 @@ def test_static(R):
     R.check(G, "mapas del Londres y la Escandinava: tableros de sus ramas, tronco común, textos completos", not probs, probs)
     changed = [f for f in datos.files_of(datos.load_index(REPO))
                if subprocess.check_output(["git", "-C", REPO, "show", BASE_257 + ":data/" + f]) != open(os.path.join(REPO, "data", f), "rb").read()]
-    R.check(G, "respecto de la 2.5.7 solo cambian los 2 archivos del repertorio", set(changed) == CHANGED_FILES, changed)
+    later = {x[len("data/"):] for x in subprocess.check_output(["git", "-C", REPO, "diff", "--name-only", "c0b7865", "--", "data"], text=True).split()}  # lo que cambiaron versiones posteriores
+    R.check(G, "respecto de la 2.5.7 solo cambian los 2 archivos del repertorio (más lo de versiones posteriores)", CHANGED_FILES <= set(changed) <= CHANGED_FILES | later, changed)
     tmp = tempfile.mkdtemp(prefix="m258_")
     try:
         work = os.path.join(tmp, "repo"); os.makedirs(os.path.join(work, "tools"))
@@ -84,9 +85,10 @@ def test_static(R):
             shutil.copy(os.path.join(REPO, "tools", f), os.path.join(work, "tools", f))
         subprocess.run([sys.executable, os.path.join(work, "tools", "mapa_258.py")], check=True, capture_output=True)
         # Versiones posteriores que tocan estos archivos se aplican encima, en orden (2.5.9: rama 2.Qf3).
-        for later in ("rama_259.py",):
+        for later in ("rama_259.py", "errores_261.py", "laminas_262.py"):  # 2.6.1: errores creíbles (usa tools/errores_261_datos.json)
             if os.path.exists(os.path.join(REPO, "tools", later)):
                 shutil.copy(os.path.join(REPO, "tools", later), os.path.join(work, "tools", later))
+                if later == "errores_261.py": shutil.copy(os.path.join(REPO, "tools", "errores_261_datos.json"), os.path.join(work, "tools", "errores_261_datos.json"))
                 subprocess.run([sys.executable, os.path.join(work, "tools", later)], check=True, capture_output=True)
         same = all(open(os.path.join(work, "data", f), "rb").read() == open(os.path.join(REPO, "data", f), "rb").read() for f in CHANGED_FILES)
         R.check(G, "tools/mapa_258.py (y lo posterior) sobre la 2.5.7 reproduce exactamente data/", same)
@@ -100,7 +102,7 @@ async def test_card(page, R):
         await page.evaluate("k => go('linecard', { key: k })", key)
         await page.wait_for_timeout(300)
         info = await page.evaluate("""k => { const m = document.querySelector('.card.mapa'); const op = ALL_LINES[k]; if (!m) return null;
-          return { first: document.querySelector('#view .card') === m, vars: m.querySelectorAll('.mp-var').length, boards: m.querySelectorAll('.mini').length,
+          return { first: [...document.querySelectorAll('#view .card')].filter(c => !c.classList.contains('lam') && !c.closest('details'))[0] === m, vars: m.querySelectorAll('.mp-var').length, boards: m.querySelectorAll('.mini').length,
             arrows: [...m.querySelectorAll('.mp-var')].map(x => x.querySelectorAll('svg.arrows g').length),
             q: m.querySelector('.mp-q').textContent, diff: m.querySelector('.mp-diff').textContent, trunk: m.querySelector('.mp-trunk b').textContent,
             plans: [...document.querySelectorAll('#view [data-plan]')].map(b => b.dataset.plan), planCards: document.querySelectorAll('#view .plan-link').length,

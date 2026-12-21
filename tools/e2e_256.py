@@ -317,6 +317,11 @@ async def test_mini(page, R):
 
 
 # ───────────────────────── 5. código y datos ─────────────────────────
+def sin_errores(raw):
+    """Una apertura sin los campos wrongs (2.6.1, tools/errores_261.py) ni laminas (2.6.2, tools/laminas_262.py)."""
+    return json.loads(raw, object_hook=lambda d: {k: v for k, v in d.items() if k not in ("wrongs", "laminas")})
+
+
 def test_static(R):
     G = "Código y datos"
     html = open(os.path.join(REPO, "index.html"), encoding="utf-8").read()
@@ -333,7 +338,7 @@ def test_static(R):
             continue
         a = subprocess.check_output(["git", "-C", REPO, "show", BASE_255 + ":data/" + f])
         b = open(os.path.join(REPO, "data", f), "rb").read()
-        if a != b:
+        if a != b and not (f.split("/")[0] in ("repertorio", "mas-adelante") and sin_errores(a) == sin_errores(b)):
             D5[f] = True
     R.check(G, "datos: fuera de radar.json (y de lo que cambia la 2.5.7) todo idéntico a la 2.5.5", not D5, list(D5)[:3])
     diff_ok, n_take, n_also, n_lose, probs = True, 0, 0, 0, []

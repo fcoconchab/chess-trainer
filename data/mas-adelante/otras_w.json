@@ -549,5 +549,190 @@
       ],
       "end": "Rey enrocado, caballo y alfil fuera, falta Bc1 y la dama. Plan: c4 y Be3, Rc1. Su dama en d5 es un blanco: cada desarrollo tuyo debe atacarla si puede."
     }
-  ]
+  ],
+  "laminas": {
+    "casa": [
+      {
+        "fen": "8/8/8/8/8/8/PPPPPPPP/RNBQKBNR"
+      },
+      {
+        "fen": "8/8/8/8/4P3/8/PPPP1PPP/RNBQKBNR",
+        "mv": [
+          "e2",
+          "e4"
+        ],
+        "san": "e4",
+        "di": "Tomas el centro."
+      },
+      {
+        "fen": "8/8/8/8/3PP3/8/PPP2PPP/RNBQKBNR",
+        "mv": [
+          "d2",
+          "d4"
+        ],
+        "san": "d4",
+        "di": "Si te deja, dos peones juntos."
+      },
+      {
+        "fen": "8/8/8/8/3PP3/2N5/PPP2PPP/R1BQKBNR",
+        "mv": [
+          "b1",
+          "c3"
+        ],
+        "san": "Nc3",
+        "di": "Cuida e4."
+      },
+      {
+        "fen": "8/8/8/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R",
+        "mv": [
+          "g1",
+          "f3"
+        ],
+        "san": "Nf3",
+        "di": "Cuida d4."
+      },
+      {
+        "fen": "8/8/8/8/3PP3/2N2N2/PPP1BPPP/R1BQK2R",
+        "mv": [
+          "f1",
+          "e2"
+        ],
+        "san": "Be2",
+        "di": "Dejas listo el enroque."
+      },
+      {
+        "fen": "8/8/8/8/3PP3/2N2N2/PPP1BPPP/R1BQ1RK1",
+        "mv": [
+          "e1",
+          "g1"
+        ],
+        "san": "O-O",
+        "di": "Rey a salvo."
+      },
+      {
+        "fen": "8/8/8/8/3PP3/2N1BN2/PPP1BPPP/R2Q1RK1",
+        "mv": [
+          "c1",
+          "e3"
+        ],
+        "san": "Be3",
+        "di": "El último alfil."
+      },
+      {
+        "fen": "8/8/8/8/3PP3/2N1BN2/PPPQBPPP/R4RK1",
+        "mv": [
+          "d1",
+          "d2"
+        ],
+        "san": "Qd2",
+        "di": "Juntas las torres."
+      }
+    ],
+    "cuidado": [
+      {
+        "t": "No avances e5 sin motivo",
+        "fen0": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R",
+        "c": [
+          {
+            "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R",
+            "di": "Tu centro ya domina. Si vas a e5, su peón de d6 lo ataca enseguida.",
+            "fl": [
+              [
+                "e4",
+                "e5",
+                "y"
+              ],
+              [
+                "d6",
+                "e5",
+                "r"
+              ]
+            ]
+          },
+          {
+            "mv": [
+              "f1",
+              "e2"
+            ],
+            "san": "Be2",
+            "yo": 1,
+            "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N2N2/PPP1BPPP/R1BQK2R",
+            "di": "Mejor saca el alfil y enroca. El centro se queda firme.",
+            "fl": [
+              [
+                "e2",
+                "g1",
+                "y"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "plan": [
+      {
+        "t": "Dama y torre al centro",
+        "fen0": "rnbq1rk1/pp2ppbp/2pp1np1/8/3PP3/2N2N2/PPP1BPPP/R1BQ1RK1",
+        "c": [
+          {
+            "mv": [
+              "a2",
+              "a4"
+            ],
+            "san": "a4",
+            "yo": 1,
+            "fen": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N2N2/1PP1BPPP/R1BQ1RK1",
+            "di": "Frenas b5 antes de que llegue.",
+            "fl": [
+              [
+                "a4",
+                "b5",
+                "g"
+              ],
+              [
+                "b7",
+                "b5",
+                "r"
+              ]
+            ]
+          },
+          {
+            "mv": [
+              "b8",
+              "d7"
+            ],
+            "san": "Nbd7",
+            "fen": "r1bq1rk1/pp1nppbp/2pp1np1/8/P2PP3/2N2N2/1PP1BPPP/R1BQ1RK1",
+            "di": "Él se desarrolla."
+          },
+          {
+            "mv": [
+              "c1",
+              "e3"
+            ],
+            "san": "Be3",
+            "yo": 1,
+            "fen": "r1bq1rk1/pp1nppbp/2pp1np1/8/P2PP3/2N1BN2/1PP1BPPP/R2Q1RK1",
+            "di": "Sacas el alfil."
+          },
+          {
+            "fen": "r1bq1rk1/pp1nppbp/2pp1np1/8/P2PP3/2N1BN2/1PP1BPPP/R2Q1RK1",
+            "di": "Después la dama a d2 y la torre a d1.",
+            "fl": [
+              [
+                "d1",
+                "d2",
+                "g"
+              ],
+              [
+                "a1",
+                "d1",
+                "g"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

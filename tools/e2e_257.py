@@ -153,12 +153,18 @@ async def test_plans(page, R):
     await page.evaluate("() => { run = null; go('hoy'); }")
 
 
+def sin_errores(raw):
+    """Una apertura sin los campos wrongs (2.6.1, tools/errores_261.py) ni laminas (2.6.2, tools/laminas_262.py)."""
+    return json.loads(raw, object_hook=lambda d: {k: v for k, v in d.items() if k not in ("wrongs", "laminas")})
+
+
 def test_static(R):
     G = "Datos"
     changed = []
     for f in datos.files_of(datos.load_index(REPO)):
         a = subprocess.check_output(["git", "-C", REPO, "show", BASE_256 + ":data/" + f])
-        if a != open(os.path.join(REPO, "data", f), "rb").read():
+        b = open(os.path.join(REPO, "data", f), "rb").read()
+        if a != b and not (f.split("/")[0] in ("repertorio", "mas-adelante") and sin_errores(a) == sin_errores(b)):
             changed.append(f)
     R.check(G, "respecto de la 2.5.6 solo cambian los 4 archivos esperados", set(changed) == CHANGED_FILES, changed)
     before = {f: open(os.path.join(REPO, "data", f), "rb").read() for f in CHANGED_FILES}
@@ -171,9 +177,10 @@ def test_static(R):
             os.makedirs(os.path.join(work, "tools"), exist_ok=True); shutil.copy(os.path.join(REPO, "tools", f), os.path.join(work, "tools", f))
         subprocess.run([sys.executable, os.path.join(work, "tools", "contenido_257.py")], check=True, capture_output=True)
         # Versiones posteriores que tocan estos archivos se aplican encima, en orden (2.5.8: mapa de la apertura; 2.5.9: rama 2.Qf3).
-        for later in ("mapa_258.py", "rama_259.py"):
+        for later in ("mapa_258.py", "rama_259.py", "errores_261.py", "laminas_262.py"):  # 2.6.1: errores creíbles (usa tools/errores_261_datos.json)
             if os.path.exists(os.path.join(REPO, "tools", later)):
                 shutil.copy(os.path.join(REPO, "tools", later), os.path.join(work, "tools", later))
+                if later == "errores_261.py": shutil.copy(os.path.join(REPO, "tools", "errores_261_datos.json"), os.path.join(work, "tools", "errores_261_datos.json"))
                 subprocess.run([sys.executable, os.path.join(work, "tools", later)], check=True, capture_output=True)
         same = all(open(os.path.join(work, "data", f), "rb").read() == before[f] for f in CHANGED_FILES)
         R.check(G, "tools/contenido_257.py (y lo posterior) sobre la 2.5.6 reproduce exactamente data/", same)

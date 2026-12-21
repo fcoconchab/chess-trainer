@@ -791,5 +791,204 @@
       ],
       "end": "Rey enrocado, caballos y alfiles fuera, torres a1 y f1 (falta Qd2 y Rac1). Plan: Qb3 o Qd2, Rfe1 y Ne5. Tu peón de d4 da casillas en e5 y c5."
     }
-  ]
+  ],
+  "laminas": {
+    "casa": [
+      {
+        "fen": "8/8/8/8/8/8/PPPPPPPP/RNBQKBNR"
+      },
+      {
+        "fen": "8/8/8/8/4P3/8/PPPP1PPP/RNBQKBNR",
+        "mv": [
+          "e2",
+          "e4"
+        ],
+        "san": "e4",
+        "di": "Tomas el centro."
+      },
+      {
+        "fen": "8/8/8/8/4P3/2P5/PP1P1PPP/RNBQKBNR",
+        "mv": [
+          "c2",
+          "c3"
+        ],
+        "san": "c3",
+        "di": "Preparas d4 con apoyo."
+      },
+      {
+        "fen": "8/8/8/8/3PP3/2P5/PP3PPP/RNBQKBNR",
+        "mv": [
+          "d2",
+          "d4"
+        ],
+        "san": "d4",
+        "di": "El centro que buscabas."
+      },
+      {
+        "fen": "8/8/8/8/3P4/2P5/PP3PPP/RNBQKBNR",
+        "sale": "e4",
+        "san": "exd5",
+        "di": "Tu peón e se cambia por el suyo de d5."
+      },
+      {
+        "fen": "8/8/8/8/3P4/2P2N2/PP3PPP/RNBQKB1R",
+        "mv": [
+          "g1",
+          "f3"
+        ],
+        "san": "Nf3",
+        "di": "Sacas el caballo y cuidas d4."
+      },
+      {
+        "fen": "8/8/8/8/3P4/2P2N2/PP2BPPP/RNBQK2R",
+        "mv": [
+          "f1",
+          "e2"
+        ],
+        "san": "Be2",
+        "di": "Dejas listo el enroque."
+      },
+      {
+        "fen": "8/8/8/8/3P4/2P2N2/PP2BPPP/RNBQ1RK1",
+        "mv": [
+          "e1",
+          "g1"
+        ],
+        "san": "O-O",
+        "di": "Rey a salvo."
+      },
+      {
+        "fen": "8/8/8/8/3P4/2P1BN2/PP2BPPP/RN1Q1RK1",
+        "mv": [
+          "c1",
+          "e3"
+        ],
+        "san": "Be3",
+        "di": "También sirve Bf4."
+      },
+      {
+        "fen": "8/8/8/8/3P4/4BN2/PP2BPPP/RN1Q1RK1",
+        "mv": [
+          "c3",
+          "d4"
+        ],
+        "san": "cxd4",
+        "di": "Si te cambian en d4, recuperas con el peón c."
+      },
+      {
+        "fen": "8/8/8/8/3P4/2N1BN2/PP2BPPP/R2Q1RK1",
+        "mv": [
+          "b1",
+          "c3"
+        ],
+        "san": "Nc3",
+        "di": "Y se libera c3 para tu caballo."
+      }
+    ],
+    "cuidado": [
+      {
+        "t": "Recupera con el peón, no con la dama",
+        "fen0": "r1bqkbnr/pp1ppppp/2n5/8/3pP3/2P5/PP3PPP/RNBQKBNR",
+        "c": [
+          {
+            "mv": [
+              "d1",
+              "d4"
+            ],
+            "san": "Qxd4",
+            "yo": 1,
+            "mala": 1,
+            "fen": "r1bqkbnr/pp1ppppp/2n5/8/3QP3/2P5/PP3PPP/RNB1KBNR",
+            "di": "Si comes con la dama..."
+          },
+          {
+            "mv": [
+              "c6",
+              "d4"
+            ],
+            "san": "Nxd4",
+            "fen": "r1bqkbnr/pp1ppppp/8/8/3nP3/2P5/PP3PPP/RNB1KBNR",
+            "di": "...su caballo de c6 se la lleva."
+          },
+          {
+            "vuelve": 1,
+            "fen": "r1bqkbnr/pp1ppppp/2n5/8/3pP3/2P5/PP3PPP/RNBQKBNR",
+            "di": "Volvemos."
+          },
+          {
+            "mv": [
+              "c3",
+              "d4"
+            ],
+            "san": "cxd4",
+            "yo": 1,
+            "fen": "r1bqkbnr/pp1ppppp/2n5/8/3PP3/8/PP3PPP/RNBQKBNR",
+            "di": "Con el peón: dos peones juntos en el centro.",
+            "fl": [
+              [
+                "d4",
+                "c5",
+                "g"
+              ],
+              [
+                "d4",
+                "e5",
+                "g"
+              ],
+              [
+                "e4",
+                "d5",
+                "g"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "plan": [
+      {
+        "t": "Presiona b7 y ocupa e5",
+        "fen0": "r3k2r/pp2bppp/2nqpn2/8/3P2b1/2N1BN1P/PP2BPP1/R2Q1RK1",
+        "c": [
+          {
+            "fen": "r3k2r/pp2bppp/2nqpn2/8/3P2b1/2N1BN1P/PP2BPP1/R2Q1RK1",
+            "di": "La torre va a c1 y la dama a b3, mirando b7.",
+            "fl": [
+              [
+                "a1",
+                "c1",
+                "g"
+              ],
+              [
+                "d1",
+                "b3",
+                "g"
+              ],
+              [
+                "b3",
+                "b7",
+                "y"
+              ]
+            ]
+          },
+          {
+            "fen": "r3k2r/pp2bppp/2nqpn2/8/3P2b1/2N1BN1P/PP2BPP1/R2Q1RK1",
+            "di": "Tu caballo quiere e5. Tu peón de d4 está solo, pero te da espacio.",
+            "fl": [
+              [
+                "f3",
+                "e5",
+                "g"
+              ],
+              [
+                "d4",
+                "e5",
+                "y"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -725,5 +725,181 @@
       ],
       "end": "Señal cumplida: rey enrocado, menores fuera, torres conectadas. Plan: Rc1, h3 preguntando al alfil, y d5 cuando esté apoyada."
     }
-  ]
+  ],
+  "laminas": {
+    "casa": [
+      {
+        "fen": "8/8/8/8/8/8/PPPP1PPP/RNBQKBNR"
+      },
+      {
+        "fen": "8/8/8/8/8/2N5/PPPP1PPP/R1BQKBNR",
+        "mv": [
+          "b1",
+          "c3"
+        ],
+        "san": "Nc3",
+        "di": "Tu peón e se cambió. El caballo sale atacando su dama."
+      },
+      {
+        "fen": "8/8/8/8/3P4/2N5/PPP2PPP/R1BQKBNR",
+        "mv": [
+          "d2",
+          "d4"
+        ],
+        "san": "d4",
+        "di": "Tomas el centro."
+      },
+      {
+        "fen": "8/8/8/8/3P4/2N2N2/PPP2PPP/R1BQKB1R",
+        "mv": [
+          "g1",
+          "f3"
+        ],
+        "san": "Nf3",
+        "di": "El segundo caballo."
+      },
+      {
+        "fen": "8/8/8/8/3P4/2N2N2/PPPB1PPP/R2QKB1R",
+        "mv": [
+          "c1",
+          "d2"
+        ],
+        "san": "Bd2",
+        "di": "Libera a tu caballo de la clavada."
+      },
+      {
+        "fen": "8/8/8/8/2BP4/2N2N2/PPPB1PPP/R2QK2R",
+        "mv": [
+          "f1",
+          "c4"
+        ],
+        "san": "Bc4",
+        "di": "Apunta a f7."
+      },
+      {
+        "fen": "8/8/8/8/2BP4/2N2N2/PPPBQPPP/R3K2R",
+        "mv": [
+          "d1",
+          "e2"
+        ],
+        "san": "Qe2",
+        "di": "Junta las torres."
+      },
+      {
+        "fen": "8/8/8/8/2BP4/2N2N2/PPPBQPPP/R4RK1",
+        "mv": [
+          "e1",
+          "g1"
+        ],
+        "san": "O-O",
+        "di": "Rey a salvo."
+      },
+      {
+        "fen": "8/8/8/8/2BP4/2N2N2/PPPBQPPP/R3R1K1",
+        "mv": [
+          "f1",
+          "e1"
+        ],
+        "san": "Rfe1",
+        "di": "Torre a la columna abierta."
+      }
+    ],
+    "cuidado": [
+      {
+        "t": "Tu caballo está clavado",
+        "fen0": "rn2kb1r/ppp1pppp/5n2/q4b2/3P4/2N2N2/PPP2PPP/R1BQKB1R",
+        "c": [
+          {
+            "fen": "rn2kb1r/ppp1pppp/5n2/q4b2/3P4/2N2N2/PPP2PPP/R1BQKB1R",
+            "di": "Su dama mira a tu rey a través del caballo: no puede moverse.",
+            "fl": [
+              [
+                "a5",
+                "e1",
+                "r"
+              ]
+            ]
+          },
+          {
+            "mv": [
+              "c1",
+              "d2"
+            ],
+            "san": "Bd2",
+            "yo": 1,
+            "fen": "rn2kb1r/ppp1pppp/5n2/q4b2/3P4/2N2N2/PPPB1PPP/R2QKB1R",
+            "di": "El alfil se pone en medio y el caballo queda libre.",
+            "fl": [
+              [
+                "c3",
+                "d5",
+                "g"
+              ],
+              [
+                "c3",
+                "b5",
+                "g"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "plan": [
+      {
+        "t": "Caballo a e5 y torres al centro",
+        "fen0": "r3k2r/ppqn1ppp/2p1pn2/5b2/2BP4/P1B2N2/1PP1QPPP/R3R1K1",
+        "c": [
+          {
+            "fen": "r3k2r/ppqn1ppp/2p1pn2/5b2/2BP4/P1B2N2/1PP1QPPP/R3R1K1",
+            "di": "Tu caballo quiere e5, apoyado en d4.",
+            "fl": [
+              [
+                "f3",
+                "e5",
+                "g"
+              ],
+              [
+                "d4",
+                "e5",
+                "y"
+              ]
+            ]
+          },
+          {
+            "fen": "r3k2r/ppqn1ppp/2p1pn2/5b2/2BP4/P1B2N2/1PP1QPPP/R3R1K1",
+            "di": "La torre va a d1 y prepara el avance d5.",
+            "fl": [
+              [
+                "a1",
+                "d1",
+                "g"
+              ],
+              [
+                "d4",
+                "d5",
+                "g"
+              ]
+            ]
+          },
+          {
+            "fen": "r3k2r/ppqn1ppp/2p1pn2/5b2/2BP4/P1B2N2/1PP1QPPP/R3R1K1",
+            "di": "Tienes la pareja de alfiles: úsalos contra su rey.",
+            "fl": [
+              [
+                "c4",
+                "e6",
+                "g"
+              ],
+              [
+                "c3",
+                "g7",
+                "y"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

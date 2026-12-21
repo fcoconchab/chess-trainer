@@ -66,6 +66,10 @@
             {
               "n": "e5",
               "why": "e5? dxe5 y el peón no se recupera: 1,4 peor según el motor. d5 ataca el centro con apoyo."
+            },
+            {
+              "n": "c5",
+              "why": "c5? dxc5: su peón de d4 se come tu peón."
             }
           ],
           "mn": 2,
@@ -90,6 +94,10 @@
             {
               "n": "Nf6",
               "why": "Nf6 e5 y el caballo tiene que volver a d7: 0,6 peor según el motor. dxe4."
+            },
+            {
+              "n": "Bg4",
+              "why": "Bg4? Qxg4 y al final pierdes dos peones."
             }
           ],
           "mn": 3,
@@ -114,6 +122,10 @@
             {
               "n": "Bg4",
               "why": "Bg4?? Qxg4 y pierdes el alfil: la diagonal d1-g4 está abierta."
+            },
+            {
+              "n": "Qxd4",
+              "why": "Qxd4? Qxd4: su dama de d1 te recupera y entregas tu dama por un peón."
             }
           ],
           "mn": 4,
@@ -236,6 +248,10 @@
             {
               "n": "e6",
               "why": "Bxh7 Rxh7 y tu torre queda fuera de sitio: casi un peón peor según el motor. Cambia tú: Bxd3."
+            },
+            {
+              "n": "Bg6",
+              "why": "Bg6? hxg6: su peón de h5 se come tu alfil."
             }
           ],
           "mn": 9,
@@ -281,5 +297,246 @@
       ],
       "end": "Sigue con Ngf6, Bd6 o Be7, Qc7 y enroque largo o corto según su plan. Estructura sana: cambia piezas."
     }
-  ]
+  ],
+  "laminas": {
+    "casa": [
+      {
+        "fen": "rnbqkbnr/ppp1pppp/8/8/8/8/8/8"
+      },
+      {
+        "fen": "rnbqkbnr/pp2pppp/2p5/8/8/8/8/8",
+        "mv": [
+          "c7",
+          "c6"
+        ],
+        "san": "c6",
+        "di": "Preparas d5 con apoyo. Tu peón d después se cambia por el suyo."
+      },
+      {
+        "fen": "rn1qkbnr/pp2pppp/2p5/5b2/8/8/8/8",
+        "mv": [
+          "c8",
+          "f5"
+        ],
+        "san": "Bf5",
+        "di": "El alfil sale antes de e6."
+      },
+      {
+        "fen": "rn1qkbnr/pp2ppp1/2p4p/5b2/8/8/8/8",
+        "mv": [
+          "h7",
+          "h6"
+        ],
+        "san": "h6",
+        "di": "Le abres una puerta en h7."
+      },
+      {
+        "fen": "rn1qkbnr/pp2pppb/2p4p/8/8/8/8/8",
+        "mv": [
+          "f5",
+          "h7"
+        ],
+        "san": "Bh7",
+        "di": "Ahí se esconde cuando lo persiguen."
+      },
+      {
+        "fen": "r2qkbnr/pp1npppb/2p4p/8/8/8/8/8",
+        "mv": [
+          "b8",
+          "d7"
+        ],
+        "san": "Nd7",
+        "di": "Prepara al otro caballo."
+      },
+      {
+        "fen": "r2qkbnr/pp1n1ppb/2p1p2p/8/8/8/8/8",
+        "mv": [
+          "e7",
+          "e6"
+        ],
+        "san": "e6",
+        "di": "Con el alfil afuera, ya puedes cerrar."
+      },
+      {
+        "fen": "r2qkb1r/pp1n1ppb/2p1pn1p/8/8/8/8/8",
+        "mv": [
+          "g8",
+          "f6"
+        ],
+        "san": "Ngf6",
+        "di": "El segundo caballo."
+      },
+      {
+        "fen": "r2qk2r/pp1nbppb/2p1pn1p/8/8/8/8/8",
+        "mv": [
+          "f8",
+          "e7"
+        ],
+        "san": "Be7",
+        "di": "También sirve Bd6."
+      },
+      {
+        "fen": "r3k2r/ppqnbppb/2p1pn1p/8/8/8/8/8",
+        "mv": [
+          "d8",
+          "c7"
+        ],
+        "san": "Qc7",
+        "di": "La dama a una casilla tranquila."
+      },
+      {
+        "fen": "r4rk1/ppqnbppb/2p1pn1p/8/8/8/8/8",
+        "mv": [
+          "e8",
+          "g8"
+        ],
+        "san": "O-O",
+        "di": "Rey a salvo."
+      }
+    ],
+    "cuidado": [
+      {
+        "t": "Quieren encerrar tu alfil",
+        "fen0": "rn1qkbnr/pp2pppp/2p3b1/8/3P4/6N1/PPP2PPP/R1BQKBNR",
+        "c": [
+          {
+            "mv": [
+              "h2",
+              "h4"
+            ],
+            "san": "h4",
+            "fen": "rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR",
+            "di": "El peón viene por tu alfil de g6.",
+            "fl": [
+              [
+                "h4",
+                "h5",
+                "r"
+              ],
+              [
+                "h5",
+                "g6",
+                "r"
+              ]
+            ]
+          },
+          {
+            "mv": [
+              "b8",
+              "d7"
+            ],
+            "san": "Nd7",
+            "yo": 1,
+            "mala": 1,
+            "fen": "r2qkbnr/pp1npppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR",
+            "di": "Si no haces nada..."
+          },
+          {
+            "mv": [
+              "h4",
+              "h5"
+            ],
+            "san": "h5",
+            "fen": "r2qkbnr/pp1npppp/2p3b1/7P/3P4/6N1/PPP2PP1/R1BQKBNR",
+            "di": "...llega h5 y tu alfil no tiene salida buena.",
+            "fl": [
+              [
+                "h5",
+                "g6",
+                "r"
+              ],
+              [
+                "g3",
+                "f5",
+                "r"
+              ],
+              [
+                "g3",
+                "e4",
+                "r"
+              ]
+            ]
+          },
+          {
+            "vuelve": 1,
+            "fen": "rn1qkbnr/pp2pppp/2p3b1/8/3P4/6N1/PPP2PPP/R1BQKBNR",
+            "di": "Volvemos."
+          },
+          {
+            "mv": [
+              "h2",
+              "h4"
+            ],
+            "san": "h4",
+            "fen": "rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR",
+            "di": "El peón avanza.",
+            "fl": [
+              [
+                "h4",
+                "h5",
+                "r"
+              ]
+            ]
+          },
+          {
+            "mv": [
+              "h7",
+              "h6"
+            ],
+            "san": "h6",
+            "yo": 1,
+            "fen": "rn1qkbnr/pp2ppp1/2p3bp/8/3P3P/6N1/PPP2PP1/R1BQKBNR",
+            "di": "h6 a tiempo: ahora h7 es su refugio.",
+            "fl": [
+              [
+                "g6",
+                "h7",
+                "g"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "plan": [
+      {
+        "t": "Termina de salir y rompe",
+        "fen0": "r2qkbnr/pp1n1pp1/2p1p2p/7P/3P4/3Q1NN1/PPP2PP1/R1B1K2R",
+        "c": [
+          {
+            "fen": "r2qkbnr/pp1n1pp1/2p1p2p/7P/3P4/3Q1NN1/PPP2PP1/R1B1K2R",
+            "di": "Los alfiles se cambiaron. Falta el caballo y el alfil de f8.",
+            "fl": [
+              [
+                "g8",
+                "f6",
+                "g"
+              ],
+              [
+                "f8",
+                "e7",
+                "g"
+              ]
+            ]
+          },
+          {
+            "fen": "r2qkbnr/pp1n1pp1/2p1p2p/7P/3P4/3Q1NN1/PPP2PP1/R1B1K2R",
+            "di": "Con todo listo, c5 ataca su peón de d4.",
+            "fl": [
+              [
+                "c6",
+                "c5",
+                "g"
+              ],
+              [
+                "c5",
+                "d4",
+                "y"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

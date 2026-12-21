@@ -48,7 +48,8 @@ def deploy_current(root):
 
 def test_static(R):
     changed = subprocess.check_output(["git", "-C", REPO, "diff", "--name-only", BASE_259, "--", "data"], text=True).split()
-    R.check("Datos", "respecto de la 2.5.9 no cambia nada en data/", not changed, changed)
+    later = subprocess.check_output(["git", "-C", REPO, "diff", "--name-only", "3fc767f", "--", "data"], text=True).split()  # 2.6.1: errores creíbles
+    R.check("Datos", "respecto de la 2.5.9 no cambia nada en data/ (salvo lo de versiones posteriores)", set(changed) <= set(later), changed)
 
 
 SWEEP = """() => { const bad = [], sq = /^[a-h][1-8]$/; let n = 0, rep = 0;
