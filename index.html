@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ajedrez">
-<meta name="theme-color" content="#2C382A">
+<meta name="theme-color" content="#4A2C1D">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -28,15 +28,17 @@
 .pc.bK{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4=")}
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --desk:#DCDDD4; --card:#FBFAF7; --card-2:#F1F1EB; --ink:#1B1E19; --ink-soft:#6B7065; --rule:#C8CABF;
-  --frame:#2C382A; --cta:#2C382A; --sq-light:#EDE4CD; --sq-dark:#5F7D57; --mark:#E0AE33;
-  --ok:#2E6B39; --ok-bg:#E1EDDF; --err:#A33A2E; --err-bg:#F3E1DD; --focus:#2C382A;
+  /* v2.6.0: madera del Taller de errores (nogal, arce, amarillo de señal) */
+  --desk:#F3E9DA; --card:#FFFDF8; --card-2:#F7ECDC; --ink:#26170F; --ink-soft:#6B5547; --rule:#DCCBB8;
+  --frame:#4A2C1D; --cta:#4A2C1D; --sq-light:#F0D9B0; --sq-dark:#A56F48; --mark:#F2C230;
+  --ok:#1D6B3C; --ok-bg:#E3F0E4; --err:#B8281A; --err-bg:#F8E2DD; --focus:#4A2C1D;
+  --serif:"Zilla Slab",Georgia,"Times New Roman",serif;
   --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){
-  :root{ --desk:#15180F; --card:#1F241B; --card-2:#262B22; --ink:#E9EBE2; --ink-soft:#9CA294; --rule:#3B4236;
-    --frame:#1A2418; --cta:#56744E; --sq-light:#C9BFA4; --sq-dark:#4E6A47; --ok:#7FC489; --ok-bg:#1F3324; --err:#E58C7F; --err-bg:#3B221F; --focus:#E9EBE2; }
+  :root{ --desk:#1A120D; --card:#26190F; --card-2:#2F2015; --ink:#F3E6D3; --ink-soft:#C4AD97; --rule:#4B3528;
+    --frame:#2B1A11; --cta:#94603B; --sq-light:#D9BF93; --sq-dark:#8B5A3A; --ok:#7FD39C; --ok-bg:#1E3324; --err:#FF8A73; --err-bg:#3D211B; --focus:#F3E6D3; }
 }
 html{-webkit-text-size-adjust:100%;height:100%}
 body{background:var(--desk);color:var(--ink);height:100%;
@@ -222,6 +224,43 @@ textarea{min-height:80px;resize:vertical}
 .mp-why{font-size:.85rem;color:var(--ink-soft);margin:4px 0 8px}
 .plan-link .item{margin:10px 0 0}
 @media (prefers-color-scheme:dark){ .rule .n{background:var(--rule);color:var(--ink)} .arrows g.g path{stroke:#7FC489}.arrows g.g .hd,.legend i.g{fill:#7FC489;background:#7FC489} .arrows g.r path{stroke:#E58C7F}.arrows g.r .hd,.legend i.r{fill:#E58C7F;background:#E58C7F} }
+
+/* ── v2.6.0 · Taller: títulos con serifa, panel de enseñanza, tarjeta del plan ── */
+@font-face{font-family:"Zilla Slab";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/zilla-slab-700.woff2) format("woff2")} /* Zilla Slab, Mozilla Foundation, SIL OFL 1.1 */
+#hdr h1,.h2,.card h3,.verdict h3,.plan-title h2{font-family:var(--serif);font-weight:700;letter-spacing:0}
+#hdr h1{font-size:1.3rem}
+.verdict h3{font-size:1.2rem}
+.card h3{font-size:1.15rem}
+dl.teach{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 10px;margin-top:6px;font-size:.95rem;line-height:1.38}
+dl.teach dt{font-weight:700;color:var(--ink-soft)}
+dl.teach dd{margin:0}
+dl.teach dt.sen,dl.teach dd.sen{background:var(--mark);color:#2B1A11;font-weight:600}
+dl.teach dt.sen{border-radius:5px 0 0 5px;padding:2px 0 2px 6px;margin-left:-6px}
+dl.teach dd.sen{border-radius:0 5px 5px 0;padding:2px 6px 2px 0}
+dl.teach.short dt:not(.sen),dl.teach.short dd:not(.sen){display:none}
+.teach-more{float:right;font-family:-apple-system,system-ui,sans-serif;font-size:.85rem;font-weight:700;text-decoration:underline;color:var(--ink);padding:2px 0 2px 10px;min-height:30px}
+.verdict.short .teach-legend,.verdict.short p.tiny{display:none}
+.verdict.short dl.teach{margin-top:4px}
+.teach-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-soft);margin-top:6px}
+.teach-legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.teach-legend i.r{background:#C2493B}.teach-legend i.g{background:#3E8E4F}.teach-legend i.y{background:var(--mark)}
+.card.plan4{background:var(--frame);color:#F7EAD6;border:0;padding:16px 16px 14px}
+.plan4 .p4-k{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#E6CFB3}
+.plan4 .p4-t{font-family:var(--serif);font-size:1.75rem;line-height:1.05;margin:6px 0 4px;color:#FFF8EC}
+.plan4 .p4-s{font-size:.95rem;color:#F0DCC2;margin-bottom:12px}
+.plan4 .act{background:var(--mark);color:#2B1A11}
+.plan4 .act.sec{background:transparent;color:#F7EAD6;border-color:#8A6248;margin-top:8px}
+.plan4 .p4-done{font-weight:700;color:#FFF8EC;margin:2px 0 4px}
+.plan4 .p4-k2{margin:14px 0 6px}
+.plan4 label.p4-chk{display:flex;align-items:center;gap:12px;min-height:44px;border:1px solid #8A6248;border-radius:10px;padding:0 12px;margin-bottom:6px;font-size:.95rem;cursor:pointer}
+.plan4 label.p4-chk input{width:22px;height:22px;accent-color:#F2C230;flex:none}
+.plan4 a{color:#F2C230;font-weight:700}
+.plan4 .p4-prog{margin-top:12px;background:rgba(0,0,0,.18);border-radius:10px;padding:10px 12px}
+.plan4 .p4-bars{display:flex;align-items:flex-end;gap:6px;height:64px;margin:8px 0 4px}
+.plan4 .p4-bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.66rem;color:#E6CFB3}
+.plan4 .p4-bars i{display:block;width:100%;background:#A56F48;border-radius:3px 3px 0 0;min-height:3px}
+.plan4 .p4-bars div:last-child i{background:#F2C230}
+.plan4 .p4-cap{font-size:.78rem;color:#D9C2A8}
 </style>
 </head>
 <body>
@@ -2238,7 +2277,7 @@ return exports;})();
 const Chess = ChessLib.Chess;
 </script>
 <script>
-const APP_VERSION = "2.5.9";
+const APP_VERSION = "2.6.0";
 /* ═══════════ DATOS (v2.5.5) ═══════════
    Viven en data/: un JSON legible por apertura o módulo, y data/indice.json con el orden de DATA.
    Se piden con ?v=APP_VERSION, así un index.html nuevo nunca se mezcla con datos guardados de otra versión.
@@ -2828,6 +2867,7 @@ function drillStep() {
 }
 function finishStep(ok, title, text, extra) {
   extra = extra || {};
+  let T = null; try { T = teachFor(text); } catch (e) { T = null; } // v2.6.0: panel y flechas que enseñan (¿Es segura? y Radar)
   const R = run, it = curItem(), st = curStep();
   const last = R.step + 1 >= curSteps().length && !extra.noCount;
   const clean = ok && R.attempts === 0;
@@ -2857,11 +2897,13 @@ function finishStep(ok, title, text, extra) {
     if (st.marks) Board.setMarks(Object.assign(it.target ? { target: [it.target] } : {}, st.marks));
     if (st.arrows) Board.arrows(st.arrows);
   }
+  if (T) { try { applyTeach(T); } catch (e) {} }
   if (extra.then) { extra.then(); return; }
   const label = last ? (R.pos + 1 >= R.items.length ? "Ver resultado" : "Siguiente") : "Siguiente pregunta";
   $("act").innerHTML = '<button class="act" id="next">' + label + "</button>";
   $("next").onclick = advance;
   p.classList.add("tap"); p.onclick = advance;
+  if (T && T.replay) teachButton(T);
   if (last && it.card && it.card.src === "imp") {
     // tarjeta importada de una partida: marcar falso positivo o jugar la posición en Lichess
     const a = $("act");
@@ -2889,6 +2931,7 @@ function visReplay(it, auto) {
 function advance() {
   const R = run; if (!R || !R.answered || R.busy) return;
   clearTimeout(R.timer);
+  Board.arrows([]); // v2.6.0: las flechas de la explicación no pasan a la pregunta siguiente
   const st = curStep();
   if (st && st.opp && R.step + 1 < curSteps().length) {
     // plan de juego: el rival responde antes de la pregunta siguiente
@@ -5373,6 +5416,279 @@ sessionPlan = (f => function () {
   return plan;
 })(sessionPlan);
 (function guard252() { const f = SCREENS.plan; SCREENS.plan = v => { if (!PLAN_META[scr.k]) { go("aperturas"); return; } return f(v); }; })();
+
+/* ═══════════ v2.6.0 · El castigo se ve en el tablero y Hoy es tu plan ═══════════
+   1. ¿Es segura? y Radar: al responder, flechas en el tablero (rojo: el rival que come o ataca; verde: quién defiende;
+      amarillo: tu jugada) y un panel como el del Taller (rival, por qué, la señal, la próxima). En las posiciones que
+      regalan algo, "Ver cómo sigue" juega tu jugada y la del rival en el tablero. Los textos salen de la posición
+      (chess.js) y de los datos ya verificados (punish, att); no cambia ningún identificador ni el progreso guardado.
+   2. Aperturas: al fallar con un error del repertorio cuyo texto cita la réplica ("Bg4? Qxg4: ..."), flechas de tu
+      jugada y del castigo, y "Ver el castigo" las juega y vuelve a la posición.
+   3. Hoy: tarjeta del plan de 4 semanas (17 dic 2026 a 14 ene 2027): la tarea del día, lo que va fuera de la app y el
+      acierto por sesión en ¿Es segura?. */
+const PZ = { p: "peón", n: "caballo", b: "alfil", r: "torre", q: "dama", k: "rey" };
+const PZ_FEM = { r: true, q: true };
+const RADAR_IDS = new Set((DATA.RADAR || []).map(i => i.id));
+const otherColor = c => (c === "w" ? "b" : "w");
+function pzAt(ch, sq) { const p = ch.get(sq); return p ? p.type : null; }
+function pzName(ch, sq, own) { const t = pzAt(ch, sq); return t ? (own ? "tu " : "su ") + PZ[t] + " de " + sq : sq; }
+function pzList(ch, sqs, own) {
+  const n = sqs.map(s => pzName(ch, s, own));
+  return n.length > 1 ? n.slice(0, -1).join(", ") + " y " + n[n.length - 1] : (n[0] || "");
+}
+function attackersSafe(ch, sq, color) { try { return ch.attackers(sq, color) || []; } catch (e) { return []; } }
+function lineWord(a, b) { return a[0] === b[0] ? "columna" : a[1] === b[1] ? "fila" : "diagonal"; }
+function sqDist(a, b) { return Math.max(Math.abs(a.charCodeAt(0) - b.charCodeAt(0)), Math.abs(Number(a[1]) - Number(b[1]))); }
+function chessAfter(fen, mv) { try { const ch = new Chess(fen); ch.move({ from: mv.from, to: mv.to, promotion: "q" }); return ch; } catch (e) { return null; } }
+// Cómo llega una pieza a una casilla, en simple
+function reachText(ch, from, to) {
+  const t = pzAt(ch, from); if (!t) return "";
+  const who = "Su " + PZ[t] + " de " + from;
+  if (t === "n") return who + " llega a " + to + " de un salto.";
+  if (t === "p") return who + " cubre " + to + ".";
+  if (t === "k") return who + " está al lado de " + to + ".";
+  if (sqDist(from, to) === 1) return who + " está al lado de " + to + ".";
+  return who + " ya llegaba a " + to + " por la " + lineWord(from, to) + ", que estaba libre.";
+}
+
+// ── ¿Es segura? ──
+function teachSegura(it, text) {
+  text = text || it.why; const more = text.indexOf(it.why) === 0 ? text.slice(it.why.length) : ""; // p. ej. "No hace falta buscar peligros donde no hay."
+  const me = it.orient, op = otherColor(me), mv = it.mv;
+  const ch0 = new Chess(it.fen), a = chessAfter(it.fen, mv); if (!a) return null;
+  const T = { fen: it.fen, rows: [], arrows: [[mv.from, mv.to, "y"]] };
+  if (!it.safe && it.punish) {
+    const P = it.punish;
+    T.arrows.push([P.from, P.to, "r"]);
+    T.rows.push(["Rival", P.san + "."]);
+    T.rows.push(["Por qué", text]);
+    let sen = "";
+    const defBefore = attackersSafe(ch0, P.to, me), defAfter = attackersSafe(a, P.to, me);
+    if (P.to !== mv.to && defBefore.includes(mv.from) && !defAfter.includes(mv.to)) {
+      sen = "Tu " + PZ[pzAt(ch0, mv.from)] + " de " + mv.from + " cuidaba " + P.to + ". Al moverse, lo dejó sin defensa.";
+    } else sen = reachText(a, P.from, P.to);
+    if (/\+/.test(P.san)) sen += " Y llega con jaque.";
+    if (sen) T.rows.push(["Señal", sen.trim(), "sen"]);
+    T.rows.push(["La próxima", "Antes de soltar la pieza: ¿quién puede comer en " + P.to + "?"]);
+    T.replay = [{ from: mv.from, to: mv.to }, { from: P.from, to: P.to }];
+    T.bad = P.to;
+    return T;
+  }
+  if (!it.safe) return null;
+  const to = mv.to, t = pzAt(a, to), pron = PZ_FEM[t] ? "la" : "lo";
+  const att = attackersSafe(a, to, op), def = attackersSafe(a, to, me);
+  att.forEach(s => T.arrows.push([s, to, "r"])); def.forEach(s => T.arrows.push([s, to, "g"]));
+  const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+  const cap = ch0.get(to), mine = ch0.get(mv.from);
+  if (cap && mine && cap.color === op && att.length && VAL[cap.type] >= VAL[mine.type]) {
+    T.rows.push(["Por qué", "Comes su " + PZ[cap.type] + ". Si te come con " + pzList(a, att, false) + ", es un cambio " + (VAL[cap.type] > VAL[mine.type] ? "a tu favor" : "parejo") + ". No deja nada colgado." + more]);
+    T.rows.push(["Señal", "Al comer, compara: su " + PZ[cap.type] + " vale " + (VAL[cap.type] > VAL[mine.type] ? "más que" : "lo mismo que") + " tu " + PZ[mine.type] + ".", "sen"]);
+    T.rows.push(["La próxima", "Antes de soltar la pieza: ¿quién puede comer en " + to + ", y qué gano yo?"]);
+    return T;
+  }
+  let why;
+  if (!att.length) why = "Nada del rival llega a " + to + ". No deja nada colgado.";
+  else if (def.length) why = (pron === "la" ? "La " : "Lo ") + (att.length > 1 ? "atacan " : "ataca ") + pzList(a, att, false) + ", pero " + pron + (def.length > 1 ? " defienden " : " defiende ") + pzList(a, def, true) + ": si come, recuperas.";
+  else {
+    // atacada y sin defensa, pero segura según el motor: tu jugada crea una amenaza mayor (p. ej. destapa un ataque)
+    let disc = null;
+    a.board().forEach(row => row.forEach(pc => { if (!disc && pc && pc.color === op && (pc.type === "q" || pc.type === "k")) {
+      const nw = attackersSafe(a, pc.square, me).filter(x => x !== to && !attackersSafe(ch0, pc.square, me).includes(x));
+      if (nw.length) disc = { sq: pc.square, t: pc.type, by: nw[0] };
+    } }));
+    T.rows.push(["Por qué", disc ? "Nadie defiende " + to + ", pero tu jugada destapa " + pzName(a, disc.by, true) + " contra su " + PZ[disc.t] + ": primero tiene que salvar" + (disc.t === "q" ? "la" : "se") + ", y no le da tiempo de comer." + more : "Nadie defiende " + to + ", pero no la puede comer gratis: tu jugada crea una amenaza mayor." + more]);
+    if (disc) T.arrows.push([disc.by, disc.sq, "y"]);
+    T.rows.push(["Señal", "Antes de soltar, mira también lo que tu jugada destapa.", "sen"]);
+    T.rows.push(["La próxima", "Antes de soltar la pieza: ¿quién puede comer en " + to + ", y qué pasa si lo hace?"]);
+    return T;
+  }
+  if (/repertorio/.test(it.why || "")) why += " Es tu jugada de repertorio.";
+  T.rows.push(["Por qué", why + more]);
+  T.rows.push(["Señal", att.length ? "Cuenta quién llega a " + to + ": " + att.length + " del rival, " + def.length + " tuy" + (def.length === 1 ? "o" : "os") + "." : "Ninguna pieza rival mira " + to + ": ni diagonales, ni columnas, ni saltos de caballo.", "sen"]);
+  T.rows.push(["La próxima", "Antes de soltar la pieza: ¿quién puede comer en " + to + "?"]);
+  return T;
+}
+
+// ── Radar ──
+function teachRadar(it, st, text) {
+  text = text || st.why;
+  const me = it.orient, op = otherColor(me), ch = new Chess(it.fen);
+  const T = { fen: it.fen, rows: [], arrows: [] };
+  if (st.kind === "square") {
+    if (st.answer) {
+      const att = attackersSafe(ch, st.answer, op), def = attackersSafe(ch, st.answer, me);
+      att.forEach(s => T.arrows.push([s, st.answer, "r"])); def.forEach(s => T.arrows.push([s, st.answer, "g"]));
+      T.rows.push(["Por qué", text]);
+      T.rows.push(["Señal", "Cuenta en " + st.answer + ": " + att.length + (att.length === 1 ? " atacante" : " atacantes") + " y " + def.length + (def.length === 1 ? " defensor." : " defensores."), "sen"]);
+    } else {
+      const hit = [];
+      ch.board().forEach(row => row.forEach(p => { if (p && p.color === me && p.type !== "k") { const att = attackersSafe(ch, p.square, op); if (att.length) hit.push({ sq: p.square, att, def: attackersSafe(ch, p.square, me) }); } }));
+      hit.slice(0, 3).forEach(h => { h.att.forEach(s => T.arrows.push([s, h.sq, "r"])); h.def.forEach(s => T.arrows.push([s, h.sq, "g"])); });
+      T.rows.push(["Por qué", text]);
+      T.rows.push(["Señal", hit.length ? "Atacadas: " + hit.slice(0, 3).map(h => pzName(ch, h.sq, true) + " (" + h.att.length + (h.att.length === 1 ? " atacante, " : " atacantes, ") + h.def.length + (h.def.length === 1 ? " defensor)" : " defensores)")).join("; ") + ". Ninguna está mal defendida." : "Ninguna pieza rival ataca a las tuyas.", "sen"]);
+    }
+  } else if (st.kind === "take") {
+    if (st.answer) {
+      const def = attackersSafe(ch, st.answer, op);
+      def.forEach(s => T.arrows.push([s, st.answer, "r"]));
+      T.rows.push(["Por qué", text]);
+      const nm = pzName(ch, st.answer, false); const Nm = nm.charAt(0).toUpperCase() + nm.slice(1);
+      T.rows.push(["Señal", def.length ? Nm + " tiene " + def.length + (def.length === 1 ? " defensor" : " defensores") + " (" + pzList(ch, def, false) + "), y aun así ganas el cambio." : "Nadie defiende " + nm + ".", "sen"]);
+    } else {
+      const hit = [];
+      ch.board().forEach(row => row.forEach(p => { if (p && p.color === op && p.type !== "k") { const att = attackersSafe(ch, p.square, me), def = attackersSafe(ch, p.square, op); if (att.length && def.length) hit.push({ sq: p.square, att, def }); } }));
+      hit.slice(0, 3).forEach(h => { h.att.forEach(s => T.arrows.push([s, h.sq, "y"])); h.def.forEach(s => T.arrows.push([s, h.sq, "r"])); });
+      T.rows.push(["Por qué", text]);
+      T.rows.push(["Señal", hit.length ? "Lo que atacas está cubierto: " + hit.slice(0, 3).map(h => pzName(ch, h.sq, false) + " (defensores: " + h.def.length + ")").join("; ") + "." : "No atacas ninguna pieza rival.", "sen"]);
+    }
+  }
+  T.rows.push(["La próxima", "Antes de cada jugada: ¿qué me atacan? ¿qué hay gratis?"]);
+  return T;
+}
+
+// La llama finishStep con el texto que iba a mostrar: ese texto (ya verificado) es el "Por qué".
+function teachFor(text) {
+  const R = run; if (!R) return null;
+  const it = curItem(), st = curStep(); if (!it || !st) return null;
+  if (st.kind === "safe" && it.mv && it.fen) return teachSegura(it, text);
+  if (RADAR_IDS.has(it.id) && (st.kind === "square" || st.kind === "take")) return teachRadar(it, st, text);
+  return null;
+}
+const TEACH_LBL = { r: "rival", g: "te defiende", y: "tu jugada" };
+function teachHtml(T) {
+  const cs = []; (T.arrows || []).forEach(a => { if (!cs.includes(a[2])) cs.push(a[2]); });
+  return '<dl class="teach">' + T.rows.map(r => '<dt' + (r[2] ? ' class="' + r[2] + '"' : "") + ">" + esc(r[0]) + "</dt><dd" + (r[2] ? ' class="' + r[2] + '"' : "") + ">" + esc(r[1]) + "</dd>").join("") + "</dl>" +
+    (cs.length ? '<div class="teach-legend">' + cs.map(c => '<span><i class="' + c + '"></i>' + TEACH_LBL[c] + "</span>").join("") + "</div>" : "");
+}
+function applyTeach(T) {
+  const p = $("panel"), v = p && p.querySelector(".verdict"); if (!v) return;
+  const txt = Array.from(v.querySelectorAll("p")).find(x => !x.classList.contains("tiny"));
+  if (txt) txt.outerHTML = teachHtml(T); else v.querySelector("h3").insertAdjacentHTML("afterend", teachHtml(T));
+  if (T.arrows && T.arrows.length) Board.arrows(T.arrows);
+  // pantalla baja (iPhone SE): primero la señal; el resto se abre con un toque, así Siguiente queda a la vista
+  if (innerHeight < 740) {
+    const dl = p.querySelector("dl.teach"); if (!dl) return;
+    dl.classList.add("short"); v.classList.add("short");
+    v.querySelector("h3").insertAdjacentHTML("beforeend", '<button class="teach-more" id="teachMore">Ver por qué</button>');
+    $("teachMore").onclick = e => { e.stopPropagation(); dl.classList.remove("short"); v.classList.remove("short"); e.currentTarget.remove(); };
+  }
+}
+function teachButton(T) {
+  const act = $("act"); if (!act) return;
+  act.insertAdjacentHTML("beforeend", '<button class="act sec" id="seeNext" style="margin-top:8px">Ver cómo sigue</button>');
+  $("seeNext").onclick = e => { e.stopPropagation(); teachReplay(T); };
+}
+function teachReplay(T) {
+  const R = run, it = R && curItem(); if (!R || !it) return;
+  const b = $("seeNext"); if (b) b.disabled = true;
+  const ch = new Chess(T.fen); Board.set(T.fen, it.orient); Board.arrows([]);
+  const seq = T.replay.slice();
+  const step = () => {
+    if (run !== R) return;
+    const m = seq.shift();
+    if (!m) { if (T.bad) Board.setMarks({ bad: [T.bad] }); const bb = $("seeNext"); if (bb) { bb.disabled = false; bb.textContent = "Otra vez"; } return; }
+    let mv = null; try { mv = ch.move({ from: m.from, to: m.to, promotion: "q" }); } catch (e) { mv = null; }
+    Board.animate(m.from, m.to, () => { if (run !== R) return; Board.move(m.from, m.to, mv ? moveExtra(mv) : null); beep("move"); setTimeout(step, 650); });
+  };
+  setTimeout(step, 200);
+}
+
+// ── Aperturas: el castigo de un error, en el tablero ──
+function openingPunish(L, fen, from, to, san) {
+  const ch = new Chess(fen);
+  let m = null; try { m = san ? ch.move(san) : ch.move({ from, to, promotion: "q" }); } catch (e) { m = null; }
+  if (!m) return;
+  const w = (L.q.mv.wrongs || []).find(x => x.n === m.san); if (!w) return;
+  const g = String(w.why || "").match(/^\S+\?\s+([^\s:,.;]+)/); if (!g) return;
+  let r = null; try { r = ch.move(g[1].replace(/[!?]+$/, "")); } catch (e) { r = null; }
+  if (!r) return;
+  const arrows = [[m.from, m.to, "y"], [r.from, r.to, "r"]];
+  Board.arrows(arrows);
+  const fb = $("fb"); if (!fb) return;
+  fb.insertAdjacentHTML("beforeend", ' <button class="linkbtn" id="seePun" style="font-weight:700;text-decoration:underline;padding:4px 0;min-height:32px">Ver el castigo</button>');
+  $("seePun").onclick = e => {
+    e.stopPropagation(); const btn = e.currentTarget; btn.disabled = true;
+    const o = Board.getOrient(); Board.arrows([]);
+    Board.animate(m.from, m.to, () => {
+      if (line !== L) return; Board.move(m.from, m.to, moveExtra(m)); beep("move");
+      setTimeout(() => { if (line !== L) return; Board.animate(r.from, r.to, () => {
+        if (line !== L) return; Board.move(r.from, r.to, moveExtra(r)); Board.setMarks({ bad: [r.to] }); beep("bad");
+        setTimeout(() => { if (line !== L || L.answered) return; Board.set(fen, o); Board.setMarks({ bad: [m.from, m.to] }); Board.arrows(arrows); btn.disabled = false; btn.textContent = "Otra vez"; }, 1500);
+      }); }, 600);
+    });
+  };
+}
+const _lineJudge260 = lineJudge;
+lineJudge = function (from, to, san, btn) {
+  const L = line; const ok = L && L.q && !L.answered; const fen = ok ? L.ch.fen() : null; const att0 = L ? L.attempts : 0;
+  _lineJudge260(from, to, san, btn);
+  try {
+    if (!(ok && line === L && !L.answered && L.mode !== "examen" && L.attempts > att0)) return;
+    // sin el "X no es." repetido cuando el texto ya empieza con "X?"
+    const fb = $("fb"), b0 = fb && fb.firstElementChild;
+    if (b0 && b0.tagName === "B") { const n = b0.textContent.replace(/ no es\.$/, ""); if (fb.textContent.slice(b0.textContent.length).trim().indexOf(n + "?") === 0) { b0.remove(); fb.innerHTML = fb.innerHTML.trim(); } }
+    openingPunish(L, fen, from, to, san);
+  } catch (e) {}
+};
+
+// ── Hoy: tu plan de 4 semanas ──
+const PLAN4 = { start: "2026-12-17", end: "2027-01-14", taller: "https://claude.ai/artifact/Qfx6h3UgavuYBD58zCowBv" };
+function plan4() { if (!S.plan4) S.plan4 = { days: {}, hist: [] }; return S.plan4; }
+function p4date(k) { const a = k.split("-").map(Number); return new Date(a[0], a[1] - 1, a[2]); }
+function p4info() {
+  const P = plan4(), today = dayKey(), t = p4date(today), s = p4date(PLAN4.start), e = p4date(PLAN4.end);
+  if (t < s) return null;
+  if (t > e) return { over: true };
+  const wk = Math.min(3, Math.floor(Math.round((t - s) / DAY) / 7));
+  const ws = new Date(s.getTime() + wk * 7 * DAY); ws.setHours(0, 0, 0, 0);
+  const done = Object.keys(P.days).filter(k => P.days[k].app && p4date(k) >= ws && p4date(k) <= t).length;
+  const doneToday = !!(P.days[today] && P.days[today].app);
+  const day = doneToday ? Math.max(1, done) : done + 1;
+  return { week: wk + 1, day: Math.min(day, 5), full: !doneToday && done >= 5, doneToday };
+}
+function p4task(inf) { return inf.day >= 5 ? "radar" : "segura"; }
+function plan4Html(inf) {
+  if (inf.over) return '<div class="card plan4"><div class="p4-k">Plan de 4 semanas</div><div class="p4-t">Terminó el plan</div><p class="p4-s">Toca medir con tus últimas 12 partidas: dama regalada en una jugada, enroque antes de la 11 y errores graves.</p></div>';
+  const P = plan4(), today = dayKey(), d = P.days[today] || {}, task = p4task(inf), seg = task === "segura";
+  const chk = (k, label) => '<label class="p4-chk"><input type="checkbox" data-p4="' + k + '"' + (d[k] ? " checked" : "") + ">" + label + "</label>";
+  const hist = P.hist.filter(h => h.k === "segura" && h.n).slice(-8);
+  const bars = hist.length ? '<div class="p4-bars">' + hist.map(h => { const pct = Math.round(h.ok / h.n * 100); return '<div><span>' + pct + '%</span><i style="height:' + Math.max(4, pct * .8) + '%"></i></div>'; }).join("") + "</div>" +
+      '<div class="p4-cap">Acierto por sesión (las últimas ' + hist.length + "). Última: " + Math.round(hist[hist.length - 1].ms / hist[hist.length - 1].n / 1000) + " s por posición; la meta es 15 s.</div>"
+    : '<div class="p4-cap">Tu acierto por sesión aparece aquí después de tu primera ronda.</div>';
+  return '<div class="card plan4" id="plan4">' +
+    '<div class="p4-k">Tu plan · semana ' + inf.week + " de 4 · " + (inf.full ? "semana completa" : "día " + inf.day + " de 5") + "</div>" +
+    '<div class="p4-t">' + (seg ? "¿Es segura?" : "Radar") + "</div>" +
+    '<p class="p4-s">' + (seg ? "Unas 10 posiciones, 8 minutos. Antes de cada respuesta: ¿quién puede comer en esa casilla?" : "8 posiciones, 10 minutos: ¿qué me atacan? ¿qué hay gratis?") + "</p>" +
+    (inf.doneToday ? '<p class="p4-done">Hecho hoy ✓</p><button class="act sec" id="p4go">Otra ronda</button>' : '<button class="act" id="p4go">Empezar</button>') +
+    '<div class="p4-k p4-k2">' + (seg ? "Después, fuera de la app" : "También hoy") + "</div>" +
+    (seg ? chk("game", "Partida 15+10 en Chess.com") + chk("review", "Revisión con Retry, 10 min")
+         : chk("taller", 'Taller de errores completo, 15 min · <a href="' + PLAN4.taller + '" target="_blank" rel="noopener">abrir</a>') + chk("leccion", "Repaso de una lección de Chess.com, 15 min")) +
+    '<div class="p4-prog"><div class="p4-k">Tu avance en ¿Es segura?</div>' + bars + "</div></div>";
+}
+function bindPlan4(v, inf) {
+  const go4 = v.querySelector("#p4go");
+  if (go4) go4.onclick = () => { const k = p4task(inf); startDeck(k, { n: k === "segura" ? 10 : 8 }); if (run) run.p4 = true; };
+  v.querySelectorAll("[data-p4]").forEach(x => { x.onchange = () => { const P = plan4(), k = dayKey(); const d = P.days[k] || (P.days[k] = {}); d[x.dataset.p4] = x.checked; save(); }; });
+  v.querySelectorAll(".plan4 a").forEach(a => { a.onclick = e => e.stopPropagation(); });
+}
+const _hoy260 = SCREENS.hoy;
+SCREENS.hoy = v => {
+  _hoy260(v);
+  try { const inf = p4info(); if (!inf) return; v.insertAdjacentHTML("afterbegin", plan4Html(inf)); bindPlan4(v, inf); } catch (e) {}
+};
+const _deckFinish260 = deckFinish;
+deckFinish = function () {
+  const r = run;
+  try {
+    if (r && (r.key === "segura" || r.key === "radar") && r.total) {
+      const P = plan4(); P.hist.push({ d: dayKey(), k: r.key, ok: r.ok, n: r.total, ms: r.time || 0 }); P.hist = P.hist.slice(-40);
+      const inf = p4info();
+      if (inf && !inf.over && (r.p4 || (r.key === p4task(inf) && r.total >= 6))) { const d = P.days[dayKey()] || (P.days[dayKey()] = {}); d.app = true; }
+      save();
+    }
+  } catch (e) {}
+  return _deckFinish260.apply(this, arguments);
+};
 
 /* ═══════════ ARRANQUE ═══════════ */
 document.addEventListener("keydown", e => {

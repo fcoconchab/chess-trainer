@@ -16,6 +16,6 @@ Chrome con perfil de iPhone. 15 pruebas · todo OK
 | General | recorre pantallas, fichas, planes y una sesión sin errores | **OK** | [] |
 | General | sin errores en consola | **OK** | [] |
 | Paso 2.5.8 → actual | con la 2.5.8 abierta aparece Hay una versión nueva | **OK** | 2.5.8 |
-| Paso 2.5.8 → actual | Actualizar carga la 2.5.9 con la rama nueva y el progreso de ¿Es segura?, Radar y ramas intacto | **OK** | {'v': '2.5.9', 'caches': ['ajedrez-v2.5.9'], 'rama': True, 's': {'n': 4, 'ok': 3, 'f': 1, 'last': 1, 'cs': 2}, 'r': {'n': 5, 'ok': 5, 'f': 0, 'last': 1, 'cs': 3 |
-| Paso 2.5.8 → actual | sin conexión abre la 2.5.9 y la ficha con la rama 2.Qf3 | **OK** |  |
+| Paso 2.5.8 → actual | Actualizar carga la 2.6.0 con la rama nueva y el progreso de ¿Es segura?, Radar y ramas intacto | **OK** | {'v': '2.6.0', 'caches': ['ajedrez-v2.6.0'], 'rama': True, 's': {'n': 4, 'ok': 3, 'f': 1, 'last': 1, 'cs': 2}, 'r': {'n': 5, 'ok': 5, 'f': 0, 'last': 1, 'cs': 3 |
+| Paso 2.5.8 → actual | sin conexión abre la 2.6.0 y la ficha con la rama 2.Qf3 | **OK** |  |
 | Paso 2.5.8 → actual | sin errores en consola | **OK** | [] |

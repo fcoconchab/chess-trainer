@@ -1,7 +1,7 @@
-const VERSION = '2.5.9'; // igual a APP_VERSION de index.html
+const VERSION = '2.6.0'; // igual a APP_VERSION de index.html
 const CACHE = 'ajedrez-v' + VERSION;
 const ENGINE_CACHE = 'ajedrez-motor-17.1-lite'; // el motor (7 MB) se guarda aparte y no se borra al actualizar la app
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './fonts/zilla-slab-700.woff2'];
 const dataUrl = f => './data/' + f + '?v=' + VERSION;
 // v2.5.5: cada versión se guarda completa y junta (index.html + todos sus datos) al instalarse, y la app se sirve
 // siempre desde esa copia. Así nunca se mezcla un index.html nuevo con datos de otra versión. Una versión nueva entra
