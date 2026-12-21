@@ -27,6 +27,7 @@ REPORT = os.path.join(REPO, "tools", "e2e_254_report.md")
 IPHONE = dict(viewport={"width": 390, "height": 844}, device_scale_factor=3, is_mobile=True, has_touch=True,
               user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1")
 APP_FILES = ["index.html", "sw.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"]
+APP_DIRS = ["fonts"]  # v2.6.0: títulos en Zilla Slab (el service worker la guarda con la app)
 BASE_253 = "faaaf07"  # commit de la 2.5.3 publicada (merge del PR #10), para probar el paso real a la 2.5.4
 
 
@@ -44,6 +45,9 @@ def touch_future(path):
 def copy_app(root):
     for f in APP_FILES:
         shutil.copy(os.path.join(REPO, f), os.path.join(root, f))
+    for d in APP_DIRS:
+        if os.path.isdir(os.path.join(REPO, d)):
+            shutil.copytree(os.path.join(REPO, d), os.path.join(root, d), dirs_exist_ok=True)
     if os.path.isdir(os.path.join(REPO, "data")):  # v2.5.5+: datos fuera de index.html
         shutil.copytree(os.path.join(REPO, "data"), os.path.join(root, "data"))
     try:
@@ -172,7 +176,7 @@ async def test_runner(page, R):
     why = await page.evaluate("line.q.mv.wrongs.find(w => w.n === 'e5').why")
     fb = await text(page, "#fb")
     cls = await page.evaluate("document.getElementById('panel').className")
-    R.check(G, "fallo: motivo corto y el tablero sigue activo (sin Reintentar)", "bad" in cls and fb and fb.startswith("e5 no es.") and why in fb and await page.evaluate("!line.answered") and await page.locator("#retry").count() == 0, fb)
+    R.check(G, "fallo: motivo corto y el tablero sigue activo (sin Reintentar)", "bad" in cls and fb and (fb.startswith("e5 no es.") or (why.startswith("e5?") and fb.startswith(why))) and why in fb and await page.evaluate("!line.answered") and await page.locator("#retry").count() == 0, fb)
     R.check(G, "con un fallo todavía no aparece Ver jugada", await page.locator("#showBtn").count() == 0)
     # segundo fallo: f6
     await play(page, "f7", "f6")

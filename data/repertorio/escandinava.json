@@ -2956,6 +2956,206 @@
       "extra": true
     },
     {
+      "id": "sc_2qf3",
+      "name": "2.Qf3 (saca la dama temprano)",
+      "weight": 5,
+      "moves": [
+        {
+          "n": "e4",
+          "isUser": false,
+          "exp": "Peón al centro.",
+          "mn": 1
+        },
+        {
+          "n": "d5",
+          "isUser": true,
+          "exp": "Escandinava: atacas su peón de e4 desde la primera jugada.",
+          "mn": 1,
+          "wrongs": [
+            {
+              "n": "b5",
+              "why": "b5? Bxb5 y pierdes un peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "e5",
+              "why": "Buena según el motor. Tu repertorio contra 1.e4 es d5."
+            },
+            {
+              "n": "c5",
+              "why": "Buena según el motor. Tu repertorio contra 1.e4 es d5."
+            },
+            {
+              "n": "c6",
+              "why": "Buena según el motor (es la Caro-Kann, para más adelante). Tu repertorio ahora es d5."
+            },
+            {
+              "n": "Nc6",
+              "why": "Igual de buena según el motor."
+            },
+            {
+              "n": "e6",
+              "why": "Buena según el motor. Tu repertorio contra 1.e4 es d5."
+            }
+          ]
+        },
+        {
+          "n": "Qf3",
+          "isUser": false,
+          "mn": 2,
+          "exp": "Saca la dama en la jugada 2 para defender e4. Rompe la regla de no sacar la dama temprano: tú lo vas a aprovechar."
+        },
+        {
+          "n": "dxe4",
+          "isUser": true,
+          "mn": 2,
+          "exp": "Comes el peón. Para recuperarlo tiene que comer con la dama, y en e4 tu caballo la ataca con Nf6: ganas tiempo.",
+          "wrongs": [
+            {
+              "n": "e6",
+              "why": "e6 no pierde nada, pero le das tiempo: d4 y sostiene e4. Así empezó tu partida del 21 dic; después vinieron f6 y gxf6, y tu rey quedó abierto. Come en e4."
+            },
+            {
+              "n": "Bg4",
+              "why": "Bg4? Qxg4: atacas la dama, pero nada defiende tu alfil."
+            }
+          ]
+        },
+        {
+          "n": "Qxe4",
+          "isUser": false,
+          "mn": 3,
+          "exp": "Recupera el peón con la dama. Su dama queda en el centro, donde tus piezas la pueden atacar."
+        },
+        {
+          "n": "Nf6",
+          "isUser": true,
+          "mn": 3,
+          "exp": "Desarrollas atacando la dama: tiene que moverse otra vez. Cada vez que su dama huye, tú sacas una pieza gratis.",
+          "wrongs": [
+            {
+              "n": "Bf5",
+              "why": "Bf5? Qxf5: atacas la dama, pero nada defiende tu alfil."
+            },
+            {
+              "n": "e5",
+              "why": "e5? Qxe5+: su dama come el peón con jaque."
+            }
+          ]
+        },
+        {
+          "n": "Qe3",
+          "isUser": false,
+          "mn": 4,
+          "exp": "La dama huye a e3. Lleva tres jugadas de dama y ninguna pieza fuera."
+        },
+        {
+          "n": "e5",
+          "isUser": true,
+          "mn": 4,
+          "exp": "Peón al centro: le quitas d4 y f4 y abres tu alfil de f8.",
+          "wrongs": [
+            {
+              "n": "Ne4",
+              "why": "Ne4? Qxe4: su dama mira e4 y nada defiende tu caballo."
+            },
+            {
+              "n": "Qd4",
+              "why": "Qd4? Qxd4: nada defiende d4 y pierdes la dama."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Bf5",
+              "why": "Bf5 también es buena según el motor. Tu línea es e5: centro primero."
+            }
+          ]
+        },
+        {
+          "n": "Nf3",
+          "isUser": false,
+          "mn": 5,
+          "exp": "Desarrolla y ataca tu peón de e5 dos veces: con el caballo y con la dama."
+        },
+        {
+          "n": "Bd6",
+          "isUser": true,
+          "mn": 5,
+          "exp": "Defiendes e5 con el alfil y despejas el camino para enrocar.",
+          "wrongs": [
+            {
+              "n": "Bc5",
+              "why": "Bc5? Qxc5: atacas la dama, pero ella se come tu alfil."
+            },
+            {
+              "n": "Nc6",
+              "why": "Nc6? Nxe5 Nxe5 Qxe5+: te atacan dos y defiende uno, y pierdes el peón con jaque."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Ng4",
+              "why": "Ng4 también es buena: vuelve a atacar la dama. Bd6 es más simple: defiende e5 y prepara el enroque."
+            }
+          ]
+        },
+        {
+          "n": "Bc4",
+          "isUser": false,
+          "mn": 6,
+          "exp": "Saca el alfil apuntando a f7."
+        },
+        {
+          "n": "O-O",
+          "isUser": true,
+          "mn": 6,
+          "exp": "Enroque en la jugada 6: rey a salvo antes de la 10, como dice tu regla. Y tu torre de f8 ya cuida f7.",
+          "wrongs": [
+            {
+              "n": "Bc5",
+              "why": "Bc5? Qxc5: tu alfil queda colgado de su dama en e3."
+            },
+            {
+              "n": "Be7",
+              "why": "Be7? Nxe5: tu alfil deja de defender e5 y pierdes el peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "Nc6",
+              "why": "Nc6 también es buena. Enrocar primero cumple tu regla."
+            }
+          ]
+        },
+        {
+          "n": "d3",
+          "isUser": false,
+          "mn": 7,
+          "exp": "Abre su alfil de c1 y cuida e4."
+        },
+        {
+          "n": "Nc6",
+          "isUser": true,
+          "mn": 7,
+          "exp": "Sacas el último caballo y defiendes e5 por segunda vez.",
+          "wrongs": [
+            {
+              "n": "Bc5",
+              "why": "Bc5? Qxc5: su dama en e3 sigue mirando c5."
+            },
+            {
+              "n": "Ne4",
+              "why": "Ne4? dxe4: el peón de d3 cuida e4 y pierdes el caballo."
+            }
+          ]
+        }
+      ],
+      "end": "Señal cumplida: rey enrocado en la jugada 6, caballos y alfil de d6 fuera, y quedas mejor (el motor da cerca de +0,8 a tu favor). Su dama ya se movió tres veces. Plan: h6 para que nada salte a g5, Na5 para cambiar su alfil de c4 (el que mira f7), Re8, y recién entonces tu alfil de c8. Si su dama va a otra casilla en la jugada 4, la idea es la misma: centro, piezas fuera y enroque.",
+      "extra": true,
+      "ownPlan": true
+    },
+    {
       "id": "sc_4nf3",
       "name": "3...Qa5 4.Nf3 (antes de d4)",
       "weight": 12,

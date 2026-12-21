@@ -83,8 +83,13 @@ def test_static(R):
         for f in ("datos.py", "mapa_258.py"):
             shutil.copy(os.path.join(REPO, "tools", f), os.path.join(work, "tools", f))
         subprocess.run([sys.executable, os.path.join(work, "tools", "mapa_258.py")], check=True, capture_output=True)
+        # Versiones posteriores que tocan estos archivos se aplican encima, en orden (2.5.9: rama 2.Qf3).
+        for later in ("rama_259.py",):
+            if os.path.exists(os.path.join(REPO, "tools", later)):
+                shutil.copy(os.path.join(REPO, "tools", later), os.path.join(work, "tools", later))
+                subprocess.run([sys.executable, os.path.join(work, "tools", later)], check=True, capture_output=True)
         same = all(open(os.path.join(work, "data", f), "rb").read() == open(os.path.join(REPO, "data", f), "rb").read() for f in CHANGED_FILES)
-        R.check(G, "tools/mapa_258.py sobre la 2.5.7 reproduce exactamente data/", same)
+        R.check(G, "tools/mapa_258.py (y lo posterior) sobre la 2.5.7 reproduce exactamente data/", same)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
