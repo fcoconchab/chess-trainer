@@ -27,7 +27,7 @@ def git_show(rev, path):
 
 
 def strip(o):
-    return json.loads(json.dumps(o), object_hook=lambda d: {k: v for k, v in d.items() if k != "wrongs"})
+    return json.loads(json.dumps(o), object_hook=lambda d: {k: v for k, v in d.items() if k not in ("wrongs", "laminas")})
 
 
 def test_static(R):

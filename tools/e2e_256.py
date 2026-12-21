@@ -318,8 +318,8 @@ async def test_mini(page, R):
 
 # ───────────────────────── 5. código y datos ─────────────────────────
 def sin_errores(raw):
-    """Una apertura sin el campo wrongs: la 2.6.1 cambió solo esos errores (tools/errores_261.py)."""
-    return json.loads(raw, object_hook=lambda d: {k: v for k, v in d.items() if k != "wrongs"})
+    """Una apertura sin los campos wrongs (2.6.1, tools/errores_261.py) ni laminas (2.6.2, tools/laminas_262.py)."""
+    return json.loads(raw, object_hook=lambda d: {k: v for k, v in d.items() if k not in ("wrongs", "laminas")})
 
 
 def test_static(R):

@@ -4,17 +4,17 @@ Chrome con perfil de iPhone. 14 pruebas · todo OK
 
 | Grupo | Prueba | Estado | Detalle |
 |---|---|---|---|
-| Coherencia | sw.js y index.html declaran la misma versión | **OK** | ('2.6.1', '2.6.1') |
-| Coherencia | index.html ya no trae DATA adentro | **OK** | 381084 bytes |
+| Coherencia | sw.js y index.html declaran la misma versión | **OK** | ('2.6.2', '2.6.2') |
+| Coherencia | index.html ya no trae DATA adentro | **OK** | 391254 bytes |
 | Coherencia | índice completo y todos los archivos en formato estándar (indentados) | **OK** | [] |
 | Coherencia | ningún archivo de datos va en una sola línea | **OK** | [] |
 | Igualdad | Python: data/ rearmado es byte a byte la línea DATA de la 2.5.4 (salvo RADAR, REP, LATER, PLAN, PLAN_META, cambiadas después) | **OK** | 652943 bytes |
 | Igualdad | navegador: loadData() es idéntico a DATA de la 2.5.4 (mismo orden, salvo RADAR, REP, LATER, PLAN, PLAN_META) | **OK** | {'same': True, 'keys': 19} |
-| Igualdad | navegador: DATA ya arrancada la app es idéntico en 2.5.4 y en la actual (salvo RADAR, REP, LATER, PLAN, PLAN_META) | **OK** | 717781 caracteres |
+| Igualdad | navegador: DATA ya arrancada la app es idéntico en 2.5.4 y en la actual (salvo RADAR, REP, LATER, PLAN, PLAN_META) | **OK** | 772253 caracteres |
 | Igualdad | sin errores en consola | **OK** | [] |
 | Paso 2.5.4 → actual | con la 2.5.4 abierta aparece Hay una versión nueva | **OK** | ('2.5.4', '2.5.4') |
-| Paso 2.5.4 → actual | Actualizar carga la 2.6.1 completa, sin aviso y solo con su caché | **OK** | {'v': '2.6.1', 'keys': 19, 'lines': 14, 'on': False, 'caches': ['ajedrez-v2.6.1']} |
-| Paso 2.5.4 → actual | la copia guardada tiene index.html y los 32 archivos de datos con ?v=2.6.1 | **OK** | 32 datos |
-| Paso 2.5.4 → actual | sin conexión abre igual (index y datos desde la copia guardada) | **OK** | {'v': '2.6.1', 'keys': 19} |
+| Paso 2.5.4 → actual | Actualizar carga la 2.6.2 completa, sin aviso y solo con su caché | **OK** | {'v': '2.6.2', 'keys': 19, 'lines': 14, 'on': False, 'caches': ['ajedrez-v2.6.2']} |
+| Paso 2.5.4 → actual | la copia guardada tiene index.html y los 32 archivos de datos con ?v=2.6.2 | **OK** | 32 datos |
+| Paso 2.5.4 → actual | sin conexión abre igual (index y datos desde la copia guardada) | **OK** | {'v': '2.6.2', 'keys': 19} |
 | Paso 2.5.4 → actual | sin errores en consola | **OK** | [] |
 | Falla de datos | si falta un archivo: mensaje claro y Reintentar (no pantalla en blanco) | **OK** | No pude cargar los datos de la appRevisa la conexión y vuelve a abrir. (radar.json: 404)Reintentar |

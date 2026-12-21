@@ -845,5 +845,338 @@
       ],
       "end": "Señal cumplida: defendiste b7 con 5...Qb6, completaste tu desarrollo y enrocaste corto. Plan: sacar Nbd7 y disputar el centro con ...c5 o ...e5."
     }
-  ]
+  ],
+  "laminas": {
+    "casa": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/8/8"
+      },
+      {
+        "fen": "rnbqkbnr/pp1ppppp/2p5/8/8/8/8/8",
+        "mv": [
+          "c7",
+          "c6"
+        ],
+        "san": "c6",
+        "di": "Primero c6 contra 1.c4: así d5 queda con apoyo."
+      },
+      {
+        "fen": "rnbqkbnr/pp2pppp/2p5/3p4/8/8/8/8",
+        "mv": [
+          "d7",
+          "d5"
+        ],
+        "san": "d5",
+        "di": "Tu peón al centro."
+      },
+      {
+        "fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/8/8/8/8",
+        "mv": [
+          "g8",
+          "f6"
+        ],
+        "san": "Nf6",
+        "di": "Sacas el caballo."
+      },
+      {
+        "fen": "rn1qkb1r/pp2pppp/2p2n2/3p1b2/8/8/8/8",
+        "mv": [
+          "c8",
+          "f5"
+        ],
+        "san": "Bf5",
+        "di": "El alfil sale antes de e6."
+      },
+      {
+        "fen": "rn1qkb1r/pp3ppp/2p1pn2/3p1b2/8/8/8/8",
+        "mv": [
+          "e7",
+          "e6"
+        ],
+        "san": "e6",
+        "di": "Cierras la cadena c6, d5 y e6."
+      },
+      {
+        "fen": "rn1qkb1r/pp3pp1/2p1pn1p/3p1b2/8/8/8/8",
+        "mv": [
+          "h7",
+          "h6"
+        ],
+        "san": "h6",
+        "di": "Refugio para el alfil en h7."
+      },
+      {
+        "fen": "r2qkb1r/pp1n1pp1/2p1pn1p/3p1b2/8/8/8/8",
+        "mv": [
+          "b8",
+          "d7"
+        ],
+        "san": "Nbd7",
+        "di": "Apoya al otro caballo."
+      },
+      {
+        "fen": "r2qk2r/pp1nbpp1/2p1pn1p/3p1b2/8/8/8/8",
+        "mv": [
+          "f8",
+          "e7"
+        ],
+        "san": "Be7",
+        "di": "También sirve Bd6."
+      },
+      {
+        "fen": "r2q1rk1/pp1nbpp1/2p1pn1p/3p1b2/8/8/8/8",
+        "mv": [
+          "e8",
+          "g8"
+        ],
+        "san": "O-O",
+        "di": "La misma casa que en la Eslava y la Escandinava."
+      }
+    ],
+    "cuidado": [
+      {
+        "t": "Contra 1.c4: primero c6",
+        "fen0": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR",
+        "c": [
+          {
+            "mv": [
+              "d7",
+              "d5"
+            ],
+            "san": "d5",
+            "yo": 1,
+            "mala": 1,
+            "fen": "rnbqkbnr/ppp1pppp/8/3p4/2P5/8/PP1PPPPP/RNBQKBNR",
+            "di": "Si juegas d5 de inmediato..."
+          },
+          {
+            "mv": [
+              "c4",
+              "d5"
+            ],
+            "san": "cxd5",
+            "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PP1PPPPP/RNBQKBNR",
+            "di": "...cambia..."
+          },
+          {
+            "mv": [
+              "d8",
+              "d5"
+            ],
+            "san": "Qxd5",
+            "yo": 1,
+            "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PP1PPPPP/RNBQKBNR",
+            "di": "...recuperas con la dama..."
+          },
+          {
+            "mv": [
+              "b1",
+              "c3"
+            ],
+            "san": "Nc3",
+            "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PP1PPPPP/R1BQKBNR",
+            "di": "...y te la ataca ganando tiempo.",
+            "fl": [
+              [
+                "c3",
+                "d5",
+                "r"
+              ]
+            ]
+          },
+          {
+            "vuelve": 1,
+            "fen": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR",
+            "di": "Volvemos."
+          },
+          {
+            "mv": [
+              "c7",
+              "c6"
+            ],
+            "san": "c6",
+            "yo": 1,
+            "fen": "rnbqkbnr/pp1ppppp/2p5/8/2P5/8/PP1PPPPP/RNBQKBNR",
+            "di": "Con c6, si cambia en d5 recuperas con el peón.",
+            "fl": [
+              [
+                "c6",
+                "d5",
+                "g"
+              ],
+              [
+                "d7",
+                "d5",
+                "g"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "t": "Regla D: refugio en h7",
+        "fen0": "rn1qkb1r/pp3ppp/2p1pn2/3p1b2/8/3P1NP1/PPPNPPBP/R1BQ1RK1",
+        "c": [
+          {
+            "fen": "rn1qkb1r/pp3ppp/2p1pn2/3p1b2/8/3P1NP1/PPPNPPBP/R1BQ1RK1",
+            "di": "Su caballo puede ir a h4 a cazar tu alfil.",
+            "fl": [
+              [
+                "f3",
+                "h4",
+                "r"
+              ],
+              [
+                "h4",
+                "f5",
+                "r"
+              ]
+            ]
+          },
+          {
+            "mv": [
+              "h7",
+              "h6"
+            ],
+            "san": "h6",
+            "yo": 1,
+            "fen": "rn1qkb1r/pp3pp1/2p1pn1p/3p1b2/8/3P1NP1/PPPNPPBP/R1BQ1RK1",
+            "di": "Le abres una puerta en h7.",
+            "fl": [
+              [
+                "f5",
+                "h7",
+                "g"
+              ]
+            ]
+          },
+          {
+            "mv": [
+              "f3",
+              "h4"
+            ],
+            "san": "Nh4",
+            "fen": "rn1qkb1r/pp3pp1/2p1pn1p/3p1b2/7N/3P2P1/PPPNPPBP/R1BQ1RK1",
+            "di": "Si salta igual...",
+            "fl": [
+              [
+                "h4",
+                "f5",
+                "r"
+              ]
+            ]
+          },
+          {
+            "mv": [
+              "f5",
+              "h7"
+            ],
+            "san": "Bh7",
+            "yo": 1,
+            "fen": "rn1qkb1r/pp3ppb/2p1pn1p/3p4/7N/3P2P1/PPPNPPBP/R1BQ1RK1",
+            "di": "...tu alfil se esconde."
+          }
+        ]
+      },
+      {
+        "t": "Su dama ataca b7",
+        "fen0": "rn1qkb1r/pp2pppp/2p2n2/3p1b2/2P5/5NP1/PP1PPPBP/RNBQK2R",
+        "c": [
+          {
+            "mv": [
+              "d1",
+              "b3"
+            ],
+            "san": "Qb3",
+            "fen": "rn1qkb1r/pp2pppp/2p2n2/3p1b2/2P5/1Q3NP1/PP1PPPBP/RNB1K2R",
+            "di": "b7 quedó solo desde que salió tu alfil.",
+            "fl": [
+              [
+                "b3",
+                "b7",
+                "r"
+              ]
+            ]
+          },
+          {
+            "mv": [
+              "d8",
+              "b6"
+            ],
+            "san": "Qb6",
+            "yo": 1,
+            "fen": "rn2kb1r/pp2pppp/1qp2n2/3p1b2/2P5/1Q3NP1/PP1PPPBP/RNB1K2R",
+            "di": "c6 sostiene d5, así que tu dama puede cuidar b7.",
+            "fl": [
+              [
+                "b6",
+                "b7",
+                "g"
+              ],
+              [
+                "c6",
+                "d5",
+                "g"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "plan": [
+      {
+        "t": "Torres y ruptura",
+        "fen0": "r2q1rk1/pp1n1pp1/2pbpn1p/3p1b2/2PP4/1PN1PN2/PB2BPPP/R2Q1RK1",
+        "c": [
+          {
+            "fen": "r2q1rk1/pp1n1pp1/2pbpn1p/3p1b2/2PP4/1PN1PN2/PB2BPPP/R2Q1RK1",
+            "di": "Terminó la apertura. Tus torres van a c8 y e8.",
+            "fl": [
+              [
+                "a8",
+                "c8",
+                "g"
+              ],
+              [
+                "f8",
+                "e8",
+                "g"
+              ]
+            ]
+          },
+          {
+            "fen": "r2q1rk1/pp1n1pp1/2pbpn1p/3p1b2/2PP4/1PN1PN2/PB2BPPP/R2Q1RK1",
+            "di": "Después rompes con e5 o c5 para despertar tus piezas.",
+            "fl": [
+              [
+                "e6",
+                "e5",
+                "g"
+              ],
+              [
+                "c6",
+                "c5",
+                "g"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "t": "Si vuelve a la Eslava",
+        "fen0": "r2qkb1r/pp1n1pp1/2p1pn1p/3p1b2/2P5/1P2PN2/PB1PBPPP/RN1Q1RK1",
+        "c": [
+          {
+            "mv": [
+              "d2",
+              "d4"
+            ],
+            "san": "d4",
+            "fen": "r2qkb1r/pp1n1pp1/2p1pn1p/3p1b2/2PP4/1P2PN2/PB2BPPP/RN1Q1RK1",
+            "di": "Si juega d4, ya es tu Eslava: sigues exactamente igual."
+          }
+        ]
+      }
+    ]
+  }
 }

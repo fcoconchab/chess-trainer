@@ -481,5 +481,208 @@
       ],
       "end": "Rey enrocado, menores fuera, torres a1 y f1 (falta mover la dama). Plan: Qe2 o Qc2, Rfe1 y Ne5. Posición simétrica: gana quien no cuelgue nada."
     }
-  ]
+  ],
+  "laminas": {
+    "casa": [
+      {
+        "fen": "8/8/8/8/8/8/PPPP1PPP/RNBQKBNR"
+      },
+      {
+        "fen": "8/8/8/8/3P4/8/PPP2PPP/RNBQKBNR",
+        "mv": [
+          "d2",
+          "d4"
+        ],
+        "san": "d4",
+        "di": "Tu peón e se cambió por el suyo de c. Queda d4 al centro."
+      },
+      {
+        "fen": "8/8/8/8/3P4/3B4/PPP2PPP/RNBQK1NR",
+        "mv": [
+          "f1",
+          "d3"
+        ],
+        "san": "Bd3",
+        "di": "Apunta a h7 y le quita f5 a su alfil."
+      },
+      {
+        "fen": "8/8/8/8/3P4/2PB4/PP3PPP/RNBQK1NR",
+        "mv": [
+          "c2",
+          "c3"
+        ],
+        "san": "c3",
+        "di": "Sostiene d4."
+      },
+      {
+        "fen": "8/8/8/8/3P1B2/2PB4/PP3PPP/RN1QK1NR",
+        "mv": [
+          "c1",
+          "f4"
+        ],
+        "san": "Bf4",
+        "di": "Sale antes que el caballo de g1."
+      },
+      {
+        "fen": "8/8/8/8/3P1B2/2PB4/PP1N1PPP/R2QK1NR",
+        "mv": [
+          "b1",
+          "d2"
+        ],
+        "san": "Nd2",
+        "di": "Va a cuidar f3."
+      },
+      {
+        "fen": "8/8/8/8/3P1B2/2PB1N2/PP1N1PPP/R2QK2R",
+        "mv": [
+          "g1",
+          "f3"
+        ],
+        "san": "Ngf3",
+        "di": "Ahora sí. Si te lo cambian, recuperas con el otro caballo."
+      },
+      {
+        "fen": "8/8/8/8/3P1B2/2PB1N2/PP1N1PPP/R2Q1RK1",
+        "mv": [
+          "e1",
+          "g1"
+        ],
+        "san": "O-O",
+        "di": "Rey a salvo."
+      }
+    ],
+    "cuidado": [
+      {
+        "t": "El alfil antes que el caballo",
+        "fen0": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P4/2PB4/PP3PPP/RNBQK1NR",
+        "c": [
+          {
+            "mv": [
+              "g1",
+              "f3"
+            ],
+            "san": "Nf3",
+            "yo": 1,
+            "fen": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P4/2PB1N2/PP3PPP/RNBQK2R",
+            "di": "Si sacas el caballo primero..."
+          },
+          {
+            "mv": [
+              "c8",
+              "g4"
+            ],
+            "san": "Bg4",
+            "fen": "r2qkb1r/pp2pppp/2n2n2/3p4/3P2b1/2PB1N2/PP3PPP/RNBQK2R",
+            "di": "...te lo clava contra la dama. No pierdes nada, pero incomoda.",
+            "fl": [
+              [
+                "g4",
+                "d1",
+                "r"
+              ]
+            ]
+          },
+          {
+            "vuelve": 1,
+            "fen": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P4/2PB4/PP3PPP/RNBQK1NR",
+            "di": "Volvemos."
+          },
+          {
+            "mv": [
+              "c1",
+              "f4"
+            ],
+            "san": "Bf4",
+            "yo": 1,
+            "fen": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P1B2/2PB4/PP3PPP/RN1QK1NR",
+            "di": "Primero el alfil."
+          },
+          {
+            "mv": [
+              "c8",
+              "g4"
+            ],
+            "san": "Bg4",
+            "fen": "r2qkb1r/pp2pppp/2n2n2/3p4/3P1Bb1/2PB4/PP3PPP/RN1QK1NR",
+            "di": "Si sale igual...",
+            "fl": [
+              [
+                "g4",
+                "d1",
+                "r"
+              ]
+            ]
+          },
+          {
+            "mv": [
+              "d1",
+              "b3"
+            ],
+            "san": "Qb3",
+            "yo": 1,
+            "fen": "r2qkb1r/pp2pppp/2n2n2/3p4/3P1Bb1/1QPB4/PP3PPP/RN2K1NR",
+            "di": "...atacas b7, que él dejó solo.",
+            "fl": [
+              [
+                "b3",
+                "b7",
+                "g"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "plan": [
+      {
+        "t": "Caballo a e5 y torre a c1",
+        "fen0": "r4rk1/pp1qbppp/2n1pn2/3p4/3P1Bb1/1QPB1N2/PP1N1PPP/R3R1K1",
+        "c": [
+          {
+            "fen": "r4rk1/pp1qbppp/2n1pn2/3p4/3P1Bb1/1QPB1N2/PP1N1PPP/R3R1K1",
+            "di": "Tu caballo quiere e5, apoyado por d4 y el alfil.",
+            "fl": [
+              [
+                "f3",
+                "e5",
+                "g"
+              ],
+              [
+                "d4",
+                "e5",
+                "y"
+              ]
+            ]
+          },
+          {
+            "fen": "r4rk1/pp1qbppp/2n1pn2/3p4/3P1Bb1/1QPB1N2/PP1N1PPP/R3R1K1",
+            "di": "La otra torre va a c1.",
+            "fl": [
+              [
+                "a1",
+                "c1",
+                "g"
+              ]
+            ]
+          },
+          {
+            "fen": "r4rk1/pp1qbppp/2n1pn2/3p4/3P1Bb1/1QPB1N2/PP1N1PPP/R3R1K1",
+            "di": "Si cambia en f3, recuperas con el caballo de d2.",
+            "fl": [
+              [
+                "g4",
+                "f3",
+                "r"
+              ],
+              [
+                "d2",
+                "f3",
+                "g"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

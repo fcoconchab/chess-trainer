@@ -279,5 +279,226 @@
       ],
       "end": "Rey enrocado, torre en e1, alfil en b3. Plan: d4, Nbd2, y la maniobra del caballo de b1: d2, f1, g3. Cambiar en c6 no es un error, pero no es tu plan."
     }
-  ]
+  ],
+  "laminas": {
+    "casa": [
+      {
+        "fen": "8/8/8/8/8/8/PPPPPPPP/RNBQKBNR"
+      },
+      {
+        "fen": "8/8/8/8/4P3/8/PPPP1PPP/RNBQKBNR",
+        "mv": [
+          "e2",
+          "e4"
+        ],
+        "san": "e4",
+        "di": "Tomas el centro."
+      },
+      {
+        "fen": "8/8/8/8/4P3/5N2/PPPP1PPP/RNBQKB1R",
+        "mv": [
+          "g1",
+          "f3"
+        ],
+        "san": "Nf3",
+        "di": "Sacas el caballo y atacas e5."
+      },
+      {
+        "fen": "8/8/8/1B6/4P3/5N2/PPPP1PPP/RNBQK2R",
+        "mv": [
+          "f1",
+          "b5"
+        ],
+        "san": "Bb5",
+        "di": "Presionas al caballo que cuida e5."
+      },
+      {
+        "fen": "8/8/8/8/B3P3/5N2/PPPP1PPP/RNBQK2R",
+        "mv": [
+          "b5",
+          "a4"
+        ],
+        "san": "Ba4",
+        "di": "Cuando te atacan con a6, retrocedes y sigues mirando."
+      },
+      {
+        "fen": "8/8/8/8/B3P3/5N2/PPPP1PPP/RNBQ1RK1",
+        "mv": [
+          "e1",
+          "g1"
+        ],
+        "san": "O-O",
+        "di": "Rey a salvo temprano."
+      },
+      {
+        "fen": "8/8/8/8/B3P3/5N2/PPPP1PPP/RNBQR1K1",
+        "mv": [
+          "f1",
+          "e1"
+        ],
+        "san": "Re1",
+        "di": "La torre cuida e4."
+      },
+      {
+        "fen": "8/8/8/8/4P3/1B3N2/PPPP1PPP/RNBQR1K1",
+        "mv": [
+          "a4",
+          "b3"
+        ],
+        "san": "Bb3",
+        "di": "Cuando llega b5, el alfil pasa a mirar f7."
+      },
+      {
+        "fen": "8/8/8/8/4P3/1BP2N2/PP1P1PPP/RNBQR1K1",
+        "mv": [
+          "c2",
+          "c3"
+        ],
+        "san": "c3",
+        "di": "Preparas d4."
+      },
+      {
+        "fen": "8/8/8/8/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1",
+        "mv": [
+          "h2",
+          "h3"
+        ],
+        "san": "h3",
+        "di": "Nada salta a g4."
+      },
+      {
+        "fen": "8/8/8/8/3PP3/1BP2N1P/PP3PP1/RNBQR1K1",
+        "mv": [
+          "d2",
+          "d4"
+        ],
+        "san": "d4",
+        "di": "Y ahora sí, el centro completo."
+      }
+    ],
+    "cuidado": [
+      {
+        "t": "Te comen en e4 y no pasa nada",
+        "fen0": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1",
+        "c": [
+          {
+            "mv": [
+              "f6",
+              "e4"
+            ],
+            "san": "Nxe4",
+            "fen": "r1bqkb1r/1ppp1ppp/p1n5/4p3/B3n3/5N2/PPPP1PPP/RNBQ1RK1",
+            "di": "Come el peón. Parece que lo perdiste."
+          },
+          {
+            "mv": [
+              "f1",
+              "e1"
+            ],
+            "san": "Re1",
+            "yo": 1,
+            "fen": "r1bqkb1r/1ppp1ppp/p1n5/4p3/B3n3/5N2/PPPP1PPP/RNBQR1K1",
+            "di": "La torre ataca el caballo.",
+            "fl": [
+              [
+                "e1",
+                "e4",
+                "g"
+              ]
+            ]
+          },
+          {
+            "mv": [
+              "e4",
+              "c5"
+            ],
+            "san": "Nc5",
+            "fen": "r1bqkb1r/1ppp1ppp/p1n5/2n1p3/B7/5N2/PPPP1PPP/RNBQR1K1",
+            "di": "Se retira y ataca tu alfil.",
+            "fl": [
+              [
+                "c5",
+                "a4",
+                "r"
+              ]
+            ]
+          },
+          {
+            "mv": [
+              "a4",
+              "c6"
+            ],
+            "san": "Bxc6",
+            "yo": 1,
+            "fen": "r1bqkb1r/1ppp1ppp/p1B5/2n1p3/8/5N2/PPPP1PPP/RNBQR1K1",
+            "di": "Lo cambias por el caballo que cuidaba e5."
+          },
+          {
+            "mv": [
+              "d7",
+              "c6"
+            ],
+            "san": "dxc6",
+            "fen": "r1bqkb1r/1pp2ppp/p1p5/2n1p3/8/5N2/PPPP1PPP/RNBQR1K1",
+            "di": "Recupera."
+          },
+          {
+            "mv": [
+              "f3",
+              "e5"
+            ],
+            "san": "Nxe5",
+            "yo": 1,
+            "fen": "r1bqkb1r/1pp2ppp/p1p5/2n1N3/8/8/PPPP1PPP/RNBQR1K1",
+            "di": "Y recuperas tu peón."
+          }
+        ]
+      }
+    ],
+    "plan": [
+      {
+        "t": "d4 y el paseo del caballo",
+        "fen0": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1",
+        "c": [
+          {
+            "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1",
+            "di": "d4 con calma: c3 ya lo apoya.",
+            "fl": [
+              [
+                "d2",
+                "d4",
+                "g"
+              ],
+              [
+                "c3",
+                "d4",
+                "y"
+              ]
+            ]
+          },
+          {
+            "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1",
+            "di": "Después, el caballo de b1 viaja por d2 y f1 hasta g3.",
+            "fl": [
+              [
+                "b1",
+                "d2",
+                "g"
+              ],
+              [
+                "d2",
+                "f1",
+                "g"
+              ],
+              [
+                "f1",
+                "g3",
+                "g"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

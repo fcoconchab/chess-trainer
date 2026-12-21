@@ -504,5 +504,308 @@
       ],
       "end": "Rey enrocado, caballos y alfil de d3 fuera, falta Bc1 y la dama. Plan: Bxg6 si su caballo molesta, Be3, Rc1 y Qe2. Su alfil de c8 está encerrado: cámbialo solo si te conviene."
     }
-  ]
+  ],
+  "laminas": {
+    "casa": [
+      {
+        "fen": "8/8/8/8/8/8/PPPPPPPP/RNBQKBNR"
+      },
+      {
+        "fen": "8/8/8/8/4P3/8/PPPP1PPP/RNBQKBNR",
+        "mv": [
+          "e2",
+          "e4"
+        ],
+        "san": "e4",
+        "di": "Tomas el centro."
+      },
+      {
+        "fen": "8/8/8/8/3PP3/8/PPP2PPP/RNBQKBNR",
+        "mv": [
+          "d2",
+          "d4"
+        ],
+        "san": "d4",
+        "di": "Dos peones juntos."
+      },
+      {
+        "fen": "8/8/8/4P3/3P4/8/PPP2PPP/RNBQKBNR",
+        "mv": [
+          "e4",
+          "e5"
+        ],
+        "san": "e5",
+        "di": "Avanzas: le quitas f6 a su caballo y encierras su alfil de c8."
+      },
+      {
+        "fen": "8/8/8/4P3/3P4/2P5/PP3PPP/RNBQKBNR",
+        "mv": [
+          "c2",
+          "c3"
+        ],
+        "san": "c3",
+        "di": "Desde aquí todo cuida d4."
+      },
+      {
+        "fen": "8/8/8/4P3/3P4/2P2N2/PP3PPP/RNBQKB1R",
+        "mv": [
+          "g1",
+          "f3"
+        ],
+        "san": "Nf3",
+        "di": "Segundo defensor de d4."
+      },
+      {
+        "fen": "8/8/8/4P3/3P4/2P2N2/PP2BPPP/RNBQK2R",
+        "mv": [
+          "f1",
+          "e2"
+        ],
+        "san": "Be2",
+        "di": "Sale sin taparle d4 a tu dama."
+      },
+      {
+        "fen": "8/8/8/4P3/3P4/2P2N2/PP2BPPP/RNBQ1RK1",
+        "mv": [
+          "e1",
+          "g1"
+        ],
+        "san": "O-O",
+        "di": "Rey a salvo."
+      },
+      {
+        "fen": "8/8/8/4P3/3P4/2P2N2/PP1NBPPP/R1BQ1RK1",
+        "mv": [
+          "b1",
+          "d2"
+        ],
+        "san": "Nbd2",
+        "di": "De camino a b3."
+      },
+      {
+        "fen": "8/8/8/4P3/3P4/1NP2N2/PP2BPPP/R1BQ1RK1",
+        "mv": [
+          "d2",
+          "b3"
+        ],
+        "san": "Nb3",
+        "di": "Otro defensor de d4."
+      }
+    ],
+    "cuidado": [
+      {
+        "t": "Bd3 demasiado pronto",
+        "fen0": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R",
+        "c": [
+          {
+            "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R",
+            "di": "Su peón, su caballo y su dama apuntan a d4.",
+            "fl": [
+              [
+                "b6",
+                "d4",
+                "r"
+              ],
+              [
+                "c6",
+                "d4",
+                "r"
+              ],
+              [
+                "c5",
+                "d4",
+                "r"
+              ]
+            ]
+          },
+          {
+            "mv": [
+              "f1",
+              "d3"
+            ],
+            "san": "Bd3",
+            "yo": 1,
+            "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2PB1N2/PP3PPP/RNBQK2R",
+            "di": "Si vas a d3, le tapas d4 a tu dama.",
+            "fl": [
+              [
+                "d1",
+                "d4",
+                "y"
+              ]
+            ]
+          },
+          {
+            "mv": [
+              "c5",
+              "d4"
+            ],
+            "san": "cxd4",
+            "fen": "r1b1kbnr/pp3ppp/1qn1p3/3pP3/3p4/2PB1N2/PP3PPP/RNBQK2R",
+            "di": "Cambia..."
+          },
+          {
+            "mv": [
+              "c3",
+              "d4"
+            ],
+            "san": "cxd4",
+            "yo": 1,
+            "fen": "r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R",
+            "di": "...recuperas..."
+          },
+          {
+            "mv": [
+              "c8",
+              "d7"
+            ],
+            "san": "Bd7",
+            "fen": "r3kbnr/pp1b1ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R",
+            "di": "...se cuida de tu jaque en b5...",
+            "fl": [
+              [
+                "d3",
+                "b5",
+                "y"
+              ]
+            ]
+          },
+          {
+            "mv": [
+              "e1",
+              "g1"
+            ],
+            "san": "O-O",
+            "yo": 1,
+            "fen": "r3kbnr/pp1b1ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQ1RK1",
+            "di": "...enrocas..."
+          },
+          {
+            "mv": [
+              "c6",
+              "d4"
+            ],
+            "san": "Nxd4",
+            "fen": "r3kbnr/pp1b1ppp/1q2p3/3pP3/3n4/3B1N2/PP3PPP/RNBQ1RK1",
+            "di": "...y te quedas sin el peón de d4."
+          },
+          {
+            "vuelve": 1,
+            "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R",
+            "di": "Volvemos."
+          },
+          {
+            "mv": [
+              "f1",
+              "e2"
+            ],
+            "san": "Be2",
+            "yo": 1,
+            "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP2BPPP/RNBQK2R",
+            "di": "A e2. Tu dama sigue cuidando d4.",
+            "fl": [
+              [
+                "d1",
+                "d4",
+                "g"
+              ],
+              [
+                "f3",
+                "d4",
+                "g"
+              ],
+              [
+                "c3",
+                "d4",
+                "g"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "plan": [
+      {
+        "t": "Mira a su rey",
+        "fen0": "r3k2r/pp1bbppp/1qn1p1n1/3pP3/3P4/1N3N2/PP2BPPP/R1BQ1RK1",
+        "c": [
+          {
+            "mv": [
+              "e2",
+              "d3"
+            ],
+            "san": "Bd3",
+            "yo": 1,
+            "fen": "r3k2r/pp1bbppp/1qn1p1n1/3pP3/3P4/1N1B1N2/PP3PPP/R1BQ1RK1",
+            "di": "Con d4 bien cuidado, el alfil mira hacia su rey.",
+            "fl": [
+              [
+                "d3",
+                "h7",
+                "g"
+              ],
+              [
+                "b3",
+                "d4",
+                "y"
+              ],
+              [
+                "f3",
+                "d4",
+                "y"
+              ]
+            ]
+          },
+          {
+            "fen": "r3k2r/pp1bbppp/1qn1p1n1/3pP3/3P4/1N1B1N2/PP3PPP/R1BQ1RK1",
+            "di": "Saca el alfil de c1 y lleva la torre ahí: la columna está abierta.",
+            "fl": [
+              [
+                "c1",
+                "d2",
+                "y"
+              ],
+              [
+                "a1",
+                "c1",
+                "g"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "t": "Recupera con el peón",
+        "fen0": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP2BPPP/RNBQK2R",
+        "c": [
+          {
+            "mv": [
+              "c5",
+              "d4"
+            ],
+            "san": "cxd4",
+            "fen": "r1b1kbnr/pp3ppp/1qn1p3/3pP3/3p4/2P2N2/PP2BPPP/RNBQK2R",
+            "di": "Si cambia en d4..."
+          },
+          {
+            "mv": [
+              "c3",
+              "d4"
+            ],
+            "san": "cxd4",
+            "yo": 1,
+            "fen": "r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/5N2/PP2BPPP/RNBQK2R",
+            "di": "...come con el peón: tu centro queda firme.",
+            "fl": [
+              [
+                "d4",
+                "e5",
+                "g"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

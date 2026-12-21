@@ -154,8 +154,8 @@ async def test_plans(page, R):
 
 
 def sin_errores(raw):
-    """Una apertura sin el campo wrongs: la 2.6.1 cambió solo esos errores (tools/errores_261.py)."""
-    return json.loads(raw, object_hook=lambda d: {k: v for k, v in d.items() if k != "wrongs"})
+    """Una apertura sin los campos wrongs (2.6.1, tools/errores_261.py) ni laminas (2.6.2, tools/laminas_262.py)."""
+    return json.loads(raw, object_hook=lambda d: {k: v for k, v in d.items() if k not in ("wrongs", "laminas")})
 
 
 def test_static(R):
@@ -177,7 +177,7 @@ def test_static(R):
             os.makedirs(os.path.join(work, "tools"), exist_ok=True); shutil.copy(os.path.join(REPO, "tools", f), os.path.join(work, "tools", f))
         subprocess.run([sys.executable, os.path.join(work, "tools", "contenido_257.py")], check=True, capture_output=True)
         # Versiones posteriores que tocan estos archivos se aplican encima, en orden (2.5.8: mapa de la apertura; 2.5.9: rama 2.Qf3).
-        for later in ("mapa_258.py", "rama_259.py", "errores_261.py"):  # 2.6.1: errores creíbles (usa tools/errores_261_datos.json)
+        for later in ("mapa_258.py", "rama_259.py", "errores_261.py", "laminas_262.py"):  # 2.6.1: errores creíbles (usa tools/errores_261_datos.json)
             if os.path.exists(os.path.join(REPO, "tools", later)):
                 shutil.copy(os.path.join(REPO, "tools", later), os.path.join(work, "tools", later))
                 if later == "errores_261.py": shutil.copy(os.path.join(REPO, "tools", "errores_261_datos.json"), os.path.join(work, "tools", "errores_261_datos.json"))

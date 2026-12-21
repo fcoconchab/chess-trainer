@@ -261,6 +261,36 @@ dl.teach.short dt:not(.sen),dl.teach.short dd:not(.sen){display:none}
 .plan4 .p4-bars i{display:block;width:100%;background:#A56F48;border-radius:3px 3px 0 0;min-height:3px}
 .plan4 .p4-bars div:last-child i{background:#F2C230}
 .plan4 .p4-cap{font-size:.78rem;color:#D9C2A8}
+/* ── v2.6.2 · Láminas ── */
+.lam{padding:12px}
+.lam-tabs{display:flex;gap:4px;background:var(--card-2);border-radius:10px;padding:4px}
+.lam-tabs button{flex:1;min-height:40px;border-radius:8px;font-size:.9rem;font-weight:600;color:var(--ink-soft);padding:0 2px;white-space:nowrap}
+.lam-tabs button[aria-selected=true]{background:var(--cta);color:#F2F2EC}
+.lam-nums{display:flex;gap:4px;margin-top:8px}
+.lam-nums button{flex:1;max-width:44px;height:40px;border-radius:10px;border:1.5px solid var(--rule);font-weight:700;font-size:.9rem}
+.lam-nums button[aria-current=true]{background:var(--mark);border-color:var(--mark);color:#2B1A11}
+.lam .lam-t{margin:10px 2px 8px;font-size:1.15rem;line-height:1.2}
+.lam .mini-wrap{max-width:none;margin-bottom:8px}
+.lam .mini .sq .c{font-size:.62rem}
+.lam-bar{height:4px;border-radius:2px;background:var(--rule);overflow:hidden}
+.lam-bar i{display:block;height:100%;background:var(--mark);transition:width .25s}
+.lam-say{min-height:8.6em;padding:12px 2px 2px}
+.lam-say p{color:var(--ink);font-size:1.02rem;line-height:1.42;margin:0}
+.lam-mv{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.lam-mv .pc{position:static;width:42px;height:42px;flex:none;background-color:var(--sq-light);border-radius:8px;background-size:36px 36px;background-repeat:no-repeat;background-position:center}
+.lam-mv>div{flex:1;min-width:0}
+.lam-mv b{display:block;font-size:1.15rem;line-height:1.2}
+.lam-who{font-size:.78rem;font-weight:700;color:var(--ink-soft)}
+.lam-mv.mala b,.lam-mv.mala .lam-who{color:var(--err)}
+.lam-san{font-size:.9rem;color:var(--ink-soft)}
+.lam .lam-senal{margin-top:8px;background:var(--mark);color:#2B1A11;border-radius:6px;padding:6px 8px;font-size:.95rem}
+.lam-nav{display:flex;gap:8px;margin-top:10px}
+.lam-nav .act{margin:0}
+.lam-nav .act.sec{width:64px;flex:none;font-size:1.4rem;line-height:1}
+.lam-nav .act:disabled{opacity:.35}
+.lam-txt{margin:0 0 12px}
+.lam-txt summary{padding:10px 4px;min-height:44px;font-weight:600;color:var(--ink-soft);cursor:pointer}
+@media(max-height:740px){.lam .mini-wrap{max-width:300px}}
 </style>
 </head>
 <body>
@@ -2277,7 +2307,7 @@ return exports;})();
 const Chess = ChessLib.Chess;
 </script>
 <script>
-const APP_VERSION = "2.6.1";
+const APP_VERSION = "2.6.2";
 /* ═══════════ DATOS (v2.5.5) ═══════════
    Viven en data/: un JSON legible por apertura o módulo, y data/indice.json con el orden de DATA.
    Se piden con ?v=APP_VERSION, así un index.html nuevo nunca se mezcla con datos guardados de otra versión.
@@ -2691,7 +2721,7 @@ function mapaHtml(op) {
 SCREENS.linecard = v => {
   const op = ALL_LINES[scr.key]; if (!op) { go("aperturas"); return; }
   header(op.name, { back: () => go("aperturas") });
-  v.innerHTML = mapaHtml(op) + conceptHtml(op) +
+  v.innerHTML = conceptHtml(op) + mapaHtml(op) +
     '<button class="act" id="playRand" style="margin-bottom:10px">Practicar (rama al azar)</button>' +
     '<div class="h2" style="font-size:1.05rem">Ramas</div>' +
     op.branches.map(b => '<button class="item" data-b="' + b.id + '">' + ringHtml(branchMastery(b.id)) + '<div class="t"><b>' + esc(b.name) + '</b><span>' + b.moves.filter(m => m.isUser).length + ' jugadas tuyas · hasta la ' + b.moves[b.moves.length - 1].mn + '</span></div><span class="chev">›</span></button>').join("");
@@ -5267,7 +5297,7 @@ function miniBoardHtml(fen, orient, arrows, marks) {
   for (let i = 0; i < 64; i++) {
     const dr = Math.floor(i / 8), dc = i % 8; const rc = orient === "w" ? [dr, dc] : [7 - dr, 7 - dc]; const sq = sqOf(rc);
     let cls = "sq " + ((rc[0] + rc[1]) % 2 === 0 ? "lt" : "dk");
-    ["target", "good", "bad", "att", "def"].forEach(m => { if (marks[m] && marks[m].includes(sq)) cls += " " + m; });
+    ["last", "target", "good", "bad", "att", "def"].forEach(m => { if (marks[m] && marks[m].includes(sq)) cls += " " + m; });
     const p = b[rc[0]][rc[1]];
     // coordenadas a-h y 1-8, igual que en el tablero grande
     const co = (dc === 0 ? '<span class="c r">' + (8 - rc[0]) + "</span>" : "") + (dr === 7 ? '<span class="c f">' + FILES[rc[1]] + "</span>" : "");
@@ -5689,6 +5719,109 @@ deckFinish = function () {
   } catch (e) {}
   return _deckFinish260.apply(this, arguments);
 };
+
+/* ═══════════ v2.6.2 · Láminas: la apertura se ve en el tablero ═══════════
+   La ficha de cada apertura y el final de cada rama muestran un tablero con cuatro pestañas: Tu casa (tus piezas solas,
+   una por una), La línea (jugada a jugada, sin preguntas), Cuidado (cada alarma con su respuesta) y Tu plan.
+   Datos: op.laminas (tools/laminas_262.py); "La línea" sale de las ramas. El texto de antes queda plegado debajo. */
+const LAM_TABS = [["casa", "Tu casa"], ["linea", "La línea"], ["cuidado", "Cuidado"], ["plan", "Tu plan"]];
+const LAM_PZ = { K: "Rey", Q: "Dama", R: "Torre", B: "Alfil", N: "Caballo" };
+let LAM = null; // { key, tab, i: lámina, f: cuadro }
+const lamCache = {};
+// "Qxb2+" -> "Dama come en b2, jaque"
+function sanWords(san) {
+  const s = san.replace(/[!?]/g, ""); const end = /#$/.test(s) ? ", mate" : /\+$/.test(s) ? ", jaque" : ""; const c = s.replace(/[+#]/g, "");
+  if (c === "O-O") return "Enroque corto" + end; if (c === "O-O-O") return "Enroque largo" + end;
+  const m = c.match(/^([KQRBN])?[a-h]?[1-8]?(x)?([a-h][1-8])/); if (!m) return san;
+  return (LAM_PZ[m[1]] || "Peón") + (m[2] ? " come en " : " a ") + m[3] + end;
+}
+function lamSheets(op, tab) {
+  const ck = op.key + ":" + tab; if (lamCache[ck]) return lamCache[ck];
+  const L = op.laminas || {}, me = op.color === "white" ? "w" : "b"; let out = [];
+  if (tab === "casa") {
+    out = [{ t: "Así quedan tus piezas", c: (L.casa || []).map((f, i) => Object.assign({ yo: 1 }, f, i ? {} : { di: "Solo tus piezas, sin rival. Toca Siguiente y ármala una por una." })) }];
+    const last = out[0].c[out[0].c.length - 1]; if (last && op.concept.signal) last.senal = op.concept.signal;
+  } else if (tab === "linea") {
+    out = coreBranchIds(op).map(id => op.branches.find(b => b.id === id)).filter(Boolean).map(b => {
+      const ch = new Chess(); const c = [{ fen: ch.fen(), di: "Toca Siguiente y mira la línea jugada a jugada. Aquí no hay preguntas." }];
+      b.moves.forEach(m => { const mv = ch.move(m.n); c.push({ fen: ch.fen(), mv: [mv.from, mv.to], san: m.n, num: m.mn, yo: mv.color === me ? 1 : 0, di: m.exp }); });
+      return { t: b.name, c, rama: b.id };
+    });
+  } else out = (L[tab] || []).map(x => ({ t: x.t, c: x.c[0].mv ? [{ fen: x.fen0, di: "Mira la posición. ¿Qué viene?" }].concat(x.c) : x.c }));
+  return (lamCache[ck] = out.filter(x => x.c.length));
+}
+function lamInner() {
+  const op = ALL_LINES[LAM.key], me = op.color === "white" ? "w" : "b";
+  const tabs = LAM_TABS.filter(t => lamSheets(op, t[0]).length);
+  const sh = lamSheets(op, LAM.tab), S0 = sh[LAM.i], F = S0.c[LAM.f];
+  const arrows = (F.mv && !F.fl ? [] : (F.fl || []));
+  const marks = F.mv ? { last: F.mv } : {}; if (F.mala) { marks.bad = [F.mv[1]]; }
+  const pc = F.san ? (F.san[0] === "O" ? "K" : /[KQRBN]/.test(F.san[0]) ? F.san[0] : "P") : "";
+  const col = F.yo ? me : otherColor(me);
+  const who = !F.san ? "" : LAM.tab === "casa" ? "" : F.mala ? "Si juegas" : F.yo ? "Tú" : "Rival";
+  const lastF = LAM.f === S0.c.length - 1, lastS = LAM.i === sh.length - 1, ti = tabs.findIndex(t => t[0] === LAM.tab);
+  const next = !lastF ? "Siguiente" : !lastS ? "Ver la " + (LAM.i + 2) + " de " + sh.length : ti < tabs.length - 1 ? tabs[ti + 1][1] : "Practicar";
+  return '<div class="lam-tabs" role="tablist">' + tabs.map(t => '<button role="tab" aria-selected="' + (t[0] === LAM.tab) + '" data-lam="tab:' + t[0] + '">' + t[1] + "</button>").join("") + "</div>" +
+    (sh.length > 1 ? '<div class="lam-nums">' + sh.map((x, i) => '<button data-lam="sheet:' + i + '" aria-current="' + (i === LAM.i) + '" aria-label="' + esc(x.t) + '">' + (i + 1) + "</button>").join("") + "</div>" : "") +
+    '<h3 class="lam-t">' + esc(S0.t) + "</h3>" + miniBoardHtml(F.fen, me, arrows, marks) +
+    '<div class="lam-bar" aria-hidden="true"><i style="width:' + (S0.c.length > 1 ? LAM.f / (S0.c.length - 1) * 100 : 100) + '%"></i></div>' +
+    '<div class="lam-nav"><button class="act sec" data-lam="prev"' + (LAM.f || LAM.i ? "" : " disabled") + ' aria-label="Anterior">‹</button><button class="act" data-lam="next">' + next + (lastF ? " ›" : "") + "</button></div>" +
+    '<div class="lam-say" aria-live="polite">' +
+      (F.san ? '<div class="lam-mv' + (F.mala ? " mala" : F.yo ? "" : " riv") + '"><span class="pc ' + col + pc + '"></span><div>' + (who ? '<span class="lam-who">' + who + "</span>" : "") + "<b>" + esc(sanWords(F.san)) + '</b></div><span class="mono lam-san">' + (F.num ? F.num + (col === "w" ? "." : "...") : "") + esc(F.san) + "</span></div>" : "") +
+      "<p>" + esc(F.di || "") + "</p>" + (F.senal ? '<p class="lam-senal"><b>Ya estás listo cuando:</b> ' + esc(F.senal) + "</p>" : "") + lamLegend(arrows) + "</div>";
+}
+function lamLegend(a) {
+  const T = { r: "rival", g: "tú", y: "ojo aquí" }, cs = []; a.forEach(x => { if (!cs.includes(x[2])) cs.push(x[2]); });
+  return cs.length ? '<div class="teach-legend">' + cs.map(c => '<span><i class="' + c + '"></i>' + T[c] + "</span>").join("") + "</div>" : "";
+}
+function laminasHtml(op, tab) {
+  if (!op.laminas) return "";
+  LAM = { key: op.key, tab: tab || "casa", i: 0, f: 0 };
+  return '<div class="card lam">' + lamInner() + "</div>";
+}
+function lamPaint(anim) {
+  const el = document.querySelector(".card.lam"); if (!el || !LAM) return;
+  el.innerHTML = lamInner();
+  const S0 = lamSheets(ALL_LINES[LAM.key], LAM.tab)[LAM.i], F = S0.c[LAM.f];
+  if (!anim || !F.mv || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  // la pieza se desliza desde su casilla
+  const w = ALL_LINES[LAM.key].color === "white", idx = s => { const c = s.charCodeAt(0) - 97, r = 8 - Number(s[1]); return w ? [r, c] : [7 - r, 7 - c]; };
+  const a = idx(F.mv[0]), b = idx(F.mv[1]), cell = el.querySelectorAll(".mini .sq")[b[0] * 8 + b[1]], p = cell && cell.querySelector(".pc");
+  if (!p || !p.animate) return;
+  const sz = cell.getBoundingClientRect().width; cell.style.zIndex = 3;
+  p.animate([{ transform: "translate(" + (a[1] - b[1]) * sz + "px," + (a[0] - b[0]) * sz + "px)" }, { transform: "none" }], { duration: 320, easing: "ease-out" });
+}
+function lamAct(cmd) {
+  const op = ALL_LINES[LAM.key], sh = lamSheets(op, LAM.tab), n = sh[LAM.i].c.length;
+  if (cmd.startsWith("tab:")) { LAM.tab = cmd.slice(4); LAM.i = LAM.f = 0; return lamPaint(); }
+  if (cmd.startsWith("sheet:")) { LAM.i = Number(cmd.slice(6)); LAM.f = 0; return lamPaint(); }
+  if (cmd === "prev") {
+    if (LAM.f) LAM.f--; else if (LAM.i) { LAM.i--; LAM.f = sh[LAM.i].c.length - 1; }
+    return lamPaint();
+  }
+  if (LAM.f < n - 1) { LAM.f++; return lamPaint(true); }
+  if (LAM.i < sh.length - 1) { LAM.i++; LAM.f = 0; return lamPaint(); }
+  const tabs = LAM_TABS.filter(t => lamSheets(op, t[0]).length), ti = tabs.findIndex(t => t[0] === LAM.tab);
+  if (ti < tabs.length - 1) { LAM.tab = tabs[ti + 1][0]; LAM.i = LAM.f = 0; return lamPaint(); }
+  startLine(op.key, { branch: pickBranch(op) });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-lam]"); if (!b || !LAM) return;
+  e.stopPropagation(); if (!b.disabled) lamAct(b.dataset.lam);
+}, true);
+const _conceptHtml262 = conceptHtml;
+conceptHtml = function (op, endNote, br) {
+  const old = _conceptHtml262(op, endNote, br);
+  if (!op.laminas || (br && br.ownPlan && endNote)) return old;
+  return (endNote ? '<div class="card"><h3>Dónde terminó esta rama</h3><p>' + esc(endNote) + "</p></div>" : "") +
+    laminasHtml(op, endNote ? "plan" : "casa") + '<details class="lam-txt"><summary>Leer el resumen en texto</summary>' + old + "</details>";
+};
+// App instalada en el iPhone: el alto útil llega recortado (la franja vacía bajo las pestañas). Se usa el alto real.
+(function fullHeight() {
+  if (!navigator.standalone) return;
+  const fit = () => { const port = innerHeight >= innerWidth; document.documentElement.style.height = port ? Math.max(innerHeight, screen.height) + "px" : ""; };
+  fit(); addEventListener("resize", fit); addEventListener("orientationchange", () => setTimeout(fit, 300));
+})();
 
 /* ═══════════ ARRANQUE ═══════════ */
 document.addEventListener("keydown", e => {

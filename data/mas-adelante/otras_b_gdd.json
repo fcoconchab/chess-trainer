@@ -656,5 +656,230 @@
       ],
       "end": "Rey enrocado, caballos fuera, Bb7 viene. Plan: Bb7, Qc7, Rad8. Si cambia en d5, recaptura con el peón de e6."
     }
-  ]
+  ],
+  "laminas": {
+    "casa": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/8/8"
+      },
+      {
+        "fen": "rnbqkbnr/ppp1pppp/8/3p4/8/8/8/8",
+        "mv": [
+          "d7",
+          "d5"
+        ],
+        "san": "d5",
+        "di": "Tu peón al centro."
+      },
+      {
+        "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/8/8/8/8",
+        "mv": [
+          "g8",
+          "f6"
+        ],
+        "san": "Nf6",
+        "di": "Sacas el caballo."
+      },
+      {
+        "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/8/8/8/8",
+        "mv": [
+          "e7",
+          "e6"
+        ],
+        "san": "e6",
+        "di": "Sostienes d5."
+      },
+      {
+        "fen": "rnbqk2r/ppp1bppp/4pn2/3p4/8/8/8/8",
+        "mv": [
+          "f8",
+          "e7"
+        ],
+        "san": "Be7",
+        "di": "Dejas listo el enroque."
+      },
+      {
+        "fen": "rnbq1rk1/ppp1bppp/4pn2/3p4/8/8/8/8",
+        "mv": [
+          "e8",
+          "g8"
+        ],
+        "san": "O-O",
+        "di": "Rey a salvo."
+      },
+      {
+        "fen": "rnbq1rk1/pp2bppp/4pn2/2pp4/8/8/8/8",
+        "mv": [
+          "c7",
+          "c5"
+        ],
+        "san": "c5",
+        "di": "Peleas el centro (o c6, si quieres solidez)."
+      },
+      {
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/2pp4/8/8/8/8",
+        "mv": [
+          "b8",
+          "d7"
+        ],
+        "san": "Nbd7",
+        "di": "El segundo caballo."
+      },
+      {
+        "fen": "r1bq1rk1/p2nbppp/1p2pn2/2pp4/8/8/8/8",
+        "mv": [
+          "b7",
+          "b6"
+        ],
+        "san": "b6",
+        "di": "Le abres camino al alfil de c8."
+      },
+      {
+        "fen": "r2q1rk1/pb1nbppp/1p2pn2/2pp4/8/8/8/8",
+        "mv": [
+          "c8",
+          "b7"
+        ],
+        "san": "Bb7",
+        "di": "Sale por la diagonal larga."
+      }
+    ],
+    "cuidado": [
+      {
+        "t": "Contra 1.c4: primero e6",
+        "fen0": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR",
+        "c": [
+          {
+            "mv": [
+              "d7",
+              "d5"
+            ],
+            "san": "d5",
+            "yo": 1,
+            "mala": 1,
+            "fen": "rnbqkbnr/ppp1pppp/8/3p4/2P5/8/PP1PPPPP/RNBQKBNR",
+            "di": "Si juegas d5 de inmediato..."
+          },
+          {
+            "mv": [
+              "c4",
+              "d5"
+            ],
+            "san": "cxd5",
+            "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PP1PPPPP/RNBQKBNR",
+            "di": "...cambia..."
+          },
+          {
+            "mv": [
+              "d8",
+              "d5"
+            ],
+            "san": "Qxd5",
+            "yo": 1,
+            "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PP1PPPPP/RNBQKBNR",
+            "di": "...recuperas con la dama..."
+          },
+          {
+            "mv": [
+              "b1",
+              "c3"
+            ],
+            "san": "Nc3",
+            "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PP1PPPPP/R1BQKBNR",
+            "di": "...y te la ataca ganando tiempo.",
+            "fl": [
+              [
+                "c3",
+                "d5",
+                "r"
+              ]
+            ]
+          },
+          {
+            "vuelve": 1,
+            "fen": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR",
+            "di": "Volvemos."
+          },
+          {
+            "mv": [
+              "e7",
+              "e6"
+            ],
+            "san": "e6",
+            "yo": 1,
+            "fen": "rnbqkbnr/pppp1ppp/4p3/8/2P5/8/PP1PPPPP/RNBQKBNR",
+            "di": "Con e6, si cambia en d5 recuperas con el peón.",
+            "fl": [
+              [
+                "e6",
+                "d5",
+                "g"
+              ],
+              [
+                "d7",
+                "d5",
+                "g"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "plan": [
+      {
+        "t": "Alfil a b7 y torres al centro",
+        "fen0": "r1bq1rk1/p2nbppp/1pp1pn2/3p4/2PP4/5NP1/PPQNPPBP/R1B2RK1",
+        "c": [
+          {
+            "fen": "r1bq1rk1/p2nbppp/1pp1pn2/3p4/2PP4/5NP1/PPQNPPBP/R1B2RK1",
+            "di": "Tu alfil sale por b7.",
+            "fl": [
+              [
+                "c8",
+                "b7",
+                "g"
+              ]
+            ]
+          },
+          {
+            "fen": "r1bq1rk1/p2nbppp/1pp1pn2/3p4/2PP4/5NP1/PPQNPPBP/R1B2RK1",
+            "di": "La dama a c7 y las torres a c8 y d8.",
+            "fl": [
+              [
+                "d8",
+                "c7",
+                "g"
+              ],
+              [
+                "a8",
+                "c8",
+                "g"
+              ],
+              [
+                "f8",
+                "d8",
+                "g"
+              ]
+            ]
+          },
+          {
+            "fen": "r1bq1rk1/p2nbppp/1pp1pn2/3p4/2PP4/5NP1/PPQNPPBP/R1B2RK1",
+            "di": "Si cambia en d5, recuperas con el peón de e6.",
+            "fl": [
+              [
+                "c4",
+                "d5",
+                "r"
+              ],
+              [
+                "e6",
+                "d5",
+                "g"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }
