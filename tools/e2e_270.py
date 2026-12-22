@@ -44,10 +44,13 @@ def test_data(R):
         if m["m"][be][0] != 0: bad.append(m["id"] + " la mejor no está aceptada")
         if m["k"] == "err" and m["m"][pl][0] == 0: bad.append(m["id"] + " la errada está aceptada")
         for u, v in m["m"].items():
-            if len(v) > 1: c = b.copy(); c.push_uci(u); chess.Move.from_uci(v[1]) in c.legal_moves or bad.append(m["id"] + " réplica ilegal " + u)
+            c = b.copy(); c.push_uci(u)
+            for z in v[1:]:
+                if chess.Move.from_uci(z) not in c.legal_moves: bad.append(m["id"] + " réplica ilegal " + u); break
+                c.push_uci(z)
         for ln, first in ((m["line"], None), (m.get("pun", []), pl)):
             c = b.copy(); first and c.push_uci(first)
-            for u in ln:
+            for u in ln:  # línea completa
                 if chess.Move.from_uci(u) not in c.legal_moves: bad.append(m["id"] + " línea ilegal"); break
                 c.push_uci(u)
         if m["k"] == "err" and not all(m.get(k) for k in ("que", "por", "sen", "tipo")): bad.append(m["id"] + " sin textos")
@@ -82,25 +85,16 @@ async def test_app(p, R):
         # ── primer día ──
         b, ctx, page, errs = await open_app(p, srv, net); G = "Primer día"
         s = await page.evaluate("({ c: S.cards.length, g: S.games.length, due: dueCards().length, un: unreviewed().length, badge: document.querySelector('.badge').textContent, mom: document.getElementById('momBtn').textContent })")
-        R.check(G, "38 momentos y 16 partidas; se ofrecen de a 6, no 38", s == {"c": 38, "g": 16, "due": 38, "un": 0, "badge": "6", "mom": "Resolver 6"}, s)
+        R.check(G, "38 momentos (y los 4 mates del Taller, v2.7.1) y 16 partidas; se ofrecen de a 6, no todos", s == {"c": 42, "g": 16, "due": 42, "un": 0, "badge": "6", "mom": "Jugar 6"}, s)
         bad = await page.evaluate("S.cards.filter(c => { const it = cardItem(c), l = new Chess(c.fen).moves({ verbose: true }); return !it.steps[0].sols.length || it.steps[0].sols.some(x => !l.some(z => z.from === x.from && z.to === x.to)) || it.steps[0].sols.some(x => x.san === c.played); }).map(c => c.id)")
         R.check(G, "todas las respuestas aceptadas son legales y ninguna es tu error", not bad, bad[:3])
         await page.wait_for_function("S.imp.cc.last && !CC.busy", timeout=15000)
         R.check("Lectura", "la primera vez pide el mes anterior y el actual, uno a la vez", net.hits == [prev, cur] and net.maxpar == 1, net.hits)
         await page.reload(); await page.wait_for_function("typeof S === 'object' && document.querySelector('#tabbar button')"); await page.wait_for_timeout(1800)
         s = await page.evaluate("({ c: S.cards.length, g: S.games.length })")
-        R.check(G, "al volver a abrir no se duplica nada", s == {"c": 38, "g": 16}, s)
+        R.check(G, "al volver a abrir no se duplica nada", s == {"c": 42, "g": 16}, s)
         R.check("Lectura", "no vuelve a preguntar antes de 10 minutos", len(net.hits) == 2, net.hits)
-        # ── resolver ──
-        G = "Resolver"; await page.click("#momBtn"); await page.wait_for_timeout(200)
-        q = await E.text(page, "#panel"); R.check(G, "la pregunta va en palabras", "En la partida jugaste" in q, q)
-        c = await page.evaluate("(() => { const c = curItem().card; return { id: c.id, from: c.from, to: c.to }; })()"); await E.play(page, c["from"], c["to"]); await page.wait_for_timeout(250)
-        st = await page.evaluate("({ dt: [...document.querySelectorAll('dl.teach dt')].map(x => x.textContent), g: document.querySelectorAll('#board svg g.g').length, see: (document.getElementById('seeNext') || {}).textContent, ne: !!document.getElementById('notErr') })")
-        R.check(G, "acierto: qué pasó, la buena y la señal, con flecha", st["dt"] == ["Jugaste", "Qué pasó", "La buena", "Señal"] and st["g"] == 1 and st["see"] and not st["ne"], st)
-        await page.click("#seeNext"); await page.wait_for_function("document.getElementById('seeNext').textContent === 'Otra vez'", timeout=8000)
-        R.check(G, "Ver qué pasaba con la tuya juega tu jugada y el castigo", await page.evaluate("document.querySelectorAll('#board .sq.bad').length === 1"))
-        R.check(G, "acertada vuelve otro día", await page.evaluate("id => { const c = S.cards.find(x => x.id === id); return c.box === 1 && c.due > Date.now(); }", c["id"]))
-        await page.evaluate("() => { run = null; go('hoy'); }")
+        # (resolver un momento: en la v2.7.1 se vuelve a jugar sin aviso, ver e2e_271)
         # ── llega una partida nueva ──
         G = "Partida nueva"; net.games[cur] = [ccgame(990000000001, "fcoconchab1", "RivalUno", MOVES), ccgame(990000000002, "fcoconchab1", "Otro", MOVES, cls="blitz", tc="180"), ccgame(990000000003, "fcoconchab1", "Otro", MOVES, rules="chess960")]
         n0 = len(net.hits); await page.click("[data-cc=sync]"); await page.wait_for_timeout(400)
@@ -124,16 +118,17 @@ async def test_app(p, R):
                 if w(top) - w(mv) > 10: worse.append((x[1], top, mv))  # menos de 10 puntos no es ni un error para Lichess; los motores difieren en eso
             e.quit(); R.check(G, "lo que enseña el teléfono coincide con Stockfish completo a profundidad 20", not worse, worse)
         R.check(G, "la partida del plan se marca sola", g["day"])
-        t = await E.text(page, "#newGame"); R.check(G, "Hoy anuncia la partida y cuántos momentos hay", t and "Ganaste contra RivalUno" in t and "3 momentos" in t, t)
+        t = await E.text(page, "#newGame"); R.check(G, "Hoy anuncia la partida y cuántos momentos hay", t and "Ganaste contra RivalUno" in t and "5 posiciones" in t, t)
         await page.evaluate("S.imp.cc.last = 0"); await page.click("[data-cc=sync]"); await page.wait_for_timeout(300); await idle(page)
-        R.check(G, "leerla otra vez no la duplica", await page.evaluate("S.games.length === 17 && S.cards.length === 41"))
+        R.check(G, "leerla otra vez no la duplica", await page.evaluate("S.games.length === 17 && S.cards.length === 45"))
         await page.evaluate("() => go('partidas')"); await page.fill("#pgnBox", ccgame(990000000001, "fcoconchab1", "RivalUno", MOVES, link="https://www.chess.com/game/live/90000001-0000-11f1-85d9-c8405601000f")["pgn"]); await page.click("#pgnGo"); await page.wait_for_timeout(600)
-        R.check(G, "pegarla a mano tampoco la duplica", await page.evaluate("S.games.length === 17 && S.cards.length === 41"))
+        R.check(G, "pegarla a mano tampoco la duplica", await page.evaluate("S.games.length === 17 && S.cards.length === 45"))
         # ── revisar ──
         G = "Revisar"; await page.evaluate("go('hoy')"); await page.click("#revBtn"); await page.wait_for_timeout(200)
-        for i in range(3):
-            c = await page.evaluate("(() => { const c = curItem().card; return { from: c.from, to: c.to, ply: c.ply }; })()"); await E.play(page, c["from"], c["to"]); await page.wait_for_timeout(250); await page.click("#next"); await page.wait_for_timeout(250)
-        R.check(G, "tres momentos en orden y resultado", await page.evaluate("scr.name === 'deckdone' && scr.r.ok === 3 && S.rev.cc990000000001.done === true"))
+        kinds = await page.evaluate("run.items.map(i => !!i.card)")
+        for i in range(len(kinds)):
+            u = await page.evaluate("(() => { const it = curItem(), m = new Chess(it.fen).move(bestOf(it)); return [m.from, m.to]; })()"); await E.play(page, *u); await page.wait_for_function("run && run.answered", timeout=30000); await page.wait_for_timeout(100); await page.click("#next"); await page.wait_for_timeout(250)
+        R.check(G, "sus 3 momentos mezclados con posiciones normales de esa misma partida, y resultado", sum(kinds) == 3 and 4 <= len(kinds) <= 5 and await page.evaluate("scr.name === 'deckdone' && scr.r.ok === scr.r.total && S.rev.cc990000000001.done === true"), kinds)
         await page.fill("#lesson", "miro sus jaques"); await page.click("#saveLesson"); await page.click("#back")
         R.check(G, "la frase queda guardada y Hoy vuelve a tus momentos", await page.evaluate("S.lessons.length === 1 && scr.name === 'hoy' && !document.getElementById('newGame') && S.plan4.days[dayKey()].review === true"))
         # ── fallas ──
@@ -157,7 +152,7 @@ async def test_app(p, R):
                            "games": [{"id": "pgnviejo", "src": "lichess", "t": p0["t"], "color": p0["color"], "result": p0["result"], "opponent": "Alguien", "hung": 1, "eventIds": []}, {"t": 7, "src": "manual", "color": "w", "result": "g", "hung": 0}], "set": {"chesscomUser": "fcoconchab1", "sound": False}})
         b, ctx, page, errs = await open_app(p, srv, Net(), init)
         s = await page.evaluate("({ c: S.cards.length, mia: S.cards.find(c => c.id === 'mia'), g: S.games.length, old: S.games.filter(g => g.id === 'pgnviejo').map(g => [g.opponent, (g.graves || []).length]), link: S.cards.filter(c => c.gameId === 'pgnviejo').length })")
-        R.check(G, "tu tarjeta de la misma posición queda como estaba (37 nuevas + la tuya)", s["c"] == 38 and s["mia"]["box"] == 3 and s["mia"]["note"] == "nota mía", (s["c"], s["mia"]["box"]))
+        R.check(G, "tu tarjeta de la misma posición queda como estaba (41 nuevas + la tuya)", s["c"] == 42 and s["mia"]["box"] == 3 and s["mia"]["note"] == "nota mía", (s["c"], s["mia"]["box"]))
         R.check(G, "una partida pegada antes se reconoce y se completa, no se repite", s["g"] == 17 and s["old"] == [["Alguien", len(p0["graves"])]], s["old"])
         await b.close()
     finally: srv.close()

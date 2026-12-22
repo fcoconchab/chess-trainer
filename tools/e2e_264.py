@@ -68,7 +68,7 @@ async def test_ui(p, R):
         # con errores guardados: tandas de 6, cada uno con su tablero; se practica uno solo; se puede quitar uno puesto a mano
         await page.evaluate("""() => { S.cards = DATA.SEGURA.filter(x => !x.safe).slice(0, 9).map((x, i) => ({ id: 'c' + i, fen: x.fen, orient: x.orient, from: x.mv.from, to: x.mv.to, san: x.mv.san, eng: 1, cat: 'suelta', note: 'n', box: 0, due: 0 })); save(); go('errores'); }""")
         e = await page.evaluate("({ rev: document.getElementById('rev').textContent, n: document.querySelectorAll('.ocard .mini').length })")
-        R.check("Errores", "repasa 6 y muestra los 9 con tablero", e == {"rev": "Resolver 6", "n": 9}, e)
+        R.check("Errores", "repasa 6 y muestra los 9 con tablero", e == {"rev": "Jugar 6", "n": 9}, e)
         await page.evaluate("document.querySelectorAll('details').forEach(d => { d.open = true; })"); await page.locator("[data-card=c0]").click(); await page.wait_for_timeout(200)
         s0 = await page.evaluate("run.items[0].steps[0].sols[0]"); await E.play(page, s0["from"], s0["to"]); await page.wait_for_timeout(200)
         R.check("Errores", "resolver uno: acierto y sube de escalón", await page.evaluate("S.cards.find(c => c.id === 'c0').box === 1"))

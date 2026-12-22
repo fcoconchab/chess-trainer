@@ -41,12 +41,12 @@ Chromium con perfil de iPhone. 46 pruebas · todo OK
 | Aperturas | Repasar abre la práctica | **OK** |  |
 | Vacías | Mis partidas explica cómo traer una y tiene botón | **OK** |  |
 | Vacías | Partidas sin nada pendiente: lo dice y no ofrece repasar | **OK** |  |
-| Errores | repasa 6 y muestra los 9 con tablero | **OK** | {'rev': 'Resolver 6', 'n': 9} |
+| Errores | repasa 6 y muestra los 9 con tablero | **OK** | {'rev': 'Jugar 6', 'n': 9} |
 | Errores | resolver uno: acierto y sube de escalón | **OK** |  |
 | Errores | quitar una posición puesta a mano | **OK** |  |
 | Resultado | lo que fallaste se ve en un tablero con flechas | **OK** |  |
 | Resultado | Listo vuelve a Hoy si venías del plan | **OK** |  |
 | Pantallas | sin errores en consola | **OK** | [] |
-| Paso 2.6.3 → actual | Actualizar carga la 2.7.0 con todo el progreso idéntico | **OK** |  |
+| Paso 2.6.3 → actual | Actualizar carga la 2.7.1 con todo el progreso idéntico | **OK** |  |
 | Paso 2.6.3 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.6.3 → actual | sin errores en consola | **OK** | [] |
