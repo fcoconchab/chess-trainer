@@ -1,0 +1,448 @@
+[
+  {
+    "id": "cc184227384064",
+    "t": 1790112805000,
+    "color": "w",
+    "result": "g",
+    "tc": "600",
+    "rating": 228,
+    "oppR": 188,
+    "n": 51,
+    "castle": 6,
+    "graves": [
+      {
+        "ply": 15,
+        "tipo": "regalo",
+        "loss": 28,
+        "secs": 9
+      },
+      {
+        "ply": 17,
+        "tipo": "regalo",
+        "loss": 35,
+        "secs": 17
+      }
+    ]
+  },
+  {
+    "id": "cc184235106022",
+    "t": 1790130974000,
+    "color": "b",
+    "result": "g",
+    "tc": "600",
+    "rating": 262,
+    "oppR": 210,
+    "n": 28,
+    "castle": 9,
+    "graves": [
+      {
+        "ply": 6,
+        "tipo": "regalo",
+        "loss": 34,
+        "secs": 2
+      },
+      {
+        "ply": 32,
+        "tipo": "regalo",
+        "loss": 43,
+        "secs": 27
+      },
+      {
+        "ply": 34,
+        "tipo": "regalo",
+        "loss": 46,
+        "secs": 26
+      },
+      {
+        "ply": 52,
+        "tipo": "regalo",
+        "loss": 78,
+        "secs": 12
+      }
+    ]
+  },
+  {
+    "id": "cc184283286354",
+    "t": 1790212692000,
+    "color": "w",
+    "result": "g",
+    "tc": "600",
+    "rating": 291,
+    "oppR": 217,
+    "n": 23,
+    "castle": 7,
+    "graves": [
+      {
+        "ply": 17,
+        "tipo": "cae",
+        "loss": 38,
+        "secs": 6
+      }
+    ]
+  },
+  {
+    "id": "cc184522493316",
+    "t": 1790627746000,
+    "color": "b",
+    "result": "g",
+    "tc": "600",
+    "rating": 318,
+    "oppR": 223,
+    "n": 49,
+    "castle": 8,
+    "graves": [
+      {
+        "ply": 16,
+        "tipo": "regalo",
+        "loss": 27,
+        "secs": 4
+      }
+    ]
+  },
+  {
+    "id": "cc184528118990",
+    "t": 1790638619000,
+    "color": "w",
+    "result": "g",
+    "tc": "600",
+    "rating": 345,
+    "oppR": 294,
+    "n": 30,
+    "castle": 22,
+    "graves": [
+      {
+        "ply": 23,
+        "tipo": "regalo",
+        "loss": 22,
+        "secs": 9
+      },
+      {
+        "ply": 25,
+        "tipo": "cae",
+        "loss": 20,
+        "secs": 3
+      },
+      {
+        "ply": 31,
+        "tipo": "regalo",
+        "loss": 58,
+        "secs": 4
+      },
+      {
+        "ply": 33,
+        "tipo": "otro",
+        "loss": 24,
+        "secs": 21
+      }
+    ]
+  },
+  {
+    "id": "cc184530167836",
+    "t": 1790643685000,
+    "color": "b",
+    "result": "p",
+    "tc": "600",
+    "rating": 321,
+    "oppR": 375,
+    "n": 31,
+    "castle": 11,
+    "graves": [
+      {
+        "ply": 30,
+        "tipo": "suelta",
+        "loss": 40,
+        "secs": 15
+      },
+      {
+        "ply": 34,
+        "tipo": "regalo",
+        "loss": 24,
+        "secs": 19
+      },
+      {
+        "ply": 44,
+        "tipo": "cae",
+        "loss": 40,
+        "secs": 9
+      }
+    ]
+  },
+  {
+    "id": "cc184530457996",
+    "t": 1790644408000,
+    "color": "w",
+    "result": "g",
+    "tc": "600",
+    "rating": 345,
+    "oppR": 317,
+    "n": 15,
+    "castle": 10,
+    "graves": [
+      {
+        "ply": 13,
+        "tipo": "amenaza",
+        "loss": 54,
+        "secs": 20
+      },
+      {
+        "ply": 17,
+        "tipo": "otro",
+        "loss": 21,
+        "secs": 5
+      },
+      {
+        "ply": 23,
+        "tipo": "cae",
+        "loss": 69,
+        "secs": 12
+      }
+    ]
+  },
+  {
+    "id": "cc184530535664",
+    "t": 1790644598000,
+    "color": "b",
+    "result": "e",
+    "tc": "600",
+    "rating": 344,
+    "oppR": 325,
+    "n": 47,
+    "castle": 16,
+    "graves": [
+      {
+        "ply": 22,
+        "tipo": "suelta",
+        "loss": 25,
+        "secs": 6
+      },
+      {
+        "ply": 38,
+        "tipo": "cae",
+        "loss": 85,
+        "secs": 13
+      }
+    ]
+  },
+  {
+    "id": "cc189191357592",
+    "t": 1796866129000,
+    "color": "b",
+    "result": "p",
+    "tc": "600",
+    "rating": 318,
+    "oppR": 363,
+    "n": 12,
+    "castle": null,
+    "graves": [
+      {
+        "ply": 20,
+        "tipo": "amenaza",
+        "loss": 20,
+        "secs": 22
+      },
+      {
+        "ply": 24,
+        "tipo": "cae",
+        "loss": 37,
+        "secs": 19
+      }
+    ]
+  },
+  {
+    "id": "cc189191542844",
+    "t": 1796866376000,
+    "color": "w",
+    "result": "p",
+    "tc": "600",
+    "rating": 292,
+    "oppR": 323,
+    "n": 18,
+    "castle": null,
+    "graves": [
+      {
+        "ply": 31,
+        "tipo": "cae",
+        "loss": 23,
+        "secs": 27
+      },
+      {
+        "ply": 33,
+        "tipo": "amenaza",
+        "loss": 36,
+        "secs": 6
+      },
+      {
+        "ply": 35,
+        "tipo": "mate",
+        "loss": 29,
+        "secs": 55
+      }
+    ]
+  },
+  {
+    "id": "cc189753814004",
+    "t": 1797362009000,
+    "color": "b",
+    "result": "g",
+    "tc": "600+5",
+    "rating": 318,
+    "oppR": 311,
+    "n": 26,
+    "castle": 8,
+    "graves": []
+  },
+  {
+    "id": "cc189755640878",
+    "t": 1797363156000,
+    "color": "w",
+    "result": "p",
+    "tc": "600+5",
+    "rating": 296,
+    "oppR": 335,
+    "n": 38,
+    "castle": 11,
+    "graves": [
+      {
+        "ply": 27,
+        "tipo": "amenaza",
+        "loss": 39,
+        "secs": 9
+      },
+      {
+        "ply": 43,
+        "tipo": "suelta",
+        "loss": 65,
+        "secs": 9
+      }
+    ]
+  },
+  {
+    "id": "cc189958105790",
+    "t": 1797531111000,
+    "color": "w",
+    "result": "g",
+    "tc": "600+5",
+    "rating": 317,
+    "oppR": 282,
+    "n": 28,
+    "castle": 8,
+    "graves": [
+      {
+        "ply": 25,
+        "tipo": "amenaza",
+        "loss": 27,
+        "secs": 11
+      },
+      {
+        "ply": 27,
+        "tipo": "amenaza",
+        "loss": 34,
+        "secs": 2
+      },
+      {
+        "ply": 29,
+        "tipo": "amenaza",
+        "loss": 33,
+        "secs": 9
+      },
+      {
+        "ply": 45,
+        "tipo": "regalo",
+        "loss": 28,
+        "secs": 40
+      },
+      {
+        "ply": 47,
+        "tipo": "otro",
+        "loss": 34,
+        "secs": 21
+      }
+    ]
+  },
+  {
+    "id": "cc190067396474",
+    "t": 1797621959000,
+    "color": "b",
+    "result": "g",
+    "tc": "600+5",
+    "rating": 339,
+    "oppR": 342,
+    "n": 23,
+    "castle": 8,
+    "graves": [
+      {
+        "ply": 24,
+        "tipo": "cae",
+        "loss": 23,
+        "secs": 16
+      },
+      {
+        "ply": 34,
+        "tipo": "suelta",
+        "loss": 63,
+        "secs": 48
+      },
+      {
+        "ply": 36,
+        "tipo": "suelta",
+        "loss": 20,
+        "secs": 31
+      }
+    ]
+  },
+  {
+    "id": "cc190364459292",
+    "t": 1797875103000,
+    "color": "b",
+    "result": "g",
+    "tc": "600+5",
+    "rating": 357,
+    "oppR": 315,
+    "n": 30,
+    "castle": null,
+    "graves": [
+      {
+        "ply": 8,
+        "tipo": "amenaza",
+        "loss": 20,
+        "secs": 6
+      },
+      {
+        "ply": 26,
+        "tipo": "suelta",
+        "loss": 23,
+        "secs": 19
+      },
+      {
+        "ply": 36,
+        "tipo": "suelta",
+        "loss": 43,
+        "secs": 30
+      },
+      {
+        "ply": 44,
+        "tipo": "otro",
+        "loss": 33,
+        "secs": 23
+      },
+      {
+        "ply": 56,
+        "tipo": "mate",
+        "loss": 100,
+        "secs": 36
+      }
+    ]
+  },
+  {
+    "id": "cc190367449362",
+    "t": 1797876938000,
+    "color": "w",
+    "result": "g",
+    "tc": "600+5",
+    "rating": 380,
+    "oppR": 442,
+    "n": 16,
+    "castle": 9,
+    "graves": []
+  }
+]

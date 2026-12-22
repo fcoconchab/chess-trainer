@@ -73,7 +73,7 @@ def test_static(R):
                 if not v.get(f): probs.append("%s %s: falta %s" % (key, v["rama"], f))
         if "—" in json.dumps(M, ensure_ascii=False): probs.append(key + ": raya larga")
     R.check(G, "mapas del Londres y la Escandinava: tableros de sus ramas, tronco común, textos completos", not probs, probs)
-    changed = [f for f in datos.files_of(datos.load_index(REPO))
+    changed = [f for f in datos.old_files(REPO)
                if subprocess.check_output(["git", "-C", REPO, "show", BASE_257 + ":data/" + f]) != open(os.path.join(REPO, "data", f), "rb").read()]
     later = {x[len("data/"):] for x in subprocess.check_output(["git", "-C", REPO, "diff", "--name-only", "c0b7865", "--", "data"], text=True).split()}  # lo que cambiaron versiones posteriores
     R.check(G, "respecto de la 2.5.7 solo cambian los 2 archivos del repertorio (más lo de versiones posteriores)", CHANGED_FILES <= set(changed) <= CHANGED_FILES | later, changed)

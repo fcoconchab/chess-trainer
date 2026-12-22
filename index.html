@@ -341,6 +341,13 @@ dl.teach dd.sen{margin-left:-10px;padding-left:10px;border-radius:0 5px 5px 0} /
 .opt .w{color:var(--ink-soft);font-weight:400;font-size:.92rem;margin-left:auto}
 .lam-txt summary{list-style-position:inside}
 .dots{gap:5px}
+/* ═══ v2.7.0 · tus partidas llegan solas ═══ */
+.ccbox{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}
+.ccs{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.85rem;color:var(--ink-soft)}
+.ccs button{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:36px;padding:0 2px}
+.card .ccerr{color:var(--ink);font-size:.92rem}
+.card.nuevo{border-left:4px solid var(--mark)}
+.nk{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -2357,7 +2364,7 @@ return exports;})();
 const Chess = ChessLib.Chess;
 </script>
 <script>
-const APP_VERSION = "2.6.4";
+const APP_VERSION = "2.7.0";
 /* ═══════════ DATOS (v2.5.5) ═══════════
    Viven en data/: un JSON legible por apertura o módulo, y data/indice.json con el orden de DATA.
    Se piden con ?v=APP_VERSION, así un index.html nuevo nunca se mezcla con datos guardados de otra versión.
@@ -2624,7 +2631,7 @@ const TABS = [
   { k: "aperturas", label: "Aperturas", ico: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2zM20 5a2 2 0 0 0-2-2h-5v18h5a2 2 0 0 0 2-2z"/></svg>' },
   { k: "tactica", label: "Táctica", ico: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>' },
   { k: "finales", label: "Finales", ico: '<svg viewBox="0 0 24 24"><path d="M5 20h14M6 20l-2-11 5 4 3-7 3 7 5-4-2 11"/></svg>' },
-  { k: "errores", label: "Errores", ico: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>' }
+  { k: "errores", label: "Partidas", ico: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>' }
 ];
 function go(name, p) { scr = Object.assign({ name }, p || {}); if (["hoy", "aperturas", "tactica", "finales", "errores"].includes(name)) tab = name; render(); }
 function isDrill() { return ["drill", "line", "endgame", "kpk", "compose"].includes(scr.name); }
@@ -2640,7 +2647,7 @@ function renderTabs() {
   const bar = $("tabbar");
   bar.classList.toggle("drill", isDrill());
   bar.innerHTML = TABS.map(t => '<button data-tab="' + t.k + '" aria-current="' + (tab === t.k && !isDrill()) + '">' + t.ico +
-    (t.k === "errores" && due ? '<span class="badge">' + due + "</span>" : "") + "<span>" + t.label + "</span></button>").join("");
+    (t.k === "errores" && due ? '<span class="badge">' + Math.min(due, REVIEW_N) + "</span>" : "") + "<span>" + t.label + "</span></button>").join("");
   bar.querySelectorAll("button").forEach(b => b.onclick = () => { if (session && !confirm("¿Salir de la sesión de hoy?")) return; session = null; go(b.dataset.tab); });
 }
 function render() {
@@ -2857,7 +2864,7 @@ function finishStep(ok, title, text, extra) {
   if (last && R.key === "errores" && it.card) schedule(it.card, R.itemClean);
   const p = $("panel"); p.className = "panel " + (ok ? "good" : "bad"); p.onclick = null;
   p.innerHTML = '<div class="verdict"><h3>' + esc(title) + "</h3>" + (text ? "<p>" + esc(text) + "</p>" : "") +
-    (last && !plan ? '<p class="tiny mono">⏱ ' + Math.round(ms / 1000) + " s · meta " + Math.round(goalOf(R.key) / 1000) + " s" + (slow ? " · correcta pero lenta" : "") + "</p>" : "") + "</div>";
+    (last && !plan ? '<p class="tiny mono">⏱ ' + Math.round(ms / 1000) + " s" + (it.card ? "" : " · meta " + Math.round(goalOf(R.key) / 1000) + " s" + (slow ? " · correcta pero lenta" : "")) + "</p>" : "") + "</div>";
   $("opts").innerHTML = ""; // las opciones se van: Siguiente queda justo bajo la explicación
   Board.setMode("none");
   beep(ok ? "ok" : "bad");
@@ -2881,7 +2888,7 @@ function finishStep(ok, title, text, extra) {
   $("next").onclick = advance;
   p.classList.add("tap"); p.onclick = advance;
   if (T && T.replay) teachButton(T);
-  if (last && it.card && it.card.src === "imp") {
+  if (last && it.card && it.card.src === "imp" && !it.card.mo) {
     // tarjeta importada de una partida: marcar falso positivo o jugar la posición en Lichess
     const a = $("act");
     a.insertAdjacentHTML("beforeend", '<button class="act sec" id="notErr" style="margin-top:8px">No es error</button>');
@@ -3397,7 +3404,7 @@ function startReview(opts) {
   const due = shuffle(dueCards()); if (!due.length) { toast("Nada para hoy"); return; }
   const items = due.map(c => ({ id: "card:" + c.id, fen: c.fen, orient: c.orient, line: "Tu partida", card: c,
     steps: [{ kind: "move", ask: "¿Cuál era la jugada correcta?", hint: (CATS.find(x => x[0] === c.cat) || ["", ""])[1], sols: [{ from: c.from, to: c.to, san: c.san || c.from + "-" + c.to }], why: c.note || "" }] }));
-  startDeck("errores", { deck: { title: "Mis errores", items }, items, onDone: r => { if (opts.onDone) opts.onDone(r); else { scr = { name: "deckdone", r: Object.assign({ key: "errores", title: "Mis errores", misses: [] }, r) }; render(); } } });
+  startDeck("errores", { deck: { title: "Tus momentos", items }, items, onDone: r => { if (opts.onDone) opts.onDone(r); else { scr = { name: "deckdone", r: Object.assign({ key: "errores", title: "Tus momentos", misses: [] }, r) }; render(); } } });
 }
 
 /* ── Añadir una posición ── */
@@ -3486,7 +3493,7 @@ SCREENS.partida = v => {
   $("saveGame").onclick = () => {
     if (!G.result) { toast("Falta el resultado"); return; }
     S.games.push({ t: Date.now(), src: "manual", color: G.color, branch: G.branch, result: G.result, hung: G.hung, mate: G.mate, mateMissed: G.mate ? 1 : 0, miss: G.miss, out: G.out });
-    S.games = S.games.slice(-100); const d = dayRec(); d.g = (d.g || 0) + 1; save();
+    trimHistory(); const d = dayRec(); d.g = (d.g || 0) + 1; save();
     toast("Partida guardada"); go("hoy");
   };
 };
@@ -3571,11 +3578,11 @@ function makeAnalyzer(Chess) {
     const M = T[my];
     const R = { id: g.id, t: g.createdAt || Date.now(), color: my, result, speed: g.speed || "", tc: init != null ? (init / 60) + "+" + inc : (g.speed || ""),
       ratingBefore: mine.rating != null ? mine.rating : null, ratingDiff: mine.ratingDiff != null ? mine.ratingDiff : null,
-      ratingAfter: mine.rating != null && mine.ratingDiff != null ? mine.rating + mine.ratingDiff : null,
+      ratingAfter: mine.rating != null && mine.ratingDiff != null ? mine.rating + mine.ratingDiff : g.src === "chesscom" && mine.rating != null ? mine.rating : null, // Chess.com entrega el Elo ya actualizado
       opponent: (opp.user && opp.user.name) || "anónimo", oppRating: opp.rating != null ? opp.rating : null,
       status: g.status || "", timeout: g.status === "outoftime" && result === "p", abandon: g.status === "timeout",
       hasAnalysis: !!an, plies: sans.length, hung: 0, mateMissed: 0, mateAllowed: 0, freeMissed: 0, blunders: 0, mistakes: 0,
-      timeLeft: null, time10: null, unconverted: false, maxEval: null, exit: null, branchIds: [], missing: null, events: [], src: "lichess", mate: false, miss: "ninguna", out: 0, branch: "" };
+      timeLeft: null, time10: null, unconverted: false, maxEval: null, exit: null, branchIds: [], missing: null, events: [], src: g.src || "lichess", mate: false, miss: "ninguna", out: 0, branch: "" };
     let inTree = true, lastNode = M[key4(ch.fen())] || null, lastHang = null;
     let myClocks = [];
     for (let i = 0; i < sans.length; i++) {
@@ -3671,7 +3678,7 @@ function makeAnalyzer(Chess) {
     if (an && R.maxEval != null && R.maxEval >= 300 && result !== "g") R.unconverted = true;
     R.mate = R.mateMissed > 0;
     R.lostByBlunder = result === "p" && (R.mateAllowed > 0 || R.hung > 0 || R.blunders > 0 || R.mateMissed > 0);
-    R.url = "https://lichess.org/" + g.id + (my === "b" ? "/black" : "");
+    R.url = g.url || "https://lichess.org/" + g.id + (my === "b" ? "/black" : ""); if (g.uuid) R.uuid = g.uuid;
     return R;
   }
 
@@ -3679,6 +3686,7 @@ function makeAnalyzer(Chess) {
 }
 
 /* ═══════════ v2.3 · JUGAR → DIAGNOSTICAR → ENTRENAR → MEDIR ═══════════ */
+const isImp = g => !!g && (g.src === "lichess" || g.src === "chesscom"); // partidas traídas de un sitio, no anotadas a mano (v2.7.0)
 const GA = makeAnalyzer(Chess);
 const TREE = GA.buildTree(DATA.REP);
 const GOALS = { hung: 1, mateMissed: 0, free: 1 };
@@ -3768,11 +3776,11 @@ function judgeMixed(from, to) {
 const _startReview = startReview;
 startReview = function (opts) {
   opts = opts || {};
-  const due = shuffle(dueCards()).slice(0, opts.max || 99); let cards = due;
+  const due = shuffle(pickDue(opts.max || 6)); let cards = due;
   if (opts.withImported) { const imp = S.cards.filter(c => c.src === "imp" && !due.includes(c) && !cardPending(c)).sort((a, b) => (b.created || 0) - (a.created || 0)).slice(0, 3); cards = due.concat(imp); }
   if (!cards.length) { toast("Nada para hoy"); if (opts.onDone) opts.onDone({ ok: 0, total: 0 }); return; }
   const items = cards.map(cardItem);
-  startDeck("errores", { deck: { title: "Mis errores", items }, items, onDone: r => { if (opts.onDone) opts.onDone(r); else { scr = { name: "deckdone", r: Object.assign({ key: "errores", title: "Mis errores", misses: [] }, r) }; render(); } } });
+  startDeck("errores", { deck: { title: "Tus momentos", items }, items, onDone: r => { if (opts.onDone) opts.onDone(r); else { scr = { name: "deckdone", r: Object.assign({ key: "errores", title: "Tus momentos", misses: [] }, r) }; render(); } } });
 };
 function cardItem(c) {
   const catName = (CATS.find(x => x[0] === c.cat) || ["", "Error"])[1];
@@ -3839,9 +3847,8 @@ function mergeAnalyzed(list) {
     if (!old && r.missing) { const m = S.imp.missing[r.missing.key] || (S.imp.missing[r.missing.key] = { op: r.missing.op, opName: r.missing.opName, seq: r.missing.seq, move: r.missing.move, mn: r.missing.mn, n: 0 }); m.n++; }
     if (!S.imp.lastT || r.t > S.imp.lastT) { S.imp.lastT = r.t; S.imp.last = r.id; }
   }
-  S.games.sort((a, b) => (a.t || 0) - (b.t || 0)); S.games = S.games.slice(-100);
-  S.cards = S.cards.slice(-300);
-  S.imp.n = S.games.filter(g => g.src === "lichess").length;
+  S.games.sort((a, b) => (a.t || 0) - (b.t || 0)); trimHistory();
+  S.imp.n = S.games.filter(g => isImp(g)).length;
   save();
   return { nGames, nCards };
 }
@@ -3876,16 +3883,18 @@ function pgnToGames(text, user) {
       const h = ch.header(); const hist = ch.history({ verbose: true }); if (!hist.length) continue;
       const cm = {}; (ch.getComments ? ch.getComments() : []).forEach(c => { cm[c.fen] = c.comment; });
       const clocks = [], analysis = []; let anyClk = false, anyEval = false;
-      hist.forEach(m => { const c = cm[m.after] || ""; const k = /%clk\s+(\d+):(\d+):(\d+)/.exec(c); if (k) { anyClk = true; clocks.push((Number(k[1]) * 3600 + Number(k[2]) * 60 + Number(k[3])) * 100); } else clocks.push(null);
+      hist.forEach(m => { const c = cm[m.after] || ""; const k = /%clk\s+(\d+):(\d+):(\d+(?:\.\d+)?)/.exec(c); if (k) { anyClk = true; clocks.push(Math.round((Number(k[1]) * 3600 + Number(k[2]) * 60 + Number(k[3])) * 100)); } else clocks.push(null);
         const ev = /%eval\s+(#?-?\d+(?:\.\d+)?)/.exec(c); if (ev) { anyEval = true; analysis.push(ev[1][0] === "#" ? { mate: Number(ev[1].slice(1)) } : { eval: Math.round(Number(ev[1]) * 100) }); } else analysis.push({}); });
-      const site = /lichess\.org\/([A-Za-z0-9]{8})/.exec(h.Site || ""); const id = site ? site[1] : "pgn" + Math.abs(hashStr(pgn)).toString(36);
-      const tc = /^(\d+)\+(\d+)$/.exec(h.TimeControl || ""); const init = tc ? Number(tc[1]) : null, inc = tc ? Number(tc[2]) : 0;
+      const site = /lichess\.org\/([A-Za-z0-9]{8})/.exec(h.Site || ""); const cc = /chess\.com\/(?:[a-z]+\/)*(?:live|daily|rapid|blitz)\/([0-9]{6,}|[0-9a-f-]{36})/i.exec((h.Link || "") + " " + (h.Site || "")); const isCc = !!cc || /chess\.com/i.test(h.Site || "") || /chess\.com/i.test(h.Link || "");
+      const id = site ? site[1] : cc && /^\d+$/.test(cc[1]) ? "cc" + cc[1] : cc ? "cu" + cc[1] : "pgn" + Math.abs(hashStr(pgn)).toString(36);
+      const tc = /^(\d+)(?:\+(\d+))?$/.exec(h.TimeControl || ""); const init = tc ? Number(tc[1]) : null, inc = tc ? Number(tc[2] || 0) : 0;
       const speed = init == null ? "rapid" : (init + inc * 40) < 480 ? "blitz" : (init + inc * 40) < 1500 ? "rapid" : "classical";
       const d = (h.UTCDate || h.Date || "").replace(/\./g, "-"); const t = Date.parse(d + "T" + (h.UTCTime || "12:00:00") + "Z") || Date.now();
       const res = h.Result || "*"; const winner = res === "1-0" ? "white" : res === "0-1" ? "black" : undefined;
       const term = (h.Termination || "").toLowerCase(); const status = /time/.test(term) ? "outoftime" : /abandon/.test(term) ? "timeout" : winner ? "resign" : "draw";
       const g = { id, createdAt: t, speed, perf: speed, status, winner, moves: hist.map(m => m.san).join(" "), clock: init != null ? { initial: init, increment: inc } : undefined,
         players: { white: { user: { name: h.White || "?" }, rating: Number(h.WhiteElo) || null, ratingDiff: h.WhiteRatingDiff != null ? Number(h.WhiteRatingDiff) : null }, black: { user: { name: h.Black || "?" }, rating: Number(h.BlackElo) || null, ratingDiff: h.BlackRatingDiff != null ? Number(h.BlackRatingDiff) : null } } };
+      if (isCc) { g.src = "chesscom"; g.uuid = cc && cc[1].length === 36 ? cc[1] : null; g.url = h.Link || null; }
       if (anyClk) g.clocks = clocks; if (anyEval) g.analysis = analysis;
       // v2.5.4: tu color sale de tus usuarios (Lichess y Chess.com); si ninguno aparece, se pregunta en vez de asumir blancas
       const names = (Array.isArray(user) ? user : [user]).map(x => String(x || "").trim().toLowerCase()).filter(Boolean);
@@ -3912,17 +3921,17 @@ async function importPgn(text) {
 }
 
 /* ── Métricas ── */
-function impGames() { return S.games.filter(g => g.src === "lichess"); }
+function impGames() { return S.games.filter(g => isImp(g)); }
 function gamesLast10() { return S.games.slice(-10); }
 function gamesWeek() { const lim = Date.now() - 7 * DAY; return S.games.filter(g => (g.t || 0) >= lim); }
 function metricsOf(gs) {
   const n = gs.length; if (!n) return null;
   const sum = k => gs.reduce((a, g) => a + (g[k] || 0), 0);
-  const imp = gs.filter(g => g.src === "lichess"); const ni = imp.length;
+  const imp = gs.filter(g => isImp(g)); const ni = imp.length;
   const losses = gs.filter(g => g.result === "p");
   const m = { n, ni,
     hung: sum("hung") / n,
-    mateMissed: sum("mateMissed") + gs.filter(g => g.src !== "lichess" && g.mate).length,
+    mateMissed: sum("mateMissed") + gs.filter(g => !isImp(g) && g.mate).length,
     mateAllowed: sum("mateAllowed"),
     free: ni ? sum("freeMissed") / ni : null,
     lostBlunder: losses.length ? Math.round(losses.filter(g => g.lostByBlunder).length / losses.length * 100) : null,
@@ -3931,8 +3940,8 @@ function metricsOf(gs) {
     elo: null, eloTrend: null, unconverted: sum("unconverted") };
   const tl = imp.filter(g => g.timeLeft != null); if (tl.length) m.timeLeft = Math.round(tl.reduce((a, g) => a + g.timeLeft, 0) / tl.length);
   const ex = gs.filter(g => g.exitMn || g.out); if (ex.length) m.exitMn = Math.round(ex.reduce((a, g) => a + (g.exitMn || g.out), 0) / ex.length * 10) / 10;
-  m.exitMe = gs.filter(g => (g.exit && g.exit.by === "me") || (g.src !== "lichess" && g.out > 0)).length;
-  const rap = imp.filter(g => g.speed === "rapid" && g.ratingAfter != null); if (rap.length) { m.elo = rap[rap.length - 1].ratingAfter; m.eloTrend = m.elo - rap[0].ratingBefore; }
+  m.exitMe = gs.filter(g => (g.exit && g.exit.by === "me") || (!isImp(g) && g.out > 0)).length;
+  const rap = imp.filter(g => g.speed === "rapid" && g.ratingAfter != null); if (rap.length) { m.elo = rap[rap.length - 1].ratingAfter; const r0 = rap[0].ratingBefore != null ? rap[0].ratingBefore : rap[0].ratingAfter; m.eloTrend = rap.length > 1 || rap[0].ratingBefore != null ? m.elo - r0 : null; }
   return m;
 }
 function metricsPanel() {
@@ -4070,7 +4079,7 @@ function notError(cardId) {
   const c = S.cards.find(x => x.id === cardId); if (!c) return;
   const r = fpRec(c.rule || "L"); r.fp++;
   const g = S.games.find(x => x.id === c.gameId);
-  if (g) { if (c.rule === "b" && g.hung > 0) g.hung--; else if (c.rule === "d" && g.freeMissed > 0) g.freeMissed--; else if (c.rule === "a" && g.mateAllowed > 0) g.mateAllowed--; else if (c.rule === "c" && g.mateMissed > 0) g.mateMissed--; else if (c.rule === "L" && g.blunders > 0) g.blunders--;
+  if (g) { if (Array.isArray(g.graves)) g.graves = g.graves.filter(x => x.ply !== c.ply); if (c.rule === "b" && g.hung > 0) g.hung--; else if (c.rule === "d" && g.freeMissed > 0) g.freeMissed--; else if (c.rule === "a" && g.mateAllowed > 0) g.mateAllowed--; else if (c.rule === "c" && g.mateMissed > 0) g.mateMissed--; else if (c.rule === "L" && g.blunders > 0) g.blunders--;
     g.eventIds = (g.eventIds || []).filter(id => id !== c.id); g.lostByBlunder = g.result === "p" && ((g.mateAllowed || 0) > 0 || (g.hung || 0) > 0 || (g.blunders || 0) > 0 || (g.mateMissed || 0) > 0); }
   S.cards = S.cards.filter(x => x.id !== cardId); S.seg = S.seg.filter(x => x.cardId !== cardId);
   save(); toast("Marcada como falso positivo");
@@ -4140,7 +4149,7 @@ const _cardItem24 = cardItem;
 cardItem = function (c) { const it = _cardItem24(c); if (c.judged || c.evBefore != null) it.line = "Tu partida · jugada " + (c.mn || "") + (c.judged ? " · Lichess: " + c.judged : ""); return it; };
 
 /* ── Revisión guiada de una partida ── */
-function unreviewed() { return S.games.filter(g => g.src === "lichess" && g.id && !(S.rev[g.id] && S.rev[g.id].done)); }
+function unreviewed() { return S.games.filter(g => isImp(g) && g.id && !(S.rev[g.id] && S.rev[g.id].done)); }
 let rev = null;
 function startRevision(gi) { const g = S.games[gi]; if (!g) return; rev = { gi, g, stage: "guess", cards: S.cards.filter(c => c.gameId === g.id && !cardPending(c)), found: null }; go("revisar"); }
 SCREENS.revisar = v => {
@@ -4204,7 +4213,7 @@ const _metricsOf24 = metricsOf;
 metricsOf = function (gs) { const m = _metricsOf24(gs); if (m) m.earlyResign = gs.filter(g => g.earlyResign).length; return m; };
 
 /* ── PARTE 1 · Velocidad por respuesta y ciclos ── */
-const GOAL_MS = { remates: 10000, segura: 15000, radar: 10000, contar: 15000, motivos: 20000, mate2: 20000, defiende: 20000, escaneo: 30000, partida: 20000, castiga: 20000, remontar: 25000, convertir: 20000, ciclo: 15000, default: 20000 };
+const GOAL_MS = { errores: 120000, revisar: 120000, remates: 10000, segura: 15000, radar: 10000, contar: 15000, motivos: 20000, mate2: 20000, defiende: 20000, escaneo: 30000, partida: 20000, castiga: 20000, remontar: 25000, convertir: 20000, ciclo: 15000, default: 20000 };
 function goalOf(key) { return GOAL_MS[key] || GOAL_MS.default; }
 let lastAnswerSlow = false;
 // tarjetas de Errores: correcta pero lenta no sube de caja
@@ -4268,7 +4277,7 @@ function coreBranchIds(op) {
   const main = op.branches[0]; const rest = op.branches.slice(1).sort((a, b) => w(b) - w(a));
   return [main.id].concat(rest.slice(0, 2).map(b => b.id));
 }
-function playedByRival(bid) { return S.games.some(g => g.src === "lichess" && (g.branchIds || []).includes(bid)); }
+function playedByRival(bid) { return S.games.some(g => isImp(g) && (g.branchIds || []).includes(bid)); }
 function coreMastery(op) { const ids = coreBranchIds(op); const ms = ids.map(branchMastery).filter(x => x != null); return ms.length === ids.length ? Math.round(ms.reduce((a, b) => a + b, 0) / ms.length) : null; }
 function branchActive(op, br) {
   return coreBranchIds(op).includes(br.id) || playedByRival(br.id) || (coreMastery(op) != null && coreMastery(op) >= 90); }
@@ -4594,6 +4603,7 @@ async function engineAnalysis(sans, my, onProgress) {
           const wb = winChances(bestPov);
           e.alts = B.lines.slice(1).filter(l => l.uci !== uciOf(moves[i]) && (bestPov >= 9000 ? povSc(l.sc, col) >= 9000 : wb - winChances(povSc(l.sc, col)) <= 0.05 && bestPov - povSc(l.sc, col) <= 50)).map(l => l.uci);
           e.replyBest = A.best; e.deep = true;
+          e.bestSc = B.sc; e.bestPv = B.lines[0].pv.slice(0, 8); e.replyPv = playedLine ? playedLine.pv.slice(1, 9) : A.lines[0] ? A.lines[0].pv.slice(0, 8) : [];
         }
       } else { const j = JUDG(d); if (j) e.judgment = { name: j }; }
     }
@@ -4772,7 +4782,7 @@ SCREENS.pgncolor = v => {
 function cardPending(c) { return !!(c && !c.eng && ((c.src === "imp" && !c.judged && (c.rule === "b" || c.rule === "d")) || (!c.src && c.from && c.to))); }
 function needsCheck(c) { return cardPending(c) || !!(c && c.src === "imp" && c.rule === "a" && !c.eng && !c.judged); }
 const canRefetch = g => /^[A-Za-z0-9]{8}$/.test(String(g.id || ""));
-function pendingGames() { return S.games.filter(g => g.src === "lichess" && !g.hasAnalysis && ((Array.isArray(g.sans) && g.sans.length) || canRefetch(g)) && !(g.verifyFailed && Date.now() - g.verifyFailed < DAY)); }
+function pendingGames() { return S.games.filter(g => isImp(g) && !g.hasAnalysis && ((Array.isArray(g.sans) && g.sans.length) || canRefetch(g)) && !(g.verifyFailed && Date.now() - g.verifyFailed < DAY)); }
 function pendingCards() { const pg = new Set(pendingGames().map(g => g.id)); return S.cards.filter(c => needsCheck(c) && !(c.gameId && pg.has(c.gameId))); }
 async function verifyOldGame(rec, say) {
   let g;
@@ -4850,7 +4860,7 @@ async function verifyPending(btn) {
     for (const rec of pg) { say("Partida " + (done + 1) + " de " + pg.length + "…"); try { await verifyOldGame(rec, p => say("Partida " + (done + 1) + " de " + pg.length + " · motor " + p)); } catch (e) { fail++; rec.verifyFailed = Date.now(); } done++; }
     const cs = S.cards.filter(needsCheck);
     for (let i = 0; i < cs.length; i++) { say("Tarjeta " + (i + 1) + " de " + cs.length); const c = cs[i]; try { const r = await verifyCard(c); if (r === "borrar") { S.cards = S.cards.filter(x => x.id !== c.id); S.seg = S.seg.filter(x => x.cardId !== c.id); removed++; } } catch (e) { fail++; } save(); }
-    for (const g of S.games) { if (g.src !== "lichess" || g.hasAnalysis) continue; const cs2 = S.cards.filter(c => c.gameId === g.id && c.src === "imp");
+    for (const g of S.games) { if (!isImp(g) || g.hasAnalysis) continue; const cs2 = S.cards.filter(c => c.gameId === g.id && c.src === "imp");
       g.hung = g.hungManual != null ? g.hungManual : cs2.filter(c => c.rule === "b").length; g.freeMissed = cs2.filter(c => c.rule === "d").length; g.mateAllowed = cs2.filter(c => c.rule === "a").length; g.mateMissed = cs2.filter(c => c.rule === "c").length; g.mate = g.mateMissed > 0;
       g.eventIds = cs2.map(c => c.id); g.lostByBlunder = g.result === "p" && (g.mateAllowed > 0 || g.hung > 0 || (g.blunders || 0) > 0 || g.mateMissed > 0); }
     save();
@@ -4867,6 +4877,11 @@ function verifyCardHtml() {
 const _cardItem244 = cardItem;
 cardItem = function (c) {
   const it = _cardItem244(c);
+  if (momentOf(c)) { // v2.7.0: la pregunta en palabras; las jugadas igual de buenas se aceptan sin alargar el texto
+    const st = it.steps[0]; st.hint = "En la partida jugaste " + sanWords(c.played) + "."; const ch = new Chess(c.fen);
+    (c.alts || []).forEach(s => { let m = null; try { m = ch.move(s); } catch (e) {} if (m) { ch.undo(); if (!st.sols.some(x => x.from === m.from && x.to === m.to)) st.sols.push({ from: m.from, to: m.to, san: m.san }); } });
+    it.line = "Jugada " + c.mn; return it;
+  }
   const st = it.steps && it.steps[0];
   if (st && st.kind === "move" && Array.isArray(c.alts) && c.alts.length) {
     const ch = new Chess(c.fen);
@@ -4930,10 +4945,10 @@ function treeExit(sans, my) {
     const t = treeExit(g.sans, g.color);
     g.exit = t.exit; g.treeEnd = t.treeEnd;
     g.branchIds = t.exit ? t.exit.brs.slice() : t.lastNode ? t.lastNode.brs.slice() : [];
-    g.branch = g.branchIds.length === 1 ? g.branchIds[0] : (g.src === "lichess" ? "" : g.branch);
+    g.branch = g.branchIds.length === 1 ? g.branchIds[0] : (isImp(g) ? "" : g.branch);
     g.exitOp = t.exit ? t.exit.op : t.lastNode ? t.lastNode.op : null;
     g.out = t.exit && t.exit.by === "me" ? t.exit.mn : 0; g.exitMn = t.exit ? t.exit.mn : null;
-    if (g.src === "lichess" && t.exit && t.exit.by === "rival") { const k = t.exit.op + "|" + t.exit.seq + "|" + sanClean(t.exit.played); const m = miss[k] || (miss[k] = { op: t.exit.op, opName: t.exit.opName, seq: t.exit.seq, move: t.exit.played, mn: t.exit.mn, n: 0 }); m.n++; }
+    if (isImp(g) && t.exit && t.exit.by === "rival") { const k = t.exit.op + "|" + t.exit.seq + "|" + sanClean(t.exit.played); const m = miss[k] || (miss[k] = { op: t.exit.op, opName: t.exit.opName, seq: t.exit.seq, move: t.exit.played, mn: t.exit.mn, n: 0 }); m.n++; }
   }
   if (S.games.some(g => Array.isArray(g.sans) && g.sans.length)) { S.imp = S.imp || {}; S.imp.missing = miss; }
   S.exitVer = APP_VERSION; save();
@@ -5286,6 +5301,7 @@ function teachRadar(it, st, text) {
 function teachFor(text) {
   const R = run; if (!R) return null;
   const it = curItem(), st = curStep(); if (!it || !st) return null;
+  if (it.card && momentOf(it.card)) return teachMoment(it.card);
   if (st.kind === "safe" && it.mv && it.fen) return teachSegura(it, text);
   if (RADAR_IDS.has(it.id) && (st.kind === "square" || st.kind === "take")) return teachRadar(it, st, text);
   return null;
@@ -5294,7 +5310,7 @@ const TEACH_LBL = { r: "rival", g: "te defiende", y: "tu jugada" };
 function teachHtml(T) {
   const cs = []; (T.arrows || []).forEach(a => { if (!cs.includes(a[2])) cs.push(a[2]); });
   return '<dl class="teach">' + T.rows.map(r => '<dt' + (r[2] ? ' class="' + r[2] + '"' : "") + ">" + esc(r[0]) + "</dt><dd" + (r[2] ? ' class="' + r[2] + '"' : "") + ">" + esc(r[1]) + "</dd>").join("") + "</dl>" +
-    (cs.length ? '<div class="teach-legend">' + cs.map(c => '<span><i class="' + c + '"></i>' + TEACH_LBL[c] + "</span>").join("") + "</div>" : "");
+    (cs.length ? '<div class="teach-legend">' + cs.map(c => '<span><i class="' + c + '"></i>' + ((T.lbl || {})[c] || TEACH_LBL[c]) + "</span>").join("") + "</div>" : "");
 }
 function applyTeach(T) {
   const p = $("panel"), v = p && p.querySelector(".verdict"); if (!v) return;
@@ -5311,7 +5327,7 @@ function applyTeach(T) {
 }
 function teachButton(T) {
   const act = $("act"); if (!act) return;
-  act.insertAdjacentHTML("beforeend", '<button class="act sec" id="seeNext" style="margin-top:8px">Ver cómo sigue</button>');
+  act.insertAdjacentHTML("beforeend", '<button class="act sec" id="seeNext" style="margin-top:8px">' + (T.btn || "Ver cómo sigue") + '</button>');
   $("seeNext").onclick = e => { e.stopPropagation(); teachReplay(T); };
 }
 function teachReplay(T) {
@@ -5392,8 +5408,8 @@ function plan4Html(inf) {
     '<div class="p4-t">' + (seg ? "¿Es segura?" : "Radar") + "</div>" +
     '<p class="p4-s">' + (seg ? "10 posiciones, 8 minutos." : "8 posiciones, 10 minutos.") + "</p>" +
     (inf.doneToday ? '<p class="p4-done">Hecho hoy ✓</p><button class="act sec" id="p4go">Otra ronda</button>' : '<button class="act" id="p4go">Empezar</button>') +
-    '<div class="p4-k p4-k2">' + (seg ? "Después, fuera de la app" : "También hoy") + "</div>" +
-    (seg ? chk("game", "Partida 15+10 en Chess.com") + chk("review", "Revisión con Retry, 10 min")
+    '<div class="p4-k p4-k2">' + (seg ? "Después" : "También hoy") + "</div>" +
+    (seg ? chk("game", "Partida 15+10 en Chess.com") + chk("review", "Revisar la partida, 10 min")
          : chk("taller", 'Taller de errores completo, 15 min · <a href="' + PLAN4.taller + '" target="_blank" rel="noopener">abrir</a>') + chk("leccion", "Repaso de una lección de Chess.com, 15 min")) + "</div>";
 }
 function bindPlan4(v, inf) {
@@ -5746,8 +5762,8 @@ SCREENS.ajustes = v => {
     try { await navigator.clipboard.writeText(txt); toast("Copiado al portapapeles"); } catch (e) { prompt("Copia este texto:", txt); }
   };
   $("imp").onclick = () => { $("impBox").classList.toggle("hidden"); $("impGo").classList.toggle("hidden"); };
-  $("impGo").onclick = () => { let o = null; try { o = JSON.parse($("impBox").value); } catch (e) {} if (!o || !o.days) { toast("Ese texto no es una copia válida"); return; } if (!confirm("¿Reemplazar el progreso de este teléfono por el de la copia?")) return; S = o; const d = defaultState(); for (const k of Object.keys(d)) if (S[k] == null) S[k] = d[k]; save(); S = loadState(); save(); toast("Copia cargada"); go("hoy"); };
-  $("reset").onclick = () => { if (confirm("¿Borrar todo el progreso? No se puede deshacer.")) { S = defaultState(); save(); go("hoy"); } };
+  $("impGo").onclick = () => { let o = null; try { o = JSON.parse($("impBox").value); } catch (e) {} if (!o || !o.days) { toast("Ese texto no es una copia válida"); return; } if (!confirm("¿Reemplazar el progreso de este teléfono por el de la copia?")) return; S = o; const d = defaultState(); for (const k of Object.keys(d)) if (S[k] == null) S[k] = d[k]; save(); S = loadState(); save(); seedMoments(); toast("Copia cargada"); go("hoy"); };
+  $("reset").onclick = () => { if (confirm("¿Borrar todo el progreso? No se puede deshacer.")) { S = defaultState(); save(); seedMoments(); go("hoy"); } };
 };
 
 /* ── Resultado de un mazo: lo que fallaste, en el tablero ── */
@@ -5769,6 +5785,310 @@ SCREENS.deckdone = v => {
   $("again").onclick = () => { if (r.key === "errores") { if (dueCards().length) startReview({ max: REVIEW_N }); else home(); } else if (r.key === "partida") startDeck("partida", { items: partidaItems(6) }); else startDeck(r.key); };
   $("back").onclick = home;
 };
+
+/* ═══════════ v2.7.0 · Tus partidas llegan solas ═══════════
+   1. Al abrir la app (y al volver a ella) lee tus partidas del mes en Chess.com, una petición a la vez. El motor las revisa en
+      el teléfono y guarda como máximo 3 momentos por partida: los que más probabilidad de ganar te costaron.
+   2. Desde el primer día están las 38 posiciones de tus 16 partidas de septiembre a diciembre (data/momentos.json), con todas sus
+      jugadas verificadas (tools/momentos_270.py). Si la misma partida llega desde Chess.com, no se duplica.
+   3. Si Chess.com no responde, lo dice y queda pegar la partida. Nada de esto borra tarjetas, partidas ni progreso. */
+const CC_USER = "fcoconchab1";
+const MO = {}; (DATA.MOMENTOS || []).forEach(m => { MO[m.id] = m; });
+const MAX_MOMENTS = 3, GRAVE = 20, WAIT_MS = 10 * 60000; // error grave: 20 puntos o más de probabilidad de ganar
+const TIPOS = { suelta: "Dejas otra pieza sin defensa", cae: "Tu pieza cae donde la comen", amenaza: "No ves lo que él puede hacer", mate: "Le permites mate", regalo: "No aprovechas tu oportunidad", matemio: "No ves tu mate", otro: "Otro error" };
+const winPct = sc => 50 + 50 * winChances(sc);
+const ccUser = () => (S.set.chesscomUser || "").trim() || CC_USER;
+const uciMv = u => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || undefined });
+const mnOf = ply => Math.ceil(ply / 2);
+// lo que se muestra de un momento: de los datos verificados o de la tarjeta creada en el teléfono
+function momentOf(c) { return c ? (c.mo && MO[c.mo]) || (c.que ? c : null) : null; }
+function sameGame(a, b) {
+  if (a.id && a.id === b.id) return true; if (a.uuid && a.uuid === b.uuid) return true;
+  if (a.src === "manual" || b.src === "manual") return false;
+  if (a.color && b.color && a.color !== b.color) return false;
+  if (Math.abs((a.t || 0) - (b.t || 1e15)) < 3000) return true;
+  const x = a.sans, y = b.sans; return Array.isArray(x) && Array.isArray(y) && x.length >= 12 && x.join(" ") === y.join(" ") && Math.abs((a.t || 0) - (b.t || 0)) < 2 * DAY;
+}
+
+/* ── Las 16 partidas y las 38 posiciones, una sola vez ── */
+function seedMoments() {
+  if (S.seed270 || !(DATA.MOMENTOS || []).length) return;
+  const idOf = {};
+  for (const p of DATA.PARTIDAS || []) {
+    const g = { id: p.id, src: "chesscom", t: p.t, color: p.color };
+    let ex = S.games.find(x => sameGame(x, g));
+    if (!ex) {
+      const c = k => p.graves.filter(x => k.includes(x.tipo)).length;
+      ex = Object.assign(g, { seed: 1, result: p.result, speed: "rapid", tc: tcText(p.tc), ratingAfter: p.rating, oppRating: p.oppR, opponent: "", url: "https://www.chess.com/game/live/" + p.id.slice(2), hasAnalysis: true, analysisSrc: "motor", engine: true,
+        hung: c(["cae", "suelta"]), mateAllowed: c(["mate"]), freeMissed: c(["regalo"]), mateMissed: 0, blunders: p.graves.length, mistakes: 0, lostByBlunder: p.result === "p" && p.graves.length > 0, branchIds: [], branch: "", miss: "ninguna", out: 0, eventIds: [] });
+      S.games.push(ex); S.rev[ex.id] = { done: true, seed: 1 };
+    }
+    ex.graves = p.graves; ex.n = p.n; ex.castle = p.castle; ex.hasAnalysis = true; idOf[p.id] = ex.id;
+  }
+  const pos = f => f.split(" ").slice(0, 3).join(" "); const have = new Set(S.cards.map(c => pos(c.fen) + c.orient));
+  for (const m of DATA.MOMENTOS) {
+    if (m.k !== "err" || have.has(pos(m.fen) + m.color)) continue;
+    const b = new Chess(m.fen).move(m.best); const alts = Object.keys(m.m).filter(u => m.m[u][0] === 0).map(u => sanFromUci(m.fen, u)).filter(x => x && x !== m.best);
+    const c = { id: "mo:" + m.id, mo: m.id, src: "imp", rule: "M", tipo: m.tipo, gameId: idOf[m.g] || m.g, ply: m.ply, mn: mnOf(m.ply), fen: m.fen, orient: m.color, played: m.played, cat: "tactica", last: m.last, secs: m.secs, loss: m.loss, from: b.from, to: b.to, san: m.best, alts, note: m.que, eng: 1, judged: "Blunder", judgedSrc: "motor", evBefore: null, evAfter: null, box: 0, due: 0, created: m.t };
+    S.cards.push(c); const g = S.games.find(x => x.id === c.gameId); if (g) (g.eventIds = g.eventIds || []).push(c.id);
+  }
+  S.games.sort((a, b) => (a.t || 0) - (b.t || 0));
+  if (!S.set.chesscomUser) S.set.chesscomUser = CC_USER;
+  S.seed270 = 1; save();
+}
+const tcText = s => { const m = /^(\d+)(?:\+(\d+))?$/.exec(s || ""); return m ? Math.round(m[1] / 60) + "+" + (m[2] || 0) : ""; };
+
+/* ── Repaso: primero la última partida, después lo que más costó ── */
+function pickDue(n) {
+  const lastG = S.games.filter(isImp).slice(-1)[0]; const lg = lastG && lastG.id;
+  return dueCards().sort((a, b) => ((b.gameId === lg) - (a.gameId === lg)) || ((b.lapses || 0) - (a.lapses || 0)) || ((b.loss || 0) - (a.loss || 0)) || ((b.created || 0) - (a.created || 0))).slice(0, n);
+}
+
+/* ── Qué tipo de error fue (mismos nombres que en tus 38) ── */
+const PV_VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+function balance(ch, col) { let b = 0; ch.board().forEach(r => r.forEach(p => { if (p) b += (p.color === col ? 1 : -1) * PV_VAL[p.type]; })); return b; }
+// material de `col` a lo largo de una línea, mirado solo cuando no hay una captura pendiente
+function swing(fen, pv, col) {
+  const ch = new Chess(fen), b0 = balance(ch, col); let lo = 0, hi = 0; const mv = [];
+  for (const u of pv.slice(0, 7)) { let m = null; try { m = ch.move(uciMv(u)); } catch (e) {} if (!m) break; mv.push(Object.assign(m, { bal: balance(ch, col) - b0 })); }
+  mv.forEach((m, i) => { if (i && !(mv[i + 1] && mv[i + 1].captured)) { lo = Math.min(lo, m.bal); hi = Math.max(hi, m.bal); } });
+  if (mv.length === 1) { lo = Math.min(0, mv[0].bal); hi = Math.max(0, mv[0].bal); }
+  return { lo, hi, mv };
+}
+function tipoDe(o) {
+  const me = o.color, P = swing(o.fen, [o.uci].concat(o.pun), me), B = swing(o.fen, o.line, me), r = P.mv[1], my = P.mv[0];
+  if (o.scAfter <= -9000 && o.scBest > -9000) return "mate";
+  if (o.scBest >= 9000 || (o.scAfter > -100 && B.hi >= 2)) return "regalo"; // no quedaste mal: dejaste pasar algo bueno
+  if (r && P.lo <= -2) {
+    const v = r.captured ? PV_VAL[r.captured] : 0;
+    if (r.captured && r.to === my.to && (v >= 3 || P.lo <= -2)) return "cae";
+    return v >= 3 ? "suelta" : "amenaza";
+  }
+  return r ? "amenaza" : "otro";
+}
+const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
+function autoTexts(o) {
+  const me = o.color, ch = new Chess(o.fen), P = swing(o.fen, [o.uci].concat(o.pun), me), B = swing(o.fen, o.line, me), my = P.mv[0], r = P.mv[1], b = B.mv[0]; let que, por, sen;
+  const later = P.mv.slice(2).find(m => m.color !== me && m.captured && PV_VAL[m.captured] >= 3);
+  if (o.tipo === "mate") que = r && /#$/.test(r.san) ? sanWords(r.san).replace(", mate", "") + " es mate." : "Le abre un mate que no puedes parar.";
+  else if (o.tipo === "cae") que = "Su " + PZ[r.piece] + " de " + r.from + " se come tu " + PZ[r.captured] + ".";
+  else if (o.tipo === "suelta") que = "Su " + PZ[r.piece] + " de " + r.from + " se come tu " + PZ[r.captured] + " de " + r.to + ".";
+  else if (o.tipo === "amenaza") que = "Responde " + sanWords(r.san).toLowerCase() + " (" + r.san + ")" + (later ? " y después se lleva tu " + PZ[later.captured] + "." : ".");
+  else if (o.tipo === "regalo") que = o.scBest >= 9000 ? "Tenías un mate y lo dejaste pasar." : "Podías ganar " + (B.hi >= 8 ? "su dama" : B.hi >= 5 ? "una torre" : "una pieza") + " y lo dejaste pasar.";
+  else que = r ? "Perdiste mucha ventaja. Él responde " + sanWords(r.san).toLowerCase() + "." : "Perdiste mucha ventaja.";
+  const g2 = B.mv.slice(1).find(m => m.color === me && m.captured && PV_VAL[m.captured] >= 3);
+  por = /#$/.test(b.san) ? "Es jaque mate." : b.captured ? "Te comes su " + PZ[b.captured] + " de " + b.to + (attackersSafe(ch, b.to, otherColor(me)).length ? "." : ", que nadie cuidaba.") : o.scBest >= 9000 ? "Empieza un mate que no puede parar." : g2 && o.tipo === "regalo" ? "Con ella ganas material." : /\+$/.test(b.san) ? "Es jaque: él tiene que responder." : "Es la mejor, según el motor.";
+  if (r && (o.tipo === "cae" || o.tipo === "suelta" || o.tipo === "mate")) {
+    const a = chessAfter(o.fen, my), d0 = attackersSafe(ch, r.to, me), d1 = attackersSafe(a, r.to, me);
+    sen = r.to !== my.to && d0.includes(my.from) && !d1.includes(my.to) ? "Tu " + PZ[my.piece] + " de " + my.from + " cuidaba " + r.to + ". Al moverse, lo dejó solo." : reachText(a, r.from, r.to);
+  } else if (o.tipo === "regalo") sen = o.scBest >= 9000 ? "Mira primero todos tus jaques." : "Mira primero todo lo que puedes comer.";
+  else sen = r ? "Tenías que mirar qué podía hacer su " + PZ[r.piece] + " de " + r.from + "." : "Antes de soltar, mira su mejor respuesta.";
+  return { que, por, sen };
+}
+
+/* ── El panel de un momento: qué pasó, la buena y la señal; el castigo se juega en el tablero ── */
+function teachMoment(c) {
+  const m = momentOf(c); const played = new Chess(m.fen).move(m.played), best = new Chess(m.fen).move(c.san); const pun = m.pun && m.pun[0];
+  const T = { fen: m.fen, arrows: [[best.from, best.to, "g"]], rows: [["Jugaste", sanWords(m.played) + (c.secs != null ? ", en " + c.secs + " s." : ".")], ["Qué pasó", m.que], ["La buena", sanWords(c.san) + " (" + c.san + "). " + m.por], ["Señal", m.sen, "sen"]], btn: "Ver qué pasaba con la tuya", lbl: { g: "la buena" } };
+  T.replay = [{ from: played.from, to: played.to, promotion: played.promotion }].concat(pun ? [uciMv(pun)] : []); if (pun) T.bad = pun.slice(2, 4);
+  return T;
+}
+
+/* ── Leer Chess.com ── */
+const CC = { busy: false, step: "", pct: null, err: "", found: 0 };
+S.imp.cc = S.imp.cc || {};
+const ccMonth = d => d.getUTCFullYear() + "/" + pad2(d.getUTCMonth() + 1);
+async function ccFetch(month) {
+  // no-cache: el navegador pregunta "¿cambió algo?" con su propia copia (If-None-Match), sin permisos extra
+  const r = await fetch("https://api.chess.com/pub/player/" + encodeURIComponent(ccUser().toLowerCase()) + "/games/" + month, { cache: "no-cache" });
+  if (r.status === 404) return [];
+  if (r.status === 403 || r.status === 429) { const e = new Error("limite"); e.limit = true; throw e; }
+  if (!r.ok) throw new Error("respondió " + r.status);
+  const j = await r.json(); return Array.isArray(j.games) ? j.games : [];
+}
+function ccToGame(x) {
+  const g = pgnToGames(x.pgn || "", myNames().concat([ccUser().toLowerCase()]))[0]; if (!g) return null;
+  const num = /(\d{6,})\/?$/.exec(x.url || ""); if (num) g.id = "cc" + num[1];
+  g.src = "chesscom"; g.uuid = x.uuid || g.uuid || null; g.url = x.url || g.url; g.speed = x.time_class || g.speed;
+  g.players.white.rating = x.white && x.white.rating || g.players.white.rating; g.players.black.rating = x.black && x.black.rating || g.players.black.rating;
+  const res = (x.white && x.white.result) + " " + (x.black && x.black.result); if (/timeout/.test(res)) g.status = "outoftime";
+  return g;
+}
+async function syncChesscom(opts) {
+  opts = opts || {}; const C = S.imp.cc = S.imp.cc || {}; const now = Date.now();
+  if (CC.busy) return; if (typeof navigator !== "undefined" && navigator.onLine === false) { if (opts.manual) { CC.err = "red"; ccPaint(); } return; }
+  if (C.until && C.until > now) { CC.err = "limite"; ccPaint(); return; }
+  if (!opts.manual && C.last && now - C.last < WAIT_MS) return;
+  CC.busy = true; CC.err = ""; CC.step = "Buscando partidas nuevas"; CC.pct = null; CC.found = 0; ccPaint();
+  try {
+    const d = new Date(now), cur = ccMonth(d), prev = ccMonth(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 0)));
+    const months = !C.month || C.month !== cur || d.getUTCDate() <= 2 ? [prev, cur] : [cur];
+    const got = []; for (const m of months) got.push(...await ccFetch(m)); // una a la vez, nunca más de dos
+    C.last = Date.now(); C.month = cur; C.until = 0; save();
+    const fresh = [];
+    for (const x of got) {
+      if ((x.rules || "chess") !== "chess" || !IMP_SPEEDS().includes(x.time_class)) continue;
+      const g = ccToGame(x); if (!g || !g.myColor) continue;
+      const rec = { id: g.id, uuid: g.uuid, src: "chesscom", t: g.createdAt, color: g.myColor, sans: g.moves.split(" ") };
+      const old = S.games.find(y => sameGame(y, rec));
+      if (old) enrich(old, g); else if (g.moves.split(" ").length >= 6) fresh.push(g);
+    }
+    save();
+    const r = await ccProcess(fresh.sort((a, b) => a.createdAt - b.createdAt).slice(-12));
+    CC.found = r.done; if (r.failed) CC.err = "motor";
+  } catch (e) {
+    if (e && e.limit) { S.imp.cc.until = Date.now() + 60 * 60000; save(); CC.err = "limite"; } else CC.err = "red";
+  }
+  CC.busy = false; CC.step = ""; CC.pct = null;
+  if (["hoy", "errores", "partidas"].includes(scr.name)) { const v = $("view"), y = v.scrollTop; render(); v.scrollTop = y; } else renderTabs();
+}
+// la partida ya estaba (las 16 del primer día, o una pegada a mano): se completa lo que falta, sin volver a analizarla
+function enrich(old, g) {
+  const opp = g.players[g.myColor === "w" ? "black" : "white"]; const me = g.players[g.myColor === "w" ? "white" : "black"];
+  if (!old.uuid && g.uuid) old.uuid = g.uuid; if (!old.opponent) old.opponent = opp.user.name; if (old.oppRating == null) old.oppRating = opp.rating; if (old.src === "chesscom" && me.rating) old.ratingAfter = me.rating;
+  if (g.url && old.src === "chesscom") old.url = g.url;
+  if (!Array.isArray(old.sans) || !old.sans.length) { old.sans = g.moves.split(" "); const t = treeExit(old.sans, old.color); old.exit = t.exit; old.treeEnd = t.treeEnd; old.branchIds = t.exit ? t.exit.brs.slice() : t.lastNode ? t.lastNode.brs.slice() : []; old.exitMn = t.exit ? t.exit.mn : null; old.out = t.exit && t.exit.by === "me" ? t.exit.mn : 0; }
+}
+// una partida a la vez: si cierras la app a la mitad, la próxima vez sigue con la que faltaba
+async function ccProcess(games) {
+  let done = 0, failed = 0;
+  for (let k = 0; k < games.length; k++) {
+    const tag = games.length > 1 ? "Partida " + (k + 1) + " de " + games.length : "Revisando tu partida";
+    CC.step = tag; CC.pct = 0; ccPaint();
+    try { if (Engine.dead) Engine.reset(); await Engine.boot(); const R = await ccAnalyze(games[k], p => { CC.pct = p; ccPaint(); }); ccSave(R); done++; }
+    catch (e) { failed++; }
+  }
+  return { done, failed };
+}
+const spent = (g, i) => { const c = g.clocks; if (!c || c[i] == null) return null; const prev = i >= 2 ? c[i - 2] : g.clock ? g.clock.initial * 100 : null; return prev == null ? null : Math.max(0, Math.round((prev - c[i]) / 100 + (g.clock ? g.clock.increment || 0 : 0))); };
+async function ccAnalyze(g, say) {
+  const sans = g.moves.trim().split(/\s+/), my = g.myColor; const an = await engineAnalysis(sans, my, (i, n) => say(Math.round(i / n * 90)));
+  g.analysis = an; g.analysisSrc = "motor";
+  const R = GA.analyzeGame(g, [], TREE); if (!R || R.error || R.parseError) throw new Error("análisis");
+  R.events = []; R.analysisSrc = "motor"; R.engine = true; R.eventIds = [];
+  const ch = new Chess(), all = []; let mine = 0, castle = null; const scOf = a => a.mate != null ? (a.mate > 0 ? MATE_SC - a.mate : -MATE_SC - a.mate) : a.eval;
+  for (let i = 0; i < sans.length; i++) {
+    const fen = ch.fen(), m = ch.move(sans[i]); if (m.color !== my) continue; mine++; if (castle == null && /^O-O/.test(m.san)) castle = mine;
+    const a = an[i]; if (!a.deep || !a.bestPv) continue;
+    const scBest = povSc(a.bestSc, my), scAfter = ch.isCheckmate() ? MATE_SC : povSc(scOf(a), my), loss = winPct(scBest) - winPct(scAfter); if (loss < 15) continue;
+    const ga = i >= 1 ? povSc(scOf(an[i - 1]), my) : 0, gb = i >= 2 ? povSc(scOf(an[i - 2]), my) : 0;
+    all.push({ ply: i + 1, fen, uci: uciOf(m), played: m.san, last: i ? sans[i - 1] : null, color: my, scBest, scAfter, loss, line: a.bestPv, pun: a.replyPv || [], alts: a.alts || [], secs: spent(g, i), gift: winPct(ga) - winPct(gb) >= GRAVE });
+  }
+  // las que más costaron se comprueban otra vez, más a fondo, antes de enseñarte nada
+  all.sort((a, b) => b.loss - a.loss); const top = [];
+  for (const o of all) { if (top.length >= MAX_MOMENTS) break; if (await confirmMoment(o)) top.push(o); say(90 + Math.round(10 * top.length / MAX_MOMENTS)); }
+  const checked = new Set(top); const graves = all.filter(o => checked.has(o) || (!o.no && o.loss >= GRAVE)).sort((a, b) => a.ply - b.ply);
+  graves.concat(top).forEach(o => { if (!o.tipo) o.tipo = tipoDe(o); });
+  R.graves = graves.map(o => ({ ply: o.ply, tipo: o.tipo, loss: Math.round(o.loss), secs: o.secs })); R.n = mine; R.castle = castle;
+  const c = ks => graves.filter(o => ks.includes(o.tipo)).length; R.hung = c(["cae", "suelta"]); R.freeMissed = c(["regalo"]); R.mateAllowed = c(["mate"]); R.blunders = graves.length; R.lostByBlunder = R.result === "p" && graves.length > 0;
+  R.top = top.sort((a, b) => a.ply - b.ply); return R;
+}
+async function confirmMoment(o) {
+  const my = o.color, B = await evalFen(o.fen, { depth: 18, movetime: 6000, multipv: 5 }); const best = povSc(B.sc, my);
+  let P = B.lines.find(l => l.uci === o.uci); if (!P) P = (await evalFen(o.fen, { depth: 16, movetime: 4000, searchmoves: [o.uci] })).lines[0];
+  const aft = povSc(P.sc, my), loss = winPct(best) - winPct(aft); if (loss < GRAVE) { o.no = true; return false; }
+  o.scBest = best; o.scAfter = aft; o.loss = loss; o.line = B.lines[0].pv.slice(0, 6); if (P.pv.length > 1) o.pun = P.pv.slice(1, 7);
+  o.ok = B.lines.filter(l => winPct(best) - winPct(povSc(l.sc, my)) < 4).map(l => l.uci); return true;
+}
+function ccSave(R) {
+  const top = R.top || []; delete R.top; const cards = [];
+  for (const o of top) {
+    const fix = Object.assign({}, o, autoTexts(o)); const b = new Chess(o.fen).move(uciMv(o.line[0]));
+    cards.push({ id: "mo:" + R.id + ":" + o.ply, src: "imp", rule: "M", tipo: o.tipo, gameId: R.id, ply: o.ply, mn: mnOf(o.ply), fen: o.fen, orient: o.color, played: o.played, cat: o.tipo === "mate" ? "mate" : "tactica", last: o.last, secs: o.secs, loss: Math.round(o.loss), from: b.from, to: b.to, san: b.san,
+      alts: o.ok.slice(1).map(u => sanFromUci(o.fen, u)).filter(x => x && x !== b.san && x !== o.played), que: fix.que, por: fix.por, sen: fix.sen, line: o.line.slice(0, 5), pun: o.pun.slice(0, 5), ev: [o.scBest, o.scAfter], note: fix.que, eng: 1, judged: "Blunder", judgedSrc: "motor", box: 0, due: Date.now(), created: R.t });
+  }
+  R.eventIds = cards.map(c => c.id); delete R.events;
+  if (!S.games.some(x => sameGame(x, R))) S.games.push(R);
+  cards.forEach(c => { if (!S.cards.some(x => x.id === c.id)) S.cards.push(c); });
+  S.games.sort((a, b) => (a.t || 0) - (b.t || 0)); trimHistory();
+  if (R.missing) { const k = R.missing.key, m = S.imp.missing[k] || (S.imp.missing[k] = { op: R.missing.op, opName: R.missing.opName, seq: R.missing.seq, move: R.missing.move, mn: R.missing.mn, n: 0 }); m.n++; }
+  const day = dayKey(new Date(R.t)); if (p4date(day) >= p4date(PLAN4.start)) { const P = plan4(); (P.days[day] = P.days[day] || {}).game = true; } // la partida del plan se marca sola
+  save();
+}
+// se guardan las últimas 200 partidas; las tarjetas no se borran
+function trimHistory() { S.games = S.games.slice(-200); }
+
+/* ── Tarjeta "Tus partidas" en Hoy y en Partidas ── */
+const agoText = t => { if (!t) return ""; const m = Math.round((Date.now() - t) / 60000); return m < 2 ? "recién" : m < 60 ? "hace " + m + " min" : m < 1440 ? "hace " + Math.round(m / 60) + " h" : "hace " + plural(Math.round(m / 1440), "día", "días"); };
+function ccStatusHtml() {
+  const C = S.imp.cc || {}, n = S.games.filter(isImp).length;
+  if (CC.busy) return '<div class="ccs"><span>' + esc(CC.step) + (CC.pct != null ? " · " + CC.pct + "%" : "…") + '</span></div><div class="progress" style="margin:8px 0 0"><i style="width:' + (CC.pct == null ? 8 : CC.pct) + '%"></i></div>';
+  if (CC.err) { const t = { limite: "Chess.com pidió esperar una hora. Después sigo solo.", red: "No pude leer Chess.com. Puede ser la conexión o que el teléfono lo bloquee.", motor: "Llegó una partida, pero el motor no pudo revisarla. Lo intento otra vez la próxima." }[CC.err];
+    return '<p class="ccerr">' + t + '</p><div class="row" style="margin-top:8px">' + (CC.err === "limite" ? "" : '<button class="act sec" data-cc="sync">Reintentar</button>') + '<button class="act sec" data-cc="paste">Pegar la partida</button></div>'; }
+  return '<div class="ccs"><span>' + plural(n, "partida leída", "partidas leídas") + (C.last ? " · " + agoText(C.last) : "") + '</span><button data-cc="sync">Buscar ahora</button></div>';
+}
+function ccPaint() { document.querySelectorAll(".ccbox").forEach(b => { b.innerHTML = ccStatusHtml(); }); }
+const ccBox = () => '<div class="ccbox">' + ccStatusHtml() + "</div>";
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-cc]"); if (!b) return;
+  if (b.dataset.cc === "sync") { syncChesscom({ manual: true }).then(() => { if (!CC.err && !CC.found) toast("No hay partidas nuevas"); }); } else { FOLD.traer = true; go("errores"); const f = document.querySelector("[data-fold=traer]"); if (f) f.scrollIntoView({ block: "center" }); }
+});
+const gameTitle = g => RES[g.result].replace("Gané", "Ganaste").replace("Perdí", "Perdiste") + (g.opponent ? " contra " + g.opponent : "") + " con " + (g.color === "w" ? "blancas" : "negras");
+partidaHoyHtml = function () {
+  const un = unreviewed(), g = un[un.length - 1], due = Math.min(dueCards().length, REVIEW_N);
+  if (g) {
+    const cs = S.cards.filter(c => c.gameId === g.id); const mate = cs.some(c => c.tipo === "mate") && g.result !== "p";
+    const res = gameTitle(g).replace("Tablas contra", "Tablas contra");
+    if (cs.length) return '<div class="card nuevo" id="newGame"><div class="nk">Llegó tu partida</div><h3>' + esc(res) + "</h3><p>" + plural(cs.length, "momento para mirar", "momentos para mirar") + "." + (mate ? " En uno te daban mate y tu rival no lo vio." : "") + '</p><button class="act sec" id="revBtn" style="margin-top:10px">Mirar, ' + Math.max(2, cs.length * 2) + " min</button>" + ccBox() + "</div>";
+    return '<div class="card nuevo" id="newGame"><div class="nk">Llegó tu partida</div><h3>' + esc(res) + '</h3><p>Sin errores graves. Bien jugado.</p><button class="act sec" id="okGame" style="margin-top:10px">Listo</button>' + ccBox() + "</div>";
+  }
+  return '<div class="card"><h3>Tus partidas</h3><p>' + (due ? "Posiciones donde se te fue una partida. Resuelve " + due + " y vuelven otro día." : "Hoy no te toca repasar ninguna. Vas al día.") + "</p>" + (due ? '<button class="act sec" id="momBtn" style="margin-top:10px">Resolver ' + due + "</button>" : "") + ccBox() + "</div>";
+};
+const _hoy270 = SCREENS.hoy;
+SCREENS.hoy = v => {
+  _hoy270(v); const un = unreviewed(), g = un[un.length - 1];
+  const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
+  on("momBtn", () => startReview({ max: REVIEW_N })); on("okGame", () => { (S.rev[g.id] = S.rev[g.id] || {}).done = true; save(); render(); });
+};
+
+/* ── Revisar una partida: sus momentos, uno por uno, y una frase para llevarse ── */
+startRevision = function (gi) {
+  const g = S.games[gi]; if (!g) return; const cs = S.cards.filter(c => c.gameId === g.id && !cardPending(c)).sort((a, b) => (a.ply || 0) - (b.ply || 0));
+  const fin = () => { const r = S.rev[g.id] = S.rev[g.id] || {}; r.done = true; r.t = Date.now(); const k = dayKey(); if (p4info() && !p4info().over) { const P = plan4(); (P.days[k] = P.days[k] || {}).review = true; } save(); };
+  if (!cs.length) { fin(); toast("Sin errores graves en esta partida"); go("partidadet", { gi }); return; }
+  startDeck("errores", { deck: { title: gameTitle(g) }, items: cs.map(cardItem), onDone: r => { fin(); scr = { name: "deckdone", r: Object.assign({ key: "revisar", title: "Partida revisada", misses: [], gameId: g.id }, r) }; render(); } });
+};
+const _deckdone270 = SCREENS.deckdone;
+SCREENS.deckdone = v => {
+  _deckdone270(v); const r = scr.r; if (!r || r.key !== "revisar") return;
+  const ag = $("again"); if (ag) ag.remove(); const back = $("back"); if (back) back.onclick = () => go("hoy");
+  v.insertAdjacentHTML("beforeend", '<div class="card"><h3>¿Qué te llevas de esta partida?</h3><p style="margin-bottom:8px">Una frase, si quieres. Queda en Mis lecciones.</p><textarea id="lesson" placeholder="Ej: antes de comer, miro sus jaques"></textarea><button class="act sec" id="saveLesson">Guardar la frase</button></div>');
+  $("saveLesson").onclick = () => { const t = $("lesson").value.trim(); if (!t) { toast("Escribe una frase corta"); return; } S.lessons.push({ t: Date.now(), gameId: r.gameId, text: t.slice(0, 200) }); S.lessons = S.lessons.slice(-200); save(); $("saveLesson").disabled = true; $("saveLesson").textContent = "Guardada"; };
+};
+
+/* ── Pestaña Partidas: tus momentos, tus partidas y las otras formas de traerlas ── */
+cardRow = function (c) {
+  const m = momentOf(c), st = cardPending(c) ? "Falta comprobarla con el motor" : (c.due || 0) <= Date.now() ? "Toca hoy" : "Vuelve " + dueLabel(c);
+  return '<button class="ocard" data-card="' + esc(c.id) + '">' + thumb(c.fen, c.orient, []) + '<div class="t"><b>' + (c.played ? esc(sanWords(c.played)) : "Tu posición") + "</b><span>" + (c.tipo ? esc(TIPOS[c.tipo] || "") : esc((c.note || "").slice(0, 60))) + "</span><small>" + (m && c.created ? pad2(new Date(c.created).getDate()) + "/" + pad2(new Date(c.created).getMonth() + 1) + " · " : "") + st + '</small></div><span class="chev">›</span></button>';
+};
+gameRow = function (g) {
+  const d = new Date(g.t || 0), n = Array.isArray(g.graves) ? g.graves.length : (g.eventIds || []).length;
+  return row1('data-g="' + S.games.indexOf(g) + '"', g.opponent || (g.color === "w" ? "Con blancas" : "Con negras"), pad2(d.getDate()) + "/" + pad2(d.getMonth() + 1) + (g.opponent ? " · " + (g.color === "w" ? "blancas" : "negras") : "") + (g.src === "manual" ? " · anotada a mano" : n ? " · " + plural(n, "error grave", "errores graves") : g.hasAnalysis ? " · sin errores graves" : ""), "", '<span class="res ' + g.result + '">' + ({ g: "G", p: "P", e: "T" })[g.result] + "</span>");
+};
+SCREENS.errores = v => {
+  header("Partidas");
+  const n = Math.min(dueCards().length, REVIEW_N), gs = S.games.slice().reverse(), all = S.cards.slice().sort((a, b) => (a.due || 0) - (b.due || 0) || (b.loss || 0) - (a.loss || 0));
+  v.innerHTML = '<div class="card" style="margin-top:8px"><h3>Tus momentos</h3><p>Posiciones donde se te fue una partida. Vuelven otro día hasta que te salgan solas.</p>' + (n ? '<button class="act" id="rev" style="margin-top:10px">Resolver ' + n + "</button>" : '<p style="margin-top:8px"><b>Hoy vas al día.</b></p>') + ccBox() + "</div>" + verifyCardHtml() +
+    '<div class="h2 h2s">Tus últimas partidas</div>' + gs.slice(0, 4).map(gameRow).join("") + (gs.length > 4 ? fold("masg", "Partidas anteriores", String(gs.length - 4), gs.slice(4, 60).map(gameRow).join("")) : "") +
+    (all.length ? fold("mascards", "Ver todas las posiciones", String(all.length), all.map(cardRow).join("")) : "") +
+    fold("traer", "Traer una partida de otra forma", "", traerHtml() + (S.set.lichessUser ? '<button class="act sec" id="impBtn" style="margin-bottom:8px">Traer de Lichess</button>' : "") + '<button class="act sec" id="add" style="margin-bottom:8px">Poner una posición</button><button class="act sec" id="logGame">Anotar solo el resultado</button>') +
+    (S.lessons.length ? '<button class="act sec" id="lecc">Mis lecciones</button>' : "");
+  bindFolds(v); const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
+  on("rev", () => startReview({ max: REVIEW_N })); on("add", () => startCompose()); on("lecc", () => go("lecciones")); on("verBtn", () => verifyPending($("verBtn"))); on("logGame", () => go("partida")); on("impBtn", () => importGames($("impBtn")));
+  on("pgnGo", () => { const t = $("pgnBox").value.trim(); if (!t) { toast("Primero pega la partida"); return; } importPgn(t); });
+  v.querySelectorAll("[data-g]").forEach(b => b.onclick = () => go("partidadet", { gi: Number(b.dataset.g) }));
+  v.querySelectorAll("[data-card]").forEach(b => b.onclick = () => { const c = S.cards.find(x => x.id === b.dataset.card); if (!c) return; if (cardPending(c)) { toast("Primero compruébala con el motor"); return; } startDeck("errores", { deck: { title: "Tu momento" }, items: [cardItem(c)] }); });
+};
+SCREENS.partidas = v => { FOLD.traer = true; tab = "errores"; SCREENS.errores(v); };
+// una partida pegada de Chess.com pasa por el mismo camino que las que llegan solas
+const _runPgn270 = runPgnImport;
+runPgnImport = async function (fresh) {
+  const cc = fresh.filter(g => g.src === "chesscom" && !S.games.some(x => sameGame(x, { id: g.id, uuid: g.uuid, src: "chesscom", t: g.createdAt, color: g.myColor, sans: g.moves.split(" ") }))), rest = fresh.filter(g => g.src !== "chesscom");
+  if (cc.length) { CC.busy = true; CC.err = ""; const r = await ccProcess(cc); CC.busy = false; CC.step = ""; CC.pct = null; if (r.failed) CC.err = "motor"; toast(r.done ? plural(r.done, "partida revisada", "partidas revisadas") : "El motor no pudo revisarla"); if (!rest.length) { go(r.done ? "hoy" : "errores"); return; } }
+  else if (!rest.length) { toast("Esa partida ya estaba"); go("errores"); return; }
+  return _runPgn270(rest);
+};
+seedMoments();
 
 /* ═══════════ ARRANQUE ═══════════ */
 document.addEventListener("keydown", e => {
@@ -5793,6 +6113,9 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   if (document.readyState === "complete") regSW(); else window.addEventListener("load", regSW);
 }
 render();
+// v2.7.0: tus partidas llegan solas al abrir la app y al volver a ella
+setTimeout(() => syncChesscom(), 1000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncChesscom(); });
 
 </script>
 </body>

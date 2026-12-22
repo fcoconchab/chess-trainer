@@ -67,7 +67,7 @@ async def test_equal(p, chrome, R):
     old = old_data_text()
     D = datos.load_data(REPO)
     O = json.loads(old)
-    D2 = dict(D)
+    D2 = {k: v for k, v in D.items() if k not in datos.NEW_KEYS}
     for k in CHANGED: D2[k] = O[k]
     R.check(G, "Python: data/ rearmado es byte a byte la línea DATA de la 2.5.4 (salvo %s, cambiadas después)" % ", ".join(CHANGED), datos.compact(D2) == old, "%d bytes" % len(old.encode()))
     srv = E.Server(REPO)
@@ -76,14 +76,15 @@ async def test_equal(p, chrome, R):
     b, ctx, page, errs = await E.new_ctx(p, chrome)
     try:
         await E.boot(page, srv.url())
-        raw = await page.evaluate("async a => { const D = await loadData(); const O = JSON.parse(a.old); a.ch.forEach(k => { D[k] = O[k]; }); return { same: JSON.stringify(D) === JSON.stringify(O), keys: Object.keys(D).length }; }", {"old": old, "ch": CHANGED})
-        R.check(G, "navegador: loadData() es idéntico a DATA de la 2.5.4 (mismo orden, salvo %s)" % ", ".join(CHANGED), raw["same"] and raw["keys"] == 19, raw)
+        raw = await page.evaluate("async a => { const D = await loadData(); const n = Object.keys(D).length; delete D.MOMENTOS; delete D.PARTIDAS; const O = JSON.parse(a.old); a.ch.forEach(k => { D[k] = O[k]; }); return { same: JSON.stringify(D) === JSON.stringify(O), keys: n }; }", {"old": old, "ch": CHANGED})
+        R.check(G, "navegador: loadData() es idéntico a DATA de la 2.5.4 (mismo orden, salvo %s)" % ", ".join(CHANGED), raw["same"] and raw["keys"] == 21, raw)
         live_new = await page.evaluate("JSON.stringify(DATA)")
         await E.boot(page, srv_old.url())
         v_old = await page.evaluate("APP_VERSION")
         live_old = await page.evaluate("JSON.stringify(DATA)")
         Ln, Lo = json.loads(live_new), json.loads(live_old)
         for k in CHANGED: Ln[k] = Lo[k]
+        for k in datos.NEW_KEYS: Ln.pop(k, None)
         # 2.5.6: al arrancar, Escaneo agrega a cada pregunta qué casillas se pueden señalar (pick); no es un dato
         for it in Ln.get("ESCANEO", []):
             for st in it.get("steps", []): st.pop("pick", None)
@@ -118,7 +119,7 @@ async def test_upgrade(p, chrome, R):
         await page.wait_for_function("typeof APP_VERSION === 'string' && APP_VERSION === '%s' && typeof S === 'object' && document.querySelector('#tabbar button')" % cur, timeout=20000)
         st = await page.evaluate("""async () => ({ v: APP_VERSION, keys: Object.keys(DATA).length, lines: Object.keys(ALL_LINES).length, on: document.getElementById('upd').classList.contains('on'),
           caches: (await caches.keys()).filter(k => k.indexOf('ajedrez-v') === 0) })""")
-        R.check(G, "Actualizar carga la %s completa, sin aviso y solo con su caché" % cur, st["v"] == cur and st["keys"] == 19 and st["lines"] == 14 and not st["on"] and st["caches"] == ["ajedrez-v" + cur], st)
+        R.check(G, "Actualizar carga la %s completa, sin aviso y solo con su caché" % cur, st["v"] == cur and st["keys"] == 21 and st["lines"] == 14 and not st["on"] and st["caches"] == ["ajedrez-v" + cur], st)
         cached = await page.evaluate("""async () => { const c = await caches.open('ajedrez-v' + APP_VERSION); return (await c.keys()).map(r => new URL(r.url).pathname.split('/').slice(-2).join('/') + new URL(r.url).search); }""")
         n_data = sum(1 for u in cached if "?v=" + cur in u)
         R.check(G, "la copia guardada tiene index.html y los %d archivos de datos con ?v=%s" % (len(datos.files_of(datos.load_index(REPO))) + 1, cur),
@@ -128,7 +129,7 @@ async def test_upgrade(p, chrome, R):
         await page.reload()
         await page.wait_for_function("typeof S === 'object' && document.querySelector('#tabbar button')", timeout=15000)
         off = await page.evaluate("({ v: APP_VERSION, keys: Object.keys(DATA).length })")
-        R.check(G, "sin conexión abre igual (index y datos desde la copia guardada)", off["v"] == cur and off["keys"] == 19, off)
+        R.check(G, "sin conexión abre igual (index y datos desde la copia guardada)", off["v"] == cur and off["keys"] == 21, off)
         await ctx.set_offline(False)
         await page.evaluate("() => { go('aperturas'); }")
         await page.wait_for_timeout(300)
@@ -165,7 +166,7 @@ def test_static(R):
     v_html = re.search(r'const APP_VERSION = "([^"]+)";', html).group(1)
     v_sw = re.search(r"const VERSION = '([^']+)';", sw).group(1)
     R.check(G, "sw.js y index.html declaran la misma versión", v_html == v_sw, (v_html, v_sw))
-    R.check(G, "index.html ya no trae DATA adentro", "const DATA = {" not in html and len(html.encode()) < 400000, "%d bytes" % len(html.encode()))
+    R.check(G, "index.html ya no trae DATA adentro", "const DATA = {" not in html and len(html.encode()) < 450000, "%d bytes" % len(html.encode()))
     _, probs = datos.check(REPO)
     R.check(G, "índice completo y todos los archivos en formato estándar (indentados)", not probs, probs[:3])
     one_line = [f for f in datos.files_of(datos.load_index(REPO)) if open(os.path.join(REPO, "data", f), encoding="utf-8").read().count("\n") < 3]

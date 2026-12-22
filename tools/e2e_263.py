@@ -32,6 +32,7 @@ async def main():
         b = await p.chromium.launch(executable_path=CHROME or None, args=["--no-sandbox"])
         for w, h in ((375, 667), (396, 858), (430, 932)):
             ctx = await b.new_context(viewport={"width": w, "height": h}, is_mobile=True, has_touch=True, service_workers="block")
+            await E.no_chesscom(ctx)
             page = await ctx.new_page(); errs = []; page.on("pageerror", lambda e: errs.append(str(e)))
             await E.boot(page, srv.url()); r = await page.evaluate(SWEEP)
             R.check("Ancho", "%d px: %d pantallas, ninguna se sale por el lado" % (w, r["n"]), r["n"] > 35 and not r["out"], r["out"][:4])
@@ -47,6 +48,7 @@ async def main():
             s = await page.evaluate("(() => { const c = getComputedStyle(document.getElementById('hdr')); return { p: c.position, bg: c.backgroundColor, b: getComputedStyle(document.body).backgroundColor, w: document.getElementById('hdr').offsetWidth >= innerWidth * .9, bf: c.backdropFilter || 'none', m: document.querySelector('meta[name=apple-mobile-web-app-status-bar-style]').content }; })()")
             R.check("Encabezado", "%s: fijo, opaco, ancho completo, barra de estado normal" % sch, s["p"] == "sticky" and s["bg"] == s["b"] and s["bg"].startswith("rgb(") and s["w"] and s["bf"] == "none" and s["m"] == "default", s)
         ctx = await b.new_context(viewport={"width": 430, "height": 873}, screen={"width": 430, "height": 932}, service_workers="block")
+        await E.no_chesscom(ctx)
         await ctx.add_init_script("Object.defineProperty(navigator, 'standalone', { get: () => true })")
         page = await ctx.new_page(); await E.boot(page, srv.url())
         g = await page.evaluate("({ h: document.documentElement.style.height, b: Math.round(document.getElementById('tabbar').getBoundingClientRect().bottom), i: innerHeight })")

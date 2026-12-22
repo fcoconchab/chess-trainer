@@ -333,7 +333,7 @@ def test_static(R):
     old = json.loads(subprocess.check_output(["git", "-C", REPO, "show", BASE_255 + ":data/radar.json"]))
     cur = json.load(open(os.path.join(REPO, "data", "radar.json"), encoding="utf-8"))
     D5 = {}
-    for f in datos.files_of(datos.load_index(REPO)):
+    for f in datos.old_files(REPO):
         if f == "radar.json" or f in LATER:
             continue
         a = subprocess.check_output(["git", "-C", REPO, "show", BASE_255 + ":data/" + f])

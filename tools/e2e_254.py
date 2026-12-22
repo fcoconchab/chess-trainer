@@ -121,9 +121,16 @@ async def text(page, sel):
     return await page.evaluate("s => { const e = document.querySelector(s); return e ? e.textContent : null; }", sel)
 
 
+async def no_chesscom(ctx):
+    """v2.7.0: la app lee Chess.com al abrir. En las pruebas responde sin partidas (ninguna petición real)."""
+    async def h(route): await route.fulfill(status=200, headers={"access-control-allow-origin": "*", "content-type": "application/json"}, body='{"games":[]}')
+    await ctx.route("https://api.chess.com/**", h)
+
+
 async def new_ctx(p, chrome, dark=False, sw=False):
     b = await p.chromium.launch(executable_path=chrome, args=["--no-sandbox"]) if chrome else await p.chromium.launch(args=["--no-sandbox"])
     ctx = await b.new_context(**IPHONE, color_scheme="dark" if dark else "light", service_workers="allow" if sw else "block")
+    await no_chesscom(ctx)
     page = await ctx.new_page()
     errs = []
     page.on("pageerror", lambda e: errs.append("pageerror: " + str(e)))
@@ -333,7 +340,7 @@ G4 = pgn(23, "Ana", "Beto", "1/2-1/2", "1. d4 d5 2. c4 c6 3. Nf3 Nf6", "Game dra
 
 
 async def paste_pgn(page, text_):
-    await page.evaluate("() => { line = null; go('partidas'); }")  # v2.6.4: pegar una partida vive en Mis partidas
+    await page.evaluate("() => { line = null; go('partidas'); }")  # v2.6.4: pegar una partida vive en Partidas
     await page.fill("#pgnBox", text_)
     await page.click("#pgnGo")
 
@@ -343,7 +350,9 @@ async def test_pgn(page, R):
     # el análisis sin motor basta para probar el color (los mates en 1 son exactos)
     await page.evaluate("""() => { S.set.lichessUser = ''; S.set.chesscomUser = ''; save();
       Engine.boot = async () => { throw new Error('sin motor en la prueba'); };
-      engineAnalysis = async () => { throw new Error('sin motor en la prueba'); }; }""")
+      engineAnalysis = async () => { throw new Error('sin motor en la prueba'); };
+      // v2.7.0: lo pegado de Chess.com pasa por ccAnalyze, que exige motor; aquí responde uno neutro (solo se prueba el color)
+      Engine.boot = async () => {}; const real = ccAnalyze; ccAnalyze = async (g, say) => { const ea = engineAnalysis; engineAnalysis = async s => s.map(() => ({ eval: 0 })); try { return await real(g, say); } finally { engineAnalysis = ea; } }; }""")
     err = await page.evaluate("""(() => { try { GA.analyzeGame({ id: 'x', moves: 'e4 e5', players: { white: { user: { name: 'a' } }, black: { user: { name: 'b' } } } }, ['c'], TREE); return 'sin error'; } catch (e) { return e.message; } })()""")
     R.check(G, "analyzeGame no adivina el color", err == "no sé con qué color jugaste", err)
     gs = await page.evaluate("t => pgnToGames(t, []).map(g => g.myColor)", G1 + G2)
@@ -363,12 +372,12 @@ async def test_pgn(page, R):
     n0 = await page.evaluate("S.games.length")
     await page.click("#pgnColorGo")
     await page.wait_for_function("S.games.length >= %d" % (n0 + 2), timeout=20000)
-    got = await page.evaluate("S.games.slice(-2).map(g => g.color + g.result)")
+    got = await page.evaluate("['Rival1', 'Rival2'].map(n => (g => g && g.color + g.result)(S.games.find(g => g.opponent === n)))")
     R.check(G, "partidas guardadas con tu color y resultado", got == ["wg", "bg"], got)
     # con el usuario guardado ya no pregunta
     await paste_pgn(page, G3)
     await page.wait_for_function("S.games.length >= %d" % (n0 + 3), timeout=20000)
-    got = await page.evaluate("S.games[S.games.length - 1].color + S.games[S.games.length - 1].result")
+    got = await page.evaluate("(g => g && g.color + g.result)(S.games.find(g => g.opponent === 'Rival3'))")
     R.check(G, "con tu usuario de Chess.com guardado no pregunta", got == "bp", got)
     # una partida de otros: elegir color a mano
     await paste_pgn(page, G4)
@@ -377,7 +386,7 @@ async def test_pgn(page, R):
     await page.click("[data-g='0'][data-c='b']")
     await page.click("#pgnColorGo")
     await page.wait_for_function("S.games.length >= %d" % (n0 + 4), timeout=20000)
-    got = await page.evaluate("S.games[S.games.length - 1].color + S.games[S.games.length - 1].result")
+    got = await page.evaluate("(g => g && g.color + g.result)(S.games.find(g => g.opponent === 'Ana'))")
     R.check(G, "elegir Con negras a mano", got == "be", got)
     await page.evaluate("() => { go('ajustes'); }")
     val = await page.evaluate("document.getElementById('chesscomUser').value")
