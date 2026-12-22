@@ -15,7 +15,7 @@ Chromium con perfil de iPhone. 46 pruebas · todo OK
 | Pantallas | 430 px claro: nada se sale por el lado | **OK** | [] |
 | Pantallas | 430 px claro: sin palabras difíciles ni textos rotos | **OK** | [] |
 | Pantallas | 430 px claro: botones fáciles de tocar | **OK** | [] |
-| Hoy | 430 px claro: cabe en poco más de una pantalla | **OK** | 1 |
+| Hoy | 430 px claro: cabe en poco más de una pantalla | **OK** | 1.07 |
 | Pantallas | 430 px claro: sin errores | **OK** | [] |
 | Pantallas | 375 px oscuro: nada se sale por el lado | **OK** | [] |
 | Pantallas | 375 px oscuro: sin palabras difíciles ni textos rotos | **OK** | [] |
@@ -28,7 +28,7 @@ Chromium con perfil de iPhone. 46 pruebas · todo OK
 | Pantallas | 430 px oscuro: nada se sale por el lado | **OK** | [] |
 | Pantallas | 430 px oscuro: sin palabras difíciles ni textos rotos | **OK** | [] |
 | Pantallas | 430 px oscuro: botones fáciles de tocar | **OK** | [] |
-| Hoy | 430 px oscuro: cabe en poco más de una pantalla | **OK** | 1 |
+| Hoy | 430 px oscuro: cabe en poco más de una pantalla | **OK** | 1.07 |
 | Pantallas | 430 px oscuro: sin errores | **OK** | [] |
 | Hoy | un solo botón principal: el del plan | **OK** | ['Empezar'] |
 | Hoy | la regla es la del plan, no 'juega rápido' | **OK** | Tu foco de esta semana¿Qué quiere él? Miro sus jaques y capturas.Esta semana: 1 vez en 2 partidas. |
@@ -47,6 +47,6 @@ Chromium con perfil de iPhone. 46 pruebas · todo OK
 | Resultado | lo que fallaste se ve en un tablero con flechas | **OK** |  |
 | Resultado | Listo vuelve a Hoy si venías del plan | **OK** |  |
 | Pantallas | sin errores en consola | **OK** | [] |
-| Paso 2.6.3 → actual | Actualizar carga la 2.7.2 con todo el progreso idéntico | **OK** |  |
+| Paso 2.6.3 → actual | Actualizar carga la 2.8.0 con todo el progreso idéntico | **OK** |  |
 | Paso 2.6.3 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.6.3 → actual | sin errores en consola | **OK** | [] |

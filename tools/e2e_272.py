@@ -27,10 +27,10 @@ async def test_app(p, R):
         b, ctx, page, errs = await E7.open_app(p, srv, net); await E7.idle(page)
         A = "Cifras"; R.check(A, "3 damas regaladas en las primeras 12, como en el plan", sum(any(x.get("q") for x in g["graves"]) for g in P[:12]) == 3 and not any(x.get("q") for g in P[12:] for x in g["graves"]))
         await page.evaluate("go('hoy')"); await page.wait_for_timeout(150); order = await page.evaluate("[...document.getElementById('view').children].map(x => x.className.split(' ')[0] + (x.classList.contains('plan4') ? ' plan4' : ''))")
-        R.check("Hoy", "el foco va justo bajo el plan y no queda otra regla", order[0].endswith("plan4") and order[1] == "regla" and order.count("regla") == 1, order)
+        R.check("Hoy", "el foco va justo bajo el plan y no queda otra regla", order[0].endswith("plan4") and order[1] == "focow" and await page.evaluate("document.querySelectorAll('.regla').length === 1"), order)
         await page.click(".regla.foco"); await page.wait_for_timeout(150); t = await E.text(page, "#vasTop")
         R.check(A, "un error grave cada N jugadas: últimas 8 y las 8 anteriores", "cada%d jugadas" % rate(now) in t.replace("\n", "") and "1 cada %d" % rate(bef) in t, (rate(now), rate(bef), t))
-        rows = await page.evaluate("[...document.querySelectorAll('.tr')].map(r => [r.querySelector('span').textContent, +r.querySelector('b').textContent, +r.querySelector('small').textContent.replace('antes ', '')])"); T = await page.evaluate("TIPOS")
+        rows = await page.evaluate("[...document.querySelectorAll('.card:not(#cuando) .tr')].map(r => [r.querySelector('span').textContent, +r.querySelector('b').textContent, +r.querySelector('small').textContent.replace('antes ', '')])"); T = await page.evaluate("TIPOS")
         cnt = lambda gs: collections.Counter(x["tipo"] for g in gs for x in g["graves"]); cn, cb = cnt(now), cnt(bef)
         R.check(A, "por tipo, ahora y antes", {r[0]: (r[1], r[2]) for r in rows} == {T[k]: (cn[k], cb[k]) for k in set(cn) | set(cb)}, rows)
         W = collections.OrderedDict()
@@ -41,7 +41,7 @@ async def test_app(p, R):
         R.check(A, "medición del plan: dama, enroque antes de la 11 y error grave", pm == ["0 de %d" % len(M), "%d de %d" % (sum(1 for g in M if g["castle"] and g["castle"] < 11), len(M)), "1 cada %d" % rate(M)] and "Van %d de 12" % len(M) in await E.text(page, "#view"), pm)
         # ── foco ──
         A = "Foco"; best = max(("cae", "suelta", "amenaza", "mate"), key=lambda k: cn[k]); f = await page.evaluate("S.foco")
-        R.check(A, "es el tipo que más se repite en las últimas 8", f and f["tipo"] == best and await page.evaluate("document.querySelectorAll('.tr.on').length === 1"), f)
+        R.check(A, "es el tipo que más se repite en las últimas 8", f and f["tipo"] == best and await page.evaluate("document.querySelectorAll('.card:not(#cuando) .tr.on').length === 1"), f)
         s = await page.evaluate("""() => { const D0 = Date, out = []; let off = 0; class FD extends D0 { constructor(...a) { if (a.length) super(...a); else super(D0.now() + off); } static now() { return D0.now() + off; } } window.Date = FD;
           const save0 = JSON.stringify([S.foco, S.focos, S.games]); const mon = () => { const d = new Date(); return (8 - d.getDay()) % 7 || 7; }; const w0 = new Date(); const to = mon();
           S.foco = { w: weekKey(), d: 'ayer', tipo: 'cae' }; out.push(weekFocus().tipo); // ya fijo: no cambia aunque los datos digan otra cosa

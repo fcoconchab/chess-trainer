@@ -98,5 +98,9 @@
   {
     "clave": "PARTIDAS",
     "archivo": "partidas.json"
+  },
+  {
+    "clave": "AMENAZAS",
+    "archivo": "amenazas.json"
   }
 ]

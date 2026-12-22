@@ -29,6 +29,6 @@ Chrome con perfil de iPhone. 28 pruebas · todo OK
 | General | recorre pantallas, fichas, planes y una sesión sin errores | **OK** | [] |
 | General | sin errores en consola en las pruebas de interfaz | **OK** | [] |
 | Paso 2.5.6 → actual | con la 2.5.6 abierta aparece Hay una versión nueva | **OK** | ('2.5.6', 'Hay una versión nueva de la app.Actualizar') |
-| Paso 2.5.6 → actual | Actualizar carga la 2.7.2 con su caché, los planes nuevos y el progreso intacto | **OK** | {'v': '2.7.2', 'caches': ['ajedrez-v2.7.2'], 'plans': ['londres', 'eslava', 'escandinava'], 'title': 'El ataque e4-e5', 'item': {'n': 2, 'ok': 2, 'f': 0, 'last' |
-| Paso 2.5.6 → actual | sin conexión abre la 2.7.2 y el plan de la Escandinava | **OK** |  |
+| Paso 2.5.6 → actual | Actualizar carga la 2.8.0 con su caché, los planes nuevos y el progreso intacto | **OK** | {'v': '2.8.0', 'caches': ['ajedrez-v2.8.0'], 'plans': ['londres', 'eslava', 'escandinava'], 'title': 'El ataque e4-e5', 'item': {'n': 2, 'ok': 2, 'f': 0, 'last' |
+| Paso 2.5.6 → actual | sin conexión abre la 2.8.0 y el plan de la Escandinava | **OK** |  |
 | Paso 2.5.6 → actual | sin errores en consola | **OK** | [] |

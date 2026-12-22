@@ -364,6 +364,8 @@ dl.teach dd.sen{margin-left:-10px;padding-left:10px;border-radius:0 5px 5px 0} /
 .wl{display:flex;gap:10px;margin-top:5px}.wl span{flex:1;text-align:center;font-size:.8rem}.wl small{display:block;font-size:.7rem;color:var(--ink-soft)}
 .pm>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--rule)}.pm{margin-top:10px}.pm small{display:block;font-size:.8rem;color:var(--ink-soft)}.pm b{white-space:nowrap}.pm b::before{margin-right:6px}.pm b.si::before{content:"✓";color:var(--ok)}.pm b.no::before{content:"✗";color:var(--err)}.pm b.va::before{content:"○";color:var(--ink-soft)}
 .card.vas{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;font-family:inherit;font-size:1rem;color:inherit;cursor:pointer}.card.vas b{display:block}.card.vas small{color:var(--ink-soft);font-size:.88rem}.card.vas .chev{font-style:normal;font-size:1.4rem}
+/* ═══ v2.8.0 · dos preguntas ═══ */
+.focow{background:var(--mark);border-radius:14px;margin-bottom:12px;padding-bottom:12px}.focow .regla{margin-bottom:0}.focow>.act{display:block;width:calc(100% - 24px);margin:0 12px}
 </style>
 </head>
 <body>
@@ -2380,7 +2382,7 @@ return exports;})();
 const Chess = ChessLib.Chess;
 </script>
 <script>
-const APP_VERSION = "2.7.2";
+const APP_VERSION = "2.8.0";
 /* ═══════════ DATOS (v2.5.5) ═══════════
    Viven en data/: un JSON legible por apertura o módulo, y data/indice.json con el orden de DATA.
    Se piden con ?v=APP_VERSION, así un index.html nuevo nunca se mezcla con datos guardados de otra versión.
@@ -2842,6 +2844,11 @@ function drillStep() {
     moveMode((f, t) => judgeMove(f, t));
   } else if (st.kind === "momento") { // v2.7.1: una posición de tu partida, sin avisar si ahí hubo un error
     R.moT = null; R.judging = false; p.innerHTML = drillAsk("", st.ask, st.hint, false);
+    moveMode((f, t) => judgeMomento(f, t));
+  } else if (st.kind === "suya") { // v2.8.0: juega la amenaza del rival
+    stepSuya(st);
+  } else if (st.kind === "mia") {
+    R.moT = null; R.judging = false; Board.set(it.fen, it.orient); p.innerHTML = drillAsk(st.ctx, st.ask, st.hint, false);
     moveMode((f, t) => judgeMomento(f, t));
   } else if (st.kind === "safe") {
     Board.arrow(it.mv.from, it.mv.to); Board.setMode("none");
@@ -5320,7 +5327,7 @@ function teachRadar(it, st, text) {
 function teachFor(text) {
   const R = run; if (!R) return null;
   const it = curItem(), st = curStep(); if (!it || !st) return null;
-  if (st.kind === "momento") return R.moT || null;
+  if (st.kind === "momento" || it.dos) return R.moT || null;
   if (it.card && momentOf(it.card)) return teachMoment(it.card);
   if (st.kind === "safe" && it.mv && it.fen) return teachSegura(it, text);
   if (RADAR_IDS.has(it.id) && (st.kind === "square" || st.kind === "take")) return teachRadar(it, st, text);
@@ -5654,7 +5661,7 @@ SCREENS.tactica = v => {
   const rows = ks => ks.filter(has).map(deckRow).join("");
   const themes = Object.keys(THEMES).map(t => { const a = themeAcc(t), n = DATA.MOTIVOS.filter(i => i.theme === t).length; return n ? '<button class="th" data-th="' + t + '"><span class="tn"><b>' + esc(THEMES[t]) + "</b></span><span class=\"tp\">" + (a == null ? plural(n, "posición", "posiciones") : a + "% de acierto") + '</span><span class="chev">›</span></button>' : ""; }).join("");
   const later = STAGE_DECKS[2].concat(STAGE_DECKS[3]).filter(has);
-  v.innerHTML = '<div class="h2">Lo de tu plan</div><div class="sub">Mirar antes de mover. Es lo que más partidas te salva.</div>' + rows(["segura", "radar"]) +
+  v.innerHTML = '<div class="h2">Lo de tu plan</div><div class="sub">Mirar antes de mover. Es lo que más partidas te salva.</div>' + rows(["segura", "dos", "radar"]) +
     '<div class="h2 h2s">¿Tienes más tiempo?</div>' + row1('id="startSession"', "Sesión mezclada", "12 minutos. Elijo yo, según lo que más te falla.") +
     fold("golpes", "Golpes y mates", "ganar material o la partida", rows(["motivos", "remates", "mate2", "castiga"]) + '<div class="card" style="margin-top:2px"><h3>Un golpe a la vez</h3>' + themes + "</div>") +
     fold("calculo", "Cálculo y defensa", "contar, defender, mirar todo", rows(["contar", "defiende", "escaneo", "partida"])) +
@@ -5662,7 +5669,7 @@ SCREENS.tactica = v => {
     (later.length ? fold("luegot", "Para más adelante", "sobre 800 de Elo", rows(later)) : "");
   bindFolds(v);
   $("startSession").onclick = startSession;
-  v.querySelectorAll("[data-deck]").forEach(b => b.onclick = () => { const k = b.dataset.deck; if (k === "ciclos") go("ciclos"); else if (k === "partida") startDeck("partida", { items: partidaItems(6) }); else if (k === "visual") startDeck("visual", { items: visItems(6) }); else startDeck(k); });
+  v.querySelectorAll("[data-deck]").forEach(b => b.onclick = () => { const k = b.dataset.deck; if (k === "ciclos") go("ciclos"); else if (k === "partida") startDeck("partida", { items: partidaItems(6) }); else if (k === "visual") startDeck("visual", { items: visItems(6) }); else if (k === "dos") startDos(); else startDeck(k); });
   v.querySelectorAll("[data-th]").forEach(b => b.onclick = () => { const its = DATA.MOTIVOS.filter(i => i.theme === b.dataset.th); startDeck("motivos", { items: selectItems(its, Math.min(6, its.length)) }); });
 };
 
@@ -6143,6 +6150,7 @@ function judgeMomento(from, to) {
 }
 const bestOf = it => it.card ? it.card.san : it.mom.best || it.mom.san;
 function momentoVerdict(it, mv, J, secs) {
+  if (it.dos) { dosVerdict(it, mv, J); return; }
   const R = run, m = it.mom, c = it.card, best = bestOf(it), bm = new Chess(it.fen).move(best), same = c && mv.san === m.played, isBest = mv.san === bm.san;
   const T = { fen: it.fen, rows: [], arrows: [], lbl: { g: "la buena" }, btn: "Ver la buena" }, good = [isBest || J.k ? "La buena" : "La mejor", sanWords(best) + " (" + best + ")." + (m.por ? " " + m.por : "")]; let title;
   if (J.k === 2) {
@@ -6331,6 +6339,118 @@ pickDue = (f => function (n) {
   const k = Math.ceil(n / 3), a = all.filter(c => c.tipo === fo && momentOf(c)).slice(0, k); return a.concat(all.filter(c => !a.includes(c))).slice(0, n);
 })(pickDue);
 seedDamas();
+
+/* ═══════════ v2.8.0 · Dos preguntas: primero él, después tú ═══════════
+   30 de sus 40 errores graves cayeron entre las jugadas 11 y 25, casi todos por no mirar la respuesta del rival. Aquí se entrena ese
+   orden con posiciones de sus partidas: 1) juegas la amenaza de él en el tablero (o dices que no hay); 2) juegas la tuya.
+   Amenaza: si él jugara otra vez, perderías 15 puntos o más de probabilidad de ganar. Verificado con Stockfish (data/amenazas.json);
+   en las partidas nuevas lo calcula el motor del teléfono. */
+const DOS_N = 6;
+if (!Array.isArray(S.amz)) S.amz = [];
+const otherTurn = fen => { const p = fen.split(" "); p[1] = p[1] === "w" ? "b" : "w"; p[3] = "-"; return p.join(" "); };
+const dosAll = () => (DATA.AMENAZAS || []).concat(S.amz || []);
+const dosItem = m => ({ id: "am:" + m.id, fen: m.fen, orient: m.color, last: m.last, line: "Jugada " + mnOf(m.ply), hide: true, mom: m, dos: 1, steps: [
+  { kind: "suya", ctx: "Primero él", ask: "¿Qué amenaza?", hint: "Juega por él: mueve su pieza a donde más daño te haría.", none: "No amenaza nada grave" },
+  { kind: "mia", ctx: "Ahora tú", ask: "¿Dejó algo suelto? Juega.", hint: "Tu jugada no puede dejarte peor." }] });
+DECKS.dos = { title: "Dos preguntas", sub: "¿Qué amenaza él? ¿Qué dejó suelto?", n: DOS_N, get items() { return dosAll().map(dosItem); } };
+GOAL_MS.dos = 90000;
+// 4 con amenaza y 2 sin: si siempre hubiera, no habría que mirar
+function startDos(opts) {
+  opts = opts || {}; const all = DECKS.dos.items, a = selectItems(all.filter(i => i.mom.amz), 4), b = selectItems(all.filter(i => !i.mom.amz), 2);
+  startDeck("dos", { items: shuffle(a.concat(b)), onDone: opts.onDone });
+}
+// qué te hace la amenaza, en una frase
+function threatText(m, uci) {
+  const o = otherTurn(m.fen), t = m.th[uci], pv = [uci].concat((t && t.slice(1)) || []); if (m.txt && uci === m.amz) return m.txt;
+  const P = swing(o, pv, m.color), r = P.mv[0]; if (!r) return "Te deja mucho peor."; if (/#$/.test(r.san)) return "Es jaque mate.";
+  const took = P.mv.filter(x => x.color !== m.color && x.captured && PV_VAL[x.captured] >= 3), dbl = P.lo <= -2;
+  if (r.captured && dbl) return "Se come tu " + PZ[r.captured] + " de " + r.to + ".";
+  if (took.length && dbl) return "Después se lleva tu " + PZ[took[0].captured] + " de " + took[0].to + ".";
+  return r.captured ? "Se come tu " + PZ[r.captured] + " de " + r.to + " y te deja peor." : "Te deja mucho peor.";
+}
+function whyBest(m, bm) {
+  if (m.por) return m.por; if (/#$/.test(bm.san)) return "Es jaque mate."; const B = swing(m.fen, m.line || [], m.color);
+  if (bm.captured && B.hi >= 2) return "Te comes su " + PZ[bm.captured] + " de " + bm.to + ".";
+  const v = m.amz && new Chess(otherTurn(m.fen)).move(uciMv(m.amz)); if (v && v.captured && v.to === bm.from) return "Sacas tu " + PZ[bm.piece] + " del peligro.";
+  return m.amz ? "Con ella su amenaza ya no te hace daño." : "";
+}
+async function threatClass(m, uci) { // 0 amenaza · 1 molesta · 2 no hace daño
+  const t = m.th[uci]; if (t) return t[0]; if (m.m) return 2;
+  if (Engine.dead) Engine.reset(); const ch = new Chess(otherTurn(m.fen)); ch.move(uciMv(uci)); if (ch.isCheckmate()) return 0;
+  const A = await evalFen(ch.fen(), ENG.deep), d = winPct(m.ev[0]) - winPct(povSc(A.sc, m.color)); if (d >= 15) m.th[uci] = [0].concat(A.lines[0] ? A.lines[0].pv.slice(0, 5) : []); return d >= 15 ? 0 : d >= 8 ? 1 : 2;
+}
+function stepSuya(st) {
+  const R = run, it = curItem(), ch = new Chess(otherTurn(it.fen)); R.moT = null; R.judging = false; Board.set(it.fen, it.orient);
+  $("panel").innerHTML = drillAsk(st.ctx, st.ask, st.hint, false); const b = document.createElement("button"); b.className = "opt ghost"; b.id = "noAmz"; b.textContent = st.none; b.onclick = () => judgeSuya(null); $("opts").appendChild(b);
+  Board.setMode("move", { canPick: sq => { const q = Board.pieceAt(sq); return !!q && q[0] !== it.orient; }, targetsOf: sq => ch.moves({ square: sq, verbose: true }).map(m => m.to), onMove: (f, t) => judgeSuya(f, t),
+    onMiss: sq => { const q = Board.pieceAt(sq); if (q && q[0] === it.orient) drillFb("Todavía no te toca. Mueve una pieza de él."); } });
+}
+function judgeSuya(from, to) {
+  const R = run; if (!R || R.answered || R.judging) return; const it = curItem(), m = it.mom, of = otherTurn(it.fen), mv = from && legalMv(of, from, to);
+  if (from && !mv) { drillFb("Él no puede jugar eso."); Board.clearSel(); return; }
+  const main = m.amz ? new Chess(of).move(uciMv(m.amz)) : null, at = R.pos, stp = R.step, live = () => run === R && R.pos === at && R.step === stp;
+  const show = (x, ok, title) => { // la amenaza queda jugada en el tablero, con flecha
+    const u = uciOf(x), rows = [["Qué te hace", threatText(m, u)]]; if (main && u !== m.amz) rows.push(["La peor", sanWords(main.san) + " (" + main.san + "). " + threatText(m, m.amz)]);
+    R.moT = { fen: it.fen, rows, arrows: [[x.from, x.to, "r"]], lbl: { r: "su amenaza" } }; Board.setMode("none"); Board.setMarks({ bad: [x.to] }); finishStep(ok, title, rows[0][1]); $("opts").innerHTML = "";
+  };
+  const reveal = () => { Board.set(it.fen, it.orient); Board.setMode("none"); R.judging = true; setTimeout(() => { if (!live()) return; Board.animate(main.from, main.to, () => { if (!live()) return; Board.move(main.from, main.to, moveExtra(main)); beep("bad"); R.judging = false; show(main, false, "Amenazaba " + sanWords(main.san).toLowerCase()); }); }, 250); };
+  const miss = msg => { R.attempts++; Board.shake(); if (R.attempts < 2) { drillFb(msg + " Te queda un intento.", true); return; } reveal(); };
+  if (!mv) { if (!main) { R.moT = { fen: it.fen, rows: [["Bien visto", "Nada suyo te hace daño serio ahora. Sigue con tu plan."]], arrows: [] }; Board.setMode("none"); finishStep(true, "Correcto: nada grave", "Nada suyo te hace daño serio ahora."); $("opts").innerHTML = ""; } else miss("Sí hay una amenaza."); return; }
+  R.judging = true; Board.clearSel(); Board.setMode("none"); Board.move(mv.from, mv.to, moveExtra(mv)); beep("move"); const slow = setTimeout(() => { if (live() && R.judging) drillFb("Mirando esa jugada…"); }, 250);
+  const again = () => setTimeout(() => { if (!live() || R.answered) return; const fb = $("fb") ? $("fb").textContent : "", cl = $("panel").className; $("opts").innerHTML = ""; stepSuya(curStep()); $("panel").className = cl; drillFb(fb); }, 700);
+  threatClass(m, uciOf(mv)).then(k => { clearTimeout(slow); if (!live()) return; R.judging = false;
+    if (k === 0) { show(mv, true, "Sí: eso amenaza"); return; }
+    if (!main) { R.moT = { fen: it.fen, rows: [["Esta vez", "Esa jugada no es grave. Aquí no había ninguna amenaza seria."]], arrows: [] }; Board.set(it.fen, it.orient); finishStep(false, "No amenazaba nada grave", "Aquí no había ninguna amenaza grave."); $("opts").innerHTML = ""; return; }
+    if (k === 1) { drillFb("Eso molesta, pero hay algo peor. Busca otra."); again(); return; }
+    miss("Eso no es grave. Mira sus jaques y capturas."); if (!R.answered && R.attempts < 2) again();
+  }, () => { clearTimeout(slow); if (!live()) return; R.judging = false; drillFb("No pude comprobar esa jugada ahora. Prueba otra: no cuenta."); again(); });
+}
+function dosVerdict(it, mv, J) {
+  const R = run, m = it.mom, bm = new Chess(it.fen).move(m.best), isBest = mv.san === bm.san, why = whyBest(m, bm), T = { fen: it.fen, rows: [], arrows: [], lbl: { g: J.k ? "la buena" : "tu jugada" }, btn: "Ver la buena" }; let title;
+  const good = [J.k || isBest ? "La buena" : "La mejor", sanWords(bm.san) + " (" + bm.san + ")." + (why ? " " + why : "")];
+  if (J.k === 2) {
+    const u = J.reply && uciOf(J.reply), was = !!m.amz && u && m.th[u] && m.th[u][0] === 0, w = whatHappens(it, mv, J.pun);
+    title = was ? "Era justo su amenaza" : J.reply && /#/.test(J.reply.san) ? "Es mate en contra" : "Ahí se te va"; if (J.reply) T.arrows = [[J.reply.from, J.reply.to, "r"]];
+    T.rows = [["Qué pasó", was && J.reply.captured ? "Su " + PZ[J.reply.piece] + " se come tu " + PZ[J.reply.captured] + " de " + J.reply.to + "." : w.que], good, ["Señal", was ? "Primero para su amenaza. Después busca la tuya." : w.sen || "Antes de soltar, mira sus jaques y capturas.", "sen"]]; T.replay = [{ from: bm.from, to: bm.to }];
+  } else if (J.k === 1) { title = "Sirve, pero había algo mejor"; T.arrows = [[bm.from, bm.to, "g"]]; T.rows = [good]; T.replay = [{ from: bm.from, to: bm.to }]; }
+  else { title = m.amz ? "Bien: su amenaza ya no te hace daño" : "Bien: no regala nada"; T.arrows = [[mv.from, mv.to, "g"]]; if (!isBest) T.rows = [good]; else if (why && !/ya no te hace daño/.test(why)) T.rows = [["Por qué", why]]; }
+  R.moT = T; if (J.k === 2) R.attempts++; Board.setMarks(J.k === 2 ? { bad: [J.reply ? J.reply.to : mv.to] } : { good: [mv.from, mv.to] }); finishStep(J.k !== 2, title, T.rows[0] ? T.rows[0][1] : "");
+  const v = $("panel").querySelector(".verdict"); if (v) { v.classList.add("mo"); v.insertAdjacentHTML("beforeend", '<p class="esa">En la partida: ' + (mv.san === m.played ? "la misma" : esc(sanWords(m.played).toLowerCase())) + (m.secs != null ? ", en " + m.secs + " s" : "") + ".</p>"); }
+}
+
+/* ── Cuándo se te va: por etapa de la partida ── */
+const ETAPAS = [["Jugadas 1 a 10", 1, 10], ["Jugadas 11 a 25", 11, 25], ["Jugada 26 en adelante", 26, 999]];
+const inStage = (gs, a, b) => gs.reduce((s, g) => s + g.graves.filter(x => { const n = mnOf(x.ply); return n >= a && n <= b; }).length, 0);
+function stageHtml(now, bef) {
+  const c = ETAPAS.map(e => inStage(now, e[1], e[2])), mx = Math.max(1, ...c), top = c.indexOf(Math.max(...c));
+  return '<div class="card" id="cuando"><h3>Cuándo se te va</h3><div class="tp">' + ETAPAS.map((e, i) => '<div class="tr' + (i === top ? " on" : "") + '"><span>' + e[0] + '</span><div><i style="width:' + Math.max(c[i] ? 4 : 0, c[i] / mx * 100) + '%"></i></div><b>' + c[i] + "</b>" + (bef.length ? "<small>antes " + inStage(bef, e[1], e[2]) + "</small>" : "") + "</div>").join("") + '</div><button class="act sec" data-dos style="margin-top:14px">Practicar con Dos preguntas</button></div>';
+}
+const bindDos = v => v.querySelectorAll("[data-dos]").forEach(b => { b.onclick = () => startDos(); });
+const _vas280 = SCREENS.vas;
+SCREENS.vas = v => { _vas280(v); const all = counted(); if (!all.length) return; const t = v.querySelector(".tp"), c = t && t.closest(".card"); if (c) c.insertAdjacentHTML("afterend", stageHtml(all.slice(-LAST_N), all.slice(-LAST_N * 2, -LAST_N))); bindDos(v); };
+const _hoy280 = SCREENS.hoy;
+SCREENS.hoy = v => { _hoy280(v); const r = v.querySelector(".regla"); if (r) { const w = document.createElement("div"); w.className = "focow"; r.replaceWith(w); w.appendChild(r); w.insertAdjacentHTML("beforeend", '<button class="act sec" data-dos>Practicarlo, 5 min</button>'); } bindDos(v); };
+const _deckdone280 = SCREENS.deckdone;
+SCREENS.deckdone = v => { _deckdone280(v); const r = scr.r; if (!r || r.key !== "dos") return; const ag = $("again"); if (ag) { ag.textContent = "Otras " + DOS_N; ag.onclick = () => startDos(); }
+  const c = v.querySelector(".card.big"); if (c) c.insertAdjacentHTML("beforeend", '<p class="vd">En tu próxima partida, desde la jugada 11: ¿qué amenaza? ¿qué dejó suelto?</p>'); };
+
+/* ── Partidas nuevas: 1 posición con amenaza y 1 tranquila, comprobadas por el motor ── */
+async function pickThreats(g, R, an, bad) {
+  const sans = g.moves.trim().split(/\s+/), my = g.myColor, ch = new Chess(), cand = []; const scOf = a => a.mate != null ? (a.mate > 0 ? MATE_SC - a.mate : -MATE_SC - a.mate) : a.eval;
+  for (let i = 0; i < sans.length && i < 50; i++) { const fen = ch.fen(), chk = ch.inCheck(), m = ch.move(sans[i]); if (i < 20 || m.color !== my || chk || !an[i - 1] || bad.includes(i + 1)) continue; const w = winPct(povSc(scOf(an[i - 1]), my)); if (w < 12 || w > 97) continue;
+    cand.push({ id: R.id + ":" + (i + 1), g: R.id, ply: i + 1, fen, color: my, last: sans[i - 1], played: m.san, secs: spent(g, i), t: R.t }); }
+  const out = []; let hot = 0, calm = 0;
+  for (const o of shuffle(cand).slice(0, 7)) {
+    if (hot && calm) break; const N = await evalFen(otherTurn(o.fen), { depth: 14, movetime: 2500, multipv: 5 }), B = await evalFen(o.fen, { depth: 16, movetime: 3500, multipv: 5 }), s = povSc(B.sc, my), ws = winPct(s);
+    const L = N.lines.map(l => ({ u: l.uci, pv: l.pv, d: ws - winPct(povSc(l.sc, my)) })).sort((a, b) => b.d - a.d), big = L.filter(x => x.d >= 15); if (!L.length) continue;
+    const P = swing(otherTurn(o.fen), L[0].pv.slice(0, 6), my), isMate = P.mv[0] && /#$/.test(P.mv[0].san); const yes = L[0].d >= 25 && big.length <= 4 && (P.lo <= -2 || isMate), no = L[0].d < 5; if (!(yes && !hot) && !(no && !calm)) continue;
+    o.th = {}; L.filter(x => x.d >= 8).forEach(x => { o.th[x.u] = [x.d >= 15 ? 0 : 1].concat(x.pv.slice(1, 6)); }); o.amz = yes ? L[0].u : null; o.ok = B.lines.filter(l => ws - winPct(povSc(l.sc, my)) < 4).map(l => l.uci); o.best = sanFromUci(o.fen, B.lines[0].uci); o.line = B.lines[0].pv.slice(0, 5); o.ev = [s, s];
+    out.push(o); if (yes) hot++; else calm++;
+  }
+  return out;
+}
+ccAnalyze = (f => async function (g, say) { const R = await f(g, say); try { R.amz = await pickThreats(g, R, g.analysis, (R.graves || []).map(x => x.ply).concat((R.top || []).map(x => x.ply), (R.norm || []).map(x => x.ply))); } catch (e) { R.amz = []; } return R; })(ccAnalyze);
+ccSave = (f => function (R) { const n = R.amz || []; delete R.amz; f(R); n.forEach(m => { if (!S.amz.some(x => x.id === m.id)) S.amz.push(m); }); S.amz = S.amz.slice(-40); save(); })(ccSave);
 
 /* ═══════════ ARRANQUE ═══════════ */
 document.addEventListener("keydown", e => {
