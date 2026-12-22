@@ -15,7 +15,7 @@ Reporte de Francisco (22 dic): "Me cuesta seguirlo. ¿Es una amenaza grande si n
 - Explica los cambios: "Si lo comes, pierdes caballo y dama; él, dama". Y cuándo ofrecer damas: "sigues 6 puntos arriba, con ventaja te conviene".
 
 ## Título borroso
-Seguía borroso en su iPhone. iOS difumina una franja bajo la hora y no hay forma conocida de apagarlo desde una app web. Ahora el título empieza más abajo, fuera de esa franja. Solo se puede confirmar en el iPhone.
+Seguía borroso en su iPhone. La captura muestra una franja difuminada bajo la hora; creo que la pone iOS, pero no lo pude probar aquí. Ahora el título empieza más abajo, fuera de esa franja. Solo se puede confirmar en el iPhone.
 
 ## Sin cambios
 Aperturas y Finales: sus números ahí igualan o superan a los de sus pares. No se agregan ejercicios, aperturas ni bots.
