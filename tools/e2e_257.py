@@ -161,7 +161,7 @@ def sin_errores(raw):
 def test_static(R):
     G = "Datos"
     changed = []
-    for f in datos.files_of(datos.load_index(REPO)):
+    for f in datos.old_files(REPO):
         a = subprocess.check_output(["git", "-C", REPO, "show", BASE_256 + ":data/" + f])
         b = open(os.path.join(REPO, "data", f), "rb").read()
         if a != b and not (f.split("/")[0] in ("repertorio", "mas-adelante") and sin_errores(a) == sin_errores(b)):

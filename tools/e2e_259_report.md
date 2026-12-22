@@ -5,7 +5,7 @@ Chrome con perfil de iPhone. 15 pruebas · todo OK
 | Grupo | Prueba | Estado | Detalle |
 |---|---|---|---|
 | Datos | rama_259.py --check: data/ tiene la rama tal cual | **OK** | rama_259 --check: OK |
-| Datos | respecto de la 2.5.8 solo cambia data/repertorio/escandinava.json (más lo de versiones posteriores) | **OK** | ['data/mas-adelante/carokann.json', 'data/mas-adelante/carokann_w.json', 'data/mas-adelante/escandinava_w.json', 'data/mas-adelante/espanola.json', 'data/mas-ad |
+| Datos | respecto de la 2.5.8 solo cambia data/repertorio/escandinava.json (más lo de versiones posteriores) | **OK** | ['data/indice.json', 'data/mas-adelante/carokann.json', 'data/mas-adelante/carokann_w.json', 'data/mas-adelante/escandinava_w.json', 'data/mas-adelante/espanola |
 | Datos | las demás ramas, el concepto y el mapa de la Escandinava quedan iguales (salvo errores de la 2.6.1) | **OK** |  |
 | Datos | la rama es 1.e4 d5 2.Qf3 dxe4 ... y termina en tu 7...Nc6, como extra | **OK** | e4 d5 Qf3 dxe4 Qxe4 Nf6 Qe3 e5 Nf3 Bd6 Bc4 O-O d3 Nc6 |
 | App | la ficha muestra 2.Qf3 sin marcarla como principal | **OK** | –2.Qf3 (saca la dama temprano)7 jugadas tuyas› |
@@ -16,6 +16,6 @@ Chrome con perfil de iPhone. 15 pruebas · todo OK
 | General | recorre pantallas, fichas, planes y una sesión sin errores | **OK** | [] |
 | General | sin errores en consola | **OK** | [] |
 | Paso 2.5.8 → actual | con la 2.5.8 abierta aparece Hay una versión nueva | **OK** | 2.5.8 |
-| Paso 2.5.8 → actual | Actualizar carga la 2.6.4 con la rama nueva y el progreso de ¿Es segura?, Radar y ramas intacto | **OK** | {'v': '2.6.4', 'caches': ['ajedrez-v2.6.4'], 'rama': True, 's': {'n': 4, 'ok': 3, 'f': 1, 'last': 1, 'cs': 2}, 'r': {'n': 5, 'ok': 5, 'f': 0, 'last': 1, 'cs': 3 |
-| Paso 2.5.8 → actual | sin conexión abre la 2.6.4 y la ficha con la rama 2.Qf3 | **OK** |  |
+| Paso 2.5.8 → actual | Actualizar carga la 2.7.0 con la rama nueva y el progreso de ¿Es segura?, Radar y ramas intacto | **OK** | {'v': '2.7.0', 'caches': ['ajedrez-v2.7.0'], 'rama': True, 's': {'n': 4, 'ok': 3, 'f': 1, 'last': 1, 'cs': 2}, 'r': {'n': 5, 'ok': 5, 'f': 0, 'last': 1, 'cs': 3 |
+| Paso 2.5.8 → actual | sin conexión abre la 2.7.0 y la ficha con la rama 2.Qf3 | **OK** |  |
 | Paso 2.5.8 → actual | sin errores en consola | **OK** | [] |

@@ -4,9 +4,9 @@
 
 | Grupo | Prueba | Estado | Detalle |
 |---|---|---|---|
-| Ancho | 375 px: 43 pantallas, ninguna se sale por el lado | **OK** | [] |
+| Ancho | 375 px: 45 pantallas, ninguna se sale por el lado | **OK** | [] |
 | Ancho | 375 px: sin errores | **OK** | [] |
-| Ancho | 396 px: 44 pantallas, ninguna se sale por el lado | **OK** | [] |
+| Ancho | 396 px: 43 pantallas, ninguna se sale por el lado | **OK** | [] |
 | Ancho | 396 px: sin errores | **OK** | [] |
 | Ancho | 430 px: 45 pantallas, ninguna se sale por el lado | **OK** | [] |
 | Ancho | 430 px: sin errores | **OK** | [] |

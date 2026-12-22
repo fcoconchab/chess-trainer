@@ -1,0 +1,7176 @@
+[
+  {
+    "id": "cc184227384064:15",
+    "g": "cc184227384064",
+    "ply": 15,
+    "t": 1790112805000,
+    "fen": "r1b1k1nr/ppp2ppp/2np2q1/b3p3/2BPP3/2P1BN2/PP3PPP/RN1Q1RK1 w kq - 0 8",
+    "color": "w",
+    "last": "d6",
+    "played": "Qd3",
+    "secs": 9,
+    "k": "err",
+    "best": "d5",
+    "line": [
+      "d4d5",
+      "c6e7",
+      "d1a4",
+      "c8d7",
+      "a4a5"
+    ],
+    "ev": [
+      346,
+      0
+    ],
+    "pun": [
+      "g8f6",
+      "b1d2",
+      "e8g8",
+      "f3h4",
+      "g6h5"
+    ],
+    "loss": 28,
+    "tipo": "regalo",
+    "que": "No regalaste nada, pero dejaste pasar un alfil gratis.",
+    "por": "Tu peón echa al caballo de c6. Después tu dama da jaque en a4 y se come el alfil de a5.",
+    "sen": "Su alfil de a5 solo lo cuidaba el caballo de c6.",
+    "m": {
+      "d4d5": [
+        0
+      ],
+      "d4e5": [
+        1,
+        "c8g4"
+      ],
+      "c4b5": [
+        1,
+        "c8h3"
+      ],
+      "b1d2": [
+        1,
+        "a5b6"
+      ],
+      "g1h1": [
+        1,
+        "a5b6"
+      ],
+      "b1a3": [
+        1,
+        "c8g4"
+      ],
+      "f3g5": [
+        1,
+        "g8h6"
+      ],
+      "d1a4": [
+        1,
+        "e5d4"
+      ],
+      "b2b4": [
+        2,
+        "a5b6"
+      ],
+      "c4e2": [
+        2,
+        "a5b6"
+      ],
+      "c4d3": [
+        2,
+        "a5b6"
+      ],
+      "a2a3": [
+        2,
+        "a5b6"
+      ],
+      "h2h3": [
+        2,
+        "e5d4"
+      ],
+      "g2g3": [
+        2,
+        "c8g4"
+      ],
+      "a2a4": [
+        2,
+        "e5d4"
+      ],
+      "f3h4": [
+        2,
+        "g6e4"
+      ],
+      "c4b3": [
+        2,
+        "g8e7"
+      ],
+      "f1e1": [
+        2,
+        "e5d4"
+      ],
+      "d1c2": [
+        2,
+        "a5b6"
+      ],
+      "h2h4": [
+        2,
+        "e5d4"
+      ],
+      "d1b3": [
+        2,
+        "a5b6"
+      ],
+      "e3d2": [
+        2,
+        "c8g4"
+      ],
+      "c4d5": [
+        2,
+        "e5d4"
+      ],
+      "e3c1": [
+        2,
+        "e5d4"
+      ],
+      "d1e2": [
+        2,
+        "g8f6"
+      ],
+      "b2b3": [
+        2,
+        "g8f6"
+      ],
+      "f3d2": [
+        2,
+        "a5b6"
+      ],
+      "f3e1": [
+        2,
+        "e5d4"
+      ],
+      "d1d2": [
+        2,
+        "g8f6"
+      ],
+      "e3g5": [
+        2,
+        "e5d4"
+      ],
+      "d1c1": [
+        2,
+        "g8f6"
+      ],
+      "d1d3": [
+        2,
+        "g8f6"
+      ],
+      "d1e1": [
+        2,
+        "e5d4"
+      ],
+      "c4f7": [
+        2,
+        "e8f7"
+      ],
+      "e3h6": [
+        2,
+        "g8h6"
+      ],
+      "f3e5": [
+        2,
+        "d6e5"
+      ],
+      "e3f4": [
+        2,
+        "e5f4"
+      ],
+      "g2g4": [
+        2,
+        "c8g4"
+      ],
+      "c4e6": [
+        2,
+        "f7e6"
+      ],
+      "c4a6": [
+        2,
+        "b7a6"
+      ]
+    }
+  },
+  {
+    "id": "cc184227384064:17",
+    "g": "cc184227384064",
+    "ply": 17,
+    "t": 1790112805000,
+    "fen": "r3k1nr/ppp2ppp/2np2q1/b3p3/2BPP3/2PQBN1b/PP3PPP/RN3RK1 w kq - 2 9",
+    "color": "w",
+    "last": "Bh3",
+    "played": "Nh4",
+    "secs": 17,
+    "k": "err",
+    "best": "Ng5",
+    "line": [
+      "f3g5",
+      "h3g2",
+      "c4f7",
+      "g6f7",
+      "g5f7"
+    ],
+    "ev": [
+      460,
+      -2
+    ],
+    "pun": [
+      "g6h5",
+      "h4f5",
+      "h3f5",
+      "e4f5",
+      "e5d4"
+    ],
+    "loss": 35,
+    "tipo": "regalo",
+    "que": "Atacaste su dama, pero ella se va a h5 y todo queda parejo.",
+    "por": "Tu caballo tapa el ataque contra g2, ataca su alfil de h3 y se suma a tu alfil contra f7.",
+    "sen": "Su alfil de h3 no tenía quién lo cuidara.",
+    "gift": 1,
+    "m": {
+      "f3g5": [
+        0
+      ],
+      "c4f7": [
+        2,
+        "g6f7"
+      ],
+      "f3h4": [
+        2,
+        "g6h5"
+      ],
+      "f3e1": [
+        2,
+        "e5d4"
+      ],
+      "e3g5": [
+        2,
+        "h3g2"
+      ],
+      "g2g3": [
+        2,
+        "h3f1"
+      ],
+      "g2g4": [
+        2,
+        "g6g4"
+      ],
+      "a2a3": [
+        2,
+        "g6g2"
+      ],
+      "b2b3": [
+        2,
+        "g6g2"
+      ],
+      "d4d5": [
+        2,
+        "g6g2"
+      ],
+      "a2a4": [
+        2,
+        "g6g2"
+      ],
+      "g1h1": [
+        2,
+        "g6g2"
+      ],
+      "d4e5": [
+        2,
+        "g6g2"
+      ],
+      "b1d2": [
+        2,
+        "g6g2"
+      ],
+      "b1a3": [
+        2,
+        "g6g2"
+      ],
+      "f3d2": [
+        2,
+        "g6g2"
+      ],
+      "f3e5": [
+        2,
+        "g6g2"
+      ],
+      "e3c1": [
+        2,
+        "g6g2"
+      ],
+      "e3d2": [
+        2,
+        "g6g2"
+      ],
+      "e3f4": [
+        2,
+        "g6g2"
+      ],
+      "e3h6": [
+        2,
+        "g6g2"
+      ],
+      "c4b3": [
+        2,
+        "g6g2"
+      ],
+      "c4b5": [
+        2,
+        "g6g2"
+      ],
+      "c4d5": [
+        2,
+        "g6g2"
+      ],
+      "c4a6": [
+        2,
+        "g6g2"
+      ],
+      "c4e6": [
+        2,
+        "g6g2"
+      ],
+      "f1c1": [
+        2,
+        "g6g2"
+      ],
+      "f1d1": [
+        2,
+        "g6g2"
+      ],
+      "f1e1": [
+        2,
+        "g6g2"
+      ],
+      "d3d1": [
+        2,
+        "g6g2"
+      ],
+      "d3c2": [
+        2,
+        "g6g2"
+      ],
+      "b2b4": [
+        2,
+        "g6g2"
+      ],
+      "d3d2": [
+        2,
+        "g6g2"
+      ],
+      "d3e2": [
+        2,
+        "g6g2"
+      ]
+    }
+  },
+  {
+    "id": "cc184235106022:6",
+    "g": "cc184235106022",
+    "ply": 6,
+    "t": 1790130974000,
+    "fen": "rnbqkbnr/ppp2ppp/8/3pp3/6P1/5P1P/PPPPP3/RNBQKBNR b KQkq - 0 3",
+    "color": "b",
+    "last": "f3",
+    "played": "Nf6",
+    "secs": 2,
+    "k": "err",
+    "best": "Qh4#",
+    "line": [
+      "d8h4"
+    ],
+    "ev": [
+      9999,
+      175
+    ],
+    "pun": [
+      "e2e3",
+      "d5d4",
+      "e3e4",
+      "f6d7",
+      "d2d3"
+    ],
+    "loss": 34,
+    "tipo": "regalo",
+    "que": "Tenías mate en una y le diste tiempo de abrirle salida a su rey.",
+    "por": "Tu dama da jaque por la diagonal de h4 a e1. Nada puede taparla y su rey no tiene adónde ir.",
+    "sen": "Movió los peones de f y g: la diagonal hacia su rey quedó abierta.",
+    "gift": 1,
+    "m": {
+      "d8h4": [
+        0
+      ],
+      "h7h5": [
+        2,
+        "f1g2"
+      ],
+      "b8c6": [
+        2,
+        "f1g2"
+      ],
+      "c8e6": [
+        2,
+        "f1g2"
+      ],
+      "f8e7": [
+        2,
+        "f1g2"
+      ],
+      "f8c5": [
+        2,
+        "e2e3"
+      ],
+      "g8e7": [
+        2,
+        "d2d4"
+      ],
+      "f7f5": [
+        2,
+        "f1g2"
+      ],
+      "f8d6": [
+        2,
+        "f1g2"
+      ],
+      "d5d4": [
+        2,
+        "f1g2"
+      ],
+      "c7c6": [
+        2,
+        "f1g2"
+      ],
+      "c8d7": [
+        2,
+        "f1g2"
+      ],
+      "f8b4": [
+        2,
+        "f1g2"
+      ],
+      "a7a5": [
+        2,
+        "e2e3"
+      ],
+      "a7a6": [
+        2,
+        "e2e3"
+      ],
+      "d8d6": [
+        2,
+        "e2e4"
+      ],
+      "b8a6": [
+        2,
+        "f1g2"
+      ],
+      "e5e4": [
+        2,
+        "f1g2"
+      ],
+      "c7c5": [
+        2,
+        "f1g2"
+      ],
+      "h7h6": [
+        2,
+        "f1g2"
+      ],
+      "g8f6": [
+        2,
+        "e2e3"
+      ],
+      "d8e7": [
+        2,
+        "f1g2"
+      ],
+      "g7g6": [
+        2,
+        "f1g2"
+      ],
+      "c8f5": [
+        2,
+        "f1g2"
+      ],
+      "b7b6": [
+        2,
+        "f1g2"
+      ],
+      "d8f6": [
+        2,
+        "h3h4"
+      ],
+      "f7f6": [
+        2,
+        "e2e4"
+      ],
+      "g8h6": [
+        2,
+        "f1g2"
+      ],
+      "b8d7": [
+        2,
+        "f1g2"
+      ],
+      "f8a3": [
+        2,
+        "e2e3"
+      ],
+      "b7b5": [
+        2,
+        "e2e3"
+      ],
+      "d8d7": [
+        2,
+        "d2d4"
+      ],
+      "d8g5": [
+        2,
+        "h3h4"
+      ],
+      "e8d7": [
+        2,
+        "f1g2"
+      ],
+      "g7g5": [
+        2,
+        "d2d4"
+      ],
+      "e8e7": [
+        2,
+        "e2e4"
+      ],
+      "c8g4": [
+        2,
+        "h3g4"
+      ]
+    }
+  },
+  {
+    "id": "cc184235106022:32",
+    "g": "cc184235106022",
+    "ply": 32,
+    "t": 1790130974000,
+    "fen": "1r2r1k1/3nbppp/Q1pqb3/3pp3/1P4P1/P1PPPP1P/4N1B1/RNB2RK1 b - - 2 16",
+    "color": "b",
+    "last": "Qa6",
+    "played": "Bh4",
+    "secs": 27,
+    "k": "err",
+    "best": "Ra8",
+    "line": [
+      "b8a8",
+      "a6b7",
+      "e8b8",
+      "b7a8",
+      "b8a8"
+    ],
+    "ev": [
+      125,
+      -414
+    ],
+    "pun": [
+      "a6a4",
+      "f7f5",
+      "g4f5",
+      "e6f5",
+      "e3e4"
+    ],
+    "loss": 43,
+    "tipo": "regalo",
+    "que": "Su dama estaba atrapada en a6 y la dejaste escapar a a4.",
+    "por": "Tu torre ataca su dama y no le queda una casilla buena. Se la ganas por una torre.",
+    "sen": "Su dama estaba sola en tu campo, casi sin casillas.",
+    "m": {
+      "b8a8": [
+        0
+      ],
+      "e6f5": [
+        2,
+        "g4f5"
+      ],
+      "f7f5": [
+        2,
+        "a6a4"
+      ],
+      "h7h5": [
+        2,
+        "a6a4"
+      ],
+      "e6g4": [
+        2,
+        "a6a4"
+      ],
+      "e8f8": [
+        2,
+        "d3d4"
+      ],
+      "e7d8": [
+        2,
+        "a6a4"
+      ],
+      "d7b6": [
+        2,
+        "d3d4"
+      ],
+      "e5e4": [
+        2,
+        "d3e4"
+      ],
+      "e7h4": [
+        2,
+        "a6a4"
+      ],
+      "d7f8": [
+        2,
+        "d3d4"
+      ],
+      "b8d8": [
+        2,
+        "a6a4"
+      ],
+      "e7g5": [
+        2,
+        "a6a4"
+      ],
+      "g7g6": [
+        2,
+        "a6a4"
+      ],
+      "g7g5": [
+        2,
+        "a6a4"
+      ],
+      "d7f6": [
+        2,
+        "a6a4"
+      ],
+      "d5d4": [
+        2,
+        "f3f4"
+      ],
+      "e8d8": [
+        2,
+        "a6a4"
+      ],
+      "g8h8": [
+        2,
+        "a6a4"
+      ],
+      "h7h6": [
+        2,
+        "a6a4"
+      ],
+      "f7f6": [
+        2,
+        "a6a4"
+      ],
+      "d6c7": [
+        2,
+        "a6a4"
+      ],
+      "b8c8": [
+        2,
+        "a6a4"
+      ],
+      "e7f6": [
+        2,
+        "a6a4"
+      ],
+      "e8c8": [
+        2,
+        "a6a4"
+      ],
+      "b8b6": [
+        2,
+        "a6a4"
+      ],
+      "e7f8": [
+        2,
+        "a6a4"
+      ],
+      "g8f8": [
+        2,
+        "a6a4"
+      ],
+      "b8b5": [
+        2,
+        "a6a4"
+      ],
+      "c6c5": [
+        2,
+        "a6d6"
+      ],
+      "d7c5": [
+        2,
+        "b4c5"
+      ],
+      "b8b4": [
+        2,
+        "a3b4"
+      ],
+      "d6c5": [
+        2,
+        "b4c5"
+      ],
+      "b8b7": [
+        2,
+        "a6b7"
+      ],
+      "d6b4": [
+        2,
+        "a3b4"
+      ]
+    }
+  },
+  {
+    "id": "cc184235106022:34",
+    "g": "cc184235106022",
+    "ply": 34,
+    "t": 1790130974000,
+    "fen": "1r2r1k1/3n1ppp/Q1pqb3/3pp3/1P4Pb/P1PPPP1P/3BN1B1/RN3RK1 b - - 4 17",
+    "color": "b",
+    "last": "Bd2",
+    "played": "Bg3",
+    "secs": 26,
+    "k": "err",
+    "best": "Ra8",
+    "line": [
+      "b8a8",
+      "a6a8",
+      "e8a8",
+      "d2e1",
+      "h4e1"
+    ],
+    "ev": [
+      125,
+      -463
+    ],
+    "pun": [
+      "a6a4",
+      "g3h4",
+      "a4d1",
+      "e5e4",
+      "d2e1"
+    ],
+    "loss": 46,
+    "tipo": "regalo",
+    "que": "Su dama seguía atrapada en a6 y otra vez se escapó a a4.",
+    "por": "Tu torre ataca su dama y no le queda una casilla buena. Se la ganas por una torre.",
+    "sen": "Era la misma oportunidad de la jugada anterior.",
+    "gift": 1,
+    "m": {
+      "b8a8": [
+        0
+      ],
+      "f7f5": [
+        2,
+        "d3d4"
+      ],
+      "d7b6": [
+        2,
+        "d2e1"
+      ],
+      "h7h5": [
+        2,
+        "d3d4"
+      ],
+      "e6f5": [
+        2,
+        "a6a4"
+      ],
+      "e6g4": [
+        2,
+        "a6a4"
+      ],
+      "e8f8": [
+        2,
+        "a6a4"
+      ],
+      "g7g5": [
+        2,
+        "d3d4"
+      ],
+      "d6e7": [
+        2,
+        "a6a4"
+      ],
+      "d7f6": [
+        2,
+        "d3d4"
+      ],
+      "e8e7": [
+        2,
+        "a6a4"
+      ],
+      "d5d4": [
+        2,
+        "f3f4"
+      ],
+      "e5e4": [
+        2,
+        "d3e4"
+      ],
+      "d6c7": [
+        2,
+        "a6a4"
+      ],
+      "g7g6": [
+        2,
+        "a6a4"
+      ],
+      "b8d8": [
+        2,
+        "d3d4"
+      ],
+      "h4g5": [
+        2,
+        "a6a4"
+      ],
+      "b8c8": [
+        2,
+        "d3d4"
+      ],
+      "h4d8": [
+        2,
+        "a6a4"
+      ],
+      "h4f2": [
+        2,
+        "f1f2"
+      ],
+      "d7f8": [
+        2,
+        "a6a4"
+      ],
+      "b8b6": [
+        2,
+        "a6a4"
+      ],
+      "g8h8": [
+        2,
+        "a6a4"
+      ],
+      "h7h6": [
+        2,
+        "d3d4"
+      ],
+      "f7f6": [
+        2,
+        "d3d4"
+      ],
+      "d6f8": [
+        2,
+        "a6a4"
+      ],
+      "e8d8": [
+        2,
+        "d3d4"
+      ],
+      "g8f8": [
+        2,
+        "d3d4"
+      ],
+      "e8c8": [
+        2,
+        "d3d4"
+      ],
+      "h4f6": [
+        2,
+        "a6a4"
+      ],
+      "h4e7": [
+        2,
+        "d3d4"
+      ],
+      "b8b5": [
+        2,
+        "d3d4"
+      ],
+      "h4g3": [
+        2,
+        "a6a4"
+      ],
+      "h4e1": [
+        2,
+        "a6a4"
+      ],
+      "d7c5": [
+        2,
+        "b4c5"
+      ],
+      "b8b7": [
+        2,
+        "a6b7"
+      ],
+      "b8b4": [
+        2,
+        "a3b4"
+      ],
+      "d6c5": [
+        2,
+        "b4c5"
+      ],
+      "d6b4": [
+        2,
+        "a3b4"
+      ],
+      "c6c5": [
+        2,
+        "a6d6"
+      ]
+    }
+  },
+  {
+    "id": "cc184235106022:52",
+    "g": "cc184235106022",
+    "ply": 52,
+    "t": 1790130974000,
+    "fen": "1r2r1k1/7p/QPp1bp2/8/1P1p3P/P2P1Pq1/3B2B1/RNR3K1 b - - 0 26",
+    "color": "b",
+    "last": "cxb6",
+    "played": "Kh8",
+    "secs": 12,
+    "k": "err",
+    "best": "Bh3",
+    "line": [
+      "e6h3",
+      "a6c4",
+      "g8h8",
+      "c4g8",
+      "h8g8"
+    ],
+    "ev": [
+      9996,
+      -347
+    ],
+    "pun": [
+      "d2e1",
+      "g3g7",
+      "a6a7",
+      "b8b7",
+      "a7b7"
+    ],
+    "loss": 78,
+    "tipo": "regalo",
+    "que": "Tenías un mate que no podía parar. Con rey a h8 le diste tiempo de defenderse con el alfil.",
+    "por": "Tu alfil se suma a tu dama contra g2. Amenaza mate y no lo puede evitar.",
+    "sen": "Tu dama ya estaba al lado de su rey: solo faltaba otra pieza.",
+    "gift": 1,
+    "m": {
+      "e6h3": [
+        0
+      ],
+      "e6d5": [
+        2,
+        "d2e1"
+      ],
+      "b8b6": [
+        2,
+        "d2e1"
+      ],
+      "b8a8": [
+        2,
+        "d2e1"
+      ],
+      "e6b3": [
+        2,
+        "b1c3"
+      ],
+      "g8h8": [
+        2,
+        "d2e1"
+      ],
+      "e6f7": [
+        2,
+        "b1c3"
+      ],
+      "e8e7": [
+        2,
+        "d2e1"
+      ],
+      "g3g7": [
+        2,
+        "c1c6"
+      ],
+      "e6a2": [
+        2,
+        "b1c3"
+      ],
+      "g3h4": [
+        2,
+        "b1c3"
+      ],
+      "b8d8": [
+        2,
+        "d2e1"
+      ],
+      "h7h6": [
+        2,
+        "d2e1"
+      ],
+      "h7h5": [
+        2,
+        "d2e1"
+      ],
+      "c6c5": [
+        2,
+        "d2e1"
+      ],
+      "b8b7": [
+        2,
+        "d2e1"
+      ],
+      "g8g7": [
+        2,
+        "a6a7"
+      ],
+      "e6f5": [
+        2,
+        "a6c4"
+      ],
+      "g8f8": [
+        2,
+        "d2e1"
+      ],
+      "e8f8": [
+        2,
+        "d2e1"
+      ],
+      "e8d8": [
+        2,
+        "d2e1"
+      ],
+      "g3g6": [
+        2,
+        "d2f4"
+      ],
+      "g3e5": [
+        2,
+        "a6a7"
+      ],
+      "b8c8": [
+        2,
+        "d2e1"
+      ],
+      "f6f5": [
+        2,
+        "a6a7"
+      ],
+      "e6g4": [
+        2,
+        "a6c4"
+      ],
+      "e8c8": [
+        2,
+        "d2e1"
+      ],
+      "g8f7": [
+        2,
+        "d2e1"
+      ],
+      "g3d6": [
+        2,
+        "a6a7"
+      ],
+      "e6d7": [
+        2,
+        "a6c4"
+      ],
+      "e6c8": [
+        2,
+        "a6c4"
+      ],
+      "e6c4": [
+        2,
+        "a6c4"
+      ],
+      "g3g2": [
+        2,
+        "g1g2"
+      ],
+      "g3h3": [
+        2,
+        "g2h3"
+      ],
+      "g3h2": [
+        2,
+        "g1h2"
+      ],
+      "g3g5": [
+        2,
+        "h4g5"
+      ],
+      "g3e1": [
+        2,
+        "d2e1"
+      ],
+      "g3f2": [
+        2,
+        "g1f2"
+      ],
+      "g3f3": [
+        2,
+        "g2f3"
+      ],
+      "g3f4": [
+        2,
+        "d2f4"
+      ],
+      "g3g4": [
+        2,
+        "f3g4"
+      ],
+      "g3c7": [
+        2,
+        "b6c7"
+      ]
+    }
+  },
+  {
+    "id": "cc184283286354:17",
+    "g": "cc184283286354",
+    "ply": 17,
+    "t": 1790212692000,
+    "fen": "rn1qk2r/ppp1b1p1/3p4/4pb1p/2B3n1/2PP1N2/PP1N1PPP/R1BQ1RK1 w kq - 0 9",
+    "color": "w",
+    "last": "h5",
+    "played": "Nh4",
+    "secs": 6,
+    "k": "err",
+    "best": "Qb3",
+    "line": [
+      "d1b3",
+      "b8d7",
+      "d2e4",
+      "c7c6",
+      "c4f7"
+    ],
+    "ev": [
+      162,
+      -278
+    ],
+    "pun": [
+      "e7h4",
+      "d1f3",
+      "h8f8",
+      "f3b7",
+      "b8d7"
+    ],
+    "loss": 38,
+    "tipo": "cae",
+    "que": "Su alfil de e7 se come tu caballo gratis.",
+    "por": "Tu dama ataca b7, que nadie cuida, y f7, donde ya apunta tu alfil.",
+    "sen": "Su alfil de e7 llegaba a h4: la diagonal estaba libre.",
+    "m": {
+      "d1b3": [
+        0
+      ],
+      "c4d5": [
+        0
+      ],
+      "f1e1": [
+        1,
+        "d6d5"
+      ],
+      "c4b3": [
+        1,
+        "d6d5"
+      ],
+      "h2h3": [
+        1,
+        "d6d5"
+      ],
+      "d1e2": [
+        1,
+        "d6d5"
+      ],
+      "c4b5": [
+        1,
+        "c7c6"
+      ],
+      "d2e4": [
+        1,
+        "d6d5"
+      ],
+      "d3d4": [
+        1,
+        "d6d5"
+      ],
+      "b2b4": [
+        2,
+        "d6d5"
+      ],
+      "d1e1": [
+        2,
+        "d6d5"
+      ],
+      "a2a4": [
+        2,
+        "d6d5"
+      ],
+      "d1c2": [
+        2,
+        "d6d5"
+      ],
+      "a2a3": [
+        2,
+        "d6d5"
+      ],
+      "f3e1": [
+        2,
+        "d6d5"
+      ],
+      "d2b1": [
+        2,
+        "d6d5"
+      ],
+      "d1a4": [
+        2,
+        "c7c6"
+      ],
+      "b2b3": [
+        2,
+        "d6d5"
+      ],
+      "d2b3": [
+        2,
+        "d6d5"
+      ],
+      "h2h4": [
+        2,
+        "d6d5"
+      ],
+      "g2g3": [
+        2,
+        "d6d5"
+      ],
+      "a1b1": [
+        2,
+        "d6d5"
+      ],
+      "f3d4": [
+        2,
+        "e5d4"
+      ],
+      "f3e5": [
+        2,
+        "g4e5"
+      ],
+      "g1h1": [
+        2,
+        "d6d5"
+      ],
+      "f3h4": [
+        2,
+        "e7h4"
+      ],
+      "f3g5": [
+        2,
+        "e7g5"
+      ],
+      "c4f7": [
+        2,
+        "e8f7"
+      ],
+      "c4g8": [
+        2,
+        "h8g8"
+      ],
+      "c4e6": [
+        2,
+        "f5e6"
+      ],
+      "c4a6": [
+        2,
+        "b8a6"
+      ]
+    }
+  },
+  {
+    "id": "cc184522493316:16",
+    "g": "cc184522493316",
+    "ply": 16,
+    "t": 1790627746000,
+    "fen": "rnb1k2r/pp3ppp/2p1pn2/q7/1bB5/1PNP1N2/P1PB1PPP/R2QK2R b KQkq - 2 8",
+    "color": "b",
+    "last": "Bd2",
+    "played": "O-O",
+    "secs": 4,
+    "k": "err",
+    "best": "Bxc3",
+    "line": [
+      "b4c3",
+      "a2a4",
+      "b8d7",
+      "d2c3",
+      "a5c3"
+    ],
+    "ev": [
+      481,
+      93
+    ],
+    "pun": [
+      "c3e4",
+      "b4d2",
+      "f3d2",
+      "b7b5",
+      "e4f6"
+    ],
+    "loss": 27,
+    "tipo": "regalo",
+    "que": "Había un caballo gratis en c3 y te enrocaste.",
+    "por": "Comes el caballo. Si te come con el alfil, tu dama come en c3 con jaque.",
+    "sen": "El caballo de c3 tenía un defensor y tú, dos atacantes en la misma diagonal.",
+    "m": {
+      "b4c3": [
+        0
+      ],
+      "b7b5": [
+        0
+      ],
+      "b8d7": [
+        2,
+        "c3b1"
+      ],
+      "a7a6": [
+        2,
+        "c3e4"
+      ],
+      "e8g8": [
+        2,
+        "c3e4"
+      ],
+      "h7h5": [
+        2,
+        "c3e4"
+      ],
+      "b8a6": [
+        2,
+        "c3e4"
+      ],
+      "h7h6": [
+        2,
+        "c3e4"
+      ],
+      "b7b6": [
+        2,
+        "c3e4"
+      ],
+      "e8e7": [
+        2,
+        "c3e4"
+      ],
+      "c8d7": [
+        2,
+        "c3e4"
+      ],
+      "e8f8": [
+        2,
+        "c3e4"
+      ],
+      "h8f8": [
+        2,
+        "c3e4"
+      ],
+      "c6c5": [
+        2,
+        "c3e4"
+      ],
+      "e6e5": [
+        2,
+        "c3e4"
+      ],
+      "h8g8": [
+        2,
+        "c3e4"
+      ],
+      "f6d5": [
+        2,
+        "c3e2"
+      ],
+      "e8d8": [
+        2,
+        "c3e4"
+      ],
+      "e8d7": [
+        2,
+        "c3e4"
+      ],
+      "a5c7": [
+        2,
+        "d3d4"
+      ],
+      "a5a3": [
+        2,
+        "d3d4"
+      ],
+      "a5d8": [
+        2,
+        "d3d4"
+      ],
+      "g7g6": [
+        2,
+        "c3e4"
+      ],
+      "a5f5": [
+        2,
+        "a2a4"
+      ],
+      "b4e7": [
+        2,
+        "e1g1"
+      ],
+      "f6g8": [
+        2,
+        "c3e4"
+      ],
+      "f6g4": [
+        2,
+        "c3e4"
+      ],
+      "f6h5": [
+        2,
+        "c3e4"
+      ],
+      "f6d7": [
+        2,
+        "c3e4"
+      ],
+      "a5c5": [
+        2,
+        "e1g1"
+      ],
+      "a5h5": [
+        2,
+        "c3e4"
+      ],
+      "a5b6": [
+        2,
+        "e1g1"
+      ],
+      "g7g5": [
+        2,
+        "c3e4"
+      ],
+      "b4a3": [
+        2,
+        "c3d5"
+      ],
+      "b4d6": [
+        2,
+        "c3e4"
+      ],
+      "b4f8": [
+        2,
+        "c3d5"
+      ],
+      "b4c5": [
+        2,
+        "c3d5"
+      ],
+      "f6e4": [
+        2,
+        "c3e4"
+      ],
+      "a5d5": [
+        2,
+        "c4d5"
+      ],
+      "a5b5": [
+        2,
+        "c4b5"
+      ],
+      "a5a6": [
+        2,
+        "c4a6"
+      ],
+      "a5a2": [
+        2,
+        "a1a2"
+      ],
+      "a5e5": [
+        2,
+        "f3e5"
+      ],
+      "a5g5": [
+        2,
+        "f3g5"
+      ],
+      "a5a4": [
+        2,
+        "b3a4"
+      ]
+    }
+  },
+  {
+    "id": "cc184528118990:23",
+    "g": "cc184528118990",
+    "ply": 23,
+    "t": 1790638619000,
+    "fen": "r1bqk2r/p1p4p/2n2p2/b2nP1p1/1p6/1BP2NB1/PP3PPP/RN1QK2R w KQkq - 0 12",
+    "color": "w",
+    "last": "b4",
+    "played": "a3",
+    "secs": 9,
+    "k": "err",
+    "best": "Bxd5",
+    "line": [
+      "b3d5",
+      "c8b7",
+      "f3g5",
+      "c6e5",
+      "d1h5"
+    ],
+    "ev": [
+      710,
+      241
+    ],
+    "pun": [
+      "b4c3",
+      "e1g1",
+      "c3b2",
+      "a1a2",
+      "d5c3"
+    ],
+    "loss": 22,
+    "tipo": "regalo",
+    "que": "Su caballo de d5 estaba gratis. En vez de comerlo, dejaste que su peón comiera en c3.",
+    "por": "Comes el caballo. Si su dama se come tu alfil, tu dama se la come a ella.",
+    "sen": "Tu alfil y tu dama apuntaban a d5. Él solo lo cuidaba con la dama.",
+    "m": {
+      "b3d5": [
+        0
+      ],
+      "d1d5": [
+        0
+      ],
+      "e1g1": [
+        1,
+        "d5f4"
+      ],
+      "f3g5": [
+        1,
+        "d5f4"
+      ],
+      "d1e2": [
+        1,
+        "b4c3"
+      ],
+      "e5f6": [
+        1,
+        "b4c3"
+      ],
+      "b3a4": [
+        1,
+        "b4c3"
+      ],
+      "c3b4": [
+        2,
+        "d5b4"
+      ],
+      "f3d4": [
+        2,
+        "b4c3"
+      ],
+      "d1c1": [
+        2,
+        "c8a6"
+      ],
+      "d1d2": [
+        2,
+        "b4c3"
+      ],
+      "b1a3": [
+        2,
+        "d5f4"
+      ],
+      "f3d2": [
+        2,
+        "c8f5"
+      ],
+      "a2a3": [
+        2,
+        "b4c3"
+      ],
+      "d1c2": [
+        2,
+        "b4c3"
+      ],
+      "c3c4": [
+        2,
+        "d5f4"
+      ],
+      "d1d3": [
+        2,
+        "b4c3"
+      ],
+      "h2h4": [
+        2,
+        "b4c3"
+      ],
+      "e1f1": [
+        2,
+        "b4c3"
+      ],
+      "b1d2": [
+        2,
+        "b4c3"
+      ],
+      "f3h4": [
+        2,
+        "d5f4"
+      ],
+      "a2a4": [
+        2,
+        "b4c3"
+      ],
+      "f3g1": [
+        2,
+        "c8e6"
+      ],
+      "b3c4": [
+        2,
+        "b4c3"
+      ],
+      "h2h3": [
+        2,
+        "b4c3"
+      ],
+      "e5e6": [
+        2,
+        "b4c3"
+      ],
+      "b3c2": [
+        2,
+        "b4c3"
+      ],
+      "h1g1": [
+        2,
+        "b4c3"
+      ],
+      "h1f1": [
+        2,
+        "b4c3"
+      ],
+      "e1e2": [
+        2,
+        "b4c3"
+      ],
+      "g3h4": [
+        2,
+        "b4c3"
+      ],
+      "g3f4": [
+        2,
+        "d5f4"
+      ],
+      "d1d4": [
+        2,
+        "c6d4"
+      ],
+      "e1d2": [
+        2,
+        "d5c3"
+      ]
+    }
+  },
+  {
+    "id": "cc184528118990:25",
+    "g": "cc184528118990",
+    "ply": 25,
+    "t": 1790638619000,
+    "fen": "r1bqk2r/p1p4p/2n2p2/b2nP1p1/8/PBp2NB1/1P3PPP/RN1QK2R w KQkq - 0 13",
+    "color": "w",
+    "last": "bxc3",
+    "played": "bxc3",
+    "secs": 3,
+    "k": "err",
+    "best": "O-O",
+    "line": [
+      "e1g1",
+      "c3b2",
+      "a1a2",
+      "d5c3",
+      "d1d8"
+    ],
+    "ev": [
+      227,
+      -8
+    ],
+    "pun": [
+      "d5c3",
+      "b1c3",
+      "a5c3",
+      "f3d2",
+      "c8g4"
+    ],
+    "loss": 20,
+    "tipo": "cae",
+    "que": "Su caballo come en c3 y su alfil entra con jaque, atacando también tu torre de a1.",
+    "por": "Te enrocas y tu rey sale de la diagonal de su alfil. Ya no hay jaque en c3.",
+    "sen": "Su alfil de a5 miraba a tu rey, que seguía en el centro.",
+    "m": {
+      "e1g1": [
+        0
+      ],
+      "b1c3": [
+        2,
+        "d5c3"
+      ],
+      "b2c3": [
+        2,
+        "d5c3"
+      ],
+      "f3d2": [
+        2,
+        "c3d2"
+      ],
+      "b1d2": [
+        2,
+        "c3b2"
+      ],
+      "e1f1": [
+        2,
+        "c8a6"
+      ],
+      "b3a4": [
+        2,
+        "c3c2"
+      ],
+      "e5f6": [
+        2,
+        "c3c2"
+      ],
+      "h2h4": [
+        2,
+        "c3c2"
+      ],
+      "b3c4": [
+        2,
+        "c3c2"
+      ],
+      "b3d5": [
+        2,
+        "c3b2"
+      ],
+      "e5e6": [
+        2,
+        "c3c2"
+      ],
+      "b3c2": [
+        2,
+        "c3b2"
+      ],
+      "h2h3": [
+        2,
+        "c3b2"
+      ],
+      "a3a4": [
+        2,
+        "c3b2"
+      ],
+      "g3h4": [
+        2,
+        "c3c2"
+      ],
+      "d1d2": [
+        2,
+        "c3d2"
+      ],
+      "f3g5": [
+        2,
+        "c3b2"
+      ],
+      "g3f4": [
+        2,
+        "c3b2"
+      ],
+      "d1d5": [
+        2,
+        "c3b2"
+      ],
+      "d1c1": [
+        2,
+        "c3b2"
+      ],
+      "b3a2": [
+        2,
+        "c3b2"
+      ],
+      "a1a2": [
+        2,
+        "c3c2"
+      ],
+      "f3d4": [
+        2,
+        "c3c2"
+      ],
+      "f3h4": [
+        2,
+        "c3b2"
+      ],
+      "h1g1": [
+        2,
+        "c3b2"
+      ],
+      "h1f1": [
+        2,
+        "c3b2"
+      ],
+      "d1c2": [
+        2,
+        "c3b2"
+      ],
+      "d1d3": [
+        2,
+        "c3b2"
+      ],
+      "d1e2": [
+        2,
+        "c3b2"
+      ],
+      "e1e2": [
+        2,
+        "c8a6"
+      ],
+      "d1d4": [
+        2,
+        "c3b2"
+      ],
+      "f3g1": [
+        2,
+        "c3b2"
+      ]
+    }
+  },
+  {
+    "id": "cc184528118990:31",
+    "g": "cc184528118990",
+    "ply": 31,
+    "t": 1790638619000,
+    "fen": "r1bqk2r/p1p4p/2n2p2/4P1p1/8/PB4B1/3N1PPP/b2QK2R w Kkq - 0 16",
+    "color": "w",
+    "last": "Bxa1",
+    "played": "exf6",
+    "secs": 4,
+    "k": "err",
+    "best": "Qh5+",
+    "line": [
+      "d1h5",
+      "e8d7",
+      "e5e6",
+      "d7e7",
+      "h5f7"
+    ],
+    "ev": [
+      9997,
+      -90
+    ],
+    "pun": [
+      "d8f6",
+      "e1g1",
+      "c8f5",
+      "f1e1",
+      "e8f8"
+    ],
+    "loss": 58,
+    "tipo": "regalo",
+    "que": "Te llevaste un peón, pero tenías mate en 3.",
+    "por": "Es jaque y su rey no tiene buena salida: después de peón a e6, tu dama da mate en f7.",
+    "sen": "No tenía peones en f7 ni en g7: la diagonal hacia su rey estaba abierta.",
+    "gift": 1,
+    "m": {
+      "d1h5": [
+        0
+      ],
+      "e1g1": [
+        2,
+        "a1e5"
+      ],
+      "d1a1": [
+        2,
+        "d8d3"
+      ],
+      "e5f6": [
+        2,
+        "d8f6"
+      ],
+      "d1f3": [
+        2,
+        "c6e5"
+      ],
+      "h2h4": [
+        2,
+        "a1e5"
+      ],
+      "b3a4": [
+        2,
+        "c8b7"
+      ],
+      "h2h3": [
+        2,
+        "d8e7"
+      ],
+      "b3a2": [
+        2,
+        "a1e5"
+      ],
+      "e5e6": [
+        2,
+        "c8e6"
+      ],
+      "a3a4": [
+        2,
+        "d8e7"
+      ],
+      "d1c1": [
+        2,
+        "c6d4"
+      ],
+      "d1e2": [
+        2,
+        "e8f8"
+      ],
+      "g3f4": [
+        2,
+        "c8f5"
+      ],
+      "b3c4": [
+        2,
+        "c6e5"
+      ],
+      "b3c2": [
+        2,
+        "a1e5"
+      ],
+      "d1b1": [
+        2,
+        "a1e5"
+      ],
+      "d1c2": [
+        2,
+        "c6d4"
+      ],
+      "h1g1": [
+        2,
+        "d8d3"
+      ],
+      "f2f4": [
+        2,
+        "d8d3"
+      ],
+      "g3h4": [
+        2,
+        "c6e5"
+      ],
+      "h1f1": [
+        2,
+        "d8d3"
+      ],
+      "f2f3": [
+        2,
+        "a1c3"
+      ],
+      "e1f1": [
+        2,
+        "d8d3"
+      ],
+      "d2e4": [
+        2,
+        "d8d1"
+      ],
+      "d2f3": [
+        2,
+        "d8d1"
+      ],
+      "e1e2": [
+        2,
+        "a1e5"
+      ],
+      "d2c4": [
+        2,
+        "d8d1"
+      ],
+      "b3f7": [
+        2,
+        "e8f7"
+      ],
+      "d2b1": [
+        2,
+        "d8d1"
+      ],
+      "b3g8": [
+        2,
+        "h8g8"
+      ],
+      "d2f1": [
+        2,
+        "d8d1"
+      ],
+      "b3e6": [
+        2,
+        "c8e6"
+      ],
+      "b3d5": [
+        2,
+        "d8d5"
+      ],
+      "d1g4": [
+        2,
+        "c8g4"
+      ]
+    }
+  },
+  {
+    "id": "cc184528118990:33",
+    "g": "cc184528118990",
+    "ply": 33,
+    "t": 1790638619000,
+    "fen": "r1b1k2r/p1p4p/2n2q2/6p1/8/PB4B1/3N1PPP/b2QK2R w Kkq - 0 17",
+    "color": "w",
+    "last": "Qxf6",
+    "played": "Qe2+",
+    "secs": 21,
+    "k": "err",
+    "best": "O-O",
+    "line": [
+      "e1g1",
+      "c8f5",
+      "f1e1",
+      "e8f8",
+      "d1a1"
+    ],
+    "ev": [
+      -105,
+      -435
+    ],
+    "pun": [
+      "f6e7",
+      "e2e7",
+      "e8e7",
+      "e1g1",
+      "a1c3"
+    ],
+    "loss": 24,
+    "tipo": "otro",
+    "que": "Cambias las damas cuando vas perdiendo y su alfil de a1 se escapa.",
+    "por": "Pones tu rey a salvo. Después tu torre entra en e1 con jaque.",
+    "sen": "Su rey también estaba en el centro, con la columna e abierta.",
+    "m": {
+      "e1g1": [
+        0
+      ],
+      "d1h5": [
+        1,
+        "e8f8"
+      ],
+      "b3d5": [
+        1,
+        "c8b7"
+      ],
+      "b3c4": [
+        2,
+        "f6e7"
+      ],
+      "d2e4": [
+        2,
+        "a1c3"
+      ],
+      "d1e2": [
+        2,
+        "f6e7"
+      ],
+      "d1c1": [
+        2,
+        "c8f5"
+      ],
+      "d1c2": [
+        2,
+        "f6e7"
+      ],
+      "e1f1": [
+        2,
+        "c8a6"
+      ],
+      "h2h4": [
+        2,
+        "c8a6"
+      ],
+      "d2c4": [
+        2,
+        "a1c3"
+      ],
+      "g3c7": [
+        2,
+        "f6e7"
+      ],
+      "b3c2": [
+        2,
+        "c8a6"
+      ],
+      "g3f4": [
+        2,
+        "g5f4"
+      ],
+      "b3a4": [
+        2,
+        "c8a6"
+      ],
+      "d1f3": [
+        2,
+        "f6f3"
+      ],
+      "b3a2": [
+        2,
+        "c8a6"
+      ],
+      "d1b1": [
+        2,
+        "c8a6"
+      ],
+      "f2f4": [
+        2,
+        "f6e7"
+      ],
+      "h2h3": [
+        2,
+        "c8a6"
+      ],
+      "f2f3": [
+        2,
+        "c8a6"
+      ],
+      "b3f7": [
+        2,
+        "e8f7"
+      ],
+      "a3a4": [
+        2,
+        "c8a6"
+      ],
+      "b3g8": [
+        2,
+        "f6e7"
+      ],
+      "g3d6": [
+        2,
+        "c8a6"
+      ],
+      "g3h4": [
+        2,
+        "f6e5"
+      ],
+      "h1g1": [
+        2,
+        "c8a6"
+      ],
+      "e1e2": [
+        2,
+        "c8a6"
+      ],
+      "h1f1": [
+        2,
+        "c8a6"
+      ],
+      "d2b1": [
+        2,
+        "c8a6"
+      ],
+      "g3e5": [
+        2,
+        "f6e5"
+      ],
+      "b3e6": [
+        2,
+        "f6e6"
+      ],
+      "d2f1": [
+        2,
+        "a1c3"
+      ],
+      "d1g4": [
+        2,
+        "c8g4"
+      ],
+      "d2f3": [
+        2,
+        "c8a6"
+      ],
+      "d1a1": [
+        2,
+        "f6a1"
+      ]
+    }
+  },
+  {
+    "id": "cc184530167836:30",
+    "g": "cc184530167836",
+    "ply": 30,
+    "t": 1790643685000,
+    "fen": "rnr3k1/ppq1bppp/2p1pn2/4N1B1/1P1PN3/P4Q2/2P2PPP/R3R1K1 b - - 4 15",
+    "color": "b",
+    "last": "Ne4",
+    "played": "Rd8",
+    "secs": 15,
+    "k": "err",
+    "best": "Nbd7",
+    "line": [
+      "b8d7",
+      "g5f4",
+      "d7e5",
+      "f4e5",
+      "c7d8"
+    ],
+    "ev": [
+      -21,
+      -653
+    ],
+    "pun": [
+      "e4f6",
+      "e7f6",
+      "g5f6",
+      "d8d5",
+      "f3g3"
+    ],
+    "loss": 40,
+    "tipo": "suelta",
+    "que": "Cambia todo en f6 y te gana una pieza.",
+    "por": "Tu caballo cuida al de f6 y ataca al suyo de e5.",
+    "sen": "En f6 él atacaba con 3 piezas y tú defendías con 2.",
+    "m": {
+      "b8d7": [
+        0
+      ],
+      "c7d8": [
+        1,
+        "g5f6"
+      ],
+      "c6c5": [
+        2,
+        "e4f6"
+      ],
+      "c8e8": [
+        2,
+        "e4f6"
+      ],
+      "c8f8": [
+        2,
+        "e4f6"
+      ],
+      "a7a5": [
+        2,
+        "e4f6"
+      ],
+      "g8f8": [
+        2,
+        "g5f6"
+      ],
+      "c8d8": [
+        2,
+        "e4f6"
+      ],
+      "c7d7": [
+        2,
+        "g5f6"
+      ],
+      "f6d5": [
+        2,
+        "f3f7"
+      ],
+      "f6e4": [
+        2,
+        "f3f7"
+      ],
+      "e7d8": [
+        2,
+        "e4f6"
+      ],
+      "f6d7": [
+        2,
+        "f3f7"
+      ],
+      "b7b6": [
+        2,
+        "g5f6"
+      ],
+      "c7e5": [
+        2,
+        "d4e5"
+      ],
+      "a7a6": [
+        2,
+        "g5f6"
+      ],
+      "f6g4": [
+        2,
+        "f3f7"
+      ],
+      "b7b5": [
+        2,
+        "e4f6"
+      ],
+      "b8a6": [
+        2,
+        "e4f6"
+      ],
+      "g8h8": [
+        2,
+        "e4f6"
+      ],
+      "h7h6": [
+        2,
+        "e4f6"
+      ],
+      "h7h5": [
+        2,
+        "g5f6"
+      ],
+      "c7d6": [
+        2,
+        "g5f6"
+      ],
+      "g7g6": [
+        2,
+        "e4f6"
+      ],
+      "c7b6": [
+        2,
+        "g5f6"
+      ],
+      "c7a5": [
+        2,
+        "b4a5"
+      ],
+      "f6h5": [
+        2,
+        "f3f7"
+      ],
+      "e7d6": [
+        2,
+        "e4f6"
+      ],
+      "f6e8": [
+        2,
+        "f3f7"
+      ],
+      "e7b4": [
+        2,
+        "e4f6"
+      ],
+      "e7f8": [
+        2,
+        "e4f6"
+      ],
+      "e7c5": [
+        2,
+        "e4f6"
+      ]
+    }
+  },
+  {
+    "id": "cc184530167836:34",
+    "g": "cc184530167836",
+    "ply": 34,
+    "t": 1790643685000,
+    "fen": "rn1r2k1/ppq2ppp/2p1pb2/4N1B1/1P1P4/P3Q3/2P2PPP/R3R1K1 b - - 1 17",
+    "color": "b",
+    "last": "Qe3",
+    "played": "Nd7",
+    "secs": 19,
+    "k": "err",
+    "best": "Bxg5",
+    "line": [
+      "f6g5",
+      "e3g5",
+      "f7f6",
+      "g5g4",
+      "f6e5"
+    ],
+    "ev": [
+      287,
+      0
+    ],
+    "pun": [
+      "e5f7",
+      "g8f7",
+      "g5f4",
+      "c7c8",
+      "e3e6"
+    ],
+    "loss": 24,
+    "tipo": "regalo",
+    "que": "Dejaste pasar una pieza y su caballo come en f7, al lado de tu rey.",
+    "por": "Comes el alfil. Si su dama te come, tu peón a f6 ataca a la vez su dama y su caballo.",
+    "sen": "Su dama y su caballo de e5 podían quedar atacados por un solo peón.",
+    "gift": 1,
+    "m": {
+      "f6g5": [
+        0
+      ],
+      "b8d7": [
+        2,
+        "e5f7"
+      ],
+      "c7e7": [
+        2,
+        "g5f6"
+      ],
+      "f6e5": [
+        2,
+        "d4e5"
+      ],
+      "g8h8": [
+        2,
+        "e3f4"
+      ],
+      "h7h5": [
+        2,
+        "g5f6"
+      ],
+      "c7d6": [
+        2,
+        "g5f6"
+      ],
+      "d8c8": [
+        2,
+        "g5f6"
+      ],
+      "f6e7": [
+        2,
+        "e5f7"
+      ],
+      "g8f8": [
+        2,
+        "g5f6"
+      ],
+      "b8a6": [
+        2,
+        "g5f6"
+      ],
+      "c7b6": [
+        2,
+        "g5f6"
+      ],
+      "d8d6": [
+        2,
+        "g5f6"
+      ],
+      "c7e5": [
+        2,
+        "d4e5"
+      ],
+      "c6c5": [
+        2,
+        "g5f6"
+      ],
+      "b7b5": [
+        2,
+        "g5f6"
+      ],
+      "d8d4": [
+        2,
+        "g5f6"
+      ],
+      "c7c8": [
+        2,
+        "g5f6"
+      ],
+      "a7a6": [
+        2,
+        "g5f6"
+      ],
+      "b7b6": [
+        2,
+        "g5f6"
+      ],
+      "d8d5": [
+        2,
+        "g5f6"
+      ],
+      "h7h6": [
+        2,
+        "g5f6"
+      ],
+      "a7a5": [
+        2,
+        "g5f6"
+      ],
+      "d8d7": [
+        2,
+        "g5f6"
+      ],
+      "c7d7": [
+        2,
+        "g5f6"
+      ],
+      "d8e8": [
+        2,
+        "g5f6"
+      ],
+      "d8f8": [
+        2,
+        "g5f6"
+      ],
+      "g7g6": [
+        2,
+        "g5f6"
+      ],
+      "c7a5": [
+        2,
+        "g5f6"
+      ]
+    }
+  },
+  {
+    "id": "cc184530167836:44",
+    "g": "cc184530167836",
+    "ply": 44,
+    "t": 1790643685000,
+    "fen": "r2r2k1/p1q2ppp/4pn2/2P1N3/2P5/P3Q3/5PPP/R3R1K1 b - - 0 22",
+    "color": "b",
+    "last": "dxc5",
+    "played": "Qd7",
+    "secs": 9,
+    "k": "err",
+    "best": "Nd7",
+    "line": [
+      "f6d7",
+      "e5d7",
+      "c7d7",
+      "h2h3",
+      "a8c8"
+    ],
+    "ev": [
+      -16,
+      -646
+    ],
+    "pun": [
+      "e5d7",
+      "d8d7",
+      "e3g3",
+      "e6e5",
+      "a1d1"
+    ],
+    "loss": 40,
+    "tipo": "cae",
+    "que": "Su caballo de e5 se come tu dama.",
+    "por": "Tu caballo ataca al suyo y le ofrece cambiarlo. En d7 lo cuidan tu dama y tu torre.",
+    "sen": "Su caballo de e5 ya atacaba d7 antes de que movieras.",
+    "m": {
+      "f6d7": [
+        0
+      ],
+      "h7h5": [
+        0
+      ],
+      "a8c8": [
+        1,
+        "c5c6"
+      ],
+      "f6e8": [
+        1,
+        "a1d1"
+      ],
+      "a8b8": [
+        1,
+        "c5c6"
+      ],
+      "a7a6": [
+        2,
+        "a1b1"
+      ],
+      "h7h6": [
+        2,
+        "c5c6"
+      ],
+      "a7a5": [
+        2,
+        "a1b1"
+      ],
+      "d8c8": [
+        2,
+        "a1d1"
+      ],
+      "c7c8": [
+        2,
+        "c5c6"
+      ],
+      "f6h5": [
+        2,
+        "a1d1"
+      ],
+      "g8f8": [
+        2,
+        "c5c6"
+      ],
+      "g8h8": [
+        2,
+        "c5c6"
+      ],
+      "d8e8": [
+        2,
+        "a1d1"
+      ],
+      "d8f8": [
+        2,
+        "c5c6"
+      ],
+      "d8b8": [
+        2,
+        "c5c6"
+      ],
+      "g7g6": [
+        2,
+        "c5c6"
+      ],
+      "c7b7": [
+        2,
+        "a1b1"
+      ],
+      "c7b8": [
+        2,
+        "e5c6"
+      ],
+      "d8d7": [
+        2,
+        "e5d7"
+      ],
+      "c7a5": [
+        2,
+        "e5c6"
+      ],
+      "c7e7": [
+        2,
+        "e5c6"
+      ],
+      "f6e4": [
+        2,
+        "e3e4"
+      ],
+      "f6d5": [
+        2,
+        "c4d5"
+      ],
+      "f6g4": [
+        2,
+        "e5g4"
+      ],
+      "c7e5": [
+        2,
+        "e3e5"
+      ],
+      "d8d5": [
+        2,
+        "c4d5"
+      ],
+      "c7d7": [
+        2,
+        "e5d7"
+      ],
+      "d8d3": [
+        2,
+        "e3d3"
+      ],
+      "d8d2": [
+        2,
+        "e3d2"
+      ],
+      "d8d6": [
+        2,
+        "c5d6"
+      ],
+      "d8d4": [
+        2,
+        "e3d4"
+      ],
+      "c7c5": [
+        2,
+        "e3c5"
+      ],
+      "d8d1": [
+        2,
+        "a1d1"
+      ],
+      "c7d6": [
+        2,
+        "c5d6"
+      ],
+      "c7c6": [
+        2,
+        "e5c6"
+      ],
+      "c7b6": [
+        2,
+        "c5b6"
+      ],
+      "g7g5": [
+        2,
+        "e3g5"
+      ]
+    }
+  },
+  {
+    "id": "cc184530457996:13",
+    "g": "cc184530457996",
+    "ply": 13,
+    "t": 1790644408000,
+    "fen": "r1bqk2r/pppp1ppp/1bn5/4P3/2B1n3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 7",
+    "color": "w",
+    "last": "Nxe4",
+    "played": "Nbd2",
+    "secs": 20,
+    "k": "err",
+    "best": "Qd5",
+    "line": [
+      "d1d5",
+      "b6f2",
+      "e1e2",
+      "d8e7",
+      "d5e4"
+    ],
+    "ev": [
+      369,
+      -296
+    ],
+    "pun": [
+      "e4f2",
+      "d1b3",
+      "e8g8",
+      "e1g1",
+      "d7d5"
+    ],
+    "loss": 54,
+    "tipo": "amenaza",
+    "que": "Su caballo come en f2 y ataca a la vez tu dama y tu torre de h1.",
+    "por": "Tu dama ataca su caballo de e4 y amenaza mate en f7.",
+    "sen": "Su caballo y su alfil de b6 apuntaban juntos a f2.",
+    "m": {
+      "d1d5": [
+        0
+      ],
+      "c4f7": [
+        1,
+        "e8f7"
+      ],
+      "e1g1": [
+        2,
+        "e8g8"
+      ],
+      "d1e2": [
+        2,
+        "d7d5"
+      ],
+      "c1e3": [
+        2,
+        "b6e3"
+      ],
+      "d1c2": [
+        2,
+        "d7d5"
+      ],
+      "d1b3": [
+        2,
+        "e8g8"
+      ],
+      "h1f1": [
+        2,
+        "e8g8"
+      ],
+      "c4b3": [
+        2,
+        "e4f2"
+      ],
+      "e5e6": [
+        2,
+        "b6f2"
+      ],
+      "d1a4": [
+        2,
+        "d7d5"
+      ],
+      "f3d4": [
+        2,
+        "c6e5"
+      ],
+      "b1a3": [
+        2,
+        "e4f2"
+      ],
+      "a2a4": [
+        2,
+        "e4f2"
+      ],
+      "c1f4": [
+        2,
+        "e4f2"
+      ],
+      "h1g1": [
+        2,
+        "b6f2"
+      ],
+      "a2a3": [
+        2,
+        "e4f2"
+      ],
+      "c4d5": [
+        2,
+        "e4f2"
+      ],
+      "d1d3": [
+        2,
+        "e4f2"
+      ],
+      "b1d2": [
+        2,
+        "e4f2"
+      ],
+      "h2h4": [
+        2,
+        "e4f2"
+      ],
+      "e1e2": [
+        2,
+        "e4f2"
+      ],
+      "c1d2": [
+        2,
+        "e4f2"
+      ],
+      "b2b4": [
+        2,
+        "e4f2"
+      ],
+      "g2g3": [
+        2,
+        "e4f2"
+      ],
+      "b2b3": [
+        2,
+        "e4f2"
+      ],
+      "h2h3": [
+        2,
+        "e4f2"
+      ],
+      "c4b5": [
+        2,
+        "e4f2"
+      ],
+      "g2g4": [
+        2,
+        "e4f2"
+      ],
+      "c1h6": [
+        2,
+        "e4f2"
+      ],
+      "e1f1": [
+        2,
+        "e4f2"
+      ],
+      "c4e2": [
+        2,
+        "e4f2"
+      ],
+      "c4d3": [
+        2,
+        "e4f2"
+      ],
+      "f3g5": [
+        2,
+        "e4g5"
+      ],
+      "c4f1": [
+        2,
+        "e4f2"
+      ],
+      "f3d2": [
+        2,
+        "e4f2"
+      ],
+      "c4a6": [
+        2,
+        "e4f2"
+      ],
+      "c1g5": [
+        2,
+        "e4g5"
+      ],
+      "c4e6": [
+        2,
+        "d7e6"
+      ],
+      "f3g1": [
+        2,
+        "e4f2"
+      ],
+      "d1d2": [
+        2,
+        "e4d2"
+      ],
+      "d1d4": [
+        2,
+        "c6d4"
+      ],
+      "f3h4": [
+        2,
+        "d8h4"
+      ],
+      "d1d7": [
+        2,
+        "c8d7"
+      ],
+      "d1d6": [
+        2,
+        "c7d6"
+      ]
+    }
+  },
+  {
+    "id": "cc184530457996:23",
+    "g": "cc184530457996",
+    "ply": 23,
+    "t": 1790644408000,
+    "fen": "r1b1k2r/ppppqp1p/1b6/6p1/2B5/1QP2P2/PP1B1P1P/R4RK1 w kq - 0 12",
+    "color": "w",
+    "last": "g5",
+    "played": "Bxf7+",
+    "secs": 12,
+    "k": "err",
+    "best": "Rfe1",
+    "line": [
+      "f1e1",
+      "e7e6",
+      "c4e6",
+      "f7e6",
+      "b3b5"
+    ],
+    "ev": [
+      622,
+      -342
+    ],
+    "pun": [
+      "e7f7",
+      "a1e1",
+      "e8f8",
+      "c3c4",
+      "d7d6"
+    ],
+    "loss": 69,
+    "tipo": "cae",
+    "que": "Su dama se come tu alfil y se te escapa la dama que podías ganar.",
+    "por": "Tu torre ataca su dama, y justo detrás está su rey. No se puede escapar: la ganas.",
+    "sen": "Su dama estaba delante de su rey en una columna abierta.",
+    "gift": 1,
+    "m": {
+      "f1e1": [
+        0
+      ],
+      "a1e1": [
+        0
+      ],
+      "c4d5": [
+        2,
+        "e8g8"
+      ],
+      "a2a4": [
+        2,
+        "e8f8"
+      ],
+      "f3f4": [
+        2,
+        "e8g8"
+      ],
+      "g1h1": [
+        2,
+        "e7f6"
+      ],
+      "c4b5": [
+        2,
+        "e8g8"
+      ],
+      "h2h4": [
+        2,
+        "e8f8"
+      ],
+      "c4d3": [
+        2,
+        "d7d6"
+      ],
+      "a1d1": [
+        2,
+        "e8g8"
+      ],
+      "b3d1": [
+        2,
+        "e7f6"
+      ],
+      "b3b4": [
+        2,
+        "b6c5"
+      ],
+      "a1c1": [
+        2,
+        "e8f8"
+      ],
+      "f1d1": [
+        2,
+        "e7f6"
+      ],
+      "a2a3": [
+        2,
+        "e8g8"
+      ],
+      "f1c1": [
+        2,
+        "e8g8"
+      ],
+      "f1b1": [
+        2,
+        "e8g8"
+      ],
+      "b3a4": [
+        2,
+        "e8g8"
+      ],
+      "d2e3": [
+        2,
+        "e8g8"
+      ],
+      "b3c2": [
+        2,
+        "e7f6"
+      ],
+      "c4a6": [
+        2,
+        "e8f8"
+      ],
+      "a1b1": [
+        2,
+        "e7f6"
+      ],
+      "g1g2": [
+        2,
+        "e7f6"
+      ],
+      "c4e2": [
+        2,
+        "d7d5"
+      ],
+      "b3b5": [
+        2,
+        "c7c6"
+      ],
+      "h2h3": [
+        2,
+        "e8g8"
+      ],
+      "d2f4": [
+        2,
+        "e8g8"
+      ],
+      "b3a3": [
+        2,
+        "e7a3"
+      ],
+      "d2c1": [
+        2,
+        "c7c6"
+      ],
+      "d2e1": [
+        2,
+        "c7c6"
+      ],
+      "b3b6": [
+        2,
+        "a7b6"
+      ],
+      "c4f7": [
+        2,
+        "e7f7"
+      ],
+      "d2g5": [
+        2,
+        "e7g5"
+      ],
+      "c4e6": [
+        2,
+        "f7e6"
+      ]
+    }
+  },
+  {
+    "id": "cc184530535664:22",
+    "g": "cc184530535664",
+    "ply": 22,
+    "t": 1790644598000,
+    "fen": "rnbqk2r/pp4pp/1p1p1n2/3P2B1/PP2p3/2P5/5PPP/RN1QKB1R b KQkq - 1 11",
+    "color": "b",
+    "last": "Bg5",
+    "played": "Bg4",
+    "secs": 6,
+    "k": "err",
+    "best": "O-O",
+    "line": [
+      "e8g8",
+      "d1d4",
+      "h7h6",
+      "g5h4",
+      "c8g4"
+    ],
+    "ev": [
+      -100,
+      -447
+    ],
+    "pun": [
+      "g5f6",
+      "d8c8",
+      "f1b5",
+      "e8f7",
+      "f2f3"
+    ],
+    "loss": 25,
+    "tipo": "suelta",
+    "que": "Come tu caballo de f6 y ataca tu dama. Tu alfil de g4 queda sin defensa y pierdes una pieza.",
+    "por": "Tu rey queda a salvo y tu torre también cuida el caballo de f6.",
+    "sen": "Tu caballo de f6 era el único que cuidaba g4.",
+    "m": {
+      "e8g8": [
+        0
+      ],
+      "h7h6": [
+        0
+      ],
+      "b8d7": [
+        0
+      ],
+      "c8f5": [
+        0
+      ],
+      "d8e7": [
+        0
+      ],
+      "a7a5": [
+        0
+      ],
+      "h7h5": [
+        0
+      ],
+      "b8a6": [
+        0
+      ],
+      "c8d7": [
+        1,
+        "d1d4"
+      ],
+      "e4e3": [
+        1,
+        "g5e3"
+      ],
+      "a7a6": [
+        1,
+        "d1d4"
+      ],
+      "e8f7": [
+        1,
+        "b1d2"
+      ],
+      "h8f8": [
+        1,
+        "b1d2"
+      ],
+      "d8c7": [
+        1,
+        "f1b5"
+      ],
+      "b6b5": [
+        1,
+        "f1b5"
+      ],
+      "e8f8": [
+        1,
+        "f1e2"
+      ],
+      "e8e7": [
+        1,
+        "f1e2"
+      ],
+      "h8g8": [
+        1,
+        "f1e2"
+      ],
+      "g7g6": [
+        1,
+        "d1d4"
+      ],
+      "e8d7": [
+        2,
+        "f1e2"
+      ],
+      "d8d7": [
+        2,
+        "f1b5"
+      ],
+      "b8c6": [
+        2,
+        "d5c6"
+      ],
+      "c8g4": [
+        2,
+        "g5f6"
+      ],
+      "c8h3": [
+        2,
+        "g5f6"
+      ],
+      "c8e6": [
+        2,
+        "d5e6"
+      ],
+      "f6g4": [
+        2,
+        "g5d8"
+      ],
+      "f6d7": [
+        2,
+        "g5d8"
+      ],
+      "f6g8": [
+        2,
+        "g5d8"
+      ],
+      "f6d5": [
+        2,
+        "g5d8"
+      ],
+      "f6h5": [
+        2,
+        "g5d8"
+      ]
+    }
+  },
+  {
+    "id": "cc184530535664:38",
+    "g": "cc184530535664",
+    "ply": 38,
+    "t": 1790644598000,
+    "fen": "r4rk1/pp1n2pp/1p1p1n2/3P1bB1/PPN4P/2P2Pq1/4B3/R2Q1R1K b - - 10 19",
+    "color": "b",
+    "last": "Kh1",
+    "played": "Qxh4+",
+    "secs": 13,
+    "k": "err",
+    "best": "Qh3+",
+    "line": [
+      "g3h3",
+      "h1g1",
+      "h3g3",
+      "g1h1",
+      "f6g4"
+    ],
+    "ev": [
+      625,
+      -730
+    ],
+    "pun": [
+      "g5h4",
+      "f6e8",
+      "d1d4",
+      "f5g6",
+      "f1g1"
+    ],
+    "loss": 85,
+    "tipo": "cae",
+    "que": "Te llevas un peón, pero su alfil de g5 se come tu dama.",
+    "por": "Tu dama y tu caballo apuntan juntos a h2: amenazas mate y tiene que entregar algo.",
+    "sen": "Su alfil de g5 defendía h4.",
+    "m": {
+      "f6g4": [
+        0
+      ],
+      "g3h3": [
+        0
+      ],
+      "h7h6": [
+        0
+      ],
+      "f6h5": [
+        0
+      ],
+      "f6e4": [
+        0
+      ],
+      "a8e8": [
+        1,
+        "d1e1"
+      ],
+      "f5g6": [
+        1,
+        "c4e3"
+      ],
+      "f8e8": [
+        1,
+        "d1e1"
+      ],
+      "a8c8": [
+        1,
+        "d1d4"
+      ],
+      "a7a6": [
+        1,
+        "d1e1"
+      ],
+      "h7h5": [
+        2,
+        "d1e1"
+      ],
+      "b6b5": [
+        2,
+        "c4e3"
+      ],
+      "d7e5": [
+        2,
+        "c4e5"
+      ],
+      "a7a5": [
+        2,
+        "c4e3"
+      ],
+      "g8h8": [
+        2,
+        "d1e1"
+      ],
+      "g7g6": [
+        2,
+        "d1e1"
+      ],
+      "a8b8": [
+        2,
+        "d1e1"
+      ],
+      "a8d8": [
+        2,
+        "c4e3"
+      ],
+      "f8f7": [
+        2,
+        "d1e1"
+      ],
+      "f8c8": [
+        2,
+        "c4e3"
+      ],
+      "d7c5": [
+        2,
+        "c4d6"
+      ],
+      "f8b8": [
+        2,
+        "c4e3"
+      ],
+      "f5e4": [
+        2,
+        "f3e4"
+      ],
+      "f8d8": [
+        2,
+        "c4e3"
+      ],
+      "f6e8": [
+        2,
+        "d1d4"
+      ],
+      "d7b8": [
+        2,
+        "d1e1"
+      ],
+      "g8f7": [
+        2,
+        "d1e1"
+      ],
+      "f5g4": [
+        2,
+        "f3g4"
+      ],
+      "f5b1": [
+        2,
+        "a1b1"
+      ],
+      "f5d3": [
+        2,
+        "e2d3"
+      ],
+      "f5c2": [
+        2,
+        "d1c2"
+      ],
+      "f5e6": [
+        2,
+        "d5e6"
+      ],
+      "f5h3": [
+        2,
+        "f1g1"
+      ],
+      "f6d5": [
+        2,
+        "d1d5"
+      ],
+      "g3g5": [
+        2,
+        "h4g5"
+      ],
+      "g3e5": [
+        2,
+        "c4e5"
+      ],
+      "g3f3": [
+        2,
+        "e2f3"
+      ],
+      "g3h4": [
+        2,
+        "g5h4"
+      ],
+      "g3g4": [
+        2,
+        "f3g4"
+      ],
+      "g3g2": [
+        2,
+        "h1g2"
+      ],
+      "g3f2": [
+        2,
+        "f1f2"
+      ],
+      "g3e1": [
+        2,
+        "f1e1"
+      ],
+      "g3h2": [
+        2,
+        "h1h2"
+      ],
+      "g3f4": [
+        2,
+        "g5f4"
+      ],
+      "g3g1": [
+        2,
+        "f1g1"
+      ]
+    }
+  },
+  {
+    "id": "cc189191357592:20",
+    "g": "cc189191357592",
+    "ply": 20,
+    "t": 1796866129000,
+    "fen": "rn1qkb1r/pp3ppp/4bn2/4N3/4p3/NB6/PPP2PPP/R1BQ1RK1 b kq - 1 10",
+    "color": "b",
+    "last": "Ne5",
+    "played": "Bc5",
+    "secs": 22,
+    "k": "err",
+    "best": "Qxd1",
+    "line": [
+      "d8d1",
+      "f1d1",
+      "f8a3",
+      "b2a3",
+      "e8g8"
+    ],
+    "ev": [
+      -50,
+      -292
+    ],
+    "pun": [
+      "d1d8",
+      "e8d8",
+      "b3e6",
+      "f7e6",
+      "e5f7"
+    ],
+    "loss": 20,
+    "tipo": "amenaza",
+    "que": "Cambia damas, come tu alfil de e6 y su caballo salta a f7: ataca a la vez tu rey y tu torre.",
+    "por": "Cambias las damas tú primero y su caballo ya no llega a f7 con ventaja.",
+    "sen": "Su caballo de e5 miraba f7, al lado de tu rey.",
+    "m": {
+      "d8d1": [
+        0
+      ],
+      "b8d7": [
+        0
+      ],
+      "b8c6": [
+        0
+      ],
+      "d8c8": [
+        0
+      ],
+      "f8a3": [
+        0
+      ],
+      "d8c7": [
+        0
+      ],
+      "d8b6": [
+        0
+      ],
+      "d8a5": [
+        0
+      ],
+      "d8d6": [
+        0
+      ],
+      "f8e7": [
+        0
+      ],
+      "e6b3": [
+        1,
+        "a2b3"
+      ],
+      "f8d6": [
+        1,
+        "b3e6"
+      ],
+      "d8e7": [
+        1,
+        "c1f4"
+      ],
+      "b8a6": [
+        2,
+        "b3a4"
+      ],
+      "f6d7": [
+        2,
+        "b3e6"
+      ],
+      "f8c5": [
+        2,
+        "d1d8"
+      ],
+      "f8b4": [
+        2,
+        "b3e6"
+      ],
+      "f6d5": [
+        2,
+        "b3a4"
+      ],
+      "e4e3": [
+        2,
+        "d1d8"
+      ],
+      "h8g8": [
+        2,
+        "d1d8"
+      ],
+      "e6d5": [
+        2,
+        "b3a4"
+      ],
+      "a7a6": [
+        2,
+        "d1d8"
+      ],
+      "b7b6": [
+        2,
+        "d1d8"
+      ],
+      "a7a5": [
+        2,
+        "d1d8"
+      ],
+      "e8e7": [
+        2,
+        "d1d8"
+      ],
+      "b7b5": [
+        2,
+        "d1d8"
+      ],
+      "g7g6": [
+        2,
+        "b3e6"
+      ],
+      "f6g8": [
+        2,
+        "b3e6"
+      ],
+      "g7g5": [
+        2,
+        "d1d8"
+      ],
+      "h7h6": [
+        2,
+        "d1d8"
+      ],
+      "h7h5": [
+        2,
+        "b3e6"
+      ],
+      "e6d7": [
+        2,
+        "e5f7"
+      ],
+      "f6g4": [
+        2,
+        "d1g4"
+      ],
+      "e6f5": [
+        2,
+        "d1d8"
+      ],
+      "e6g4": [
+        2,
+        "d1d8"
+      ],
+      "e6c8": [
+        2,
+        "d1d8"
+      ],
+      "d8d5": [
+        2,
+        "b3d5"
+      ],
+      "d8d7": [
+        2,
+        "e5d7"
+      ],
+      "e6h3": [
+        2,
+        "d1d8"
+      ],
+      "e6c4": [
+        2,
+        "d1d8"
+      ],
+      "f6h5": [
+        2,
+        "b3e6"
+      ],
+      "d8d2": [
+        2,
+        "d1d2"
+      ],
+      "d8d3": [
+        2,
+        "c2d3"
+      ],
+      "d8d4": [
+        2,
+        "d1d4"
+      ]
+    }
+  },
+  {
+    "id": "cc189191357592:24",
+    "g": "cc189191357592",
+    "ply": 24,
+    "t": 1796866129000,
+    "fen": "rn2k2r/ppq2ppp/4bn2/2b1N3/2B1pB2/N7/PPP2PPP/R2Q1RK1 b kq - 5 12",
+    "color": "b",
+    "last": "Bf4",
+    "played": "Qxe5",
+    "secs": 19,
+    "k": "err",
+    "best": "Bxa3",
+    "line": [
+      "c5a3",
+      "c4b5",
+      "b8c6",
+      "b2a3",
+      "c7a5"
+    ],
+    "ev": [
+      -38,
+      -610
+    ],
+    "pun": [
+      "f4e5",
+      "b8d7",
+      "e5d6",
+      "c5a3",
+      "c4e6"
+    ],
+    "loss": 37,
+    "tipo": "cae",
+    "que": "Te llevas el caballo, pero su alfil de f4 se come tu dama.",
+    "por": "Eliminas el caballo que iba a saltar a b5 contra tu dama. Es un cambio parejo.",
+    "sen": "Su alfil de f4 defendía al caballo de e5, justo al lado.",
+    "m": {
+      "c5a3": [
+        0
+      ],
+      "c7b6": [
+        0
+      ],
+      "c7e7": [
+        0
+      ],
+      "c7c8": [
+        0
+      ],
+      "e6c4": [
+        0
+      ],
+      "c7a5": [
+        1,
+        "c4e6"
+      ],
+      "c7d6": [
+        2,
+        "d1d6"
+      ],
+      "e4e3": [
+        2,
+        "c4e6"
+      ],
+      "e8g8": [
+        2,
+        "e5g6"
+      ],
+      "b8c6": [
+        2,
+        "e5g6"
+      ],
+      "c7d8": [
+        2,
+        "d1d8"
+      ],
+      "c5b4": [
+        2,
+        "c4e6"
+      ],
+      "h8g8": [
+        2,
+        "c4e6"
+      ],
+      "c5e7": [
+        2,
+        "c4e6"
+      ],
+      "c5b6": [
+        2,
+        "a3b5"
+      ],
+      "c5f8": [
+        2,
+        "c4e6"
+      ],
+      "a7a6": [
+        2,
+        "c4e6"
+      ],
+      "g7g5": [
+        2,
+        "a3b5"
+      ],
+      "e6g4": [
+        2,
+        "a3b5"
+      ],
+      "b8a6": [
+        2,
+        "c4b5"
+      ],
+      "a7a5": [
+        2,
+        "e5g6"
+      ],
+      "f6g4": [
+        2,
+        "a3b5"
+      ],
+      "h8f8": [
+        2,
+        "e5d3"
+      ],
+      "f6d7": [
+        2,
+        "e5g6"
+      ],
+      "h7h5": [
+        2,
+        "c4e6"
+      ],
+      "b8d7": [
+        2,
+        "e5d7"
+      ],
+      "e6d7": [
+        2,
+        "e5g6"
+      ],
+      "b7b6": [
+        2,
+        "c4b5"
+      ],
+      "g7g6": [
+        2,
+        "e5g6"
+      ],
+      "e6f5": [
+        2,
+        "e5f7"
+      ],
+      "h7h6": [
+        2,
+        "c4e6"
+      ],
+      "f6h5": [
+        2,
+        "d1h5"
+      ],
+      "e6d5": [
+        2,
+        "c4d5"
+      ],
+      "c5f2": [
+        2,
+        "f1f2"
+      ],
+      "e8f8": [
+        2,
+        "e5g6"
+      ],
+      "c5d4": [
+        2,
+        "d1d4"
+      ],
+      "e6c8": [
+        2,
+        "c4b5"
+      ],
+      "f6d5": [
+        2,
+        "c4d5"
+      ],
+      "e8e7": [
+        2,
+        "e5g6"
+      ],
+      "c5d6": [
+        2,
+        "a3b5"
+      ],
+      "c5e3": [
+        2,
+        "f2e3"
+      ],
+      "b7b5": [
+        2,
+        "c4b5"
+      ],
+      "c7c6": [
+        2,
+        "e5c6"
+      ],
+      "e6h3": [
+        2,
+        "e5f7"
+      ],
+      "f6g8": [
+        2,
+        "c4e6"
+      ],
+      "c7e5": [
+        2,
+        "f4e5"
+      ],
+      "c7d7": [
+        2,
+        "e5d7"
+      ]
+    }
+  },
+  {
+    "id": "cc189191542844:33",
+    "g": "cc189191542844",
+    "ply": 33,
+    "t": 1796866376000,
+    "fen": "r2q3r/pppk4/2n3B1/3pP1bp/Q2P1Pb1/2P3P1/PP1N2P1/R3K2R w KQ - 0 17",
+    "color": "w",
+    "last": "Bxg5",
+    "played": "fxg5",
+    "secs": 6,
+    "k": "err",
+    "best": "Qc2",
+    "line": [
+      "a4c2",
+      "c6e7",
+      "f4g5",
+      "d8g8",
+      "g6d3"
+    ],
+    "ev": [
+      172,
+      -235
+    ],
+    "pun": [
+      "d8g5",
+      "e1g1",
+      "g5e3",
+      "g1h2",
+      "h5h4"
+    ],
+    "loss": 36,
+    "tipo": "amenaza",
+    "que": "Te comes su alfil, pero su dama come en g5, ataca tu alfil de g6 y entra a e3 con jaque.",
+    "por": "Tu dama cuida el alfil de g6 y su alfil de g5 sigue atacado.",
+    "sen": "Tu rey seguía en el centro y su dama podía entrar por e3.",
+    "m": {
+      "a4c2": [
+        0
+      ],
+      "c3c4": [
+        0
+      ],
+      "g6f7": [
+        0
+      ],
+      "g6d3": [
+        0
+      ],
+      "d2f3": [
+        1,
+        "d8g8"
+      ],
+      "e1g1": [
+        1,
+        "d8g8"
+      ],
+      "g6c2": [
+        1,
+        "g5e7"
+      ],
+      "a4b5": [
+        1,
+        "d8g8"
+      ],
+      "d2f1": [
+        1,
+        "d8g8"
+      ],
+      "b2b4": [
+        1,
+        "d8g8"
+      ],
+      "a4b3": [
+        1,
+        "d8g8"
+      ],
+      "a2a3": [
+        2,
+        "d8g8"
+      ],
+      "g6b1": [
+        2,
+        "d8g8"
+      ],
+      "d2e4": [
+        2,
+        "d8g8"
+      ],
+      "d2b3": [
+        2,
+        "d8g8"
+      ],
+      "a1b1": [
+        2,
+        "d8g8"
+      ],
+      "a1c1": [
+        2,
+        "d8g8"
+      ],
+      "h1f1": [
+        2,
+        "d8g8"
+      ],
+      "a1d1": [
+        2,
+        "d8g8"
+      ],
+      "g6e4": [
+        2,
+        "d5e4"
+      ],
+      "d2c4": [
+        2,
+        "d8g8"
+      ],
+      "e5e6": [
+        2,
+        "d7c8"
+      ],
+      "h1h2": [
+        2,
+        "d8g8"
+      ],
+      "e1f2": [
+        2,
+        "d8g8"
+      ],
+      "d2b1": [
+        2,
+        "d8g8"
+      ],
+      "a4a3": [
+        2,
+        "d8g8"
+      ],
+      "b2b3": [
+        2,
+        "d8g8"
+      ],
+      "h1g1": [
+        2,
+        "g5f4"
+      ],
+      "e1f1": [
+        2,
+        "d8g8"
+      ],
+      "f4g5": [
+        2,
+        "d8g5"
+      ],
+      "h1h3": [
+        2,
+        "d8g8"
+      ],
+      "g6h7": [
+        2,
+        "h8h7"
+      ],
+      "g6h5": [
+        2,
+        "g4h5"
+      ],
+      "h1h5": [
+        2,
+        "g4h5"
+      ],
+      "g6f5": [
+        2,
+        "g4f5"
+      ],
+      "g6e8": [
+        2,
+        "d7e8"
+      ],
+      "f4f5": [
+        2,
+        "g5d2"
+      ],
+      "a4d1": [
+        2,
+        "g4d1"
+      ],
+      "a4c6": [
+        2,
+        "d7c6"
+      ],
+      "h1h4": [
+        2,
+        "g5h4"
+      ],
+      "a4b4": [
+        2,
+        "c6b4"
+      ],
+      "a4c4": [
+        2,
+        "d5c4"
+      ],
+      "a4a7": [
+        2,
+        "a8a7"
+      ],
+      "a4a5": [
+        2,
+        "c6a5"
+      ],
+      "a4a6": [
+        2,
+        "b7a6"
+      ]
+    }
+  },
+  {
+    "id": "cc189191542844:35",
+    "g": "cc189191542844",
+    "ply": 35,
+    "t": 1796866376000,
+    "fen": "r6r/pppk4/2n3B1/3pP1qp/Q2P2b1/2P3P1/PP1N2P1/R3K2R w KQ - 0 18",
+    "color": "w",
+    "last": "Qxg5",
+    "played": "Rf1",
+    "secs": 55,
+    "k": "err",
+    "best": "O-O",
+    "line": [
+      "e1g1",
+      "g5e3",
+      "g1h2",
+      "h5h4",
+      "f1f7"
+    ],
+    "ev": [
+      -237,
+      -9999
+    ],
+    "pun": [
+      "g5e3"
+    ],
+    "loss": 29,
+    "tipo": "mate",
+    "que": "Dama a e3 es mate. Tu torre ocupó f1, la única salida de tu rey.",
+    "por": "Sacas a tu rey del centro. Ahora puede escapar a h2.",
+    "sen": "Su dama podía entrar a e3 con jaque y tu rey solo tenía f1.",
+    "m": {
+      "e1g1": [
+        0
+      ],
+      "d2f3": [
+        1,
+        "g5g6"
+      ],
+      "e5e6": [
+        1,
+        "g4e6"
+      ],
+      "g6f5": [
+        1,
+        "g5f5"
+      ],
+      "d2f1": [
+        2,
+        "g5g6"
+      ],
+      "d2c4": [
+        2,
+        "a8f8"
+      ],
+      "g6e8": [
+        2,
+        "a8e8"
+      ],
+      "a4c6": [
+        2,
+        "b7c6"
+      ],
+      "e1f1": [
+        2,
+        "g5d2"
+      ],
+      "a4d1": [
+        2,
+        "g5e3"
+      ],
+      "h1h2": [
+        2,
+        "g5e3"
+      ],
+      "g6d3": [
+        2,
+        "g5e3"
+      ],
+      "a4c4": [
+        2,
+        "g5e3"
+      ],
+      "a4b5": [
+        2,
+        "g5e3"
+      ],
+      "a4a6": [
+        2,
+        "g5e3"
+      ],
+      "e1f2": [
+        2,
+        "g5d2"
+      ],
+      "h1h5": [
+        2,
+        "g5e3"
+      ],
+      "a4b3": [
+        2,
+        "g5e3"
+      ],
+      "a4c2": [
+        2,
+        "g5e3"
+      ],
+      "a4a3": [
+        2,
+        "g5e3"
+      ],
+      "g6e4": [
+        2,
+        "g5e3"
+      ],
+      "b2b4": [
+        2,
+        "g5e3"
+      ],
+      "g6h7": [
+        2,
+        "g5e3"
+      ],
+      "a1b1": [
+        2,
+        "g5e3"
+      ],
+      "g6c2": [
+        2,
+        "g5e3"
+      ],
+      "a2a3": [
+        2,
+        "g5e3"
+      ],
+      "g6b1": [
+        2,
+        "g5e3"
+      ],
+      "b2b3": [
+        2,
+        "g5e3"
+      ],
+      "h1h4": [
+        2,
+        "g5e3"
+      ],
+      "c3c4": [
+        2,
+        "g5e3"
+      ],
+      "g6h5": [
+        2,
+        "g5e3"
+      ],
+      "g6f7": [
+        2,
+        "g5e3"
+      ],
+      "a4a7": [
+        2,
+        "g5e3"
+      ],
+      "a4b4": [
+        2,
+        "g5e3"
+      ],
+      "d2e4": [
+        2,
+        "g5e3"
+      ],
+      "h1h3": [
+        2,
+        "g5e3"
+      ],
+      "a4a5": [
+        2,
+        "g5e3"
+      ],
+      "a1c1": [
+        2,
+        "g5e3"
+      ],
+      "a1d1": [
+        2,
+        "g5e3"
+      ],
+      "d2b3": [
+        2,
+        "g5e3"
+      ],
+      "d2b1": [
+        2,
+        "g5e3"
+      ],
+      "h1g1": [
+        2,
+        "g5e3"
+      ],
+      "h1f1": [
+        2,
+        "g5e3"
+      ]
+    }
+  },
+  {
+    "id": "cc189755640878:27",
+    "g": "cc189755640878",
+    "ply": 27,
+    "t": 1797363156000,
+    "fen": "r1bqr1k1/ppp2ppp/2n5/3p4/3pP1n1/2PB1NB1/PP3PPP/R2Q1RK1 w - - 0 14",
+    "color": "w",
+    "last": "exd4",
+    "played": "cxd4",
+    "secs": 9,
+    "k": "err",
+    "best": "exd5",
+    "line": [
+      "e4d5",
+      "d8d5",
+      "c3d4",
+      "g4f6",
+      "h2h3"
+    ],
+    "ev": [
+      58,
+      -442
+    ],
+    "pun": [
+      "d5e4",
+      "g3h4",
+      "g4f6",
+      "h4f6",
+      "g7f6"
+    ],
+    "loss": 39,
+    "tipo": "amenaza",
+    "que": "Su peón come en e4 y ataca a la vez tu alfil de d3 y tu caballo de f3.",
+    "por": "Te comes el peón que iba a atacarte dos piezas.",
+    "sen": "Un peón suyo en e4 atacaba d3 y f3 a la vez.",
+    "m": {
+      "e4d5": [
+        0
+      ],
+      "g3h4": [
+        0
+      ],
+      "f1e1": [
+        0
+      ],
+      "d1c2": [
+        0
+      ],
+      "d3b5": [
+        0
+      ],
+      "d1b1": [
+        0
+      ],
+      "f3d4": [
+        0
+      ],
+      "e4e5": [
+        1,
+        "g4e5"
+      ],
+      "d3c2": [
+        1,
+        "d5e4"
+      ],
+      "f3d2": [
+        1,
+        "g4e5"
+      ],
+      "d3e2": [
+        1,
+        "d4c3"
+      ],
+      "d3b1": [
+        2,
+        "d4c3"
+      ],
+      "h2h3": [
+        2,
+        "d5e4"
+      ],
+      "d1b3": [
+        2,
+        "d5e4"
+      ],
+      "d1e2": [
+        2,
+        "d5e4"
+      ],
+      "d1e1": [
+        2,
+        "d5e4"
+      ],
+      "f3e1": [
+        2,
+        "d5e4"
+      ],
+      "b2b4": [
+        2,
+        "d5e4"
+      ],
+      "f3h4": [
+        2,
+        "d5e4"
+      ],
+      "c3d4": [
+        2,
+        "d5e4"
+      ],
+      "a1c1": [
+        2,
+        "d5e4"
+      ],
+      "d3c4": [
+        2,
+        "d5c4"
+      ],
+      "f3g5": [
+        2,
+        "d8g5"
+      ],
+      "a2a3": [
+        2,
+        "d5e4"
+      ],
+      "h2h4": [
+        2,
+        "d5e4"
+      ],
+      "d1c1": [
+        2,
+        "d5e4"
+      ],
+      "b2b3": [
+        2,
+        "d5e4"
+      ],
+      "a2a4": [
+        2,
+        "d5e4"
+      ],
+      "d1a4": [
+        2,
+        "d5e4"
+      ],
+      "a1b1": [
+        2,
+        "d5e4"
+      ],
+      "c3c4": [
+        2,
+        "d5e4"
+      ],
+      "d3a6": [
+        2,
+        "d5e4"
+      ],
+      "d1d2": [
+        2,
+        "d5e4"
+      ],
+      "g1h1": [
+        2,
+        "d5e4"
+      ],
+      "g3f4": [
+        2,
+        "d5e4"
+      ],
+      "g3c7": [
+        2,
+        "d8c7"
+      ],
+      "g3d6": [
+        2,
+        "d8d6"
+      ],
+      "f3e5": [
+        2,
+        "g4e5"
+      ],
+      "g3e5": [
+        2,
+        "c6e5"
+      ]
+    }
+  },
+  {
+    "id": "cc189755640878:43",
+    "g": "cc189755640878",
+    "ply": 43,
+    "t": 1797363156000,
+    "fen": "r1b1r1k1/p4ppp/8/3pP1P1/1pp5/6B1/PqB2PP1/R2QR1K1 w - - 0 22",
+    "color": "w",
+    "last": "b4",
+    "played": "Qh5",
+    "secs": 9,
+    "k": "err",
+    "best": "e6",
+    "line": [
+      "e5e6",
+      "c8e6",
+      "g3e5",
+      "d5d4",
+      "c2e4"
+    ],
+    "ev": [
+      449,
+      -403
+    ],
+    "pun": [
+      "b2c2",
+      "f2f3",
+      "c8e6",
+      "g3f2",
+      "a7a5"
+    ],
+    "loss": 65,
+    "tipo": "suelta",
+    "que": "Tu dama dejó solo al alfil de c2 y su dama se lo come gratis.",
+    "por": "Le abres camino a tu alfil de g3, y tu dama sigue cuidando c2.",
+    "sen": "Tu dama de d1 era la única que cuidaba al alfil de c2.",
+    "m": {
+      "e5e6": [
+        0
+      ],
+      "a1b1": [
+        0
+      ],
+      "e1e2": [
+        1,
+        "b2a3"
+      ],
+      "g3f4": [
+        1,
+        "c8e6"
+      ],
+      "g1h2": [
+        1,
+        "c8e6"
+      ],
+      "f2f4": [
+        1,
+        "g7g6"
+      ],
+      "c2a4": [
+        0
+      ],
+      "d1e2": [
+        1,
+        "b2c3"
+      ],
+      "f2f3": [
+        1,
+        "e8d8"
+      ],
+      "g3h4": [
+        1,
+        "c8e6"
+      ],
+      "g5g6": [
+        2,
+        "h7g6"
+      ],
+      "d1d5": [
+        2,
+        "c8e6"
+      ],
+      "a1c1": [
+        2,
+        "c8e6"
+      ],
+      "e1f1": [
+        2,
+        "c8e6"
+      ],
+      "g3h2": [
+        2,
+        "c8e6"
+      ],
+      "g1h1": [
+        2,
+        "c8e6"
+      ],
+      "d1b1": [
+        2,
+        "b2b1"
+      ],
+      "g1f1": [
+        2,
+        "c8e6"
+      ],
+      "e1e3": [
+        2,
+        "d5d4"
+      ],
+      "d1c1": [
+        2,
+        "b2c1"
+      ],
+      "c2b1": [
+        2,
+        "c8e6"
+      ],
+      "d1d2": [
+        2,
+        "c8f5"
+      ],
+      "c2h7": [
+        2,
+        "g8h7"
+      ],
+      "c2b3": [
+        2,
+        "c4b3"
+      ],
+      "a2a3": [
+        2,
+        "b4b3"
+      ],
+      "a2a4": [
+        2,
+        "b4b3"
+      ],
+      "c2d3": [
+        2,
+        "c4d3"
+      ],
+      "c2e4": [
+        2,
+        "d5e4"
+      ],
+      "c2f5": [
+        2,
+        "c8f5"
+      ],
+      "c2g6": [
+        2,
+        "h7g6"
+      ],
+      "d1f3": [
+        2,
+        "b2c2"
+      ],
+      "e1e4": [
+        2,
+        "d5e4"
+      ],
+      "d1h5": [
+        2,
+        "b2c2"
+      ],
+      "d1d3": [
+        2,
+        "c4d3"
+      ],
+      "d1d4": [
+        2,
+        "b2d4"
+      ],
+      "d1g4": [
+        2,
+        "c8g4"
+      ]
+    }
+  },
+  {
+    "id": "cc189958105790:25",
+    "g": "cc189958105790",
+    "ply": 25,
+    "t": 1797531111000,
+    "fen": "r1bqr1k1/ppp1bp2/4p1p1/3nP2p/5B2/2PB4/PP1N1PPP/R2Q1RK1 w - - 1 13",
+    "color": "w",
+    "last": "Nd5",
+    "played": "Bg3",
+    "secs": 11,
+    "k": "err",
+    "best": "Bh6",
+    "line": [
+      "f4h6",
+      "d5c3",
+      "d1f3",
+      "c3d5",
+      "d2e4"
+    ],
+    "ev": [
+      78,
+      -226
+    ],
+    "pun": [
+      "h5h4",
+      "d1f3",
+      "h4g3",
+      "f2g3",
+      "e8f8"
+    ],
+    "loss": 27,
+    "tipo": "amenaza",
+    "que": "Su peón va a h4 y tu alfil de g3 no tiene adónde ir.",
+    "por": "En h6 tu alfil queda a salvo: nada suyo llega ahí.",
+    "sen": "En g3 tu alfil no tenía salida: f4 la cubría su caballo, y h2 y f2 tus peones.",
+    "m": {
+      "f4h6": [
+        0
+      ],
+      "f4g3": [
+        2,
+        "h5h4"
+      ],
+      "d3e4": [
+        2,
+        "d5f4"
+      ],
+      "d3g6": [
+        2,
+        "f7g6"
+      ],
+      "d1c2": [
+        2,
+        "d5f4"
+      ],
+      "h2h4": [
+        2,
+        "d5f4"
+      ],
+      "d1e1": [
+        2,
+        "d5f4"
+      ],
+      "d3c2": [
+        2,
+        "d5f4"
+      ],
+      "d3b5": [
+        2,
+        "c7c6"
+      ],
+      "g1h1": [
+        2,
+        "d5f4"
+      ],
+      "g2g3": [
+        2,
+        "d5f4"
+      ],
+      "d1f3": [
+        2,
+        "d5f4"
+      ],
+      "a2a4": [
+        2,
+        "d5f4"
+      ],
+      "d1a4": [
+        2,
+        "d5f4"
+      ],
+      "a1b1": [
+        2,
+        "d5f4"
+      ],
+      "f1e1": [
+        2,
+        "d5f4"
+      ],
+      "h2h3": [
+        2,
+        "d5f4"
+      ],
+      "d3b1": [
+        2,
+        "d5f4"
+      ],
+      "f4g5": [
+        2,
+        "e7g5"
+      ],
+      "a2a3": [
+        2,
+        "d5f4"
+      ],
+      "a1c1": [
+        2,
+        "d5f4"
+      ],
+      "d3c4": [
+        2,
+        "d5f4"
+      ],
+      "d3e2": [
+        2,
+        "d5f4"
+      ],
+      "d1c1": [
+        2,
+        "d5f4"
+      ],
+      "f2f3": [
+        2,
+        "d5f4"
+      ],
+      "b2b4": [
+        2,
+        "d5f4"
+      ],
+      "f4e3": [
+        2,
+        "d5e3"
+      ],
+      "d3a6": [
+        2,
+        "d5f4"
+      ],
+      "d2e4": [
+        2,
+        "d5f4"
+      ],
+      "b2b3": [
+        2,
+        "d5f4"
+      ],
+      "c3c4": [
+        2,
+        "d5f4"
+      ],
+      "d2b3": [
+        2,
+        "d5f4"
+      ],
+      "d2f3": [
+        2,
+        "d5f4"
+      ],
+      "d2c4": [
+        2,
+        "d5f4"
+      ],
+      "d2b1": [
+        2,
+        "d5f4"
+      ],
+      "g2g4": [
+        2,
+        "d5f4"
+      ],
+      "d3f5": [
+        2,
+        "e6f5"
+      ],
+      "d1b3": [
+        2,
+        "d5f4"
+      ],
+      "d1b1": [
+        2,
+        "d5f4"
+      ],
+      "d1e2": [
+        2,
+        "d5f4"
+      ],
+      "d1h5": [
+        2,
+        "g6h5"
+      ],
+      "d1g4": [
+        2,
+        "h5g4"
+      ]
+    }
+  },
+  {
+    "id": "cc189958105790:27",
+    "g": "cc189958105790",
+    "ply": 27,
+    "t": 1797531111000,
+    "fen": "r1bqr1k1/pp2bp2/2p1p1p1/3nP2p/8/2PB2B1/PP1N1PPP/R2Q1RK1 w - - 0 14",
+    "color": "w",
+    "last": "c6",
+    "played": "Re1",
+    "secs": 2,
+    "k": "err",
+    "best": "h3",
+    "line": [
+      "h2h3",
+      "c8d7",
+      "d2e4",
+      "c6c5",
+      "d1e2"
+    ],
+    "ev": [
+      171,
+      -208
+    ],
+    "pun": [
+      "h5h4",
+      "g3h4",
+      "e7h4",
+      "d1f3",
+      "g8g7"
+    ],
+    "loss": 34,
+    "tipo": "amenaza",
+    "que": "Su peón a h4 encierra tu alfil de g3. Tu rival no lo vio, pero era una pieza.",
+    "por": "Le abres a tu alfil una salida en h2.",
+    "sen": "Tu alfil de g3 seguía sin salida.",
+    "gift": 1,
+    "m": {
+      "h2h3": [
+        0
+      ],
+      "h2h4": [
+        0
+      ],
+      "d1b1": [
+        1,
+        "h5h4"
+      ],
+      "d1c2": [
+        1,
+        "h5h4"
+      ],
+      "c3c4": [
+        1,
+        "d5b4"
+      ],
+      "f2f3": [
+        2,
+        "d5e3"
+      ],
+      "d3c4": [
+        2,
+        "h5h4"
+      ],
+      "d3e4": [
+        2,
+        "h5h4"
+      ],
+      "f2f4": [
+        2,
+        "d5e3"
+      ],
+      "d2b3": [
+        2,
+        "h5h4"
+      ],
+      "d2c4": [
+        2,
+        "h5h4"
+      ],
+      "d3g6": [
+        2,
+        "f7g6"
+      ],
+      "d2e4": [
+        2,
+        "h5h4"
+      ],
+      "g1h1": [
+        2,
+        "h5h4"
+      ],
+      "d1f3": [
+        2,
+        "h5h4"
+      ],
+      "d3c2": [
+        2,
+        "h5h4"
+      ],
+      "d1e2": [
+        2,
+        "h5h4"
+      ],
+      "a2a3": [
+        2,
+        "h5h4"
+      ],
+      "d1a4": [
+        2,
+        "h5h4"
+      ],
+      "d1c1": [
+        2,
+        "h5h4"
+      ],
+      "d3b1": [
+        2,
+        "h5h4"
+      ],
+      "a1b1": [
+        2,
+        "h5h4"
+      ],
+      "d2f3": [
+        2,
+        "h5h4"
+      ],
+      "f1e1": [
+        2,
+        "h5h4"
+      ],
+      "a2a4": [
+        2,
+        "h5h4"
+      ],
+      "a1c1": [
+        2,
+        "h5h4"
+      ],
+      "d1e1": [
+        2,
+        "h5h4"
+      ],
+      "b2b3": [
+        2,
+        "h5h4"
+      ],
+      "d1b3": [
+        2,
+        "h5h4"
+      ],
+      "b2b4": [
+        2,
+        "h5h4"
+      ],
+      "d2b1": [
+        2,
+        "h5h4"
+      ],
+      "d3e2": [
+        2,
+        "h5h4"
+      ],
+      "d3a6": [
+        2,
+        "b7a6"
+      ],
+      "g3h4": [
+        2,
+        "e7h4"
+      ],
+      "d3b5": [
+        2,
+        "c6b5"
+      ],
+      "g3f4": [
+        2,
+        "d5f4"
+      ],
+      "d3f5": [
+        2,
+        "e6f5"
+      ],
+      "d1g4": [
+        2,
+        "h5g4"
+      ],
+      "d1h5": [
+        2,
+        "g6h5"
+      ]
+    }
+  },
+  {
+    "id": "cc189958105790:29",
+    "g": "cc189958105790",
+    "ply": 29,
+    "t": 1797531111000,
+    "fen": "r2qr1k1/pp1bbp2/2p1p1p1/3nP2p/8/2PB2B1/PP1N1PPP/R2QR1K1 w - - 2 15",
+    "color": "w",
+    "last": "Bd7",
+    "played": "Rc1",
+    "secs": 9,
+    "k": "err",
+    "best": "h3",
+    "line": [
+      "h2h3",
+      "c6c5",
+      "d2e4",
+      "b7b5",
+      "e4d6"
+    ],
+    "ev": [
+      158,
+      -221
+    ],
+    "pun": [
+      "h5h4",
+      "g3h4",
+      "e7h4",
+      "c3c4",
+      "d5b6"
+    ],
+    "loss": 33,
+    "tipo": "amenaza",
+    "que": "Su peón a h4 seguía encerrando tu alfil de g3.",
+    "por": "Le abres a tu alfil una salida en h2.",
+    "sen": "Tu alfil de g3 seguía sin salida, por tercera jugada.",
+    "gift": 1,
+    "m": {
+      "h2h3": [
+        0
+      ],
+      "h2h4": [
+        0
+      ],
+      "c3c4": [
+        0
+      ],
+      "f2f3": [
+        0
+      ],
+      "f2f4": [
+        1,
+        "c6c5"
+      ],
+      "e1e4": [
+        1,
+        "h5h4"
+      ],
+      "d3e4": [
+        2,
+        "h5h4"
+      ],
+      "d3c4": [
+        2,
+        "h5h4"
+      ],
+      "d1c2": [
+        2,
+        "h5h4"
+      ],
+      "d1b1": [
+        2,
+        "h5h4"
+      ],
+      "d2f3": [
+        2,
+        "h5h4"
+      ],
+      "d1f3": [
+        2,
+        "h5h4"
+      ],
+      "e1e3": [
+        2,
+        "d5e3"
+      ],
+      "d2c4": [
+        2,
+        "h5h4"
+      ],
+      "d2e4": [
+        2,
+        "h5h4"
+      ],
+      "d2f1": [
+        2,
+        "h5h4"
+      ],
+      "g1h1": [
+        2,
+        "h5h4"
+      ],
+      "d1b3": [
+        2,
+        "h5h4"
+      ],
+      "d1c1": [
+        2,
+        "h5h4"
+      ],
+      "d2b3": [
+        2,
+        "h5h4"
+      ],
+      "d3b1": [
+        2,
+        "h5h4"
+      ],
+      "e1e2": [
+        2,
+        "h5h4"
+      ],
+      "b2b3": [
+        2,
+        "h5h4"
+      ],
+      "d3f1": [
+        2,
+        "h5h4"
+      ],
+      "d3g6": [
+        2,
+        "f7g6"
+      ],
+      "d1e2": [
+        2,
+        "h5h4"
+      ],
+      "a2a3": [
+        2,
+        "h5h4"
+      ],
+      "a2a4": [
+        2,
+        "h5h4"
+      ],
+      "d3c2": [
+        2,
+        "h5h4"
+      ],
+      "a1c1": [
+        2,
+        "h5h4"
+      ],
+      "a1b1": [
+        2,
+        "h5h4"
+      ],
+      "e1f1": [
+        2,
+        "h5h4"
+      ],
+      "d3e2": [
+        2,
+        "h5h4"
+      ],
+      "d1a4": [
+        2,
+        "h5h4"
+      ],
+      "g1f1": [
+        2,
+        "h5h4"
+      ],
+      "b2b4": [
+        2,
+        "h5h4"
+      ],
+      "d2b1": [
+        2,
+        "h5h4"
+      ],
+      "d3a6": [
+        2,
+        "b7a6"
+      ],
+      "g3h4": [
+        2,
+        "e7h4"
+      ],
+      "g3f4": [
+        2,
+        "d5f4"
+      ],
+      "d3b5": [
+        2,
+        "c6b5"
+      ],
+      "d3f5": [
+        2,
+        "e6f5"
+      ],
+      "d1h5": [
+        2,
+        "g6h5"
+      ],
+      "d1g4": [
+        2,
+        "h5g4"
+      ]
+    }
+  },
+  {
+    "id": "cc189958105790:45",
+    "g": "cc189958105790",
+    "ply": 45,
+    "t": 1797531111000,
+    "fen": "1r1qr1k1/3bbp2/p3p1p1/2p1P3/2p1BBQ1/5N2/nPR2P1P/4R1K1 w - - 0 23",
+    "color": "w",
+    "last": "bxc4",
+    "played": "Qh3",
+    "secs": 40,
+    "k": "err",
+    "best": "Bxg6",
+    "line": [
+      "e4g6",
+      "g8g7",
+      "g6e4",
+      "e7g5",
+      "f4g5"
+    ],
+    "ev": [
+      1097,
+      228
+    ],
+    "pun": [
+      "a2b4",
+      "c2c4",
+      "d7c6",
+      "f4d2",
+      "b8b6"
+    ],
+    "loss": 28,
+    "tipo": "regalo",
+    "que": "Seguías ganando, pero dejaste pasar el golpe contra su rey.",
+    "por": "Rompes los peones que cuidan a su rey. Si te come, tu dama entra en g6 con jaque.",
+    "sen": "Tu dama y tu alfil de e4 apuntaban juntos a g6.",
+    "m": {
+      "e4g6": [
+        0
+      ],
+      "f3g5": [
+        1,
+        "d7c6"
+      ],
+      "c2d2": [
+        1,
+        "c4c3"
+      ],
+      "f3h4": [
+        1,
+        "d8a5"
+      ],
+      "e1e3": [
+        1,
+        "d7c6"
+      ],
+      "e1d1": [
+        1,
+        "d7c6"
+      ],
+      "g1h1": [
+        2,
+        "d7c6"
+      ],
+      "c2c4": [
+        2,
+        "g8g7"
+      ],
+      "e1a1": [
+        2,
+        "g8g7"
+      ],
+      "f4h6": [
+        2,
+        "e7f8"
+      ],
+      "h2h4": [
+        2,
+        "g8g7"
+      ],
+      "b2b4": [
+        2,
+        "d7c6"
+      ],
+      "b2b3": [
+        2,
+        "g8g7"
+      ],
+      "c2e2": [
+        2,
+        "g8g7"
+      ],
+      "f4e3": [
+        2,
+        "g8g7"
+      ],
+      "e1b1": [
+        2,
+        "g8g7"
+      ],
+      "g4g3": [
+        2,
+        "g8g7"
+      ],
+      "h2h3": [
+        2,
+        "g8g7"
+      ],
+      "e1f1": [
+        2,
+        "g8g7"
+      ],
+      "g1f1": [
+        2,
+        "g8g7"
+      ],
+      "g1g2": [
+        2,
+        "g8g7"
+      ],
+      "g4g2": [
+        2,
+        "g8g7"
+      ],
+      "f4g3": [
+        2,
+        "g8g7"
+      ],
+      "c2c3": [
+        2,
+        "a2c3"
+      ],
+      "e1e2": [
+        2,
+        "g8g7"
+      ],
+      "g4h3": [
+        2,
+        "a2b4"
+      ],
+      "f4g5": [
+        2,
+        "a2b4"
+      ],
+      "f4c1": [
+        2,
+        "g8g7"
+      ],
+      "f4d2": [
+        2,
+        "g8g7"
+      ],
+      "f3d2": [
+        2,
+        "g8g7"
+      ],
+      "c2c1": [
+        2,
+        "a2c1"
+      ],
+      "e1c1": [
+        2,
+        "a2c1"
+      ],
+      "f3d4": [
+        2,
+        "g8g7"
+      ],
+      "e4a8": [
+        2,
+        "b8a8"
+      ],
+      "e4d5": [
+        2,
+        "e6d5"
+      ],
+      "e4b7": [
+        2,
+        "b8b7"
+      ],
+      "e4f5": [
+        2,
+        "e6f5"
+      ],
+      "e4c6": [
+        2,
+        "d7c6"
+      ],
+      "g4g5": [
+        2,
+        "e7g5"
+      ],
+      "e4d3": [
+        2,
+        "c4d3"
+      ],
+      "g4g6": [
+        2,
+        "f7g6"
+      ],
+      "g4h4": [
+        2,
+        "e7h4"
+      ],
+      "g4e6": [
+        2,
+        "d7e6"
+      ],
+      "g4h5": [
+        2,
+        "g6h5"
+      ],
+      "g4f5": [
+        2,
+        "g6f5"
+      ]
+    }
+  },
+  {
+    "id": "cc189958105790:47",
+    "g": "cc189958105790",
+    "ply": 47,
+    "t": 1797531111000,
+    "fen": "1r1qr1k1/4bp2/p3p1p1/2p1P3/b1p1BB2/5N1Q/nPR2P1P/4R1K1 w - - 2 24",
+    "color": "w",
+    "last": "Ba4",
+    "played": "Rxc4",
+    "secs": 21,
+    "k": "err",
+    "best": "Rd2",
+    "line": [
+      "c2d2",
+      "d8c7",
+      "d2d6",
+      "e7f8",
+      "f3g5"
+    ],
+    "ev": [
+      442,
+      0
+    ],
+    "pun": [
+      "b8b4",
+      "e4g6",
+      "f7g6",
+      "h3h6",
+      "d8d3"
+    ],
+    "loss": 34,
+    "tipo": "otro",
+    "que": "Te llevas un peón, pero su torre va a b4 y ataca la tuya. Se te va la ventaja.",
+    "por": "Salvas tu torre y de paso atacas su dama por la columna d.",
+    "sen": "Su alfil de a4 atacaba tu torre de c2: había que salvarla, no salir a comer.",
+    "gift": 1,
+    "m": {
+      "c2d2": [
+        0
+      ],
+      "h3g4": [
+        2,
+        "a4c2"
+      ],
+      "e4g6": [
+        2,
+        "f7g6"
+      ],
+      "b2b3": [
+        2,
+        "c4b3"
+      ],
+      "c2e2": [
+        2,
+        "a2b4"
+      ],
+      "h3g2": [
+        2,
+        "a4c2"
+      ],
+      "c2c4": [
+        2,
+        "b8b4"
+      ],
+      "h3h6": [
+        2,
+        "e7f8"
+      ],
+      "h3g3": [
+        2,
+        "a4c2"
+      ],
+      "e1e2": [
+        2,
+        "a4c2"
+      ],
+      "f4e3": [
+        2,
+        "a4c2"
+      ],
+      "c2c3": [
+        2,
+        "a2c3"
+      ],
+      "f4h6": [
+        2,
+        "a4c2"
+      ],
+      "e1f1": [
+        2,
+        "a4c2"
+      ],
+      "f3d2": [
+        2,
+        "e7g5"
+      ],
+      "e1a1": [
+        2,
+        "a4c2"
+      ],
+      "c2c1": [
+        2,
+        "a2c1"
+      ],
+      "e1c1": [
+        2,
+        "a2c1"
+      ],
+      "e1e3": [
+        2,
+        "a4c2"
+      ],
+      "e4f5": [
+        2,
+        "a4c2"
+      ],
+      "f4g3": [
+        2,
+        "a4c2"
+      ],
+      "g1f1": [
+        2,
+        "a4c2"
+      ],
+      "f3h4": [
+        2,
+        "e7h4"
+      ],
+      "e1b1": [
+        2,
+        "a4c2"
+      ],
+      "e4c6": [
+        2,
+        "a4c2"
+      ],
+      "f4d2": [
+        2,
+        "a4c2"
+      ],
+      "g1g2": [
+        2,
+        "a4c2"
+      ],
+      "f4c1": [
+        2,
+        "a4c2"
+      ],
+      "f4g5": [
+        2,
+        "e7g5"
+      ],
+      "g1h1": [
+        2,
+        "a4c2"
+      ],
+      "b2b4": [
+        2,
+        "a4c2"
+      ],
+      "f3d4": [
+        2,
+        "c5d4"
+      ],
+      "h3f1": [
+        2,
+        "a4c2"
+      ],
+      "f3g5": [
+        2,
+        "e7g5"
+      ],
+      "e4d3": [
+        2,
+        "d8d3"
+      ],
+      "e4d5": [
+        2,
+        "a4c2"
+      ],
+      "e4a8": [
+        2,
+        "a4c2"
+      ],
+      "e4b7": [
+        2,
+        "a4c2"
+      ],
+      "h3e6": [
+        2,
+        "f7e6"
+      ],
+      "h3h4": [
+        2,
+        "e7h4"
+      ],
+      "h3h5": [
+        2,
+        "g6h5"
+      ],
+      "h3h8": [
+        2,
+        "g8h8"
+      ],
+      "h3h7": [
+        2,
+        "g8h7"
+      ],
+      "h3f5": [
+        2,
+        "g6f5"
+      ],
+      "e1d1": [
+        2,
+        "d8d1"
+      ]
+    }
+  },
+  {
+    "id": "cc190067396474:24",
+    "g": "cc190067396474",
+    "ply": 24,
+    "t": 1797621959000,
+    "fen": "r2q1rk1/pp1nbppp/2p2n2/4P3/4N3/3Q1N2/PPP2PPP/R1B1R1K1 b - - 0 12",
+    "color": "b",
+    "last": "dxe5",
+    "played": "Nxe5",
+    "secs": 16,
+    "k": "err",
+    "best": "Nxe4",
+    "line": [
+      "f6e4",
+      "d3e4",
+      "d7c5",
+      "e4g4",
+      "d8c8"
+    ],
+    "ev": [
+      -147,
+      -493
+    ],
+    "pun": [
+      "f3e5",
+      "f8e8",
+      "e5f3",
+      "d8d3",
+      "c2d3"
+    ],
+    "loss": 23,
+    "tipo": "cae",
+    "que": "Su caballo de f3 se come el tuyo: nada cuidaba e5.",
+    "por": "Salvas tu caballo atacado comiéndote el suyo de e4.",
+    "sen": "Su peón atacaba tu caballo de f6, y e5 lo defendía su caballo de f3.",
+    "m": {
+      "f6e4": [
+        0
+      ],
+      "f6d5": [
+        1,
+        "e4g5"
+      ],
+      "f6g4": [
+        2,
+        "e4g5"
+      ],
+      "f6h5": [
+        2,
+        "g2g4"
+      ],
+      "e7b4": [
+        2,
+        "e4f6"
+      ],
+      "d7e5": [
+        2,
+        "f3e5"
+      ],
+      "f8e8": [
+        2,
+        "e5f6"
+      ],
+      "f6e8": [
+        2,
+        "e4g5"
+      ],
+      "a7a5": [
+        2,
+        "e5f6"
+      ],
+      "h7h6": [
+        2,
+        "e5f6"
+      ],
+      "a8c8": [
+        2,
+        "e5f6"
+      ],
+      "h7h5": [
+        2,
+        "e5f6"
+      ],
+      "d8b6": [
+        2,
+        "e5f6"
+      ],
+      "b7b5": [
+        2,
+        "e5f6"
+      ],
+      "g7g6": [
+        2,
+        "e5f6"
+      ],
+      "b7b6": [
+        2,
+        "e5f6"
+      ],
+      "a8b8": [
+        2,
+        "e5f6"
+      ],
+      "a7a6": [
+        2,
+        "e5f6"
+      ],
+      "c6c5": [
+        2,
+        "e5f6"
+      ],
+      "d8c7": [
+        2,
+        "e5f6"
+      ],
+      "d8e8": [
+        2,
+        "e5f6"
+      ],
+      "d8a5": [
+        2,
+        "e5f6"
+      ],
+      "g8h8": [
+        2,
+        "e5f6"
+      ],
+      "d8c8": [
+        2,
+        "e5f6"
+      ],
+      "d8b8": [
+        2,
+        "e5f6"
+      ],
+      "d7b6": [
+        2,
+        "d3d8"
+      ],
+      "d7b8": [
+        2,
+        "d3d8"
+      ],
+      "d7c5": [
+        2,
+        "d3d8"
+      ],
+      "g7g5": [
+        2,
+        "e5f6"
+      ],
+      "e7c5": [
+        2,
+        "e5f6"
+      ],
+      "e7a3": [
+        2,
+        "e5f6"
+      ],
+      "e7d6": [
+        2,
+        "e4d6"
+      ]
+    }
+  },
+  {
+    "id": "cc190067396474:34",
+    "g": "cc190067396474",
+    "ply": 34,
+    "t": 1797621959000,
+    "fen": "r2qr2k/p3bQp1/2p2np1/1p4B1/4N3/8/PPP2PPP/R3R1K1 b - - 1 17",
+    "color": "b",
+    "last": "Bg5",
+    "played": "Qd4",
+    "secs": 48,
+    "k": "err",
+    "best": "Nxe4",
+    "line": [
+      "f6e4",
+      "g5e7",
+      "e8e7",
+      "f7g6",
+      "e4f6"
+    ],
+    "ev": [
+      257,
+      -642
+    ],
+    "pun": [
+      "e4f6",
+      "e8f8",
+      "f7e7",
+      "f8f6",
+      "g5f6"
+    ],
+    "loss": 63,
+    "tipo": "suelta",
+    "que": "Su caballo come en f6 y tu defensa se cae.",
+    "por": "Su caballo de e4 estaba casi gratis. Si su torre te come, tu alfil se come el suyo de g5.",
+    "sen": "Al caballo de e4 solo lo cuidaba su torre.",
+    "gift": 1,
+    "m": {
+      "f6e4": [
+        0
+      ],
+      "d8d5": [
+        2,
+        "f7d5"
+      ],
+      "e8f8": [
+        2,
+        "f7g6"
+      ],
+      "f6d5": [
+        2,
+        "f7g6"
+      ],
+      "f6h7": [
+        2,
+        "a1d1"
+      ],
+      "f6g4": [
+        2,
+        "f7g6"
+      ],
+      "a7a6": [
+        2,
+        "a1d1"
+      ],
+      "a7a5": [
+        2,
+        "e1d1"
+      ],
+      "a8c8": [
+        2,
+        "a1d1"
+      ],
+      "a8b8": [
+        2,
+        "a1d1"
+      ],
+      "b5b4": [
+        2,
+        "a1d1"
+      ],
+      "h8h7": [
+        2,
+        "e1e3"
+      ],
+      "c6c5": [
+        2,
+        "a1d1"
+      ],
+      "d8c8": [
+        2,
+        "g5f6"
+      ],
+      "f6g8": [
+        2,
+        "f7g6"
+      ],
+      "f6d7": [
+        2,
+        "e4d6"
+      ],
+      "e7b4": [
+        2,
+        "g5f6"
+      ],
+      "d8b8": [
+        2,
+        "e1e3"
+      ],
+      "e7c5": [
+        2,
+        "e4c5"
+      ],
+      "f6h5": [
+        2,
+        "f7g6"
+      ],
+      "d8d7": [
+        2,
+        "e4f6"
+      ],
+      "e7f8": [
+        2,
+        "g5f6"
+      ],
+      "e8g8": [
+        2,
+        "e1e3"
+      ],
+      "d8d4": [
+        2,
+        "e4f6"
+      ],
+      "d8a5": [
+        2,
+        "e1e3"
+      ],
+      "d8c7": [
+        2,
+        "g5f6"
+      ],
+      "d8b6": [
+        2,
+        "e4f6"
+      ],
+      "e7d6": [
+        2,
+        "g5f6"
+      ],
+      "d8d3": [
+        2,
+        "c2d3"
+      ],
+      "d8d2": [
+        2,
+        "g5d2"
+      ],
+      "d8d1": [
+        2,
+        "a1d1"
+      ],
+      "d8d6": [
+        2,
+        "e4d6"
+      ],
+      "e7a3": [
+        2,
+        "g5f6"
+      ]
+    }
+  },
+  {
+    "id": "cc190067396474:36",
+    "g": "cc190067396474",
+    "ply": 36,
+    "t": 1797621959000,
+    "fen": "r3r2k/p3bQp1/2p2np1/1p4B1/3qN3/2P5/PP3PPP/R3R1K1 b - - 0 18",
+    "color": "b",
+    "last": "c3",
+    "played": "Qd3",
+    "secs": 31,
+    "k": "err",
+    "best": "Qd5",
+    "line": [
+      "d4d5",
+      "f7d5",
+      "c6d5",
+      "e4f6",
+      "e7f6"
+    ],
+    "ev": [
+      -255,
+      -661
+    ],
+    "pun": [
+      "e4f6",
+      "e8f8",
+      "f7e7",
+      "d3f5",
+      "h2h4"
+    ],
+    "loss": 20,
+    "tipo": "suelta",
+    "que": "Su caballo come en f6 y se junta con su dama contra tu rey.",
+    "por": "Ofreces cambiar las damas: sin la suya, el ataque se acaba.",
+    "sen": "Tu caballo de f6 era tu último defensor cerca del rey.",
+    "gift": 1,
+    "m": {
+      "d4d5": [
+        0
+      ],
+      "d4d8": [
+        1,
+        "g5f6"
+      ],
+      "d4c4": [
+        2,
+        "f7g6"
+      ],
+      "f6e4": [
+        2,
+        "c3d4"
+      ],
+      "d4e4": [
+        2,
+        "e1e4"
+      ],
+      "d4e5": [
+        2,
+        "e4f6"
+      ],
+      "d4d7": [
+        2,
+        "e4f6"
+      ],
+      "e8f8": [
+        2,
+        "f7f8"
+      ],
+      "d4d3": [
+        2,
+        "e4f6"
+      ],
+      "d4a4": [
+        2,
+        "e4f6"
+      ],
+      "d4b6": [
+        2,
+        "e4f6"
+      ],
+      "f6h7": [
+        2,
+        "c3d4"
+      ],
+      "d4c3": [
+        2,
+        "e4c3"
+      ],
+      "d4f2": [
+        2,
+        "e4f2"
+      ],
+      "d4d2": [
+        2,
+        "g5d2"
+      ],
+      "e7a3": [
+        2,
+        "g5f6"
+      ],
+      "f6d5": [
+        2,
+        "c3d4"
+      ],
+      "d4c5": [
+        2,
+        "e4c5"
+      ],
+      "a7a5": [
+        2,
+        "c3d4"
+      ],
+      "f6h5": [
+        2,
+        "c3d4"
+      ],
+      "d4b4": [
+        2,
+        "c3b4"
+      ],
+      "e7c5": [
+        2,
+        "c3d4"
+      ],
+      "a8d8": [
+        2,
+        "c3d4"
+      ],
+      "a7a6": [
+        2,
+        "c3d4"
+      ],
+      "c6c5": [
+        2,
+        "c3d4"
+      ],
+      "e7d8": [
+        2,
+        "g5f6"
+      ],
+      "f6g4": [
+        2,
+        "c3d4"
+      ],
+      "e8d8": [
+        2,
+        "c3d4"
+      ],
+      "a8c8": [
+        2,
+        "c3d4"
+      ],
+      "b5b4": [
+        2,
+        "c3d4"
+      ],
+      "a8b8": [
+        2,
+        "c3d4"
+      ],
+      "e7d6": [
+        2,
+        "g5f6"
+      ],
+      "d4d6": [
+        2,
+        "e4d6"
+      ],
+      "h8h7": [
+        2,
+        "c3d4"
+      ],
+      "e7f8": [
+        2,
+        "e4f6"
+      ],
+      "e8b8": [
+        2,
+        "c3d4"
+      ],
+      "e7b4": [
+        2,
+        "g5f6"
+      ],
+      "e8g8": [
+        2,
+        "c3d4"
+      ],
+      "e8c8": [
+        2,
+        "c3d4"
+      ],
+      "f6g8": [
+        2,
+        "c3d4"
+      ],
+      "f6d7": [
+        2,
+        "c3d4"
+      ],
+      "d4d1": [
+        2,
+        "a1d1"
+      ],
+      "d4e3": [
+        2,
+        "e1e3"
+      ]
+    }
+  },
+  {
+    "id": "cc190364459292:26",
+    "g": "cc190364459292",
+    "ply": 26,
+    "t": 1797875103000,
+    "fen": "rnb1qbnr/ppp3kp/5p2/8/2Qp1pP1/3P3B/PPP4P/RNB2KNR b - - 2 13",
+    "color": "b",
+    "last": "Kf1",
+    "played": "Be6",
+    "secs": 19,
+    "k": "err",
+    "best": "Nc6",
+    "line": [
+      "b8c6",
+      "h3g2",
+      "h7h5",
+      "c1f4",
+      "c8e6"
+    ],
+    "ev": [
+      224,
+      -42
+    ],
+    "pun": [
+      "c4c7",
+      "e8d7",
+      "c7d7",
+      "e6d7",
+      "b1d2"
+    ],
+    "loss": 23,
+    "tipo": "suelta",
+    "que": "Atacas su dama, pero ella se come el peón de c7 con jaque y se escapa.",
+    "por": "Tu caballo tapa la columna c y saca una pieza.",
+    "sen": "Su dama en c4 apuntaba a c7, y desde ahí daba jaque.",
+    "m": {
+      "b8c6": [
+        0
+      ],
+      "c7c5": [
+        0
+      ],
+      "f8d6": [
+        0
+      ],
+      "b8a6": [
+        1,
+        "c1f4"
+      ],
+      "g8e7": [
+        1,
+        "c4d4"
+      ],
+      "e8c6": [
+        1,
+        "c1f4"
+      ],
+      "h7h5": [
+        1,
+        "c4c7"
+      ],
+      "e8f7": [
+        1,
+        "c4d4"
+      ],
+      "c8d7": [
+        2,
+        "c1f4"
+      ],
+      "e8e5": [
+        2,
+        "g1f3"
+      ],
+      "g8h6": [
+        2,
+        "g4g5"
+      ],
+      "a7a5": [
+        2,
+        "c4c7"
+      ],
+      "e8d8": [
+        2,
+        "g1e2"
+      ],
+      "h7h6": [
+        2,
+        "c4d4"
+      ],
+      "e8d7": [
+        2,
+        "g4g5"
+      ],
+      "b8d7": [
+        2,
+        "c4d4"
+      ],
+      "f8e7": [
+        2,
+        "c1f4"
+      ],
+      "f4f3": [
+        2,
+        "c4c7"
+      ],
+      "a7a6": [
+        2,
+        "c4c7"
+      ],
+      "e8e7": [
+        2,
+        "c4d4"
+      ],
+      "c8e6": [
+        2,
+        "c4c7"
+      ],
+      "e8g6": [
+        2,
+        "c4c7"
+      ],
+      "b7b5": [
+        2,
+        "c4c7"
+      ],
+      "e8e6": [
+        2,
+        "c4c7"
+      ],
+      "c7c6": [
+        2,
+        "c4d4"
+      ],
+      "g7g6": [
+        2,
+        "c4d4"
+      ],
+      "b7b6": [
+        2,
+        "h3g2"
+      ],
+      "g7h6": [
+        2,
+        "c4c7"
+      ],
+      "f8b4": [
+        2,
+        "c4b4"
+      ],
+      "f8c5": [
+        2,
+        "c4c5"
+      ],
+      "f6f5": [
+        2,
+        "c4d4"
+      ],
+      "f8a3": [
+        2,
+        "b1a3"
+      ],
+      "c8g4": [
+        2,
+        "h3g4"
+      ],
+      "c8f5": [
+        2,
+        "g4f5"
+      ],
+      "e8e3": [
+        2,
+        "c1e3"
+      ],
+      "e8e4": [
+        2,
+        "d3e4"
+      ],
+      "e8a4": [
+        2,
+        "c4a4"
+      ],
+      "e8b5": [
+        2,
+        "c4b5"
+      ],
+      "e8e1": [
+        2,
+        "f1e1"
+      ],
+      "e8e2": [
+        2,
+        "g1e2"
+      ],
+      "e8h5": [
+        2,
+        "g4h5"
+      ]
+    }
+  },
+  {
+    "id": "cc190364459292:36",
+    "g": "cc190364459292",
+    "ply": 36,
+    "t": 1797875103000,
+    "fen": "2r1qb1r/pp2n1kp/2nQ1p2/6P1/3p1B2/3P3N/PPP4P/RN3K1R b - - 2 18",
+    "color": "b",
+    "last": "Qd6",
+    "played": "Nf5",
+    "secs": 30,
+    "k": "err",
+    "best": "f5",
+    "line": [
+      "f6f5",
+      "d6f6",
+      "g7g8",
+      "b1a3",
+      "e8g6"
+    ],
+    "ev": [
+      0,
+      -700
+    ],
+    "pun": [
+      "g5f6",
+      "g7f7",
+      "d6d5",
+      "f7f6",
+      "f4g5"
+    ],
+    "loss": 43,
+    "tipo": "suelta",
+    "que": "Atacas su dama, pero su peón come en f6 con jaque y su ataque entra con todo.",
+    "por": "Eliminas el peón que iba a comer en f6 con jaque.",
+    "sen": "Su dama y su peón de g5 atacaban f6, al lado de tu rey.",
+    "m": {
+      "f6g5": [
+        0
+      ],
+      "f6f5": [
+        0
+      ],
+      "e8f7": [
+        1,
+        "g5f6"
+      ],
+      "e7g6": [
+        1,
+        "g5f6"
+      ],
+      "g7g8": [
+        1,
+        "g5f6"
+      ],
+      "e8g6": [
+        1,
+        "g5f6"
+      ],
+      "h7h6": [
+        2,
+        "g5f6"
+      ],
+      "e7g8": [
+        2,
+        "g5f6"
+      ],
+      "g7f7": [
+        2,
+        "g5f6"
+      ],
+      "c8d8": [
+        2,
+        "g5f6"
+      ],
+      "e8d8": [
+        2,
+        "g5f6"
+      ],
+      "e7d5": [
+        2,
+        "d6d5"
+      ],
+      "c8a8": [
+        2,
+        "g5f6"
+      ],
+      "e7f5": [
+        2,
+        "g5f6"
+      ],
+      "a7a6": [
+        2,
+        "g5f6"
+      ],
+      "e8h5": [
+        2,
+        "g5f6"
+      ],
+      "g7g6": [
+        2,
+        "g5f6"
+      ],
+      "c6b4": [
+        2,
+        "g5f6"
+      ],
+      "a7a5": [
+        2,
+        "g5f6"
+      ],
+      "c6d8": [
+        2,
+        "g5f6"
+      ],
+      "b7b5": [
+        2,
+        "g5f6"
+      ],
+      "b7b6": [
+        2,
+        "g5f6"
+      ],
+      "c6e5": [
+        2,
+        "g5f6"
+      ],
+      "c8c7": [
+        2,
+        "g5f6"
+      ],
+      "c6a5": [
+        2,
+        "g5f6"
+      ],
+      "c6b8": [
+        2,
+        "g5f6"
+      ],
+      "c8b8": [
+        2,
+        "g5f6"
+      ],
+      "h7h5": [
+        2,
+        "g5f6"
+      ],
+      "e8d7": [
+        2,
+        "g5f6"
+      ],
+      "h8g8": [
+        2,
+        "d6f6"
+      ]
+    }
+  },
+  {
+    "id": "cc190364459292:42",
+    "g": "cc190364459292",
+    "ply": 42,
+    "t": 1797875103000,
+    "fen": "2r1qbkr/pp2n2p/5Q2/6P1/3p1B2/3P3N/PPP4P/RN3K1R b - - 2 21",
+    "color": "b",
+    "last": "Qf6",
+    "played": "Rxc2",
+    "secs": 35,
+    "k": "err",
+    "best": "Qd7",
+    "line": [
+      "e8d7",
+      "f4e5",
+      "d7h3",
+      "f1e1",
+      "e7g6"
+    ],
+    "ev": [
+      -190,
+      -471
+    ],
+    "pun": [
+      "f6e6",
+      "e8f7",
+      "e6f7",
+      "g8f7",
+      "b1a3"
+    ],
+    "loss": 18,
+    "tipo": "amenaza",
+    "que": "Te llevas un peón, pero su dama da jaque en e6 y te obliga a cambiar damas cuando va ganando.",
+    "por": "Tu dama cuida e6 y ataca su caballo de h3.",
+    "sen": "Su dama tenía un jaque en e6.",
+    "gift": 1,
+    "m": {
+      "e8d7": [
+        0
+      ],
+      "e7g6": [
+        1,
+        "f6f5"
+      ],
+      "e7d5": [
+        1,
+        "f6f5"
+      ],
+      "c8c6": [
+        2,
+        "f6d4"
+      ],
+      "c8c2": [
+        2,
+        "f6e6"
+      ],
+      "b7b5": [
+        2,
+        "f6e6"
+      ],
+      "f8g7": [
+        2,
+        "f6e6"
+      ],
+      "e8g6": [
+        2,
+        "f4e5"
+      ],
+      "h7h5": [
+        2,
+        "g5h6"
+      ],
+      "h7h6": [
+        2,
+        "f6e6"
+      ],
+      "a7a5": [
+        2,
+        "f6e6"
+      ],
+      "a7a6": [
+        2,
+        "f6e6"
+      ],
+      "c8c5": [
+        2,
+        "f6e6"
+      ],
+      "e8h5": [
+        2,
+        "f6e6"
+      ],
+      "e8f7": [
+        2,
+        "f6f7"
+      ],
+      "e7c6": [
+        2,
+        "b1d2"
+      ],
+      "b7b6": [
+        2,
+        "f6e6"
+      ],
+      "e8c6": [
+        2,
+        "f6c6"
+      ],
+      "c8d8": [
+        2,
+        "f6e6"
+      ],
+      "c8a8": [
+        2,
+        "f6e6"
+      ],
+      "e7f5": [
+        2,
+        "f6f5"
+      ],
+      "c8c7": [
+        2,
+        "f6e6"
+      ],
+      "c8c3": [
+        2,
+        "f6e6"
+      ],
+      "c8b8": [
+        2,
+        "f6e6"
+      ],
+      "c8c4": [
+        2,
+        "f6e6"
+      ],
+      "f8h6": [
+        2,
+        "g5h6"
+      ],
+      "e8b5": [
+        2,
+        "f6e6"
+      ],
+      "e8a4": [
+        2,
+        "f6e6"
+      ],
+      "e8d8": [
+        2,
+        "f6e6"
+      ]
+    }
+  },
+  {
+    "id": "cc190364459292:44",
+    "g": "cc190364459292",
+    "ply": 44,
+    "t": 1797875103000,
+    "fen": "4qbkr/pp2n2p/5Q2/4B1P1/3p4/3P3N/PPr4P/RN3K1R b - - 1 22",
+    "color": "b",
+    "last": "Be5",
+    "played": "Rc1+",
+    "secs": 23,
+    "k": "err",
+    "best": "Ng6",
+    "line": [
+      "e7g6",
+      "b1a3",
+      "c2c6",
+      "f6f5",
+      "e8e5"
+    ],
+    "ev": [
+      -4,
+      -430
+    ],
+    "pun": [
+      "f1g2",
+      "c1c2",
+      "h3f2",
+      "e7g6",
+      "e5g3"
+    ],
+    "loss": 33,
+    "tipo": "otro",
+    "que": "Es un jaque que no lleva a nada: su rey se va a g2 y él sigue atacando.",
+    "por": "Tu caballo ataca su alfil de e5 y destapa tu dama contra él.",
+    "sen": "Antes de dar jaque, mira adónde se va su rey.",
+    "gift": 1,
+    "m": {
+      "e7g6": [
+        0
+      ],
+      "c2c1": [
+        2,
+        "f1g2"
+      ],
+      "e8f7": [
+        2,
+        "b1a3"
+      ],
+      "e8h5": [
+        2,
+        "f6e6"
+      ],
+      "e8g6": [
+        2,
+        "f6h8"
+      ],
+      "e8c6": [
+        2,
+        "f6h8"
+      ],
+      "e7f5": [
+        2,
+        "f6h8"
+      ],
+      "e8c8": [
+        2,
+        "f6h8"
+      ],
+      "e8d7": [
+        2,
+        "f6h8"
+      ],
+      "c2c6": [
+        2,
+        "f6h8"
+      ],
+      "c2c5": [
+        2,
+        "f6h8"
+      ],
+      "e7d5": [
+        2,
+        "f6h8"
+      ],
+      "c2c8": [
+        2,
+        "f6h8"
+      ],
+      "h7h6": [
+        2,
+        "f6h8"
+      ],
+      "b7b5": [
+        2,
+        "f6h8"
+      ],
+      "c2f2": [
+        2,
+        "h3f2"
+      ],
+      "h7h5": [
+        2,
+        "f6h8"
+      ],
+      "b7b6": [
+        2,
+        "f6h8"
+      ],
+      "a7a5": [
+        2,
+        "f6h8"
+      ],
+      "a7a6": [
+        2,
+        "f6h8"
+      ],
+      "c2c4": [
+        2,
+        "f6h8"
+      ],
+      "e7c6": [
+        2,
+        "f6h8"
+      ],
+      "f8h6": [
+        2,
+        "f6h8"
+      ],
+      "e7c8": [
+        2,
+        "f6h8"
+      ],
+      "c2g2": [
+        2,
+        "f6h8"
+      ],
+      "c2h2": [
+        2,
+        "f6h8"
+      ],
+      "c2c3": [
+        2,
+        "f6h8"
+      ],
+      "c2e2": [
+        2,
+        "f6h8"
+      ],
+      "c2b2": [
+        2,
+        "f6h8"
+      ],
+      "c2c7": [
+        2,
+        "f6h8"
+      ],
+      "c2d2": [
+        2,
+        "f6h8"
+      ],
+      "e8a8": [
+        2,
+        "f6e6"
+      ],
+      "e8d8": [
+        2,
+        "f6e6"
+      ],
+      "e8b5": [
+        2,
+        "f6e6"
+      ],
+      "e8b8": [
+        2,
+        "f6e6"
+      ],
+      "e8a4": [
+        2,
+        "f6e6"
+      ],
+      "f8g7": [
+        2,
+        "f6g7"
+      ]
+    }
+  },
+  {
+    "id": "cc190364459292:56",
+    "g": "cc190364459292",
+    "ply": 56,
+    "t": 1797875103000,
+    "fen": "5bkr/pp2n2p/5Q2/4B1P1/3pq3/7N/PP3K1P/RNr4R b - - 5 28",
+    "color": "b",
+    "last": "Kf2",
+    "played": "Qxh1",
+    "secs": 36,
+    "k": "err",
+    "best": "Rc2+",
+    "line": [
+      "c1c2",
+      "b1d2",
+      "c2d2",
+      "f2f1",
+      "e4g2"
+    ],
+    "ev": [
+      9996,
+      -9999
+    ],
+    "pun": [
+      "f6e6"
+    ],
+    "loss": 100,
+    "tipo": "mate",
+    "que": "Te comes la torre, pero dama a e6 es mate. Tu rival no lo vio.",
+    "por": "Es jaque y no lo dejas respirar: es mate en 4.",
+    "sen": "Su dama amenazaba mate en e6 y tu rey no tenía salida: solo servía dar jaque.",
+    "gift": 1,
+    "m": {
+      "c1c2": [
+        0
+      ],
+      "e4c2": [
+        2,
+        "f2f3"
+      ],
+      "e4e3": [
+        2,
+        "f2g2"
+      ],
+      "e4h4": [
+        2,
+        "e5g3"
+      ],
+      "c1c6": [
+        2,
+        "f6h8"
+      ],
+      "e4e5": [
+        2,
+        "f6e5"
+      ],
+      "e4f5": [
+        2,
+        "f6f5"
+      ],
+      "e4c6": [
+        2,
+        "h1c1"
+      ],
+      "f8h6": [
+        2,
+        "h1c1"
+      ],
+      "c1f1": [
+        2,
+        "h1f1"
+      ],
+      "e4g6": [
+        2,
+        "f6h8"
+      ],
+      "e4g4": [
+        2,
+        "f6h8"
+      ],
+      "e4d5": [
+        2,
+        "f6h8"
+      ],
+      "e4f3": [
+        2,
+        "f2f3"
+      ],
+      "e4e1": [
+        2,
+        "h1e1"
+      ],
+      "e4e2": [
+        2,
+        "f2e2"
+      ],
+      "e4g2": [
+        2,
+        "f2g2"
+      ],
+      "e4f4": [
+        2,
+        "h3f4"
+      ],
+      "h7h6": [
+        2,
+        "f6e6"
+      ],
+      "h7h5": [
+        2,
+        "f6e6"
+      ],
+      "e4b1": [
+        2,
+        "f6e6"
+      ],
+      "c1e1": [
+        2,
+        "f6e6"
+      ],
+      "e7d5": [
+        2,
+        "f6e6"
+      ],
+      "e7f5": [
+        2,
+        "f6e6"
+      ],
+      "e7g6": [
+        2,
+        "f6e6"
+      ],
+      "c1c5": [
+        2,
+        "f6e6"
+      ],
+      "c1c8": [
+        2,
+        "f6e6"
+      ],
+      "c1c4": [
+        2,
+        "f6e6"
+      ],
+      "e7c6": [
+        2,
+        "f6e6"
+      ],
+      "c1b1": [
+        2,
+        "f6e6"
+      ],
+      "c1c7": [
+        2,
+        "f6e6"
+      ],
+      "e4d3": [
+        2,
+        "f6e6"
+      ],
+      "c1c3": [
+        2,
+        "f6e6"
+      ],
+      "c1d1": [
+        2,
+        "f6e6"
+      ],
+      "b7b6": [
+        2,
+        "f6e6"
+      ],
+      "a7a6": [
+        2,
+        "f6e6"
+      ],
+      "b7b5": [
+        2,
+        "f6e6"
+      ],
+      "e7c8": [
+        2,
+        "f6e6"
+      ],
+      "a7a5": [
+        2,
+        "f6e6"
+      ],
+      "c1g1": [
+        2,
+        "f6e6"
+      ],
+      "d4d3": [
+        2,
+        "f6e6"
+      ],
+      "c1h1": [
+        2,
+        "f6e6"
+      ],
+      "e4h1": [
+        2,
+        "f6e6"
+      ],
+      "f8g7": [
+        2,
+        "f6g7"
+      ]
+    }
+  }
+]

@@ -18,6 +18,6 @@ Chrome con perfil de iPhone. 17 pruebas · todo OK
 | Pantalla | en el navegador no se toca el alto | **OK** |  |
 | General | sin errores en consola | **OK** | [] |
 | Pantalla | app instalada con el alto recortado: ocupa el alto real (874) | **OK** | 874 |
-| Paso 2.6.1 → actual | Actualizar carga la 2.6.4 con el progreso intacto | **OK** | {'s': 4, 'b': 2} |
+| Paso 2.6.1 → actual | Actualizar carga la 2.7.0 con el progreso intacto | **OK** | {'s': 4, 'b': 2} |
 | Paso 2.6.1 → actual | sin conexión se ven las láminas de la Eslava | **OK** |  |
 | Paso 2.6.1 → actual | sin errores en consola | **OK** | [] |

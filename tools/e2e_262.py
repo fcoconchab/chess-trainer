@@ -34,7 +34,7 @@ def test_static(R):
     for f in fs:
         d = json.load(open(os.path.join(REPO, f), encoding="utf-8")); L = d.pop("laminas", None)
         if not L or d != json.loads(git_show(f)): bad.append(f)
-    other = [x for x in subprocess.check_output(["git", "-C", REPO, "diff", "--name-only", BASE, "--", "data"], text=True).split() if x not in fs]
+    other = [x for x in subprocess.check_output(["git", "-C", REPO, "diff", "--name-only", BASE, "--", "data"], text=True).split() if x not in fs and x not in {"data/indice.json", "data/momentos.json", "data/partidas.json"}]  # 2.7.0
     R.check(G, "las 14 aperturas tienen láminas y nada más cambió en data/", len(fs) == 14 and not bad and not other, (bad, other))
 
 
@@ -91,6 +91,7 @@ async def test_ui(p, R):
     srv = E.Server(REPO); b = await p.chromium.launch(executable_path=CHROME or None, args=["--no-sandbox"])
     try:
         ctx = await b.new_context(viewport={"width": 402, "height": 818}, screen={"width": 402, "height": 874}, service_workers="block")
+        await E.no_chesscom(ctx)
         await ctx.add_init_script("Object.defineProperty(navigator, 'standalone', { get: () => true }); document.addEventListener('DOMContentLoaded', () => document.documentElement.style.setProperty('--sat', '59px'), { capture: true })")
         page = await ctx.new_page(); await E.boot(page, srv.url()); await page.evaluate("dispatchEvent(new Event('resize'))")
         h = await page.evaluate("Math.round(document.getElementById('app').getBoundingClientRect().height)")

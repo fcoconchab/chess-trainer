@@ -90,5 +90,13 @@
   {
     "clave": "PLAN_META",
     "archivo": "plan_meta.json"
+  },
+  {
+    "clave": "MOMENTOS",
+    "archivo": "momentos.json"
+  },
+  {
+    "clave": "PARTIDAS",
+    "archivo": "partidas.json"
   }
 ]

@@ -61,6 +61,14 @@ def files_of(idx):
     return out
 
 
+NEW_KEYS = {"MOMENTOS": "momentos.json", "PARTIDAS": "partidas.json"}  # v2.7.0: módulos que no existían antes
+
+
+def old_files(repo=REPO_DIR):
+    """Archivos de datos anteriores a la 2.7.0 (para comparar con versiones viejas)."""
+    return [f for f in files_of(load_index(repo)) if f not in NEW_KEYS.values()]
+
+
 def load_data(path=REPO_DIR):
     """DATA completo. `path`: index.html o la carpeta del repo. Si no hay data/indice.json, lee el formato viejo."""
     repo = _repo_of(path)
