@@ -47,6 +47,6 @@ Chromium con perfil de iPhone. 46 pruebas · todo OK
 | Resultado | lo que fallaste se ve en un tablero con flechas | **OK** |  |
 | Resultado | Listo vuelve a Hoy si venías del plan | **OK** |  |
 | Pantallas | sin errores en consola | **OK** | [] |
-| Paso 2.6.3 → actual | Actualizar carga la 2.8.0 con todo el progreso idéntico | **OK** |  |
+| Paso 2.6.3 → actual | Actualizar carga la 2.9.0 con todo el progreso idéntico | **OK** |  |
 | Paso 2.6.3 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.6.3 → actual | sin errores en consola | **OK** | [] |

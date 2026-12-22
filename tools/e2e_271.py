@@ -90,7 +90,7 @@ async def test_app(p, R):
         long = [t for t in texts if len(t) > 460]; R.check(G, "ninguna explicación pasa de 460 letras", not long, long[:1])
         # repetir
         m = err[0]; await page.evaluate(start, m["id"]); await page.wait_for_timeout(60); await play(page, chess.Board(m["fen"]).parse_san(m["played"]).uci())
-        await page.click("#seeNext"); await page.wait_for_function("document.getElementById('seeNext').textContent === 'Otra vez'", timeout=8000)
+        await page.click("#seeNext"); await page.click("#pfwd"); await page.wait_for_timeout(500); await page.click("#seeNext")
         n0 = await page.evaluate("JSON.stringify(S.cards.find(c => c.mo === '%s'))" % m["id"]); await page.click("#retryM"); await page.wait_for_timeout(150); u = chess.Board(m["fen"]).parse_san(m["best"]).uci(); await E.play(page, u[:2], u[2:4]); await page.wait_for_function("document.querySelector('#panel h3') && document.querySelector('#panel h3').textContent === 'Esa es'", timeout=8000)
         R.check(G, "Repetir deja jugar la buena y no cambia tu avance", n0 == await page.evaluate("JSON.stringify(S.cards.find(c => c.mo === '%s'))" % m["id"])); await page.click("#next"); await page.wait_for_timeout(200)
         R.check(G, "la que fallaste vuelve mañana y sale en el resultado", await page.evaluate("scr.r.misses.length === 1 && /mañana/.test(document.getElementById('view').textContent)"))

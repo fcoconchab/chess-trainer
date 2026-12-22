@@ -34,7 +34,7 @@ def test_static(R):
     for f in fs:
         d = json.load(open(os.path.join(REPO, f), encoding="utf-8")); L = d.pop("laminas", None)
         if not L or d != json.loads(git_show(f)): bad.append(f)
-    other = [x for x in subprocess.check_output(["git", "-C", REPO, "diff", "--name-only", BASE, "--", "data"], text=True).split() if x not in fs and x not in {"data/indice.json", "data/momentos.json", "data/partidas.json"}]  # 2.7.0
+    other = [x for x in subprocess.check_output(["git", "-C", REPO, "diff", "--name-only", BASE, "--", "data"], text=True).split() if x not in fs and x not in {"data/indice.json", "data/momentos.json", "data/partidas.json", "data/amenazas.json", "data/lineas.json"}]  # 2.7.0
     R.check(G, "las 14 aperturas tienen láminas y nada más cambió en data/", len(fs) == 14 and not bad and not other, (bad, other))
 
 

@@ -24,7 +24,7 @@ Chromium con perfil de iPhone. 37 pruebas · todo OK
 | Partida nueva | Hoy anuncia la partida y cuántos momentos hay | **OK** | Llegó tu partidaGanaste contra RivalUno con blancasVuelve a jugar 5 posiciones. En algunas se te fue; en otras no. Tú decides.Jugarlas, 10 min17 partidas leídas |
 | Partida nueva | leerla otra vez no la duplica | **OK** |  |
 | Partida nueva | pegarla a mano tampoco la duplica | **OK** |  |
-| Revisar | sus 3 momentos mezclados con posiciones normales de esa misma partida, y resultado | **OK** | [True, True, False, True] |
+| Revisar | sus 3 momentos mezclados con posiciones normales de esa misma partida, y resultado | **OK** | [False, True, True, True] |
 | Revisar | la frase queda guardada y Hoy vuelve a tus momentos | **OK** |  |
 | Fallas | sin respuesta: lo dice y ofrece pegar la partida | **OK** | No pude leer Chess.com. Puede ser la conexión o que el teléfono lo bloquee.ReintentarPegar la partida |
 | Fallas | Pegar la partida abre el recuadro | **OK** |  |
@@ -35,9 +35,9 @@ Chromium con perfil de iPhone. 37 pruebas · todo OK
 | General | sin errores en consola | **OK** | [] |
 | Sin duplicar | tu tarjeta de la misma posición queda como estaba (41 nuevas + la tuya) | **OK** | (42, 3) |
 | Sin duplicar | una partida pegada antes se reconoce y se completa, no se repite | **OK** | [['Alguien', 2]] |
-| Paso 2.6.3 → actual | Actualizar carga la 2.8.0 con todo el progreso idéntico | **OK** |  |
+| Paso 2.6.3 → actual | Actualizar carga la 2.9.0 con todo el progreso idéntico | **OK** |  |
 | Paso 2.6.3 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.6.3 → actual | sin errores en consola | **OK** | [] |
-| Paso 2.6.4 → actual | Actualizar carga la 2.8.0 con todo el progreso idéntico | **OK** |  |
+| Paso 2.6.4 → actual | Actualizar carga la 2.9.0 con todo el progreso idéntico | **OK** |  |
 | Paso 2.6.4 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.6.4 → actual | sin errores en consola | **OK** | [] |

@@ -14,11 +14,11 @@ Chrome con perfil de iPhone. 50 pruebas · todo OK
 | Avance | tocar la explicación avanza | **OK** |  |
 | Avance | última pregunta de la posición: tampoco se va sola | **OK** | {'pos': 0, 'step': 1, 'answered': True, 'attempts': 0, 'panel': 'panel good tap', 'fb': None, 'next': True, 'opts': 0, 'point': False, 'ptag': False} |
 | Avance | Enter avanza | **OK** |  |
-| Avance | posición limpia: suma 1 a los aciertos limpios seguidos | **OK** | {'n': 1, 'ok': 1, 'f': 0, 'last': 1797944711645, 'cs': 1, 't': 2913, 'tl': 2913} |
+| Avance | posición limpia: suma 1 a los aciertos limpios seguidos | **OK** | {'n': 1, 'ok': 1, 'f': 0, 'last': 1797981245451, 'cs': 1, 't': 2938, 'tl': 2938} |
 | Avance | consolidado y limpio: avanza solo (pregunta 1 y 2) | **OK** | 3.3 s |
 | Avance | consolidado pero fallado: no avanza solo | **OK** | {'pos': 0, 'step': 0, 'answered': True, 'attempts': 1, 'panel': 'panel bad tap', 'fb': None, 'next': True, 'opts': 0, 'point': False, 'ptag': False} |
 | Avance | y la pregunta 2 bien tampoco avanza sola (la posición ya no es limpia) | **OK** | {'pos': 0, 'step': 1, 'answered': True, 'attempts': 0, 'panel': 'panel good tap', 'fb': None, 'next': True, 'opts': 0, 'point': False, 'ptag': False} |
-| Avance | pregunta 1 fallada y 2 bien: la posición cuenta como fallada y reinicia los seguidos | **OK** | ({'ok': 0, 'total': 1, 'pct': 0}, {'n': 4, 'ok': 3, 'f': 1, 'last': 1797944720489, 'cs': 0, 't': 2771, 'tl': 2771}) |
+| Avance | pregunta 1 fallada y 2 bien: la posición cuenta como fallada y reinicia los seguidos | **OK** | ({'ok': 0, 'total': 1, 'pct': 0}, {'n': 4, 'ok': 3, 'f': 1, 'last': 1797981254354, 'cs': 0, 't': 2795, 'tl': 2795}) |
 | Avance | Plan: tras acertar, la explicación sigue y el rival no ha respondido (2,6 s) | **OK** | Correcto · Qxh7+Qxh7+: la dama entra protegida por el alfil de d3. |
 | Avance | Plan: al seguir, el rival responde (Kf8) y llega la pregunta siguiente | **OK** |  |
 | Avance | Sesión: la última explicación de una parte espera (no pasa a la siguiente parte sola) | **OK** |  |
@@ -31,7 +31,7 @@ Chrome con perfil de iPhone. 50 pruebas · todo OK
 | Radar 2 | otra captura de la misma pieza que también gana (Nxf7): correcta, con la mejor según el motor | **OK** | Correcto · Nxf7Por quéNxf7 también gana. La mejor según el motor es Bxf7+. Su peón de f7 está mal defendido: con Bxf7+ g |
 | Radar 2 | captura de la misma pieza que pierde (Qxd5): explicación propia y un intento menos | **OK** | Qxd5 no: cxd5 te come la dama. Gratis es con el peón: exd5. Te queda un intento. |
 | Radar 2 | tras el intento fallido la pregunta sigue a la vista | **OK** | ¿Puedes comerte algo gratis (pieza o peón)?Juega la captura en el tablero, o dime que nada. |
-| Radar 2 | segundo fallo: muestra la correcta jugada (exd5) con las dos explicaciones | **OK** | Era exd5Por quéNxd5 no: cxd5 te recaptura el caballo y solo cambias caballo por caballo. Gratis es con el peón: exd5. Su caballo de d5 está  |
+| Radar 2 | segundo fallo: muestra la correcta jugada (exd5) con las dos explicaciones | **OK** | Era peón come en d5 (exd5)Por quéNxd5 no: cxd5 te recaptura el caballo y solo cambias caballo por caballo. Gratis es con el peón: exd5. Su c |
 | Radar 2 | sin nada gratis: el botón Nada gratis es la correcta | **OK** |  |
 | Radar 2 | con algo gratis, Nada gratis gasta un intento y deja seguir | **OK** | {'pos': 0, 'step': 1, 'answered': False, 'attempts': 1, 'panel': 'panel bad', 'fb': 'Sí hay algo gratis. Te queda un intento.', 'next': False, 'opts': 1, 'point |
 | Señalar | Radar 1: aviso Señala, no muevas y borde ámbar | **OK** | ('rgb(242, 194, 48)', 'rgb(242, 194, 48)') |
@@ -49,8 +49,8 @@ Chrome con perfil de iPhone. 50 pruebas · todo OK
 | General | recorre pantallas, fichas, planes y una sesión sin errores | **OK** | [] |
 | General | sin errores en consola en todas las pruebas de interfaz | **OK** | [] |
 | Paso 2.5.5 → actual | con la 2.5.5 abierta aparece Hay una versión nueva | **OK** | ('2.5.5', 'Hay una versión nueva de la app.Actualizar') |
-| Paso 2.5.5 → actual | Actualizar carga la 2.8.0, sin aviso y solo con su caché | **OK** | {'v': '2.8.0', 'on': False, 'caches': ['ajedrez-v2.8.0'], 'kind': 'take', 'item': {'n': 2, 'ok': 2, 'f': 0, 'last': 1}, 'day': {'n': 9, 'ok': 7}} |
-| Paso 2.5.5 → actual | con los datos nuevos (Radar 2 como jugada) y el progreso intacto | **OK** | {'v': '2.8.0', 'on': False, 'caches': ['ajedrez-v2.8.0'], 'kind': 'take', 'item': {'n': 2, 'ok': 2, 'f': 0, 'last': 1}, 'day': {'n': 9, 'ok': 7}} |
-| Paso 2.5.5 → actual | tras actualizar, Radar se juega y el contador de seguidos parte desde el progreso viejo | **OK** | ('Correcto · Nxg5', {'n': 3, 'ok': 3, 'f': 0, 'last': 1797944752752, 'cs': 1, 't': 250, 'tl': 250}) |
-| Paso 2.5.5 → actual | sin conexión abre la 2.8.0 | **OK** |  |
+| Paso 2.5.5 → actual | Actualizar carga la 2.9.0, sin aviso y solo con su caché | **OK** | {'v': '2.9.0', 'on': False, 'caches': ['ajedrez-v2.9.0'], 'kind': 'take', 'item': {'n': 2, 'ok': 2, 'f': 0, 'last': 1}, 'day': {'n': 9, 'ok': 7}} |
+| Paso 2.5.5 → actual | con los datos nuevos (Radar 2 como jugada) y el progreso intacto | **OK** | {'v': '2.9.0', 'on': False, 'caches': ['ajedrez-v2.9.0'], 'kind': 'take', 'item': {'n': 2, 'ok': 2, 'f': 0, 'last': 1}, 'day': {'n': 9, 'ok': 7}} |
+| Paso 2.5.5 → actual | tras actualizar, Radar se juega y el contador de seguidos parte desde el progreso viejo | **OK** | ('Correcto · Nxg5', {'n': 3, 'ok': 3, 'f': 0, 'last': 1797981287692, 'cs': 1, 't': 296, 'tl': 296}) |
+| Paso 2.5.5 → actual | sin conexión abre la 2.9.0 | **OK** |  |
 | Paso 2.5.5 → actual | sin errores en consola | **OK** | [] |
