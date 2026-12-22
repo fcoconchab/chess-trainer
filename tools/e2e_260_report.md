@@ -18,7 +18,7 @@ Chrome con perfil de iPhone. 26 pruebas · todo OK
 | Aperturas | después, la jugada correcta (dxe4) se acepta | **OK** |  |
 | Hoy | la tarjeta del plan va primero: semana y día, ¿Es segura? y 2 casillas para después | **OK** | {'first': True, 'k': 'Tu plan · semana 1 de 4 · día 1 de 5', 't': '¿Es segura?', 'chk': 2} |
 | Hoy | Empezar abre ¿Es segura? con 10 posiciones | **OK** | {'k': 'segura', 'n': 10, 'p4': True} |
-| Hoy | al terminar: hecho hoy, una barra de 80% y 12 s por posición | **OK** | {'done': 'Hecho hoy ✓', 'bars': 1, 'cap': 'Acierto por sesión (las últimas 1). Última: 12 s por posición; la meta es 15 s.', 'app': True} |
+| Hoy | al terminar: hecho hoy, una barra de 80% y 12 s por posición | **OK** | {'done': 'Hecho hoy ✓', 'bars': 1, 'cap': 'Una barra por ronda. En la última, 12 s por posición (meta: 15 s).', 'app': True} |
 | Hoy | la casilla de la partida queda marcada al recargar | **OK** |  |
 | Pantalla chica | iPhone SE: se ve la Señal y Siguiente sin scroll; 'Ver por qué' abre el resto | **OK** | {'bottom': 620, 'h': 667, 'dts': ['Señal'], 'more': True} |
 | Pantalla chica | Ver por qué muestra Rival, Por qué, Señal y La próxima | **OK** |  |
@@ -27,6 +27,6 @@ Chrome con perfil de iPhone. 26 pruebas · todo OK
 | Oscuro | tarjeta del plan legible (texto 4,5:1, botón 4,5:1) | **OK** | 12.5 · 10.0 |
 | Oscuro | sin errores en consola | **OK** | [] |
 | Paso 2.5.9 → actual | con la 2.5.9 abierta aparece Hay una versión nueva | **OK** | 2.5.9 |
-| Paso 2.5.9 → actual | Actualizar carga la 2.6.3 con la tarjeta del plan y el progreso intacto | **OK** | {'v': '2.6.3', 'caches': ['ajedrez-v2.6.3'], 'plan': True, 's': {'n': 4, 'ok': 3, 'f': 1, 'last': 1, 'cs': 2}, 'r': {'n': 5, 'ok': 5, 'f': 0, 'last': 1, 'cs': 3 |
+| Paso 2.5.9 → actual | Actualizar carga la 2.6.4 con la tarjeta del plan y el progreso intacto | **OK** | {'v': '2.6.4', 'caches': ['ajedrez-v2.6.4'], 'plan': True, 's': {'n': 4, 'ok': 3, 'f': 1, 'last': 1, 'cs': 2}, 'r': {'n': 5, 'ok': 5, 'f': 0, 'last': 1, 'cs': 3 |
 | Paso 2.5.9 → actual | sin conexión: ¿Es segura? muestra el panel y las flechas | **OK** |  |
 | Paso 2.5.9 → actual | sin errores en consola | **OK** | [] |

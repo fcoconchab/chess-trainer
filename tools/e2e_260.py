@@ -135,8 +135,8 @@ async def test_ui(p, R):
         R.check(G, "Empezar abre ¿Es segura? con 10 posiciones", st["k"] == "segura" and st["n"] == 10 and st["p4"], st)
         await page.evaluate("() => { run.ok = 8; run.total = 10; run.time = 120000; deckFinish(); }"); await page.wait_for_timeout(200)
         await page.evaluate("go('hoy')"); await page.wait_for_timeout(300)
-        st = await page.evaluate("""(() => ({ done: (document.querySelector('#plan4 .p4-done') || {}).textContent || '', bars: document.querySelectorAll('#plan4 .p4-bars i').length,
-          cap: (document.querySelector('#plan4 .p4-cap') || {}).textContent || '', app: !!(S.plan4.days[dayKey()] || {}).app }))()""")
+        st = await page.evaluate("""(() => ({ done: (document.querySelector('#plan4 .p4-done') || {}).textContent || '', bars: document.querySelectorAll('#avance .av-bars i').length,
+          cap: (document.querySelector('#avance > .tiny') || {}).textContent || '', app: !!(S.plan4.days[dayKey()] || {}).app }))()""")
         R.check(G, "al terminar: hecho hoy, una barra de 80% y 12 s por posición", st["done"].startswith("Hecho hoy") and st["bars"] == 1 and "12 s" in st["cap"] and st["app"], st)
         await page.locator("#plan4 [data-p4='game']").check()
         await page.reload(); await page.wait_for_function("typeof S === 'object' && document.querySelector('#plan4')", timeout=15000)

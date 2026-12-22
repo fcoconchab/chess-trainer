@@ -76,7 +76,8 @@ async def test_ui(p, R):
         await page.evaluate("go('linecard', { key: 'escandinava' })")
         await page.wait_for_timeout(300)
         lbl = await page.evaluate("b => { const e = document.querySelector('[data-b=\"' + b + '\"]'); return e ? e.textContent : null; }", BID)
-        R.check(G, "la ficha muestra 2.Qf3 como rama extra", lbl is not None and "2.Qf3" in lbl and "extra" in lbl, lbl)
+        R.check(G, "la ficha muestra 2.Qf3 sin marcarla como principal", lbl is not None and "2.Qf3" in lbl and "más te juegan" not in lbl, lbl)
+        await page.evaluate("document.querySelectorAll('details').forEach(d => { d.open = true; })")  # v2.6.4: variantes plegadas
         await page.locator("[data-b='%s']" % BID).first.click()
         await page.wait_for_timeout(500)
         opened = await page.evaluate("(line && line.br && line.br.id) || (document.querySelector('#view') || {}).textContent.slice(0, 80)")
