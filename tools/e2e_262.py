@@ -91,8 +91,8 @@ async def test_ui(p, R):
     srv = E.Server(REPO); b = await p.chromium.launch(executable_path=CHROME or None, args=["--no-sandbox"])
     try:
         ctx = await b.new_context(viewport={"width": 402, "height": 818}, screen={"width": 402, "height": 874}, service_workers="block")
-        await ctx.add_init_script("Object.defineProperty(navigator, 'standalone', { get: () => true })")
-        page = await ctx.new_page(); await E.boot(page, srv.url())
+        await ctx.add_init_script("Object.defineProperty(navigator, 'standalone', { get: () => true }); document.addEventListener('DOMContentLoaded', () => document.documentElement.style.setProperty('--sat', '59px'), { capture: true })")
+        page = await ctx.new_page(); await E.boot(page, srv.url()); await page.evaluate("dispatchEvent(new Event('resize'))")
         h = await page.evaluate("Math.round(document.getElementById('app').getBoundingClientRect().height)")
         R.check("Pantalla", "app instalada con el alto recortado: ocupa el alto real (874)", h == 874, h)
     finally:

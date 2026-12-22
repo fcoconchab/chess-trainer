@@ -6,7 +6,7 @@
 <title>Entrenador de ajedrez</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Ajedrez">
 <meta name="theme-color" content="#4A2C1D">
 <link rel="manifest" href="manifest.webmanifest">
@@ -291,6 +291,20 @@ dl.teach.short dt:not(.sen),dl.teach.short dd:not(.sen){display:none}
 .lam-txt{margin:0 0 12px}
 .lam-txt summary{padding:10px 4px;min-height:44px;font-weight:600;color:var(--ink-soft);cursor:pointer}
 @media(max-height:740px){.lam .mini-wrap{max-width:300px}}
+/* ═══ v2.6.3 · nada se sale por el lado y el título no se ve borroso ═══ */
+/* iOS 26 difumina el borde de arriba de las apps instaladas salvo que haya una barra fija y opaca. Sin transparencias aquí. */
+#hdr{position:sticky;top:0;z-index:5;background:var(--desk);width:100%;flex-shrink:0}
+#view{overflow-x:hidden}
+.sw{flex:none;margin-left:14px}
+.item .t span{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.th{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 0;border-bottom:1px solid var(--rule);text-align:left}
+.th:last-child{border-bottom:0}
+.th .tn{flex:1;min-width:0}
+.th .tn b{display:block;font-weight:600}
+.th .tn small,.th .tp{font-size:.82rem;color:var(--ink-soft)}
+.th .tn small{display:block}
+.th .tp{white-space:nowrap}
+.th .chev{color:var(--ink-soft);font-size:1.3rem}
 </style>
 </head>
 <body>
@@ -2307,7 +2321,7 @@ return exports;})();
 const Chess = ChessLib.Chess;
 </script>
 <script>
-const APP_VERSION = "2.6.2";
+const APP_VERSION = "2.6.3";
 /* ═══════════ DATOS (v2.5.5) ═══════════
    Viven en data/: un JSON legible por apertura o módulo, y data/indice.json con el orden de DATA.
    Se piden con ?v=APP_VERSION, así un index.html nuevo nunca se mezcla con datos guardados de otra versión.
@@ -2733,12 +2747,11 @@ SCREENS.linecard = v => {
 SCREENS.tactica = v => {
   header("Táctica");
   const keys = ["radar", "contar", "motivos", "remates", "mate2", "defiende"];
-  v.innerHTML = '<div class="h2">Táctica de tus aperturas</div><div class="sub">Posiciones que salen de tus propias líneas, comprobadas con motor.</div>' +
+  v.innerHTML = '<div class="h2" id="tacAp">Táctica de tus aperturas</div><div class="sub">Posiciones que salen de tus propias líneas, comprobadas con motor.</div>' +
     keys.map(k => { const d = DECKS[k]; const a = deckAcc(k);
       return '<button class="item" data-deck="' + k + '">' + ringHtml(a) + '<div class="t"><b>' + d.title + "</b><span>" + d.sub + '</span></div><span class="n">' + d.items.length + '</span><span class="chev">›</span></button>'; }).join("") +
-    '<div class="card"><h3>Motivos por tema</h3>' + Object.keys(THEMES).map(t => { const a = themeAcc(t); const n = DATA.MOTIVOS.filter(i => i.theme === t).length; return '<div class="kv"><span>' + esc(THEMES[t]) + ' <span class="tiny">' + n + '</span></span><b>' + (a == null ? "sin datos" : a + "%") + '</b></div>'; }).join("") +
-    '<div class="row" style="margin-top:10px">' + Object.keys(THEMES).map(t => '<button class="chip" data-th="' + t + '">' + esc(THEMES[t]) + '</button>').join("") + '</div></div>' +
-    '<p class="tiny" style="padding:4px">Radar: dos preguntas por posición, las mismas que te haces en la partida. Contar: antes de comer, cuenta atacantes y defensores. Motivos: el golpe táctico. Los remates convierten lo que ganaste.</p>';
+    '<div class="card"><h3>Motivos por tema</h3>' + Object.keys(THEMES).map(t => { const a = themeAcc(t); const n = DATA.MOTIVOS.filter(i => i.theme === t).length; if (!n) return "";
+      return '<button class="th" data-th="' + t + '"><span class="tn"><b>' + esc(THEMES[t]) + '</b><small>' + n + (n === 1 ? " posición" : " posiciones") + '</small></span><span class="tp">' + (a == null ? "sin empezar" : a + "% de acierto") + '</span><span class="chev">›</span></button>'; }).join("") + '</div>';
   v.querySelectorAll(".item").forEach(b => b.onclick = () => startDeck(b.dataset.deck));
   v.querySelectorAll("[data-th]").forEach(b => b.onclick = () => { const its = DATA.MOTIVOS.filter(i => i.theme === b.dataset.th); startDeck("motivos", { items: selectItems(its, Math.min(6, its.length)) }); });
 };
@@ -4172,10 +4185,10 @@ const _tactica = SCREENS.tactica;
 SCREENS.tactica = v => {
   _tactica(v);
   const keys = ["segura", "escaneo", "partida"];
-  const html = '<div class="h2" style="font-size:1.15rem;margin-top:18px">El hábito de partida</div><div class="sub">Lo que haces antes de cada jugada, entrenado solo.</div>' +
+  const html = '<div class="h2">El hábito de partida</div><div class="sub">Lo que haces antes de cada jugada, entrenado solo.</div>' +
     keys.map(k => { const d = DECKS[k]; const a = deckAcc(k); const n = k === "partida" ? DATA.NADA.length + DATA.MOTIVOS.length + DATA.MATE1.length : d.items.length;
       return '<button class="item" data-deck2="' + k + '">' + ringHtml(a) + '<div class="t"><b>' + d.title + "</b><span>" + d.sub + '</span></div><span class="n">' + n + '</span><span class="chev">›</span></button>'; }).join("");
-  v.insertAdjacentHTML("beforeend", html);
+  v.insertAdjacentHTML("afterbegin", html); const ta = $("tacAp"); if (ta) ta.style.cssText = "font-size:1.15rem;margin-top:18px"; // v2.6.3: lo primero es lo que pide el plan
   v.querySelectorAll("[data-deck2]").forEach(b => b.onclick = () => { const k = b.dataset.deck2; if (k === "partida") startDeck("partida", { items: partidaItems(6) }); else startDeck(k); });
 };
 const _deckAcc = deckAcc;
@@ -5817,9 +5830,10 @@ conceptHtml = function (op, endNote, br) {
     laminasHtml(op, endNote ? "plan" : "casa") + '<details class="lam-txt"><summary>Leer el resumen en texto</summary>' + old + "</details>";
 };
 // App instalada en el iPhone: el alto útil llega recortado (la franja vacía bajo las pestañas). Se usa el alto real.
+// v2.6.3: solo si la app aún dibuja bajo la hora (black-translucent); con la barra de estado normal el alto ya viene bien.
 (function fullHeight() {
   if (!navigator.standalone) return;
-  const fit = () => { const port = innerHeight >= innerWidth; document.documentElement.style.height = port ? Math.max(innerHeight, screen.height) + "px" : ""; };
+  const fit = () => { const port = innerHeight >= innerWidth && parseFloat(getComputedStyle($("hdr")).paddingTop) > 20; document.documentElement.style.height = port ? Math.max(innerHeight, screen.height) + "px" : ""; };
   fit(); addEventListener("resize", fit); addEventListener("orientationchange", () => setTimeout(fit, 300));
 })();
 

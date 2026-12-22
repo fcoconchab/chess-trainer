@@ -20,6 +20,6 @@ Chrome con perfil de iPhone. 19 pruebas · todo OK
 | General | recorre pantallas, fichas, planes y una sesión sin errores | **OK** | [] |
 | General | sin errores en consola | **OK** | [] |
 | Paso 2.5.7 → actual | con la 2.5.7 abierta aparece Hay una versión nueva | **OK** | 2.5.7 |
-| Paso 2.5.7 → actual | Actualizar carga la 2.6.2 con su caché, los mapas y el progreso intacto | **OK** | {'v': '2.6.2', 'caches': ['ajedrez-v2.6.2'], 'mapa': True, 'item': {'n': 1, 'ok': 1, 'f': 0, 'last': 1, 'cs': 1}, 'br': {'runs': 3, 'history': [80, 90, 100]}} |
-| Paso 2.5.7 → actual | sin conexión abre la 2.6.2 y el mapa del Londres | **OK** |  |
+| Paso 2.5.7 → actual | Actualizar carga la 2.6.3 con su caché, los mapas y el progreso intacto | **OK** | {'v': '2.6.3', 'caches': ['ajedrez-v2.6.3'], 'mapa': True, 'item': {'n': 1, 'ok': 1, 'f': 0, 'last': 1, 'cs': 1}, 'br': {'runs': 3, 'history': [80, 90, 100]}} |
+| Paso 2.5.7 → actual | sin conexión abre la 2.6.3 y el mapa del Londres | **OK** |  |
 | Paso 2.5.7 → actual | sin errores en consola | **OK** | [] |
