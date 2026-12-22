@@ -84,9 +84,9 @@ async def test_ui(p, R):
           y: document.querySelectorAll('#board svg.arrows g.y').length, see: !!document.getElementById('seeNext'), next: !!document.getElementById('next') }))()""")
         R.check(G, "regala la dama: panel Rival · Por qué · Señal · La próxima, flecha roja de Bxg4 y amarilla de tu Qg4",
                 st["dts"] == ["Rival", "Por qué", "Señal", "La próxima"] and "c8" in st["sen"] and "diagonal" in st["sen"] and st["r"] == 1 and st["y"] == 1 and st["see"] and st["next"], st)
-        await page.click("#seeNext")
-        await page.wait_for_function("Board.pieceAt('g4') === 'bB' && document.getElementById('seeNext') && !document.getElementById('seeNext').disabled", timeout=6000)
-        R.check(G, "Ver cómo sigue juega Qg4 y Bxg4 en el tablero", await page.evaluate("Board.pieceAt('g4') === 'bB' && Board.pieceAt('d1') === null && /Otra vez/.test(document.getElementById('seeNext').textContent)"))
+        await page.click("#seeNext"); await page.click("#pfwd"); await page.wait_for_timeout(500); await page.click("#pfwd")  # v2.9.0: paso a paso
+        await page.wait_for_function("Board.pieceAt('g4') === 'bB' && Board.pieceAt('d1') === null", timeout=6000)
+        R.check(G, "Ver cómo sigue juega Qg4 y Bxg4 en el tablero", await page.evaluate("Board.pieceAt('g4') === 'bB' && Board.pieceAt('d1') === null && /Volver/.test(document.getElementById('seeNext').textContent) && /Pierdes: dama/.test(document.getElementById('paso').textContent)"))
         await page.click("#next"); await page.wait_for_timeout(300)
         R.check(G, "Siguiente sigue funcionando (resultado del mazo)", await page.evaluate("scr.name === 'deckdone'"))
         await page.evaluate("() => { run = null; startDeck('segura', { items: [DATA.SEGURA.find(i => i.id === 'seg_1cee4525')] }); }")

@@ -67,7 +67,7 @@ async def test_app(p, R):
         G = "Entradas"; await page.evaluate("go('hoy')"); await page.wait_for_timeout(150)
         o = await page.evaluate("[...document.getElementById('view').children].map(x => x.className)"); R.check(G, "en Hoy, el foco lleva su práctica justo bajo el plan", o[1] == "focow" and await page.evaluate("!!document.querySelector('.focow .regla') && document.querySelectorAll('.regla').length === 1"), o)
         await page.click("[data-dos]"); await page.wait_for_timeout(200); mix = await page.evaluate("[...Array(15)].map(() => { startDos(); return [run.items.filter(i => i.mom.amz).length, run.items.length]; })")
-        R.check(G, "tanda de 6: 4 con amenaza y 2 sin", all(x == [4, 6] for x in mix), mix[:3])
+        R.check(G, "tanda de 4: 3 con amenaza y 1 sin", all(x == [3, 4] for x in mix), mix[:3])
         await page.evaluate("() => { run = null; go('tactica'); }"); await page.click('[data-deck="dos"]'); R.check(G, "también desde Táctica", await page.evaluate("scr.name === 'drill' && run.key === 'dos'"))
         # ── primera pregunta, a mano ──
         G = "Primero él"; a = next(x for x in A if x["id"].endswith("93316:28")); await page.evaluate(START, a["id"]); await page.wait_for_timeout(200)

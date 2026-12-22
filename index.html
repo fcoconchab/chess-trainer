@@ -366,6 +366,12 @@ dl.teach dd.sen{margin-left:-10px;padding-left:10px;border-radius:0 5px 5px 0} /
 .card.vas{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;font-family:inherit;font-size:1rem;color:inherit;cursor:pointer}.card.vas b{display:block}.card.vas small{color:var(--ink-soft);font-size:.88rem}.card.vas .chev{font-style:normal;font-size:1.4rem}
 /* ═══ v2.8.0 · dos preguntas ═══ */
 .focow{background:var(--mark);border-radius:14px;margin-bottom:12px;padding-bottom:12px}.focow .regla{margin-bottom:0}.focow>.act{display:block;width:calc(100% - 24px);margin:0 12px}
+/* ═══ v2.9.0 · paso a paso ═══ */
+#hdr{padding-top:calc(var(--sat) + 8px + min(18px,var(--sat)));min-height:calc(var(--sat) + 48px + min(18px,var(--sat)))}
+.panel.pasoon>*:not(#paso){display:none}.panel.pasoon{background:var(--card)}
+.ptabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-bottom:10px}.ptabs button{min-height:38px;border:1px solid var(--rule);border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:.9rem;font-weight:600}.ptabs button[aria-pressed=true]{background:var(--cta);color:#F7EAD6;border-color:var(--cta)}
+.pnav{display:grid;grid-template-columns:52px 1fr 52px;gap:10px;align-items:center;text-align:center}.pnav button{height:52px;border-radius:12px;border:1px solid var(--rule);background:var(--mark);color:#231712;font-size:1.7rem;line-height:1;font-family:inherit}.pnav button:disabled{background:none;color:var(--ink-soft);opacity:.45}.pnav small{display:block;font-size:.8rem;color:var(--ink-soft)}.pnav b{display:block;line-height:1.3}
+#dosHint{display:block;margin:4px auto 0;min-height:44px;text-decoration:underline;color:var(--ink-soft);font-size:.95rem}.pcount{margin-top:10px;font-size:.92rem;text-align:center}.pend{margin-top:8px;font-weight:600;text-align:center;line-height:1.4}
 </style>
 </head>
 <body>
@@ -2382,7 +2388,7 @@ return exports;})();
 const Chess = ChessLib.Chess;
 </script>
 <script>
-const APP_VERSION = "2.8.0";
+const APP_VERSION = "2.9.0";
 /* ═══════════ DATOS (v2.5.5) ═══════════
    Viven en data/: un JSON legible por apertura o módulo, y data/indice.json con el orden de DATA.
    Se piden con ?v=APP_VERSION, así un index.html nuevo nunca se mezcla con datos guardados de otra versión.
@@ -2782,6 +2788,7 @@ SCREENS.drill = v => {
     Board.set(it.fen, it.orient);
   } else Board.set(Board.getPos(), it.orient);
   if (it.target) Board.setMarks({ target: [it.target] });
+  markLast(it);
   drillStep();
 };
 // Panel de la pregunta. En las preguntas de señalar lleva el aviso "Señala, no muevas" (y el tablero cambia de borde).
@@ -2848,7 +2855,7 @@ function drillStep() {
   } else if (st.kind === "suya") { // v2.8.0: juega la amenaza del rival
     stepSuya(st);
   } else if (st.kind === "mia") {
-    R.moT = null; R.judging = false; Board.set(it.fen, it.orient); p.innerHTML = drillAsk(st.ctx, st.ask, st.hint, false);
+    R.moT = null; R.judging = false; Board.set(it.fen, it.orient); markLast(it); p.innerHTML = drillAsk(st.ctx, st.ask, st.hint, false);
     moveMode((f, t) => judgeMomento(f, t));
   } else if (st.kind === "safe") {
     Board.arrow(it.mv.from, it.mv.to); Board.setMode("none");
@@ -2880,6 +2887,8 @@ function finishStep(ok, title, text, extra) {
   let T = null; try { T = teachFor(text); } catch (e) { T = null; } // v2.6.0: panel y flechas que enseñan (¿Es segura? y Radar)
   const R = run, it = curItem(), st = curStep();
   const last = R.step + 1 >= curSteps().length && !extra.noCount;
+  { const m = /^Era ([KQRBN]?[a-h1-8]*x?[a-h][1-8](=[QRBN])?[+#]?|O-O(-O)?[+#]?)$/.exec(title), w = m && sanWords(m[1]); if (w) title = "Era " + w.charAt(0).toLowerCase() + w.slice(1) + " (" + m[1] + ")"; }
+  if (text && (DATA.LINEAS || {})[it.id + ":" + R.step]) text = text.replace(/\s*Sigue: .*$/, "");
   const clean = ok && R.attempts === 0;
   if (!clean) { R.itemClean = false; if (R.itemWhy == null) R.itemWhy = text; }
   const ms = Date.now() - R.t0;
@@ -2913,7 +2922,7 @@ function finishStep(ok, title, text, extra) {
   $("act").innerHTML = '<button class="act" id="next">' + label + "</button>";
   $("next").onclick = advance;
   p.classList.add("tap"); p.onclick = advance;
-  if (T && T.replay) teachButton(T);
+  { let P = null; try { P = pasoData(T, it, st); } catch (e) {} if (P) pasoButton(P); } // v2.9.0: la secuencia, paso a paso y con la cuenta
   if (last && it.card && it.card.src === "imp" && st.kind !== "momento") {
     // tarjeta importada de una partida: marcar falso positivo o jugar la posición en Lichess
     const a = $("act");
@@ -2943,6 +2952,7 @@ function visReplay(it, auto) {
   setTimeout(step, 500);
 }
 function advance() {
+  if ($("paso")) pasoClose(); // v2.9.0: el tablero vuelve a la posición del ejercicio
   const R = run; if (!R || !R.answered || R.busy) return;
   clearTimeout(R.timer);
   Board.arrows([]); // v2.6.0: las flechas de la explicación no pasan a la pregunta siguiente
@@ -3017,7 +3027,7 @@ function judgeChoice(k, btn) {
   if (!ok) { Board.shake(); run.attempts++; }
   const it = curItem(); const right = st.options.find(o => o.k === st.answer);
   Board.setMarks({ target: [it.target], att: st.att || [], def: st.def || [] });
-  finishStep(ok, ok ? "Correcto" : "No" + (right ? ". Era: " + right.label : ""), st.why + (st.att ? " Atacantes: " + st.att.length + " · defensores: " + (st.def || []).length + "." : ""));
+  finishStep(ok, ok ? "Correcto" : right ? "La respuesta era: " + right.label : "No", st.why + (st.att ? " Atacantes: " + st.att.length + " · defensores: " + (st.def || []).length + "." : ""));
 }
 function judgeMove(from, to) {
   if (!run || run.answered) return;
@@ -6167,6 +6177,7 @@ function momentoVerdict(it, mv, J, secs) {
     title = "Bien: aquí no había trampa"; T.arrows = [[mv.from, mv.to, "g"]]; T.rows = [["Aquí", "Era una posición normal. Tu jugada no regala nada."]];
   }
   const foot = "En la partida: " + (mv.san === m.played ? "la misma" : sanWords(m.played).toLowerCase()) + (m.secs != null ? ", en " + m.secs + " s" : "") + ". Ahora: " + secs + " s.";
+  { const bl = m.line && m.line.length ? m.line : c && c.line && c.line.length ? c.line : [uciOf(bm)], w0 = settle(it.fen, bl, it.orient); T.tabs = (J.k === 2 && J.pun[0] ? [{ t: "Tu jugada", w: settle(it.fen, [uciOf(mv)].concat(J.pun), it.orient), harm: true }] : []).concat(c || J.k ? [{ t: "La buena", w: w0[1] && w0[1].mv.san === bm.san ? w0 : walk(it.fen, [uciOf(bm)], it.orient) }] : []); }
   R.moT = T; if (J.k === 2) R.attempts++; const hits = c ? scheduleMoment(c, J.k) : null;
   Board.setMarks(J.k === 2 ? { bad: [J.reply ? J.reply.to : mv.to] } : { good: [mv.from, mv.to] });
   finishStep(J.k !== 2, title, T.rows[0][1]);
@@ -6345,18 +6356,18 @@ seedDamas();
    orden con posiciones de sus partidas: 1) juegas la amenaza de él en el tablero (o dices que no hay); 2) juegas la tuya.
    Amenaza: si él jugara otra vez, perderías 15 puntos o más de probabilidad de ganar. Verificado con Stockfish (data/amenazas.json);
    en las partidas nuevas lo calcula el motor del teléfono. */
-const DOS_N = 6;
+const DOS_N = 4;
 if (!Array.isArray(S.amz)) S.amz = [];
 const otherTurn = fen => { const p = fen.split(" "); p[1] = p[1] === "w" ? "b" : "w"; p[3] = "-"; return p.join(" "); };
 const dosAll = () => (DATA.AMENAZAS || []).concat(S.amz || []);
 const dosItem = m => ({ id: "am:" + m.id, fen: m.fen, orient: m.color, last: m.last, line: "Jugada " + mnOf(m.ply), hide: true, mom: m, dos: 1, steps: [
-  { kind: "suya", ctx: "Primero él", ask: "¿Qué amenaza?", hint: "Juega por él: mueve su pieza a donde más daño te haría.", none: "No amenaza nada grave" },
-  { kind: "mia", ctx: "Ahora tú", ask: "¿Dejó algo suelto? Juega.", hint: "Tu jugada no puede dejarte peor." }] });
+  { kind: "suya", ctx: "1 de 2 · Primero él", ask: "¿Qué amenaza?", hint: "Mueve una pieza de él, como si jugara otra vez.", none: "No amenaza nada grave" },
+  { kind: "mia", ctx: "2 de 2 · Ahora tú", ask: "¿Dejó algo suelto? Juega.", hint: "Tu jugada no puede dejarte peor." }] });
 DECKS.dos = { title: "Dos preguntas", sub: "¿Qué amenaza él? ¿Qué dejó suelto?", n: DOS_N, get items() { return dosAll().map(dosItem); } };
 GOAL_MS.dos = 90000;
-// 4 con amenaza y 2 sin: si siempre hubiera, no habría que mirar
+// 3 con amenaza y 1 sin: si siempre hubiera, no habría que mirar. Primero las directas (v2.9.0)
 function startDos(opts) {
-  opts = opts || {}; const all = DECKS.dos.items, a = selectItems(all.filter(i => i.mom.amz), 4), b = selectItems(all.filter(i => !i.mom.amz), 2);
+  opts = opts || {}; const all = DECKS.dos.items, hard = dosReady(), a = selectItems(all.filter(i => i.mom.amz && (hard || isDirect(i.mom))), DOS_N - 1), b = selectItems(all.filter(i => !i.mom.amz), 1);
   startDeck("dos", { items: shuffle(a.concat(b)), onDone: opts.onDone });
 }
 // qué te hace la amenaza, en una frase
@@ -6382,6 +6393,8 @@ async function threatClass(m, uci) { // 0 amenaza · 1 molesta · 2 no hace dañ
 function stepSuya(st) {
   const R = run, it = curItem(), ch = new Chess(otherTurn(it.fen)); R.moT = null; R.judging = false; Board.set(it.fen, it.orient);
   $("panel").innerHTML = drillAsk(st.ctx, st.ask, st.hint, false); const b = document.createElement("button"); b.className = "opt ghost"; b.id = "noAmz"; b.textContent = st.none; b.onclick = () => judgeSuya(null); $("opts").appendChild(b);
+  if (!R.attempts) { const h = document.createElement("button"); h.className = "linkbtn"; h.id = "dosHint"; h.textContent = "Dame una pista"; h.onclick = () => dosPista(it); $("opts").appendChild(h); }
+  markLast(it);
   Board.setMode("move", { canPick: sq => { const q = Board.pieceAt(sq); return !!q && q[0] !== it.orient; }, targetsOf: sq => ch.moves({ square: sq, verbose: true }).map(m => m.to), onMove: (f, t) => judgeSuya(f, t),
     onMiss: sq => { const q = Board.pieceAt(sq); if (q && q[0] === it.orient) drillFb("Todavía no te toca. Mueve una pieza de él."); } });
 }
@@ -6390,8 +6403,8 @@ function judgeSuya(from, to) {
   if (from && !mv) { drillFb("Él no puede jugar eso."); Board.clearSel(); return; }
   const main = m.amz ? new Chess(of).move(uciMv(m.amz)) : null, at = R.pos, stp = R.step, live = () => run === R && R.pos === at && R.step === stp;
   const show = (x, ok, title) => { // la amenaza queda jugada en el tablero, con flecha
-    const u = uciOf(x), rows = [["Qué te hace", threatText(m, u)]]; if (main && u !== m.amz) rows.push(["La peor", sanWords(main.san) + " (" + main.san + "). " + threatText(m, m.amz)]);
-    R.moT = { fen: it.fen, rows, arrows: [[x.from, x.to, "r"]], lbl: { r: "su amenaza" } }; Board.setMode("none"); Board.setMarks({ bad: [x.to] }); finishStep(ok, title, rows[0][1]); $("opts").innerHTML = "";
+    const u = uciOf(x), rows = threatRows(m, u); if (main && u !== m.amz && !(x.captured && x.to === main.to)) rows.push(["La peor", sanWords(main.san) + " (" + main.san + "). " + threatText(m, m.amz)]);
+    R.moT = { fen: it.fen, rows, arrows: [[x.from, x.to, "r"]], lbl: { r: "su amenaza" }, tabs: [{ t: "Su amenaza", w: threatWalk(m, u).w, harm: true }] }; Board.setMode("none"); Board.setMarks({ bad: [x.to] }); finishStep(ok, title, rows[0][1]); $("opts").innerHTML = "";
   };
   const reveal = () => { Board.set(it.fen, it.orient); Board.setMode("none"); R.judging = true; setTimeout(() => { if (!live()) return; Board.animate(main.from, main.to, () => { if (!live()) return; Board.move(main.from, main.to, moveExtra(main)); beep("bad"); R.judging = false; show(main, false, "Amenazaba " + sanWords(main.san).toLowerCase()); }); }, 250); };
   const miss = msg => { R.attempts++; Board.shake(); if (R.attempts < 2) { drillFb(msg + " Te queda un intento.", true); return; } reveal(); };
@@ -6414,6 +6427,7 @@ function dosVerdict(it, mv, J) {
     T.rows = [["Qué pasó", was && J.reply.captured ? "Su " + PZ[J.reply.piece] + " se come tu " + PZ[J.reply.captured] + " de " + J.reply.to + "." : w.que], good, ["Señal", was ? "Primero para su amenaza. Después busca la tuya." : w.sen || "Antes de soltar, mira sus jaques y capturas.", "sen"]]; T.replay = [{ from: bm.from, to: bm.to }];
   } else if (J.k === 1) { title = "Sirve, pero había algo mejor"; T.arrows = [[bm.from, bm.to, "g"]]; T.rows = [good]; T.replay = [{ from: bm.from, to: bm.to }]; }
   else { title = m.amz ? "Bien: su amenaza ya no te hace daño" : "Bien: no regala nada"; T.arrows = [[mv.from, mv.to, "g"]]; if (!isBest) T.rows = [good]; else if (why && !/ya no te hace daño/.test(why)) T.rows = [["Por qué", why]]; }
+  T.tabs = (J.k === 2 && J.pun[0] ? [{ t: "Tu jugada", w: settle(it.fen, [uciOf(mv)].concat(J.pun), it.orient), harm: true }] : []).concat([{ t: "La buena", w: settle(it.fen, m.line && m.line.length ? m.line : [uciOf(bm)], it.orient) }], queenSwap(m, bm) ? [{ t: "Si cambian damas", w: queenSwap(m, bm) }] : []);
   R.moT = T; if (J.k === 2) R.attempts++; Board.setMarks(J.k === 2 ? { bad: [J.reply ? J.reply.to : mv.to] } : { good: [mv.from, mv.to] }); finishStep(J.k !== 2, title, T.rows[0] ? T.rows[0][1] : "");
   const v = $("panel").querySelector(".verdict"); if (v) { v.classList.add("mo"); v.insertAdjacentHTML("beforeend", '<p class="esa">En la partida: ' + (mv.san === m.played ? "la misma" : esc(sanWords(m.played).toLowerCase())) + (m.secs != null ? ", en " + m.secs + " s" : "") + ".</p>"); }
 }
@@ -6451,6 +6465,90 @@ async function pickThreats(g, R, an, bad) {
 }
 ccAnalyze = (f => async function (g, say) { const R = await f(g, say); try { R.amz = await pickThreats(g, R, g.analysis, (R.graves || []).map(x => x.ply).concat((R.top || []).map(x => x.ply), (R.norm || []).map(x => x.ply))); } catch (e) { R.amz = []; } return R; })(ccAnalyze);
 ccSave = (f => function (R) { const n = R.amz || []; delete R.amz; f(R); n.forEach(m => { if (!S.amz.some(x => x.id === m.id)) S.amz.push(m); }); S.amz = S.amz.slice(-40); save(); })(ccSave);
+
+/* ═══════════ v2.9.0 · Paso a paso: la secuencia en el tablero y la cuenta de piezas ═══════════
+   Reporte del 22 dic: "¿es una amenaza grande si nos comemos todos las damas?". La respuesta estaba en texto y notación.
+   Ahora cualquier ejercicio con secuencia se recorre con Atrás y Adelante, y dice qué pieza cae y cómo queda la cuenta.
+   Las líneas de los mazos vienen de data/lineas.json (Stockfish 16, tools/lineas_290.py); las de tus partidas, de sus propias tablas. */
+const PVAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+const pts = n => n + (n === 1 ? " punto" : " puntos");
+const matOf = (ch, me) => { let s = 0; ch.board().forEach(r => r.forEach(q => { if (q) s += PVAL[q.type] * (q.color === me ? 1 : -1); })); return s; };
+// recorre la línea: cada jugada, qué cayó y la cuenta acumulada
+function walk(fen, ucis, me) {
+  const ch = new Chess(fen), out = [{ fen, mv: null, me: [], he: [], bal: matOf(ch, me) }];
+  for (const u of ucis) { let m = null; try { m = ch.move(uciMv(u)); } catch (e) {} if (!m) break; const p = out[out.length - 1], x = { fen: ch.fen(), mv: m, me: p.me.slice(), he: p.he.slice(), bal: matOf(ch, me), end: ch.isCheckmate() ? "mate" : "" }; if (m.captured) (m.color === me ? x.he : x.me).push(m.captured); out.push(x);
+    x.hot = !!m.captured && !x.end && ch.moves({ verbose: true }).some(z => z.to === m.to); if (x.end) break; }
+  return out;
+}
+// corta donde ya nadie recaptura: si no, la cuenta quedaría a mitad de un cambio
+function settle(fen, ucis, me) { const w = walk(fen, ucis, me); let e = w.length - 1; while (e > 0 && w[e].hot) e--; if (!e) return w;
+  if (!w[e].end) { let c = e; while (c > 0 && !w[c].mv.captured) c--; e = c ? Math.min(e, w[c].hot ? c + 1 : c) : Math.min(e, 3); } return w.slice(0, e + 1); } // sin jugadas de relleno al final
+// el cambio completo en una casilla: come siempre la pieza que menos vale
+function exchange(fen, u, me) {
+  const ch = new Chess(fen), seq = [u]; let m = null; try { m = ch.move(uciMv(u)); } catch (e) {} if (!m || !m.captured) return null;
+  for (let i = 0; i < 5; i++) { const r = ch.moves({ verbose: true }).filter(z => z.to === m.to && (!z.promotion || z.promotion === "q")).sort((a, b) => PVAL[a.piece] - PVAL[b.piece])[0]; if (!r) break; ch.move(r); seq.push(uciOf(r)); }
+  return walk(fen, seq, me);
+}
+const listPz = a => a.length ? a.map(t => PZ[t]).join(" y ").replace(/ y (?=.* y )/g, ", ") : "nada";
+function pasoCaption(s, me) { const m = s.mv, who = m.color === me ? "Tú: " : "Él: "; const w = sanWords(m.san); return who + (m.captured ? PZ[m.piece] + " come " + (m.color === me ? "su " : "tu ") + PZ[m.captured] : w.charAt(0).toLowerCase() + w.slice(1).replace(/, (jaque|mate)$/, "")) + (/#$/.test(m.san) ? ", mate" : /\+$/.test(m.san) ? ", jaque" : ""); }
+function pasoEnd(w, me, harm, saves) {
+  const a = w[0], z = w[w.length - 1], d = z.bal - a.bal, q = z.me.includes("q") && z.he.includes("q"); if (z.end) return z.mv.color === me ? "Jaque mate: ganas." : "Jaque mate: pierdes.";
+  if (saves && d <= 0) return "Con esto salvas la partida, aunque tengas menos piezas.";
+  let t = d < 0 ? "Quedas con " + pts(-d) + " menos." : d > 0 ? "Ganas " + pts(d) + "." : z.me.length ? "Cambio parejo: nadie gana piezas." : harm ? "" : "Nadie pierde piezas.";
+  if (harm && d >= 0) t += (t ? " " : "") + "El daño viene después: él queda mejor.";
+  if (Math.abs(z.bal) >= 2) t += " En total vas " + pts(Math.abs(z.bal)) + (z.bal > 0 ? " arriba." : " abajo."); if (q && z.bal >= 3 && d >= -1) t += " Con ventaja, cambiar damas te conviene.";
+  return t.trim();
+}
+// qué secuencia toca: la de la respuesta (T.tabs) o la del mazo (data/lineas.json)
+function pasoData(T, it, st) {
+  if (T && T.tabs) { const tabs = T.tabs.filter(x => x && x.w && x.w.length > 1); return tabs.length ? { tabs, T } : null; }
+  const L = (DATA.LINEAS || {})[it.id + ":" + run.step]; if (L) { const f = L[0] ? otherTurn(it.fen) : it.fen, seg = st.kind === "safe"; return { tabs: [{ t: "", w: settle(f, L.slice(1), it.orient), harm: seg || !!L[0], saves: /^rem_/.test(it.id) }], T }; }
+  if (T && T.replay) return { tabs: [{ t: "", w: walk(T.fen, T.replay.map(m => m.from + m.to), it.orient), harm: true }], T };
+  return null;
+}
+function pasoButton(P) {
+  const act = $("act"); if (!act) return; act.insertAdjacentHTML("beforeend", '<button class="act sec" id="seeNext" style="margin-top:8px">Ver paso a paso</button>');
+  $("seeNext").onclick = e => { e.stopPropagation(); if ($("paso")) pasoClose(); else pasoOpen(P); };
+}
+let pasoKeep = null;
+function pasoOpen(P) {
+  const R = run, it = R && curItem(), p = $("panel"); if (!it || !p) return; pasoKeep = { on: p.onclick, pos: Board.getPos().map(r => r.slice()), P };
+  p.onclick = null; p.classList.add("pasoon"); p.insertAdjacentHTML("beforeend", '<div id="paso"></div>'); $("seeNext").textContent = "Volver a la explicación";
+  let tab = 0, i = 0; const box = $("paso"), me = it.orient; R.pasoUsed = true;
+  const paint = () => { const X = P.tabs[tab], w = X.w, s = w[i], last = i === w.length - 1;
+    box.innerHTML = (P.tabs.length > 1 ? '<div class="ptabs">' + P.tabs.map((x, k) => '<button data-k="' + k + '" aria-pressed="' + (k === tab) + '">' + esc(x.t) + "</button>").join("") + "</div>" : "") +
+      '<div class="pnav"><button id="pback" aria-label="Atrás"' + (i ? "" : " disabled") + '>‹</button><div aria-live="polite"><small>' + (i ? i + " de " + (w.length - 1) : "Posición inicial") + "</small><b>" + (i ? esc(pasoCaption(s, me)) : "Toca › para avanzar") + '</b></div><button id="pfwd" aria-label="Adelante"' + (last ? " disabled" : "") + ">›</button></div>" +
+      '<p class="pcount">' + (s.me.length || s.he.length ? "Pierdes: <b>" + listPz(s.me) + "</b> · Él pierde: <b>" + listPz(s.he) + "</b>" : i ? "Todavía no cae ninguna pieza." : "Peón 1 · caballo y alfil 3 · torre 5 · dama 9") + "</p>" + (last && i ? '<p class="pend">' + esc(pasoEnd(w, me, X.harm, X.saves)) + "</p>" : "");
+    $("pback").onclick = () => { i--; jump(); }; $("pfwd").onclick = fwd; box.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { tab = +b.dataset.k; i = 0; jump(); }); };
+  const jump = () => { const s = P.tabs[tab].w[i]; Board.set(s.fen, me); Board.arrows([]); if (s.mv) Board.setMarks({ last: [s.mv.from, s.mv.to] }); paint(); };
+  const fwd = () => { const s = P.tabs[tab].w[i + 1], k = ++i, tb = tab; if (!s) return; Board.arrows([]); paint(); beep(s.mv.captured && s.mv.color !== me ? "bad" : "move"); Board.animate(s.mv.from, s.mv.to, () => { if (run !== R || !$("paso") || i !== k || tab !== tb) return; Board.set(s.fen, me); Board.setMarks({ last: [s.mv.from, s.mv.to] }); }); };
+  box.onclick = e => e.stopPropagation(); jump();
+}
+function pasoClose() { const K = pasoKeep, p = $("panel"), b = $("paso"); if (!K || !b) return; b.remove(); p.classList.remove("pasoon"); p.onclick = K.on; Board.set(K.pos, curItem().orient); if (K.P.T && K.P.T.arrows) Board.arrows(K.P.T.arrows); const s = $("seeNext"); if (s) s.textContent = "Ver paso a paso"; pasoKeep = null; }
+// la jugada que él acaba de hacer, marcada en el tablero
+function lastSq(it) { const s = it.last && String(it.last).replace(/[+#!?]/g, ""); if (!s) return null; const r = it.orient === "w" ? "8" : "1"; if (/^O-O-O$/.test(s)) return "c" + r; if (/^O-O$/.test(s)) return "g" + r; const m = s.match(/([a-h][1-8])(=[QRBN])?$/); if (!m) return null; const q = Board.pieceAt(m[1]); return q && q[0] !== it.orient ? m[1] : null; }
+function markLast(it) { const s = lastSq(it); if (s) Board.setMarks(Object.assign({ last: [s, s] }, it.target ? { target: [it.target] } : {})); }
+
+/* ── Dos preguntas, más fácil de seguir: de a 4, primero las directas, con pista ── */
+// directa: come algo que no alcanzas a recuperar. Las demás (saltos dobles, clavadas) llegan cuando esas ya salen
+const isDirect = m => { if (!m.amz) return false; const E = exchange(otherTurn(m.fen), m.amz, m.color); return !!E && E[E.length - 1].bal - E[0].bal <= -2; };
+const dosReady = () => { const d = dosAll().filter(isDirect); return d.length > 0 && d.filter(m => (S.items["am:" + m.id] || {}).cs >= 1).length >= Math.ceil(d.length * 0.7); };
+function dosPista(it) {
+  const R = run, m = it.mom; if (R.answered || R.judging) return; R.attempts++; const b = $("dosHint"); if (b) b.remove();
+  if (!m.amz) { drillFb("Mira una por una sus capturas. ¿Alguna le gana algo?"); return; } const f = m.amz.slice(0, 2); Board.setMarks({ target: [f] }); drillFb("Mira su " + PZ[Board.pieceAt(f)[1].toLowerCase()] + " de " + f + ". ¿Qué puede hacer?");
+}
+// la amenaza, con el cambio completo si puedes recapturar: es la duda natural
+function threatWalk(m, u) { const f = otherTurn(m.fen), E = exchange(f, u, m.color); if (E && E.length > 2 && E[E.length - 1].bal - E[0].bal <= -2 && E[E.length - 1].bal >= E[1].bal) return { w: E, ex: 1 }; const t = m.th[u] || []; return { w: settle(f, [u].concat(t.slice(1)), m.color) }; }
+function threatRows(m, u) { const X = threatWalk(m, u), z = X.w[X.w.length - 1], r = [["Qué te hace", threatText(m, u)]]; if (X.ex) r.push(["Si lo comes", "Pierdes " + listPz(z.me) + "; él, " + listPz(z.he) + ". Quedas con " + pts(X.w[0].bal - z.bal) + " menos."]); return r; }
+// tu dama queda frente a la suya: qué pasa si las cambian
+function queenSwap(m, bm) {
+  if (bm.piece !== "q") return null; const ch = new Chess(m.fen); ch.move(bm.san); const t = ch.moves({ verbose: true }).find(z => z.to === bm.to && z.piece === "q" && z.captured === "q"); if (!t) return null; ch.move(t);
+  const r = ch.moves({ verbose: true }).filter(z => z.to === bm.to).sort((a, b) => PVAL[a.piece] - PVAL[b.piece])[0]; return r ? walk(m.fen, [uciOf(bm), uciOf(t), uciOf(r)], m.color) : null;
+}
+whyBest = (f => function (m, bm) {
+  const t = f(m, bm); if (/#$/.test(bm.san)) return t; const Q = queenSwap(m, bm); if (!Q) return t; const b = Q[Q.length - 1].bal;
+  return (t ? t + " " : "") + (b >= 3 ? "Si cambian damas, sigues " + pts(b) + " arriba: con ventaja te conviene." : b > -3 ? "Si cambian damas, nadie pierde piezas." : "");
+})(whyBest);
 
 /* ═══════════ ARRANQUE ═══════════ */
 document.addEventListener("keydown", e => {

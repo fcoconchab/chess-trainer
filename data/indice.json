@@ -102,5 +102,9 @@
   {
     "clave": "AMENAZAS",
     "archivo": "amenazas.json"
+  },
+  {
+    "clave": "LINEAS",
+    "archivo": "lineas.json"
   }
 ]

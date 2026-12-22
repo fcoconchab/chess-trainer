@@ -61,7 +61,7 @@ def files_of(idx):
     return out
 
 
-NEW_KEYS = {"MOMENTOS": "momentos.json", "PARTIDAS": "partidas.json", "AMENAZAS": "amenazas.json"}  # v2.7.0: módulos que no existían antes
+NEW_KEYS = {"MOMENTOS": "momentos.json", "PARTIDAS": "partidas.json", "AMENAZAS": "amenazas.json", "LINEAS": "lineas.json"}  # v2.7.0: módulos que no existían antes
 
 
 def old_files(repo=REPO_DIR):

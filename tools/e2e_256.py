@@ -210,7 +210,7 @@ async def test_take(page, R):
     R.check(G, "tras el intento fallido la pregunta sigue a la vista", q and "gratis" in q, q)
     await E.play(page, "f6", "d5")
     pt = await E.text(page, "#panel")
-    R.check(G, "segundo fallo: muestra la correcta jugada (exd5) con las dos explicaciones", "Era exd5" in pt and "cambias caballo por caballo" in pt and await page.evaluate("Board.pieceAt('d5') === 'bP'"), pt[:140])
+    R.check(G, "segundo fallo: muestra la correcta jugada (exd5) con las dos explicaciones", "Era peón come en d5 (exd5)" in pt and "cambias caballo por caballo" in pt and await page.evaluate("Board.pieceAt('d5') === 'bP'"), pt[:140])
     # Nada gratis
     await to_q2(page, ["rlekrrg"])
     await page.locator("#opts .opt", has_text="Nada gratis").click()

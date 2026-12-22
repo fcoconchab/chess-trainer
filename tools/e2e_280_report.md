@@ -10,10 +10,10 @@ Chromium con perfil de iPhone. 28 pruebas · todo OK
 | Datos | ninguna repite una de Vuelve a jugar (no delata esas) | **OK** |  |
 | Datos | Stockfish completo coincide en 223 comprobaciones | **OK** | [] |
 | Entradas | en Hoy, el foco lleva su práctica justo bajo el plan | **OK** | ['card plan4', 'focow', 'card', 'card'] |
-| Entradas | tanda de 6: 4 con amenaza y 2 sin | **OK** | [[4, 6], [4, 6], [4, 6]] |
+| Entradas | tanda de 4: 3 con amenaza y 1 sin | **OK** | [[3, 4], [3, 4], [3, 4]] |
 | Entradas | también desde Táctica | **OK** |  |
-| Primero él | no delata si hay amenaza | **OK** | 12345678hgfedcbaJuegas con negras · él jugó c3Primero él¿Qué amenaza?Juega por él: mueve su pieza a donde más daño te ha |
-| Primero él | mueves la pieza de él en el tablero y queda la flecha | **OK** | Sí: eso amenazaQué te haceSe come tu dama de d4.su amenaza |
+| Primero él | no delata si hay amenaza | **OK** | 12345678hgfedcbaJuegas con negras · él jugó c31 de 2 · Primero él¿Qué amenaza?Mueve una pieza de él, como si jugara otra |
+| Primero él | mueves la pieza de él en el tablero y queda la flecha | **OK** | Sí: eso amenazaQué te haceSe come tu dama de d4.Si lo comesPierdes dama; él, peón. Quedas con 8 puntos menos.su amenaza |
 | Primero él | para tu turno el tablero vuelve atrás | **OK** |  |
 | Primero él | las 31 posiciones: amenaza, no amenaza, molesta y calma | **OK** | [] |
 | Ahora tú | 87 jugadas con su veredicto; 17 veces era justo su amenaza | **OK** | [] |
@@ -26,9 +26,9 @@ Chromium con perfil de iPhone. 28 pruebas · todo OK
 | Partida nueva | salir a mitad no rompe nada | **OK** |  |
 | Pantallas | sin desborde; las dos opciones a la vista | **OK** | [] |
 | General | sin errores en consola | **OK** | [] |
-| Paso 2.7.2 → actual | Actualizar carga la 2.8.0 con todo el progreso idéntico | **OK** |  |
+| Paso 2.7.2 → actual | Actualizar carga la 2.9.0 con todo el progreso idéntico | **OK** |  |
 | Paso 2.7.2 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.7.2 → actual | sin errores en consola | **OK** | [] |
-| Paso 2.6.3 → actual | Actualizar carga la 2.8.0 con todo el progreso idéntico | **OK** |  |
+| Paso 2.6.3 → actual | Actualizar carga la 2.9.0 con todo el progreso idéntico | **OK** |  |
 | Paso 2.6.3 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.6.3 → actual | sin errores en consola | **OK** | [] |
