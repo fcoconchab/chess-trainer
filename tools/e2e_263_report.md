@@ -4,11 +4,11 @@
 
 | Grupo | Prueba | Estado | Detalle |
 |---|---|---|---|
-| Ancho | 375 px: 44 pantallas, ninguna se sale por el lado | **OK** | [] |
+| Ancho | 375 px: 45 pantallas, ninguna se sale por el lado | **OK** | [] |
 | Ancho | 375 px: sin errores | **OK** | [] |
-| Ancho | 396 px: 43 pantallas, ninguna se sale por el lado | **OK** | [] |
+| Ancho | 396 px: 45 pantallas, ninguna se sale por el lado | **OK** | [] |
 | Ancho | 396 px: sin errores | **OK** | [] |
-| Ancho | 430 px: 45 pantallas, ninguna se sale por el lado | **OK** | [] |
+| Ancho | 430 px: 44 pantallas, ninguna se sale por el lado | **OK** | [] |
 | Ancho | 430 px: sin errores | **OK** | [] |
 | Táctica | ¿Es segura? es lo primero | **OK** | ¿Es segura? |
 | Táctica | temas en filas, ninguno vacío, sin botones sueltos | **OK** | {'first': '¿Es segura?', 'th': [['colgada', 11], ['doble', 2], ['clavada', 5], ['descubierto', 3], ['pasillo', 6]], 'chips': 0} |

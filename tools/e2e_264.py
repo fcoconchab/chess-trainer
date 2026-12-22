@@ -48,7 +48,7 @@ async def test_ui(p, R):
         b, ctx, page, errs = await E.new_ctx(p, CHROME); await E.boot(page, srv.url())
         t = await page.evaluate("""(() => { go('hoy'); const v = document.getElementById('view'); return { main: [...v.querySelectorAll('.act:not(.sec)')].map(b => b.textContent), chk: getComputedStyle(v.querySelector('.p4-chk input')).appearance, tip: /juega rápido/.test(v.textContent), regla: (v.querySelector('.regla') || {}).textContent || '', dup: !!document.getElementById('startSession') }; })()""")
         R.check("Hoy", "un solo botón principal: el del plan", t["main"] == ["Empezar"] and not t["dup"], t["main"])
-        R.check("Hoy", "la regla es la del plan, no 'juega rápido'", not t["tip"] and "sin defensa" in t["regla"] and "jaque" in t["regla"], t["regla"])
+        R.check("Hoy", "la regla es la del plan, no 'juega rápido'", not t["tip"] and ("sin defensa" in t["regla"] or "foco de esta semana" in t["regla"]), t["regla"])
         R.check("Hoy", "casillas con el estilo de la app", t["chk"] == "none", t["chk"])
         await page.locator(".p4-chk").first.click()
         R.check("Hoy", "marcar la partida del plan se guarda", await page.evaluate("S.plan4.days[dayKey()].game === true && JSON.parse(localStorage.ct2).plan4.days[dayKey()].game === true"))

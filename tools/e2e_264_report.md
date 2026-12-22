@@ -31,7 +31,7 @@ Chromium con perfil de iPhone. 46 pruebas · todo OK
 | Hoy | 430 px oscuro: cabe en poco más de una pantalla | **OK** | 1 |
 | Pantallas | 430 px oscuro: sin errores | **OK** | [] |
 | Hoy | un solo botón principal: el del plan | **OK** | ['Empezar'] |
-| Hoy | la regla es la del plan, no 'juega rápido' | **OK** | Antes de soltar la pieza¿Qué dejo sin defensa? ¿Qué jaque tiene él? |
+| Hoy | la regla es la del plan, no 'juega rápido' | **OK** | Tu foco de esta semana¿Qué quiere él? Miro sus jaques y capturas.Esta semana: 1 vez en 2 partidas. |
 | Hoy | casillas con el estilo de la app | **OK** | none |
 | Hoy | marcar la partida del plan se guarda | **OK** |  |
 | Hoy | Empezar abre ¿Es segura? o Radar | **OK** |  |
@@ -47,6 +47,6 @@ Chromium con perfil de iPhone. 46 pruebas · todo OK
 | Resultado | lo que fallaste se ve en un tablero con flechas | **OK** |  |
 | Resultado | Listo vuelve a Hoy si venías del plan | **OK** |  |
 | Pantallas | sin errores en consola | **OK** | [] |
-| Paso 2.6.3 → actual | Actualizar carga la 2.7.1 con todo el progreso idéntico | **OK** |  |
+| Paso 2.6.3 → actual | Actualizar carga la 2.7.2 con todo el progreso idéntico | **OK** |  |
 | Paso 2.6.3 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.6.3 → actual | sin errores en consola | **OK** | [] |
