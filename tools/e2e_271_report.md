@@ -8,10 +8,10 @@ Chromium con perfil de iPhone. 31 pruebas · todo OK
 | Datos | en las normales, lo que jugó en la partida está entre las buenas | **OK** | [] |
 | Datos | los 4 mates son mate y lo que jugó no lo era | **OK** | [] |
 | Datos | Stockfish completo coincide con la tabla en 268 jugadas | **OK** | [] |
-| A ciegas | tanda de 6: 4 con error y 2 normales | **OK** | [True, True, False, True, True, False] |
+| A ciegas | tanda de 6: 4 con error y 2 normales | **OK** | [True, True, False, False, True, True] |
 | A ciegas | la pregunta es idéntica en las dos clases | **OK** |  |
 | A ciegas | antes de responder nada delata la jugada, la buena ni el error | **OK** | [] |
-| A ciegas | el orden cambia: no se aprende dónde van las normales | **OK** | ['001111', '011101', '100111', '101011'] |
+| A ciegas | el orden cambia: no se aprende dónde van las normales | **OK** | ['010111', '011011', '011101', '011110'] |
 | A ciegas | resultado: 6 de 6 y barra de resueltas | **OK** |  |
 | Respuesta | repetir tu jugada en las 42: castigo en el tablero, qué pasó, la buena, la señal y tu tiempo real | **OK** | [] |
 | Respuesta | cada clase de jugada recibe el veredicto de la tabla (153 jugadas) | **OK** | [] |
@@ -29,9 +29,9 @@ Chromium con perfil de iPhone. 31 pruebas · todo OK
 | Pantallas | sin desborde ni botones cortados; en iPhone normal Siguiente queda a la vista | **OK** | [] |
 | Avance de la 2.7.0 | 2 aciertos siguen siendo 2, con 3 queda resuelta y llegan los 4 mates | **OK** | [['cc184227384064:15', 2, 0, 2], ['cc184227384064:17', 3, 1, 2], ['cc184522493316:94', 0, 0, 0], ['cc184528118990:55', 0, 0, 0], ['cc184528118990:57', 0, 0, 0], |
 | Avance de la 2.7.0 | abrir de nuevo no agrega nada | **OK** |  |
-| Paso 2.6.3 → actual | Actualizar carga la 2.7.1 con todo el progreso idéntico | **OK** |  |
+| Paso 2.6.3 → actual | Actualizar carga la 2.7.2 con todo el progreso idéntico | **OK** |  |
 | Paso 2.6.3 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.6.3 → actual | sin errores en consola | **OK** | [] |
-| Paso 2.7.0 → actual | Actualizar carga la 2.7.1 con todo el progreso idéntico | **OK** |  |
+| Paso 2.7.0 → actual | Actualizar carga la 2.7.2 con todo el progreso idéntico | **OK** |  |
 | Paso 2.7.0 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.7.0 → actual | sin errores en consola | **OK** | [] |

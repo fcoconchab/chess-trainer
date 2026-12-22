@@ -354,6 +354,16 @@ dl.teach dd.sen{margin-left:-10px;padding-left:10px;border-radius:0 5px 5px 0} /
 .verdict.mo .teach-legend,.verdict.mo p.tiny{display:none}.verdict .esa{font-size:.86rem;color:var(--ink-soft);margin-top:10px}
 #act .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#act .two .act{margin:0}
 .solved{margin-top:12px}.solved .obar{margin-top:0}.solved small{display:block;font-size:.82rem;color:var(--ink-soft);margin-top:5px}
+/* ═══ v2.7.2 · cómo vas ═══ */
+.regla small{display:block;font-size:.82rem;margin-top:4px;opacity:.85}button.regla{display:block;width:100%;text-align:left;border:0;font-family:inherit;line-height:1.35;cursor:pointer;position:relative;padding-right:34px}button.regla::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:1.4rem}
+#vasTop{text-align:center}#vasTop .big-n span{font-size:1.1rem;font-weight:600}.vd{margin-top:10px;font-weight:600}.vd.bien{color:var(--ok)}.vd.mal{color:var(--err)}
+.tp{margin-top:10px;display:grid;gap:11px}.tr{display:grid;grid-template-columns:1fr 1.6em 4.6em;gap:3px 8px;align-items:center}.tr span{grid-column:1/-1;font-size:.92rem}.tr.on span{font-weight:700}.tr div{height:10px;background:var(--rule);border-radius:0 4px 4px 0}.tr i{display:block;height:100%;background:var(--sq-dark);border-radius:0 4px 4px 0}.tr.on i{background:var(--mark)}.tr b{text-align:right;font-variant-numeric:tabular-nums}.tr small{font-size:.8rem;color:var(--ink-soft)}
+.wk{position:relative;display:flex;align-items:flex-end;gap:10px;height:112px;margin-top:24px;border-bottom:1px solid var(--rule)}.wb{flex:1;height:100%;position:relative}.wb i{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(34px,90%);background:var(--sq-dark);border-radius:4px 4px 0 0}.wb.ult i{background:var(--mark)}.wb.few i{opacity:.45}
+.wb{display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.wb i{position:static;transform:none;flex:none}.wb span{font-size:.85rem;font-weight:700;line-height:1.3;position:relative;z-index:1;background:var(--card);padding:0 4px;border-radius:4px}
+.goal{position:absolute;left:0;right:0;border-top:1.5px dashed var(--ink-soft);opacity:.75}.goal span{position:absolute;right:0;top:-19px;font-size:.75rem;color:var(--ink-soft)}
+.wl{display:flex;gap:10px;margin-top:5px}.wl span{flex:1;text-align:center;font-size:.8rem}.wl small{display:block;font-size:.7rem;color:var(--ink-soft)}
+.pm>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--rule)}.pm{margin-top:10px}.pm small{display:block;font-size:.8rem;color:var(--ink-soft)}.pm b{white-space:nowrap}.pm b::before{margin-right:6px}.pm b.si::before{content:"✓";color:var(--ok)}.pm b.no::before{content:"✗";color:var(--err)}.pm b.va::before{content:"○";color:var(--ink-soft)}
+.card.vas{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;font-family:inherit;font-size:1rem;color:inherit;cursor:pointer}.card.vas b{display:block}.card.vas small{color:var(--ink-soft);font-size:.88rem}.card.vas .chev{font-style:normal;font-size:1.4rem}
 </style>
 </head>
 <body>
@@ -2370,7 +2380,7 @@ return exports;})();
 const Chess = ChessLib.Chess;
 </script>
 <script>
-const APP_VERSION = "2.7.1";
+const APP_VERSION = "2.7.2";
 /* ═══════════ DATOS (v2.5.5) ═══════════
    Viven en data/: un JSON legible por apertura o módulo, y data/indice.json con el orden de DATA.
    Se piden con ?v=APP_VERSION, así un index.html nuevo nunca se mezcla con datos guardados de otra versión.
@@ -5394,7 +5404,7 @@ lineJudge = function (from, to, san, btn) {
 };
 
 // ── Hoy: tu plan de 4 semanas ──
-const PLAN4 = { start: "2026-12-17", end: "2027-01-14", taller: "https://claude.ai/artifact/Qfx6h3UgavuYBD58zCowBv" };
+const PLAN4 = { start: "2026-12-17", end: "2027-01-14" };
 function plan4() { if (!S.plan4) S.plan4 = { days: {}, hist: [] }; return S.plan4; }
 function p4date(k) { const a = k.split("-").map(Number); return new Date(a[0], a[1] - 1, a[2]); }
 function p4info() {
@@ -5410,7 +5420,7 @@ function p4info() {
 }
 function p4task(inf) { return inf.day >= 5 ? "radar" : "segura"; }
 function plan4Html(inf) {
-  if (inf.over) return '<div class="card plan4"><div class="p4-k">Plan de 4 semanas</div><div class="p4-t">Terminó el plan</div><p class="p4-s">Toca medir con tus últimas 12 partidas: dama regalada en una jugada, enroque antes de la 11 y errores graves.</p><button class="act" id="p4go">Entrenar ¿Es segura?</button></div>';
+  if (inf.over) return '<div class="card plan4"><div class="p4-k">Plan de 4 semanas</div><div class="p4-t">Terminó el plan</div><p class="p4-s">Mira en "Cómo vas" si cumpliste las tres metas.</p><button class="act" data-vas>Ver cómo voy</button><button class="act sec" id="p4go" style="margin-top:8px">Entrenar ¿Es segura?</button></div>';
   const P = plan4(), today = dayKey(), d = P.days[today] || {}, task = p4task(inf), seg = task === "segura";
   const chk = (k, label) => '<label class="p4-chk"><input type="checkbox" data-p4="' + k + '"' + (d[k] ? " checked" : "") + ">" + label + "</label>";
   return '<div class="card plan4" id="plan4">' +
@@ -5681,24 +5691,6 @@ function cardRow(c) {
   const cat = (CATS.find(x => x[0] === c.cat) || ["", c.cat === "mate" ? "Mate" : c.cat === "gratis" ? "Material gratis" : "Error"])[1];
   return '<button class="ocard" data-card="' + esc(c.id) + '">' + thumb(c.fen, c.orient, []) + '<div class="t"><b>' + (c.played ? "Jugaste " + esc(sanWords(c.played)) : esc(cat)) + "</b><span>" + (c.mn ? "Jugada " + c.mn + " · " : "") + esc(cat) + "</span><small>" + (cardPending(c) ? "Falta comprobarla con el motor" : (c.due || 0) <= Date.now() ? "Toca hoy" : "Vuelve " + dueLabel(c)) + '</small></div><span class="chev">›</span></button>';
 }
-SCREENS.errores = v => {
-  header("Errores");
-  const due = dueCards(), all = S.cards.slice().sort((a, b) => (a.due || 0) - (b.due || 0)), n = Math.min(due.length, REVIEW_N);
-  if (!all.length) {
-    v.innerHTML = '<div class="h2">Tus propios errores</div><div class="sub">Las posiciones donde se te fue una partida, para resolverlas hasta que salgan solas.</div>' +
-      '<div class="card"><h3>Taller de errores</h3><p>20 posiciones de tus partidas de septiembre a diciembre. Por ahora viven en una página aparte.</p><a class="act" href="' + PLAN4.taller + '" target="_blank" rel="noopener" style="margin-top:10px">Abrir el Taller</a></div>' +
-      '<div class="card"><h3>Agregar los tuyos</h3><p>Trae una partida y la app encuentra tus errores, o pon una posición a mano.</p><button class="act sec" id="goP" style="margin-top:10px">Traer una partida</button><button class="act sec" id="add" style="margin-top:8px">Poner una posición</button></div>';
-  } else {
-    v.innerHTML = '<div class="h2">Tus propios errores</div><div class="sub">Vuelven otro día hasta que te salgan solos.</div>' +
-      (n ? '<button class="act" id="rev" style="margin-bottom:12px">Repasar ' + n + (due.length > n ? " de " + due.length : "") + "</button>" : '<div class="card"><p>Hoy no toca ninguno. Vas al día.</p></div>') + verifyCardHtml() +
-      all.slice(0, 8).map(cardRow).join("") + (all.length > 8 ? fold("mascards", "Ver los demás", String(all.length - 8), all.slice(8).map(cardRow).join("")) : "") +
-      '<div class="row" style="margin-top:4px"><button class="act sec" id="add">Poner una posición</button>' + (S.lessons.length ? '<button class="act sec" id="lecc">Mis lecciones</button>' : "") + "</div>";
-  }
-  bindFolds(v);
-  const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
-  on("rev", () => startReview({ max: REVIEW_N })); on("add", () => startCompose()); on("lecc", () => go("lecciones")); on("goP", () => go("partidas")); on("verBtn", () => verifyPending($("verBtn")));
-  v.querySelectorAll("[data-card]").forEach(b => b.onclick = () => { const c = S.cards.find(x => x.id === b.dataset.card); if (!c) return; if (cardPending(c)) { toast("Primero compruébala con el motor"); return; } startDeck("errores", { deck: { title: "Tu error" }, items: [cardItem(c)] }); });
-};
 
 /* ── Mis partidas ── */
 const speedEs = s => ({ rapid: "rápida", blitz: "blitz", classical: "clásica" })[s] || s || "";
@@ -5710,20 +5702,6 @@ function traerHtml() {
   return '<div class="card"><h3>Trae tu última partida</h3><ol class="plan"><li>En Chess.com, abre la partida y toca <b>Compartir</b>.</li><li>Elige <b>PGN</b> y cópialo. Es la partida escrita en texto.</li><li>Vuelve aquí y pégala.</li></ol>' +
     '<textarea id="pgnBox" placeholder="Pega aquí la partida" autocapitalize="off" autocorrect="off" style="margin-top:8px"></textarea><p class="tiny" id="impMsg" style="margin-bottom:8px"></p><button class="act" id="pgnGo">Buscar mis errores</button></div>';
 }
-SCREENS.partidas = v => {
-  header("Mis partidas", { back: () => go("hoy") });
-  const gs = S.games.slice().reverse().slice(0, 40);
-  v.innerHTML = (gs.length ? '<div class="sub" style="margin-top:4px">Toca una para ver qué pasó.</div>' : "") + verifyCardHtml() + (gs.length ? "" : traerHtml()) +
-    gs.slice(0, 6).map(gameRow).join("") + (gs.length > 6 ? fold("masg", "Partidas anteriores", String(gs.length - 6), gs.slice(6).map(gameRow).join("")) : "") + (gs.length ? traerHtml() : "") +
-    (S.set.lichessUser ? '<button class="act sec" id="impBtn" style="margin-bottom:10px">Traer de Lichess</button>' : "") +
-    (gs.length ? fold("numeros", "Tus números", "", metricsPanel()) : "") +
-    fold("mano", "Anotar una partida a mano", "20 segundos", '<p class="tiny" style="margin-bottom:8px">Si no puedes copiar el texto, anota solo el resultado y qué se te fue.</p><button class="act sec" id="logGame">Anotar</button>');
-  bindFolds(v);
-  const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
-  on("logGame", () => go("partida")); on("impBtn", () => importGames($("impBtn"))); on("verBtn", () => verifyPending($("verBtn")));
-  on("pgnGo", () => { const t = $("pgnBox").value.trim(); if (!t) { toast("Primero pega la partida"); return; } importPgn(t); });
-  v.querySelectorAll("[data-g]").forEach(b => b.onclick = () => go("partidadet", { gi: Number(b.dataset.g) }));
-};
 
 /* ── Una partida: tus errores en el tablero primero, los números plegados ── */
 SCREENS.partidadet = v => {
@@ -5772,8 +5750,8 @@ SCREENS.ajustes = v => {
     try { await navigator.clipboard.writeText(txt); toast("Copiado al portapapeles"); } catch (e) { prompt("Copia este texto:", txt); }
   };
   $("imp").onclick = () => { $("impBox").classList.toggle("hidden"); $("impGo").classList.toggle("hidden"); };
-  $("impGo").onclick = () => { let o = null; try { o = JSON.parse($("impBox").value); } catch (e) {} if (!o || !o.days) { toast("Ese texto no es una copia válida"); return; } if (!confirm("¿Reemplazar el progreso de este teléfono por el de la copia?")) return; S = o; const d = defaultState(); for (const k of Object.keys(d)) if (S[k] == null) S[k] = d[k]; save(); S = loadState(); save(); seedMoments(); seedTaller(); toast("Copia cargada"); go("hoy"); };
-  $("reset").onclick = () => { if (confirm("¿Borrar todo el progreso? No se puede deshacer.")) { S = defaultState(); save(); seedMoments(); seedTaller(); go("hoy"); } };
+  $("impGo").onclick = () => { let o = null; try { o = JSON.parse($("impBox").value); } catch (e) {} if (!o || !o.days) { toast("Ese texto no es una copia válida"); return; } if (!confirm("¿Reemplazar el progreso de este teléfono por el de la copia?")) return; S = o; const d = defaultState(); for (const k of Object.keys(d)) if (S[k] == null) S[k] = d[k]; save(); S = loadState(); save(); seedMoments(); seedTaller(); seedDamas(); toast("Copia cargada"); go("hoy"); };
+  $("reset").onclick = () => { if (confirm("¿Borrar todo el progreso? No se puede deshacer.")) { S = defaultState(); save(); seedMoments(); seedTaller(); seedDamas(); go("hoy"); } };
 };
 
 /* ── Resultado de un mazo: lo que fallaste, en el tablero ── */
@@ -5804,6 +5782,9 @@ SCREENS.deckdone = v => {
    3. Si Chess.com no responde, lo dice y queda pegar la partida. Nada de esto borra tarjetas, partidas ni progreso. */
 const CC_USER = "fcoconchab1";
 const MO = {}; (DATA.MOMENTOS || []).forEach(m => { MO[m.id] = m; });
+// el motor del teléfono puntúa un poco más bajo que Stockfish completo: con 20 veía 32 de tus 40 errores y parecería que mejoras. Con 17 cuenta 41.
+// Solo sirve para contar; un momento se enseña si pierde 20 o más en la segunda revisión (medido con tus 16 partidas, v2.7.2)
+const GRAVE_TEL = 17;
 const MAX_MOMENTS = 3, GRAVE = 20, WAIT_MS = 10 * 60000; // error grave: 20 puntos o más de probabilidad de ganar
 const TIPOS = { suelta: "Dejas otra pieza sin defensa", cae: "Tu pieza cae donde la comen", amenaza: "No ves lo que él puede hacer", mate: "Le permites mate", regalo: "No aprovechas tu oportunidad", matemio: "No ves tu mate", otro: "Otro error" };
 const winPct = sc => 50 + 50 * winChances(sc);
@@ -5987,9 +5968,9 @@ async function ccAnalyze(g, say) {
   // las que más costaron se comprueban otra vez, más a fondo, antes de enseñarte nada
   all.sort((a, b) => b.loss - a.loss); const top = [];
   for (const o of all) { if (top.length >= MAX_MOMENTS) break; if (await confirmMoment(o)) top.push(o); say(90 + Math.round(10 * top.length / MAX_MOMENTS)); }
-  const checked = new Set(top); const graves = all.filter(o => checked.has(o) || (!o.no && o.loss >= GRAVE)).sort((a, b) => a.ply - b.ply);
+  const checked = new Set(top); const graves = all.filter(o => checked.has(o) || o.loss >= GRAVE_TEL).sort((a, b) => a.ply - b.ply);
   graves.concat(top).forEach(o => { if (!o.tipo) o.tipo = tipoDe(o); });
-  R.graves = graves.map(o => ({ ply: o.ply, tipo: o.tipo, loss: Math.round(o.loss), secs: o.secs })); R.n = mine; R.castle = castle;
+  R.graves = graves.map(o => ({ ply: o.ply, tipo: o.tipo, loss: Math.round(o.loss), secs: o.secs, q: queenGone(o) })); R.n = mine; R.castle = castle;
   const c = ks => graves.filter(o => ks.includes(o.tipo)).length; R.hung = c(["cae", "suelta"]); R.freeMissed = c(["regalo"]); R.mateAllowed = c(["mate"]); R.blunders = graves.length; R.lostByBlunder = R.result === "p" && graves.length > 0;
   R.top = top.sort((a, b) => a.ply - b.ply); return R;
 }
@@ -6052,12 +6033,6 @@ SCREENS.hoy = v => {
 };
 
 /* ── Revisar una partida: sus momentos, uno por uno, y una frase para llevarse ── */
-startRevision = function (gi) {
-  const g = S.games[gi]; if (!g) return; const cs = S.cards.filter(c => c.gameId === g.id && !cardPending(c)).sort((a, b) => (a.ply || 0) - (b.ply || 0));
-  const fin = () => { const r = S.rev[g.id] = S.rev[g.id] || {}; r.done = true; r.t = Date.now(); const k = dayKey(); if (p4info() && !p4info().over) { const P = plan4(); (P.days[k] = P.days[k] || {}).review = true; } save(); };
-  if (!cs.length) { fin(); toast("Sin errores graves en esta partida"); go("partidadet", { gi }); return; }
-  startDeck("errores", { deck: { title: gameTitle(g) }, items: cs.map(cardItem), onDone: r => { fin(); scr = { name: "deckdone", r: Object.assign({ key: "revisar", title: "Partida revisada", misses: [], gameId: g.id }, r) }; render(); } });
-};
 const _deckdone270 = SCREENS.deckdone;
 SCREENS.deckdone = v => {
   _deckdone270(v); const r = scr.r; if (!r || r.key !== "revisar") return;
@@ -6271,6 +6246,91 @@ async function pickNormals(g, R, an, bad) {
 }
 ccAnalyze = (f => async function (g, say) { const R = await f(g, say); try { R.norm = await pickNormals(g, R, g.analysis, (R.graves || []).map(x => x.ply).concat((R.top || []).map(x => x.ply))); } catch (e) { R.norm = []; } return R; })(ccAnalyze);
 ccSave = (f => function (R) { const n = R.norm || []; delete R.norm; f(R); n.forEach(m => { if (!S.norm.some(x => x.id === m.id)) S.norm.push(m); }); S.norm = S.norm.slice(-60); save(); })(ccSave);
+
+/* ═══════════ v2.7.2 · Cómo vas: tu patrón, un foco por semana y si mejoras ═══════════
+   Todo sale de S.games: jugadas tuyas (n), errores graves con su tipo (graves), enroque (castle). Error grave: pierdes 20 puntos
+   o más de probabilidad de ganar. Con pocas partidas lo dice, en vez de inventar una tendencia. */
+const LAST_N = 8, GOAL_RATE = 16, PLAN_N = 12, MIN_G = 6;
+const SUYA = ["cae", "suelta", "amenaza", "mate"]; // las cuatro formas de no mirar su respuesta
+const PREGUNTA = { cae: "¿Quién puede comer en esa casilla?", suelta: "Si muevo esta pieza, ¿qué dejo sin defensa?", amenaza: "¿Qué quiere él? Miro sus jaques y capturas.", mate: "¿Qué jaque tiene él? ¿Mi rey puede escapar?", regalo: "¿Qué dejó él sin defensa? Miro mis jaques y capturas." };
+const counted = () => S.games.filter(g => Array.isArray(g.graves) && g.n > 0).sort((a, b) => (a.t || 0) - (b.t || 0));
+const weekKey = d => { const x = new Date(d || Date.now()); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return dayKey(x); };
+const sumN = gs => gs.reduce((a, g) => a + g.n, 0), sumG = (gs, t) => gs.reduce((a, g) => a + g.graves.filter(x => !t || x.tipo === t).length, 0);
+const perN = gs => { const k = sumG(gs); return k ? Math.round(sumN(gs) / k) : null; };
+const rateTxt = gs => { const r = perN(gs); return r == null ? "ninguno en " + sumN(gs) + " jugadas" : "1 cada " + r + " jugadas"; };
+// su respuesta te come la dama y no recuperas: dama regalada en una jugada
+function queenGone(o) { if (!o.pun || !o.pun.length) return 0; const mv = swing(o.fen, [o.uci].concat(o.pun), o.color).mv, r = mv[1]; if (!r || r.captured !== "q") return 0; return (mv[3] || mv[mv.length - 1]).bal <= -4 ? 1 : 0; }
+// partidas ya guardadas en la 2.7.0: se les agrega ese dato
+function seedDamas() {
+  if (S.seed272) return;
+  for (const g of counted()) { const p = (DATA.PARTIDAS || []).find(x => x.id === g.id || sameGame(x, g)); g.graves.forEach(x => { if (x.q != null) return; const y = p && p.graves.find(z => z.ply === x.ply), c = S.cards.find(z => z.gameId === g.id && z.ply === x.ply && z.pun); x.q = y ? y.q || 0 : c ? queenGone({ fen: c.fen, uci: uciOf(new Chess(c.fen).move(c.played)), pun: c.pun, color: c.orient }) : 0; }); }
+  S.seed272 = 1; save();
+}
+// ¿cambió de verdad? Compara dos tasas; con pocas partidas o diferencia chica no afirma nada
+function trend(now, bef) {
+  if (now.length < MIN_G || bef.length < MIN_G) return { k: "poco", t: "Son muy pocas partidas para saber si mejoras. Con " + MIN_G * 2 + " ya se puede comparar." };
+  const a = sumG(now), n = sumN(now), b = sumG(bef), m = sumN(bef), p = (a + b) / (n + m), z = p ? (b / m - a / n) / Math.sqrt(p * (1 - p) * (1 / n + 1 / m)) : 0;
+  if (z >= 1.64) return { k: "bien", t: "Estás mejorando: la diferencia ya es clara." };
+  if (z <= -1.64) return { k: "mal", t: "Vas peor que antes. Juega más lento y mira su respuesta." };
+  if (z >= 1) return { k: "igual", t: "Parece que mejoras. Aún puede ser casualidad: son pocas partidas." };
+  if (z <= -1) return { k: "igual", t: "Te equivocas algo más que antes. Aún puede ser casualidad: son pocas partidas." };
+  return { k: "igual", t: "Igual que antes, por ahora." };
+}
+// un solo foco: se elige con tus últimas 8 partidas y queda fijo hasta el domingo (el primer día puede ajustarse, por si llega una partida)
+function weekFocus() {
+  const w = weekKey(), today = dayKey(), f = S.foco; if (f && f.w === w && f.d !== today) return f;
+  const gs = counted().slice(-LAST_N), n = {}, loss = {}; gs.forEach(g => g.graves.forEach(x => { n[x.tipo] = (n[x.tipo] || 0) + 1; loss[x.tipo] = (loss[x.tipo] || 0) + (x.loss || 0); }));
+  const suya = SUYA.reduce((a, t) => a + (n[t] || 0), 0), reg = n.regalo || 0; if (suya + reg < 3) return f && f.w === w ? f : null;
+  const best = suya >= reg ? SUYA.slice().sort((a, b) => (n[b] || 0) - (n[a] || 0) || (loss[b] || 0) - (loss[a] || 0))[0] : "regalo";
+  if (!f || f.w !== w || f.tipo !== best) { const old = (S.focos || []).filter(x => x.w !== w); S.foco = { w, d: f && f.w === w ? f.d : today, tipo: best }; S.focos = old.concat([{ w, tipo: best }]).slice(-20); save(); }
+  return S.foco;
+}
+const weekGames = w => counted().filter(g => weekKey(g.t) === w);
+function focusWeekTxt(f) { const gs = weekGames(f.w), k = sumG(gs, f.tipo); return !gs.length ? "Aún no juegas esta semana." : (k ? "Esta semana: " + plural(k, "vez", "veces") : "Esta semana: ninguna") + " en " + plural(gs.length, "partida", "partidas") + "."; }
+function focoHtml() {
+  let f = null; try { f = weekFocus(); } catch (e) {}
+  if (!f) return '<div class="regla"><b>Antes de soltar la pieza</b><span>¿Qué dejo sin defensa? ¿Qué jaque tiene él?</span></div>';
+  return '<button class="regla foco" data-vas><b>Tu foco de esta semana</b><span>' + PREGUNTA[f.tipo] + "</span><small>" + focusWeekTxt(f) + "</small></button>";
+}
+// la medición del plan: primeras 12 partidas desde el 17 de diciembre
+function planMeasure() {
+  const t0 = p4date(PLAN4.start).getTime(), gs = counted().filter(g => (g.t || 0) >= t0).slice(0, PLAN_N), n = gs.length;
+  const q = gs.filter(g => g.graves.some(x => x.q)).length, c = gs.filter(g => g.castle != null && g.castle < 11).length, r = perN(gs);
+  return { n, rows: [["Dama regalada", q + " de " + n, "máximo 1 de 12", q <= 1, q > 1], ["Enroque antes de la jugada 11", c + " de " + n, "10 de 12", n - c <= 2, n - c > 2], ["Error grave", r == null ? (n ? "ninguno" : "—") : "1 cada " + r, "1 cada " + GOAL_RATE + " o menos seguido", r == null || r >= GOAL_RATE, false]] };
+}
+function weekBars() {
+  const by = {}; counted().forEach(g => { const w = weekKey(g.t); (by[w] = by[w] || []).push(g); }); const ks = Object.keys(by).sort().slice(-6); if (ks.length < 2) return "";
+  const cap = Math.max(GOAL_RATE + 3, ...ks.map(k => perN(by[k]) || 0)), H = v => Math.min(100, v / cap * 100);
+  return '<div class="card"><h3>Semana a semana</h3><p>Jugadas por cada error grave. Más alto es mejor.</p><div class="wk"><div class="goal" style="bottom:' + H(GOAL_RATE) + '%"><span>meta ' + GOAL_RATE + "</span></div>" +
+    ks.map((k, i) => { const gs = by[k], r = perN(gs), v = r == null ? cap : r; return '<div class="wb' + (i === ks.length - 1 ? " ult" : "") + (gs.length < 3 ? " few" : "") + '" role="img" aria-label="Semana del ' + k.slice(8) + "/" + k.slice(5, 7) + ": " + rateTxt(gs) + ", " + plural(gs.length, "partida", "partidas") + '"><span>' + (r == null ? "0 err." : r) + '</span><i style="height:' + Math.max(4, H(v)) + '%"></i></div>'; }).join("") +
+    '</div><div class="wl">' + ks.map(k => "<span>" + k.slice(8) + "/" + k.slice(5, 7) + "<small>" + plural(by[k].length, "partida", "partidas") + "</small></span>").join("") + "</div>" + (ks.some(k => by[k].length < 3) ? '<p class="tiny">Barra tenue: menos de 3 partidas, dice poco.</p>' : "") + "</div>";
+}
+SCREENS.vas = v => {
+  const back = () => go(tab === "hoy" ? "hoy" : "errores"); header("Cómo vas", { back });
+  const all = counted(), now = all.slice(-LAST_N), bef = all.slice(-LAST_N * 2, -LAST_N);
+  if (!all.length) { v.innerHTML = '<div class="card"><h3>Todavía no hay partidas</h3><p>Juega una en Chess.com y vuelve: aquí verás dónde se te va.</p></div>'; return; }
+  const T = trend(now, bef), f = weekFocus(), M = planMeasure(), r = perN(now);
+  const ks = Object.keys(TIPOS).filter(t => t !== "matemio" && (sumG(now, t) || sumG(bef, t))).sort((a, b) => (a === "otro") - (b === "otro") || sumG(now, b) - sumG(now, a) || sumG(bef, b) - sumG(bef, a)), mx = Math.max(1, ...ks.map(t => sumG(now, t)));
+  v.innerHTML = '<div class="card big" id="vasTop"><div class="tiny">Un error grave cada</div><div class="big-n">' + (r == null ? "—" : r) + ' <span>jugadas</span></div><div class="tiny">' + (now.length < all.length ? "Últimas " + now.length + " partidas" : plural(now.length, "partida", "partidas")) + (bef.length ? ". Antes: " + (perN(bef) == null ? "ninguno" : "1 cada " + perN(bef)) : "") + ". Meta: " + GOAL_RATE + '</div><p class="vd ' + T.k + '">' + T.t + "</p></div>" +
+    (f ? '<div class="regla"><b>Tu foco de esta semana</b><span>' + PREGUNTA[f.tipo] + "</span><small>" + TIPOS[f.tipo] + ". " + focusWeekTxt(f) + "</small></div>" : "") +
+    '<div class="card"><h3>Dónde se te va</h3><p>Errores graves en tus últimas ' + now.length + " partidas" + (bef.length ? ", y en las " + bef.length + " anteriores" : "") + '.</p><div class="tp">' + ks.map(t => { const a = sumG(now, t), b = sumG(bef, t); return '<div class="tr' + (f && f.tipo === t ? " on" : "") + '"><span>' + TIPOS[t] + '</span><div><i style="width:' + Math.max(a ? 4 : 0, a / mx * 100) + '%"></i></div><b>' + a + "</b>" + (bef.length ? "<small>antes " + b + "</small>" : "") + "</div>"; }).join("") + "</div></div>" +
+    weekBars() +
+    '<div class="card"><h3>Medición del plan</h3><p>' + (M.n ? "Van " + M.n + " de " + PLAN_N + " partidas desde el 17 de diciembre." : "Empieza con tu próxima partida.") + (M.n && M.n < PLAN_N ? " Se decide con las 12." : "") + '</p><div class="pm">' + (M.n ? M.rows.map(x => '<div><span>' + x[0] + "<small>Meta: " + x[2] + '</small></span><b class="' + (x[3] ? "si" : x[4] || M.n >= PLAN_N ? "no" : "va") + '">' + x[1] + "</b></div>").join("") : "") + "</div></div>" +
+    '<button class="act" id="vasGo">Jugar tus posiciones</button><p class="tiny" style="margin-top:12px">Error grave: una jugada que te quita unos 20 puntos o más de probabilidad de ganar.</p>';
+  const go6 = $("vasGo"); if (dueCards().some(momentOf)) go6.onclick = () => startMoments(); else go6.remove();
+};
+function vasRow() { const gs = counted().slice(-LAST_N), r = perN(gs); return gs.length ? '<button class="card vas" data-vas><span><b>Cómo vas</b><small>' + (r == null ? "Sin errores graves" : "Un error grave cada " + r + " jugadas") + '</small></span><i class="chev">›</i></button>' : ""; }
+const bindVas = v => v.querySelectorAll("[data-vas]").forEach(b => { b.onclick = () => go("vas"); });
+const _hoy272 = SCREENS.hoy;
+SCREENS.hoy = v => { _hoy272(v); const r = v.querySelector(".regla"), pl = v.querySelector(".plan4"); if (r) { r.outerHTML = focoHtml(); const n = v.querySelector(".regla"); if (pl) pl.insertAdjacentElement("afterend", n); } bindVas(v); };
+const _errores272 = SCREENS.errores;
+SCREENS.errores = v => { _errores272(v); const c = v.querySelector(".card"); if (c) c.insertAdjacentHTML("afterend", vasRow()); bindVas(v); };
+// la tanda parte por el foco: hasta la mitad de las que tocan, y el resto variado para que no se adivine
+pickDue = (f => function (n) {
+  const all = f(999), fo = S.foco && S.foco.w === weekKey() ? S.foco.tipo : null; if (!fo) return all.slice(0, n);
+  const k = Math.ceil(n / 3), a = all.filter(c => c.tipo === fo && momentOf(c)).slice(0, k); return a.concat(all.filter(c => !a.includes(c))).slice(0, n);
+})(pickDue);
+seedDamas();
 
 /* ═══════════ ARRANQUE ═══════════ */
 document.addEventListener("keydown", e => {

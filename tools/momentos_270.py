@@ -105,6 +105,18 @@ def moment(j, tx, kind="err"):
     return o
 
 
+PV = {1: 1, 2: 3, 3: 3, 4: 5, 5: 9, 6: 0}
+
+
+def dama(j):
+    """Su respuesta te come la dama y dos medias jugadas después sigues 4 puntos o más abajo (v2.7.2)."""
+    b = chess.Board(j["fen"]); me = b.turn; bal = lambda: sum(PV[p.piece_type] * (1 if p.color == me else -1) for p in b.piece_map().values()); b0 = bal()
+    b.push_san(j["played"]); pv = j["after"][1]; c = b.piece_at(chess.Move.from_uci(pv[0]).to_square) if pv else None
+    if not c or c.piece_type != chess.QUEEN: return False
+    for u in pv[:3]: b.push_uci(u)
+    return bal() - b0 <= -4
+
+
 def build():
     D = json.load(open(SRC, encoding="utf-8"))
     J = {(j["g"], j["ply"]): j for j in D["pos"]}
@@ -117,6 +129,8 @@ def build():
         gr = [{"ply": o["ply"], "tipo": o["tipo"], "loss": o["loss"], "secs": o["secs"]} for o in M if o["g"] == g["id"] and o["k"] == "err" and o["loss"] >= 20]
         for (gid, ply), tipo in EXTRA.items():
             if gid == g["id"]: j = J[(gid, ply)]; gr.append({"ply": ply, "tipo": tipo, "loss": round(wp(j["best"][0][1]) - wp(j["after"][0])), "secs": j["secs"]})
+        for x in gr:
+            if dama(J[(g["id"], x["ply"])]): x["q"] = 1
         P.append(dict(g, graves=sorted(gr, key=lambda x: x["ply"])))
     return M, P
 
