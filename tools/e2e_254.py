@@ -194,7 +194,7 @@ async def test_runner(page, R):
     R.check(G, "Ver jugada: flecha y explicación, y hay que jugarla", arrow > 0 and fb.startswith("Es d5.") and await page.evaluate("!line.answered"), fb)
     await play(page, "d7", "d5")
     pt = await text(page, "#panel")
-    R.check(G, "acierto con ayuda: vuelve al final de la rama y mañana", "Vuelve al final de la rama y otra vez mañana." in pt, pt)
+    R.check(G, "acierto con ayuda: vuelve al final de la rama y mañana", "Te la pregunto otra vez al final y mañana." in pt, pt)
     await page.wait_for_timeout(2600)
     R.check(G, "U4: posición fallada no avanza sola (2,6 s)", await page.evaluate("line.idx === 1 && !!document.getElementById('next')"))
     await page.click("#panel")
@@ -299,7 +299,7 @@ async def test_modes(page, R):
     await page.click("#next")
     await page.wait_for_function("window.__rev", timeout=20000)
     rv = await page.evaluate("window.__rev")
-    R.check(G, "Repaso: cuenta 1/2 y 2/2 y termina 2/2", a1.endswith("1/2") and a2.endswith("2/2") and rv["ok"] == 2 and rv["total"] == 2, (a1, a2, rv))
+    R.check(G, "Repaso: cuenta 1/2 y 2/2 y termina 2/2", a1.endswith("1 de 2") and a2.endswith("2 de 2") and rv["ok"] == 2 and rv["total"] == 2, (a1, a2, rv))
     # Rama que termina con jugada del rival (escandinava sc_2nc3): se lee antes del resumen
     await page.evaluate("startLine('escandinava', { branch: ALL_LINES.escandinava.branches.find(b => b.id === 'sc_2nc3'), mode: 'tablero' })")
     last = None
@@ -333,9 +333,7 @@ G4 = pgn(23, "Ana", "Beto", "1/2-1/2", "1. d4 d5 2. c4 c6 3. Nf3 Nf6", "Game dra
 
 
 async def paste_pgn(page, text_):
-    await page.evaluate("() => { line = null; go('hoy'); }")
-    await page.wait_for_selector("#pgnAlt")
-    await page.click("#pgnAlt")
+    await page.evaluate("() => { line = null; go('partidas'); }")  # v2.6.4: pegar una partida vive en Mis partidas
     await page.fill("#pgnBox", text_)
     await page.click("#pgnGo")
 
@@ -383,7 +381,7 @@ async def test_pgn(page, R):
     R.check(G, "elegir Con negras a mano", got == "be", got)
     await page.evaluate("() => { go('ajustes'); }")
     val = await page.evaluate("document.getElementById('chesscomUser').value")
-    R.check(G, "Ajustes muestra Tus usuarios con Chess.com", val == "TestUser" and await page.locator("h3", has_text="Tus usuarios").count() == 1, val)
+    R.check(G, "Ajustes muestra Tus cuentas con Chess.com", val == "TestUser" and await page.locator("h3", has_text="Tus cuentas").count() == 1, val)
 
 
 # ───────────────────────── U6: contraste en modo oscuro ─────────────────────────

@@ -75,7 +75,7 @@ async def test_ui(p, R):
         lab = await E.text(page, "[data-lam=next]"); await page.click("[data-lam=next]"); await page.wait_for_timeout(300)
         R.check(G, "el último botón dice Practicar y abre la práctica", "Practicar" in lab and await page.evaluate("scr.name === 'line' && line.key === 'londres'"), lab)
         await e2e_257.play_line(page, "londres", "lon_main")
-        fin = await page.evaluate("({ lam: !!document.querySelector('#finish .card.lam'), tab: LAM && LAM.tab, end: /Dónde terminó esta rama/.test(document.getElementById('finish').textContent) })")
+        fin = await page.evaluate("({ lam: !!document.querySelector('#finish .card.lam'), tab: LAM && LAM.tab, end: /Dónde terminó esta variante/.test(document.getElementById('finish').textContent) })")
         R.check(G, "al terminar una rama: dónde terminó y las láminas abiertas en Tu plan", fin == {"lam": True, "tab": "plan", "end": True}, fin)
         await page.evaluate("() => { line = null; }")
         for vw, vh, nm in ((393, 760, "iPhone"), (375, 667, "iPhone SE")):

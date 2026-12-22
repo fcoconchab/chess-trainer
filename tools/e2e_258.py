@@ -102,7 +102,7 @@ async def test_card(page, R):
         await page.evaluate("k => go('linecard', { key: k })", key)
         await page.wait_for_timeout(300)
         info = await page.evaluate("""k => { const m = document.querySelector('.card.mapa'); const op = ALL_LINES[k]; if (!m) return null;
-          return { first: [...document.querySelectorAll('#view .card')].filter(c => !c.classList.contains('lam') && !c.closest('details'))[0] === m, vars: m.querySelectorAll('.mp-var').length, boards: m.querySelectorAll('.mini').length,
+          return { first: [...document.querySelectorAll('#view .card')].filter(c => !c.classList.contains('lam') && !c.closest('details:not([data-fold=mapa])'))[0] === m, vars: m.querySelectorAll('.mp-var').length, boards: m.querySelectorAll('.mini').length,
             arrows: [...m.querySelectorAll('.mp-var')].map(x => x.querySelectorAll('svg.arrows g').length),
             q: m.querySelector('.mp-q').textContent, diff: m.querySelector('.mp-diff').textContent, trunk: m.querySelector('.mp-trunk b').textContent,
             plans: [...document.querySelectorAll('#view [data-plan]')].map(b => b.dataset.plan), planCards: document.querySelectorAll('#view .plan-link').length,
@@ -115,6 +115,7 @@ async def test_card(page, R):
             await page.evaluate("k => go('linecard', { key: k })", key)
             await page.wait_for_timeout(200)
             want = await page.evaluate("a => ALL_LINES[a.k].mapa.variantes[a.i].rama", {"k": key, "i": i})
+            await page.evaluate("document.querySelectorAll('details').forEach(d => { d.open = true; })")  # v2.6.4: el mapa va plegado
             await page.locator(".mp-var button[data-mapa-b]").nth(i).click()
             await page.wait_for_function("line && line.br", timeout=4000)
             got = await page.evaluate("line.br.id")

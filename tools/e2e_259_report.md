@@ -8,14 +8,14 @@ Chrome con perfil de iPhone. 15 pruebas · todo OK
 | Datos | respecto de la 2.5.8 solo cambia data/repertorio/escandinava.json (más lo de versiones posteriores) | **OK** | ['data/mas-adelante/carokann.json', 'data/mas-adelante/carokann_w.json', 'data/mas-adelante/escandinava_w.json', 'data/mas-adelante/espanola.json', 'data/mas-ad |
 | Datos | las demás ramas, el concepto y el mapa de la Escandinava quedan iguales (salvo errores de la 2.6.1) | **OK** |  |
 | Datos | la rama es 1.e4 d5 2.Qf3 dxe4 ... y termina en tu 7...Nc6, como extra | **OK** | e4 d5 Qf3 dxe4 Qxe4 Nf6 Qe3 e5 Nf3 Bd6 Bc4 O-O d3 Nc6 |
-| App | la ficha muestra 2.Qf3 como rama extra | **OK** | –2.Qf3 (saca la dama temprano)7 jugadas tuyas · hasta la 7 · extra› |
+| App | la ficha muestra 2.Qf3 sin marcarla como principal | **OK** | –2.Qf3 (saca la dama temprano)7 jugadas tuyas› |
 | App | tocar la rama la abre para practicar | **OK** | sc_2qf3 |
-| App | se juega entera en modo tablero y termina con su propio plan (enroque en la 6), sin el plan c6-e6 de la línea principal | **OK** | 2.Qf3 (saca la dama temprano)Dónde terminó esta rama y qué hacer despuésSeñal cumplida: rey enrocado en la jugada 6, caballos y alfil de d6 fuera, y quedas mejo |
+| App | se juega entera en modo tablero y termina con su propio plan (enroque en la 6), sin el plan c6-e6 de la línea principal | **OK** | Otra vezListo2.Qf3 (saca la dama temprano)Dónde terminó esta variante y qué hacer despuésSeñal cumplida: rey enrocado en la jugada 6, caballos y alfil de d6 fue |
 | App | la línea principal (sc_nf3) sigue ofreciendo al final el plan Torre a d8 | **OK** | 1 |
-| App | al jugar 2...e6 sale la explicación de tu partida del 21 dic | **OK** | Qf3 Saca la dama en la jugada 2 para defender e4. Rompe la regla de no sacar la dama temprano: tú lo vas a aprovechar.Apertura · ○ enroque ○ menores ○ torresTe  |
+| App | al jugar 2...e6 sale la explicación de tu partida del 21 dic | **OK** | Qf3 Saca la dama en la jugada 2 para defender e4. Rompe la regla de no sacar la dama temprano: tú lo vas a aprovechar.○ piezas afuera · ○ enroque · ○ torres uni |
 | General | recorre pantallas, fichas, planes y una sesión sin errores | **OK** | [] |
 | General | sin errores en consola | **OK** | [] |
 | Paso 2.5.8 → actual | con la 2.5.8 abierta aparece Hay una versión nueva | **OK** | 2.5.8 |
-| Paso 2.5.8 → actual | Actualizar carga la 2.6.3 con la rama nueva y el progreso de ¿Es segura?, Radar y ramas intacto | **OK** | {'v': '2.6.3', 'caches': ['ajedrez-v2.6.3'], 'rama': True, 's': {'n': 4, 'ok': 3, 'f': 1, 'last': 1, 'cs': 2}, 'r': {'n': 5, 'ok': 5, 'f': 0, 'last': 1, 'cs': 3 |
-| Paso 2.5.8 → actual | sin conexión abre la 2.6.3 y la ficha con la rama 2.Qf3 | **OK** |  |
+| Paso 2.5.8 → actual | Actualizar carga la 2.6.4 con la rama nueva y el progreso de ¿Es segura?, Radar y ramas intacto | **OK** | {'v': '2.6.4', 'caches': ['ajedrez-v2.6.4'], 'rama': True, 's': {'n': 4, 'ok': 3, 'f': 1, 'last': 1, 'cs': 2}, 'r': {'n': 5, 'ok': 5, 'f': 0, 'last': 1, 'cs': 3 |
+| Paso 2.5.8 → actual | sin conexión abre la 2.6.4 y la ficha con la rama 2.Qf3 | **OK** |  |
 | Paso 2.5.8 → actual | sin errores en consola | **OK** | [] |
