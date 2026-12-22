@@ -27,6 +27,6 @@ Chrome con perfil de iPhone. 26 pruebas · todo OK
 | Oscuro | tarjeta del plan legible (texto 4,5:1, botón 4,5:1) | **OK** | 12.5 · 10.0 |
 | Oscuro | sin errores en consola | **OK** | [] |
 | Paso 2.5.9 → actual | con la 2.5.9 abierta aparece Hay una versión nueva | **OK** | 2.5.9 |
-| Paso 2.5.9 → actual | Actualizar carga la 2.6.2 con la tarjeta del plan y el progreso intacto | **OK** | {'v': '2.6.2', 'caches': ['ajedrez-v2.6.2'], 'plan': True, 's': {'n': 4, 'ok': 3, 'f': 1, 'last': 1, 'cs': 2}, 'r': {'n': 5, 'ok': 5, 'f': 0, 'last': 1, 'cs': 3 |
+| Paso 2.5.9 → actual | Actualizar carga la 2.6.3 con la tarjeta del plan y el progreso intacto | **OK** | {'v': '2.6.3', 'caches': ['ajedrez-v2.6.3'], 'plan': True, 's': {'n': 4, 'ok': 3, 'f': 1, 'last': 1, 'cs': 2}, 'r': {'n': 5, 'ok': 5, 'f': 0, 'last': 1, 'cs': 3 |
 | Paso 2.5.9 → actual | sin conexión: ¿Es segura? muestra el panel y las flechas | **OK** |  |
 | Paso 2.5.9 → actual | sin errores en consola | **OK** | [] |
