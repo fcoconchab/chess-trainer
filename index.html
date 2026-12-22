@@ -348,6 +348,12 @@ dl.teach dd.sen{margin-left:-10px;padding-left:10px;border-radius:0 5px 5px 0} /
 .card .ccerr{color:var(--ink);font-size:.92rem}
 .card.nuevo{border-left:4px solid var(--mark)}
 .nk{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px}
+/* ═══ v2.7.1 · volver a jugar el momento ═══ */
+.verdict .hits{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.88rem;font-weight:600}
+.hd3{display:inline-flex;gap:5px}.hd3 i{width:13px;height:13px;border-radius:50%;border:2px solid currentColor;opacity:.55}.hd3 i.on{background:var(--mark);border-color:var(--mark);opacity:1}
+.verdict.mo .teach-legend,.verdict.mo p.tiny{display:none}.verdict .esa{font-size:.86rem;color:var(--ink-soft);margin-top:10px}
+#act .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#act .two .act{margin:0}
+.solved{margin-top:12px}.solved .obar{margin-top:0}.solved small{display:block;font-size:.82rem;color:var(--ink-soft);margin-top:5px}
 </style>
 </head>
 <body>
@@ -2364,7 +2370,7 @@ return exports;})();
 const Chess = ChessLib.Chess;
 </script>
 <script>
-const APP_VERSION = "2.7.0";
+const APP_VERSION = "2.7.1";
 /* ═══════════ DATOS (v2.5.5) ═══════════
    Viven en data/: un JSON legible por apertura o módulo, y data/indice.json con el orden de DATA.
    Se piden con ?v=APP_VERSION, así un index.html nuevo nunca se mezcla con datos guardados de otra versión.
@@ -2824,6 +2830,9 @@ function drillStep() {
   } else if (st.kind === "move") {
     p.innerHTML = drillAsk(ctxN, st.ask, st.hint, false);
     moveMode((f, t) => judgeMove(f, t));
+  } else if (st.kind === "momento") { // v2.7.1: una posición de tu partida, sin avisar si ahí hubo un error
+    R.moT = null; R.judging = false; p.innerHTML = drillAsk("", st.ask, st.hint, false);
+    moveMode((f, t) => judgeMomento(f, t));
   } else if (st.kind === "safe") {
     Board.arrow(it.mv.from, it.mv.to); Board.setMode("none");
     p.innerHTML = drillAsk("Quieres jugar: " + sanWords(it.mv.san) + " (" + it.mv.san + ")", "¿Es segura o regala algo?", "¿Quién puede comer ahí? ¿Qué dejas sin defensa?", false);
@@ -2888,7 +2897,7 @@ function finishStep(ok, title, text, extra) {
   $("next").onclick = advance;
   p.classList.add("tap"); p.onclick = advance;
   if (T && T.replay) teachButton(T);
-  if (last && it.card && it.card.src === "imp" && !it.card.mo) {
+  if (last && it.card && it.card.src === "imp" && st.kind !== "momento") {
     // tarjeta importada de una partida: marcar falso positivo o jugar la posición en Lichess
     const a = $("act");
     a.insertAdjacentHTML("beforeend", '<button class="act sec" id="notErr" style="margin-top:8px">No es error</button>');
@@ -3392,7 +3401,7 @@ SCREENS.sessiondone = v => {
 /* ═══════════ MIS ERRORES ═══════════ */
 const CATS = [["suelta", "Pieza suelta"], ["tactica", "Táctica no vista"], ["reloj", "Error de reloj"], ["plan", "Error de plan"]];
 const STEPS = [1, 3, 7, 16, 35];
-const dueCards = () => S.cards.filter(c => (c.due || 0) <= Date.now() && !cardPending(c));
+const dueCards = () => S.cards.filter(c => (c.due || 0) <= Date.now() && !c.done && !cardPending(c));
 function schedule(c, ok) {
   if (ok) { c.box = Math.min((c.box || 0) + 1, STEPS.length); c.due = Date.now() + STEPS[c.box - 1] * DAY; c.reps = (c.reps || 0) + 1; }
   else { c.box = 0; c.due = Date.now(); c.lapses = (c.lapses || 0) + 1; }
@@ -5301,6 +5310,7 @@ function teachRadar(it, st, text) {
 function teachFor(text) {
   const R = run; if (!R) return null;
   const it = curItem(), st = curStep(); if (!it || !st) return null;
+  if (st.kind === "momento") return R.moT || null;
   if (it.card && momentOf(it.card)) return teachMoment(it.card);
   if (st.kind === "safe" && it.mv && it.fen) return teachSegura(it, text);
   if (RADAR_IDS.has(it.id) && (st.kind === "square" || st.kind === "take")) return teachRadar(it, st, text);
@@ -5410,7 +5420,7 @@ function plan4Html(inf) {
     (inf.doneToday ? '<p class="p4-done">Hecho hoy ✓</p><button class="act sec" id="p4go">Otra ronda</button>' : '<button class="act" id="p4go">Empezar</button>') +
     '<div class="p4-k p4-k2">' + (seg ? "Después" : "También hoy") + "</div>" +
     (seg ? chk("game", "Partida 15+10 en Chess.com") + chk("review", "Revisar la partida, 10 min")
-         : chk("taller", 'Taller de errores completo, 15 min · <a href="' + PLAN4.taller + '" target="_blank" rel="noopener">abrir</a>') + chk("leccion", "Repaso de una lección de Chess.com, 15 min")) + "</div>";
+         : chk("taller", "Volver a jugar tus partidas, 15 min") + chk("leccion", "Repaso de una lección de Chess.com, 15 min")) + "</div>";
 }
 function bindPlan4(v, inf) {
   const go4 = v.querySelector("#p4go");
@@ -5594,7 +5604,7 @@ SCREENS.aperturas = v => {
   const n = repDueList().reduce((a, x) => a + x.due.length, 0), k = Math.min(n, REPASO_N);
   const miss = Object.values(S.imp.missing || {}).sort((a, b) => b.n - a.n).slice(0, 6);
   v.innerHTML = '<div class="sub" style="margin-top:4px">Tus tres aperturas. Toca una para verla en el tablero.</div>' + OPEN_ORDER.map(openCard).join("") +
-    '<div class="card"><h3>Repaso corto</h3><p>' + (k ? plural(k, "jugada", "jugadas") + " que ya viste, para que no se te olviden. Unos 3 minutos." : "Hoy no toca repasar nada. Vas al día.") + "</p>" + (k ? '<button class="act" id="repaso" style="margin-top:10px">Repasar ' + plural(k, "jugada", "jugadas") + "</button>" : "") + "</div>" +
+    '<div class="card"><h3>Repaso corto</h3><p>' + (k ? plural(k, "jugada", "jugadas") + " de tus aperturas, para que no se te olviden. Unos 3 minutos." : "Hoy no toca repasar nada. Vas al día.") + "</p>" + (k ? '<button class="act" id="repaso" style="margin-top:10px">Repasar ' + plural(k, "jugada", "jugadas") + "</button>" : "") + "</div>" +
     '<div class="card"><h3>Sin saber qué viene</h3><p>El rival elige una variante al azar, como en una partida.</p><div class="row" style="margin-top:10px"><button class="act sec" data-sur="white">Con blancas</button><button class="act sec" data-sur="black">Con negras</button></div></div>' +
     fold("modo", "Cuánta ayuda quieres", mode[1], '<div class="seg" id="modes">' + MODES.map(m => '<button data-mode="' + m[0] + '" aria-pressed="' + (mode === m) + '">' + m[1] + "</button>").join("") + '</div><p class="tiny">' + mode[2] + "</p>") +
     fold("despues", "Qué hacer después de la apertura", plural(Object.keys(PLAN_META).length, "plan", "planes"), Object.keys(PLAN_META).map(x => planItemHtml(x)).join("")) +
@@ -5762,8 +5772,8 @@ SCREENS.ajustes = v => {
     try { await navigator.clipboard.writeText(txt); toast("Copiado al portapapeles"); } catch (e) { prompt("Copia este texto:", txt); }
   };
   $("imp").onclick = () => { $("impBox").classList.toggle("hidden"); $("impGo").classList.toggle("hidden"); };
-  $("impGo").onclick = () => { let o = null; try { o = JSON.parse($("impBox").value); } catch (e) {} if (!o || !o.days) { toast("Ese texto no es una copia válida"); return; } if (!confirm("¿Reemplazar el progreso de este teléfono por el de la copia?")) return; S = o; const d = defaultState(); for (const k of Object.keys(d)) if (S[k] == null) S[k] = d[k]; save(); S = loadState(); save(); seedMoments(); toast("Copia cargada"); go("hoy"); };
-  $("reset").onclick = () => { if (confirm("¿Borrar todo el progreso? No se puede deshacer.")) { S = defaultState(); save(); seedMoments(); go("hoy"); } };
+  $("impGo").onclick = () => { let o = null; try { o = JSON.parse($("impBox").value); } catch (e) {} if (!o || !o.days) { toast("Ese texto no es una copia válida"); return; } if (!confirm("¿Reemplazar el progreso de este teléfono por el de la copia?")) return; S = o; const d = defaultState(); for (const k of Object.keys(d)) if (S[k] == null) S[k] = d[k]; save(); S = loadState(); save(); seedMoments(); seedTaller(); toast("Copia cargada"); go("hoy"); };
+  $("reset").onclick = () => { if (confirm("¿Borrar todo el progreso? No se puede deshacer.")) { S = defaultState(); save(); seedMoments(); seedTaller(); go("hoy"); } };
 };
 
 /* ── Resultado de un mazo: lo que fallaste, en el tablero ── */
@@ -5779,7 +5789,7 @@ SCREENS.deckdone = v => {
   const home = () => plan ? go("plan", { k: plan }) : go(r.p4 ? "hoy" : r.key === "errores" || r.key === "revisar" ? "errores" : "tactica");
   header(r.title, { back: home }); beep("done");
   const avg = r.total && r.time ? Math.round(r.time / r.total / 1000) : null; const ms = r.misses || [];
-  v.innerHTML = '<div class="card big" style="margin-top:8px;text-align:center"><div class="big-n">' + r.ok + " de " + r.total + '</div><div class="tiny" style="margin-top:4px">' + (pct === 100 ? "Todas a la primera." : pct >= 70 ? "Bien. Las que fallaste vuelven pronto." : "Las que fallaste vuelven en la próxima ronda.") + (avg != null ? " " + avg + " s por posición." : "") + "</div></div>" +
+  v.innerHTML = '<div class="card big" style="margin-top:8px;text-align:center"><div class="big-n">' + r.ok + " de " + r.total + '</div><div class="tiny" style="margin-top:4px">' + (pct === 100 ? "Todas a la primera." : pct >= 70 ? "Bien. Las que fallaste vuelven pronto." : (r.key === "momentos" ? "Las que fallaste vuelven mañana." : "Las que fallaste vuelven en la próxima ronda.")) + (avg != null ? " " + avg + " s por posición." : "") + "</div></div>" +
     '<div class="row" style="margin-bottom:12px"><button class="act sec" id="again">Otra ronda</button><button class="act" id="back">' + (plan ? "Volver al plan" : "Listo") + "</button></div>" +
     (ms.length ? '<div class="card"><h3>' + (ms.length === 1 ? "La que fallaste" : "Las que fallaste") + "</h3>" + ms.map(missRow).join("") + "</div>" : "");
   $("again").onclick = () => { if (r.key === "errores") { if (dueCards().length) startReview({ max: REVIEW_N }); else home(); } else if (r.key === "partida") startDeck("partida", { items: partidaItems(6) }); else startDeck(r.key); };
@@ -6089,6 +6099,178 @@ runPgnImport = async function (fresh) {
   return _runPgn270(rest);
 };
 seedMoments();
+
+/* ═══════════ v2.7.1 · Vuelves a jugar el momento ═══════════
+   La posición real de tu partida, sin decirte si ahí hubo un error: se mezclan momentos malos con otros normales de tus mismas
+   partidas. Una sola jugada, como en la partida. Después: el castigo se juega en el tablero, por qué, la señal y tu tiempo real.
+   Un momento se da por resuelto con 3 aciertos en días distintos. Juzga una tabla con todas las jugadas verificadas (los 57 de
+   data/momentos.json) o, en las partidas nuevas, el motor del teléfono. */
+const HITS = 3, NORMAL_RATIO = 3; // una normal por cada dos con error
+const DONE_DUE = 9e15;
+DECKS.momentos = { title: "Juega el momento", sub: "Una posición de tus partidas", items: [], n: REVIEW_N };
+GOAL_MS.momentos = 120000;
+const isDone = c => !!c && c.done === 1;
+// los 4 mates del Taller de errores entran también: así queda todo en la app (una sola vez, sin tocar lo que ya tengas)
+function seedTaller() {
+  if (S.seed271 || !(DATA.MOMENTOS || []).length) return; const have = new Set(S.cards.map(c => c.fen.split(" ").slice(0, 3).join(" ") + c.orient));
+  for (const m of DATA.MOMENTOS) {
+    if (m.k !== "mate" || have.has(m.fen.split(" ").slice(0, 3).join(" ") + m.color)) continue; const b = new Chess(m.fen).move(m.best);
+    S.cards.push({ id: "mo:" + m.id, mo: m.id, src: "imp", rule: "M", tipo: m.tipo, gameId: m.g, ply: m.ply, mn: mnOf(m.ply), fen: m.fen, orient: m.color, played: m.played, cat: "mate", last: m.last, secs: m.secs, loss: 0, from: b.from, to: b.to, san: m.best, alts: [], note: m.que, eng: 1, judged: "Mistake", judgedSrc: "motor", evBefore: null, evAfter: null, box: 0, due: 0, created: m.t });
+  }
+  S.cards.forEach(c => { if (momentOf(c) && (c.box || 0) >= HITS) { c.done = 1; c.due = DONE_DUE; } });
+  S.seed271 = 1; save();
+}
+if (!Array.isArray(S.norm)) S.norm = [];
+const normals = () => (DATA.MOMENTOS || []).filter(m => m.k === "ok").concat(S.norm || []);
+const lastSeen = id => (S.items["no:" + id] || {}).last || 0;
+// arma la tanda: lo que toca hoy más algunas normales (las que hace más que no ves), en orden al azar
+function momentSet(n, opts) {
+  opts = opts || {}; const due = opts.cards || pickDue(n).filter(momentOf); const k = opts.normals != null ? opts.normals : Math.max(1, Math.round(n / NORMAL_RATIO));
+  const errs = opts.cards ? due : due.slice(0, Math.max(1, n - k)); let pool = normals(); if (opts.gameId) { const own = pool.filter(m => m.g === opts.gameId); if (own.length) pool = own; }
+  const ok = shuffle(pool).sort((a, b) => lastSeen(a.id) - lastSeen(b.id)).slice(0, Math.min(k, n - errs.length || k));
+  return shuffle(errs.map(momentItem).concat(ok.map(m => ({ id: "no:" + m.id, fen: m.fen, orient: m.color, last: m.last, line: "Jugada " + mnOf(m.ply), hide: true, mom: m, steps: [{ kind: "momento", ask: "Te toca. ¿Qué juegas?", hint: "Es una posición de tu partida. Tómate tu tiempo." }] }))));
+}
+function momentItem(c) { return { id: "card:" + c.id, fen: c.fen, orient: c.orient, last: c.last || null, line: "Jugada " + c.mn, hide: true, card: c, mom: momentOf(c), steps: [{ kind: "momento", ask: "Te toca. ¿Qué juegas?", hint: "Es una posición de tu partida. Tómate tu tiempo." }] }; }
+function startMoments(opts) {
+  opts = opts || {}; const items = opts.items || momentSet(opts.n || REVIEW_N, opts); if (!items.length) { toast("Hoy vas al día"); return; }
+  startDeck("momentos", { deck: DECKS.momentos, items, onDone: opts.onDone });
+}
+// 0 buena · 1 se puede mejor · 2 falla. pun: cómo sigue el rival
+async function judgeAny(it, uci) {
+  const m = it.mom, c = it.card, tab = m.m && (m.m[uci] || m.m[uci.slice(0, 4)] || m.m[uci.slice(0, 4) + "q"]); if (tab) return { k: tab[0], pun: tab.slice(1) };
+  const ch = new Chess(it.fen), mv = ch.move(uciMv(uci)); if (ch.isCheckmate()) return { k: 0, pun: [] };
+  const good = m.ok || (c ? [c.san].concat(c.alts || []) : []); if (good.some(x => x === mv.san || x === uci)) return { k: 0, pun: [] };
+  if (c && mv.san === c.played) return { k: 2, pun: m.pun || [] };
+  if (Engine.dead) Engine.reset(); const best = m.ev ? m.ev[0] : povSc((await evalFen(it.fen, ENG.deep)).sc, it.orient), A = await evalFen(ch.fen(), ENG.deep);
+  const loss = winPct(best) - winPct(povSc(A.sc, it.orient)); return { k: loss < 6 ? 0 : loss < 15 ? 1 : 2, pun: A.lines[0] ? A.lines[0].pv.slice(0, 4) : [], live: true };
+}
+function legalMv(fen, from, to) { return new Chess(fen).moves({ verbose: true }).find(x => x.from === from && x.to === to && (!x.promotion || x.promotion === "q")) || null; }
+// qué te pasa con la jugada que acabas de hacer
+function whatHappens(it, mv, pun) {
+  const m = it.mom; if (it.card && mv.san === m.played && m.que) return { que: m.que, sen: m.sen };
+  const o = { color: it.orient, fen: it.fen, uci: uciOf(mv), pun, line: m.line || [], scBest: 0, scAfter: -300 }; const a = chessAfter(it.fen, mv);
+  if (pun[0]) { try { a.move(uciMv(pun[0])); if (a.isCheckmate()) o.tipo = "mate"; } catch (e) {} }
+  if (!o.tipo) { o.tipo = tipoDe(Object.assign({}, o, { line: [] })); }
+  const t = autoTexts(o); return { que: t.que, sen: o.tipo === "otro" ? "" : t.sen };
+}
+function judgeMomento(from, to) {
+  const R = run; if (!R || R.answered || R.judging) return; const it = curItem(), mv = legalMv(it.fen, from, to);
+  if (!mv) { Board.shake(); drillFb("Esa jugada no es legal. Prueba de nuevo."); Board.clearSel(); return; }
+  R.judging = true; const secs = Math.round((Date.now() - R.t0) / 1000); Board.clearSel(); Board.setMode("none"); Board.move(mv.from, mv.to, moveExtra(mv)); beep("move");
+  const slow = setTimeout(() => { if (run === R && R.judging) drillFb("Mirando tu jugada…"); }, 250); const at = R.pos;
+  const live = () => run === R && R.pos === at;
+  judgeAny(it, uciOf(mv)).then(J => { clearTimeout(slow); if (!live()) return;
+    if (J.k !== 2 || !J.pun[0]) { R.judging = false; momentoVerdict(it, mv, J, secs); return; }
+    // el castigo se juega en el tablero antes de explicarlo
+    const ch = chessAfter(it.fen, mv); let r = null; try { r = ch.move(uciMv(J.pun[0])); } catch (e) {} if (!r) { R.judging = false; momentoVerdict(it, mv, J, secs); return; }
+    setTimeout(() => { if (!live()) return; Board.animate(r.from, r.to, () => { if (!live()) return; Board.move(r.from, r.to, moveExtra(r)); beep("bad"); R.judging = false; J.reply = r; momentoVerdict(it, mv, J, secs); }); }, 450);
+  }, () => { clearTimeout(slow); if (!live()) return; R.judging = false; Board.set(it.fen, it.orient); drillStep(); drillFb("No pude comprobar esa jugada ahora. Prueba otra: no cuenta."); });
+}
+const bestOf = it => it.card ? it.card.san : it.mom.best || it.mom.san;
+function momentoVerdict(it, mv, J, secs) {
+  const R = run, m = it.mom, c = it.card, best = bestOf(it), bm = new Chess(it.fen).move(best), same = c && mv.san === m.played, isBest = mv.san === bm.san;
+  const T = { fen: it.fen, rows: [], arrows: [], lbl: { g: "la buena" }, btn: "Ver la buena" }, good = [isBest || J.k ? "La buena" : "La mejor", sanWords(best) + " (" + best + ")." + (m.por ? " " + m.por : "")]; let title;
+  if (J.k === 2) {
+    const w = whatHappens(it, mv, J.pun), sen = w.sen || m.sen; title = J.reply && /#/.test(J.reply.san) ? "Es mate en contra" : same ? "Caíste otra vez" : "Ahí se te va";
+    if (J.reply) T.arrows = [[J.reply.from, J.reply.to, "r"]];
+    T.rows = [["Qué pasó", w.que], good]; if (sen) T.rows.push(["Señal", sen, "sen"]); T.replay = [{ from: bm.from, to: bm.to }];
+  } else if (J.k === 1) {
+    title = m.k === "mate" ? "Sigues ganando, pero había mate" : "Sirve, pero había algo mejor"; T.arrows = [[bm.from, bm.to, "g"]];
+    T.rows = [good]; if (m.sen) T.rows.push(["Señal", m.sen, "sen"]); T.replay = [{ from: bm.from, to: bm.to }];
+  } else if (c) {
+    title = isBest ? "Bien: esta vez la viste" : "Bien: esta también sirve"; T.arrows = [[mv.from, mv.to, "g"]];
+    if (m.por) T.rows.push(isBest ? ["Por qué", m.por] : good); T.rows.push(["Esa vez", m.que]); if (m.sen) T.rows.push(["Señal", m.sen, "sen"]);
+  } else {
+    title = "Bien: aquí no había trampa"; T.arrows = [[mv.from, mv.to, "g"]]; T.rows = [["Aquí", "Era una posición normal. Tu jugada no regala nada."]];
+  }
+  const foot = "En la partida: " + (mv.san === m.played ? "la misma" : sanWords(m.played).toLowerCase()) + (m.secs != null ? ", en " + m.secs + " s" : "") + ". Ahora: " + secs + " s.";
+  R.moT = T; if (J.k === 2) R.attempts++; const hits = c ? scheduleMoment(c, J.k) : null;
+  Board.setMarks(J.k === 2 ? { bad: [J.reply ? J.reply.to : mv.to] } : { good: [mv.from, mv.to] });
+  finishStep(J.k !== 2, title, T.rows[0][1]);
+  const v = $("panel").querySelector(".verdict"); if (v) { v.classList.add("mo"); v.insertAdjacentHTML("beforeend", '<p class="esa">' + esc(foot) + "</p>" + (c ? '<p class="hits">' + hitsHtml(hits) + "</p>" : "")); }
+  if (J.k === 2) { $("act").insertAdjacentHTML("beforeend", '<div class="two"><button class="act sec" id="retryM">Repetir</button></div>'); const sn = $("seeNext"); if (sn) { sn.style.margin = 0; $("act").querySelector(".two").prepend(sn); } $("retryM").onclick = e => { e.stopPropagation(); retryMomento(it); }; }
+}
+function hitsHtml(h) { return '<span class="hd3">' + [0, 1, 2].map(i => '<i class="' + (i < h.n ? "on" : "") + '"></i>').join("") + "</span> " + (h.done ? "Resuelto: 3 aciertos en días distintos." : h.k === 0 ? plural(h.n, "acierto", "aciertos") + " de 3. Vuelve " + h.when + "." : "Vuelve mañana."); }
+// 3 aciertos en días distintos: 1 día, 3 días y resuelto. Fallar no borra lo ganado, pero vuelve mañana
+function scheduleMoment(c, k) {
+  const today = dayKey(), already = c.hitDay === today; c.reps = (c.reps || 0) + 1;
+  if (k === 0 && !already) { c.box = Math.min(HITS, (c.box || 0) + 1); c.hitDay = today; }
+  if (k === 2) c.lapses = (c.lapses || 0) + 1;
+  const wait = k === 0 && c.box === 2 ? 3 : 1; if (k === 0 && c.box >= HITS) { c.done = 1; c.due = DONE_DUE; } else { const d = new Date(); d.setHours(4, 0, 0, 0); c.due = d.getTime() + wait * DAY; }
+  save(); return { n: c.box || 0, k, done: isDone(c), when: wait === 1 ? "mañana" : "en " + wait + " días" };
+}
+// segundo intento, sin nota: para verla bien antes de seguir
+function retryMomento(it) {
+  const R = run, at = R.pos; Board.set(it.fen, it.orient); Board.arrows([]); const p = $("panel"); p.onclick = null; p.classList.remove("tap"); p.className = "panel"; p.innerHTML = drillAsk("", "Juégala bien esta vez.", "No cuenta para la nota.", false); const tw = $("act").querySelector(".two"); if (tw) tw.remove();
+  const ch = new Chess(it.fen); const again = () => Board.setMode("move", { canPick: sq => { const q = Board.pieceAt(sq); return !!q && q[0] === it.orient; }, targetsOf: sq => ch.moves({ square: sq, verbose: true }).map(m => m.to), onMove: async (f, t) => {
+    const mv = legalMv(it.fen, f, t); if (!mv) { drillFb("Esa jugada no es legal."); return; } Board.setMode("none"); Board.move(mv.from, mv.to, moveExtra(mv)); let J = null; try { J = await judgeAny(it, uciOf(mv)); } catch (e) {} if (run !== R || R.pos !== at) return;
+    if (J && J.k === 0) { p.className = "panel good"; Board.setMarks({ good: [mv.from, mv.to] }); beep("ok"); p.innerHTML = '<div class="verdict"><h3>Esa es</h3><p>' + esc(it.mom.por || "No regala nada.") + "</p></div>"; return; }
+    beep("bad"); const w = J && J.k === 2 ? whatHappens(it, mv, J.pun).que : J ? "Sirve, pero hay algo mejor." : "No pude comprobarla."; drillFb(w, !!J && J.k === 2); setTimeout(() => { if (run !== R || R.pos !== at) return; Board.set(it.fen, it.orient); again(); }, 900);
+  } }); again();
+}
+
+/* ── Dónde aparece: Hoy, Partidas, revisar una partida nueva y la sesión ── */
+const solved = () => S.cards.filter(c => momentOf(c) && isDone(c)).length, momTotal = () => S.cards.filter(momentOf).length;
+startReview = (f => function (opts) { // lo que no es un momento (posiciones puestas a mano, Lichess) sigue como antes
+  opts = opts || {}; const due = pickDue(opts.max || REVIEW_N), old = due.filter(c => !momentOf(c)); if (!due.length || (old.length && !due.some(momentOf))) return f(opts);
+  startMoments({ n: opts.max || REVIEW_N, onDone: opts.onDone ? r => (old.length ? f({ max: old.length, onDone: opts.onDone }) : opts.onDone(r)) : null });
+})(startReview);
+pickDue = (f => function (n) { const all = f(999), m = all.filter(momentOf), o = all.filter(c => !momentOf(c)); return m.length ? m.concat(o).slice(0, n) : o.slice(0, n); })(pickDue);
+startRevision = function (gi) {
+  const g = S.games[gi]; if (!g) return; const cs = S.cards.filter(c => c.gameId === g.id && !cardPending(c)).sort((a, b) => (a.ply || 0) - (b.ply || 0)), mo = cs.filter(momentOf);
+  const fin = () => { const r = S.rev[g.id] = S.rev[g.id] || {}; const first = !r.done; r.done = true; r.t = Date.now(); const inf = p4info(), k = dayKey(); if (first && inf && !inf.over) { const P = plan4(); (P.days[k] = P.days[k] || {}).review = true; } save(); };
+  if (!cs.length) { fin(); toast("Sin errores graves en esta partida"); go("partidadet", { gi }); return; }
+  const done = r => { fin(); scr = { name: "deckdone", r: Object.assign({ key: "revisar", title: "Partida revisada", misses: [], gameId: g.id }, r) }; render(); };
+  if (mo.length === cs.length) startMoments({ cards: mo, normals: Math.min(2, mo.length), n: mo.length + 2, gameId: g.id, onDone: done });
+  else startDeck("errores", { deck: { title: gameTitle(g) }, items: cs.map(cardItem), onDone: done });
+};
+const _partidaHoy271 = partidaHoyHtml;
+partidaHoyHtml = function () {
+  const un = unreviewed(), g = un[un.length - 1]; const cs = g ? S.cards.filter(c => c.gameId === g.id && momentOf(c)) : [];
+  if (cs.length) { const n = cs.length + Math.min(2, cs.length); return '<div class="card nuevo" id="newGame"><div class="nk">Llegó tu partida</div><h3>' + esc(gameTitle(g)) + "</h3><p>Vuelve a jugar " + n + ' posiciones. En algunas se te fue; en otras no. Tú decides.</p><button class="act sec" id="revBtn" style="margin-top:10px">Jugarlas, ' + n * 2 + " min</button>" + ccBox() + "</div>"; }
+  if (g) return _partidaHoy271();
+  const due = Math.min(dueCards().length, REVIEW_N);
+  return '<div class="card"><h3>Vuelve a jugar tus partidas</h3><p>' + (due ? "Posiciones reales. En algunas se te fue la partida, en otras no. Juega como en la partida." : "Hoy vas al día. Vuelven otro día.") + "</p>" + (due ? '<button class="act sec" id="momBtn" style="margin-top:10px">Jugar ' + due + "</button>" : "") + solvedHtml() + ccBox() + "</div>";
+};
+function solvedHtml() { const t = momTotal(), n = solved(); return t ? '<div class="solved"><div class="obar"><i style="width:' + Math.round(n / t * 100) + '%"></i></div><small>' + n + " de " + t + " resueltas</small></div>" : ""; }
+const _errores271 = SCREENS.errores;
+SCREENS.errores = v => {
+  _errores271(v); const c = v.querySelector(".card"), due = Math.min(dueCards().length, REVIEW_N); if (!c) return;
+  c.querySelector("h3").textContent = "Vuelve a jugar tus partidas"; c.querySelector("p").textContent = "Posiciones reales, sin avisarte si ahí hubo un error. Con 3 aciertos en días distintos, queda resuelta.";
+  const b = $("rev"); if (b) b.textContent = "Jugar " + due; const box = c.querySelector(".ccbox"); if (box) box.insertAdjacentHTML("beforebegin", solvedHtml());
+  // una posición suelta de la lista: se vuelve a jugar igual, sin la respuesta a la vista
+  v.querySelectorAll("[data-card]").forEach(b => { const x = S.cards.find(q => q.id === b.dataset.card); if (x && momentOf(x)) b.onclick = () => startMoments({ items: [momentItem(x)] }); });
+};
+const _partidadet271 = SCREENS.partidadet;
+SCREENS.partidadet = v => {
+  _partidadet271(v); const b = $("revG"); if (b) b.textContent = "Volver a jugar sus posiciones";
+  v.querySelectorAll("[data-card]").forEach(b => { const x = S.cards.find(q => q.id === b.dataset.card); if (x && momentOf(x)) b.onclick = () => startMoments({ items: [momentItem(x)] }); });
+};
+const _deckdone271 = SCREENS.deckdone;
+SCREENS.deckdone = v => {
+  _deckdone271(v); const r = scr.r; if (!r || r.key !== "momentos") return; const home = () => go(tab === "hoy" ? "hoy" : "errores");
+  header(r.title, { back: home }); $("back").onclick = home; const ag = $("again"), left = dueCards().filter(momentOf).length; if (left) { ag.textContent = "Otras " + Math.min(left, REVIEW_N); ag.onclick = () => startMoments(); } else ag.remove();
+  const card = v.querySelector(".card.big"); if (card) card.insertAdjacentHTML("beforeend", solvedHtml());
+};
+dueLabel = (f => c => isDone(c) ? "resuelta" : f(c))(dueLabel);
+cardRow = (f => c => { const h = f(c); return momentOf(c) ? h.replace(/Vuelve resuelta/, "Resuelta") : h; })(cardRow);
+seedTaller();
+
+/* ── Posiciones normales de cada partida nueva: 2 por partida, comprobadas por el motor ── */
+async function pickNormals(g, R, an, bad) {
+  const sans = g.moves.trim().split(/\s+/), my = g.myColor, ch = new Chess(), cand = []; const scOf = a => a.mate != null ? (a.mate > 0 ? MATE_SC - a.mate : -MATE_SC - a.mate) : a.eval;
+  for (let i = 0; i < sans.length; i++) {
+    const fen = ch.fen(), legal = ch.moves().length, m = ch.move(sans[i]); if (m.color !== my || i < 12 || legal < 15) continue; const b0 = povSc(scOf(an[i - 1]), my), b1 = povSc(scOf(an[i]), my);
+    if (winPct(b0) - winPct(b1) > 3 || b0 < -250 || b0 > 450 || bad.some(p => Math.abs(p - i - 1) <= 2)) continue; cand.push({ id: R.id + ":" + (i + 1), g: R.id, ply: i + 1, fen, color: my, last: sans[i - 1], played: m.san, uci: uciOf(m), secs: spent(g, i), t: R.t });
+  }
+  const out = []; for (const o of shuffle(cand).sort((a, b) => (b.secs || 0) - (a.secs || 0)).slice(0, 5)) {
+    if (out.length >= 2) break; const B = await evalFen(o.fen, { depth: 16, movetime: 4000, multipv: 5 }), best = povSc(B.sc, my), ok = B.lines.filter(l => winPct(best) - winPct(povSc(l.sc, my)) < 4).map(l => l.uci);
+    if (!ok.includes(o.uci) || (ok.length < 2 && !/x/.test(o.played))) continue; o.k = "ok"; o.ok = ok; o.best = sanFromUci(o.fen, ok[0]); o.line = B.lines[0].pv.slice(0, 4); o.ev = [best, best]; delete o.uci; out.push(o);
+  }
+  return out;
+}
+ccAnalyze = (f => async function (g, say) { const R = await f(g, say); try { R.norm = await pickNormals(g, R, g.analysis, (R.graves || []).map(x => x.ply).concat((R.top || []).map(x => x.ply))); } catch (e) { R.norm = []; } return R; })(ccAnalyze);
+ccSave = (f => function (R) { const n = R.norm || []; delete R.norm; f(R); n.forEach(m => { if (!S.norm.some(x => x.id === m.id)) S.norm.push(m); }); S.norm = S.norm.slice(-60); save(); })(ccSave);
 
 /* ═══════════ ARRANQUE ═══════════ */
 document.addEventListener("keydown", e => {

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Momentos de las partidas de Francisco (v2.7.0): escribe data/momentos.json y data/partidas.json.
+Momentos de las partidas de Francisco (v2.7.0; mates del Taller y posiciones normales, v2.7.1): escribe data/momentos.json y data/partidas.json.
 
 Fuente: sus 16 partidas rápidas de Chess.com (22 sep a 21 dic 2026), pasadas por Stockfish 16. Los números viven en
 tools/momentos_270_datos.json: por posición, TODAS las jugadas legales a profundidad 20 y la mejor y la jugada a 24.
@@ -9,7 +9,8 @@ No hay nombres de rivales en el repositorio: la app los completa cuando lee la p
 
   tipo   cae: la pieza cae donde la comen · suelta: deja otra sin defensa · amenaza: no ve lo que viene
          regalo: no aprovecha · mate: permite mate · matemio: no ve su mate · otro
-  m      cada jugada legal: [0] buena · [1, respuesta] se puede mejor, no regala nada · [2, respuesta] falla
+  k      err: error grave · mate: no vio un mate en una (Taller de errores) · ok: posición normal, sin error
+  m      cada jugada legal: [0] buena · [1, línea...] se puede mejor, no regala nada · [2, línea...] falla (línea = cómo sigue el rival)
          buena = pierde menos de 6 puntos de probabilidad de ganar (fórmula de Lichess); falla = 15 o más
 
 Uso: python tools/momentos_270.py          escribe data/
@@ -64,6 +65,16 @@ T = {
  ("cc190364459292", 56): ("mate", "Te comes la torre, pero dama a e6 es mate. Tu rival no lo vio.", "Es jaque y no lo dejas respirar: es mate en 4.", "Su dama amenazaba mate en e6 y tu rey no tenía salida: solo servía dar jaque."),
 }
 
+# Mates en una del Taller de errores: seguía ganando, por eso no cuentan como error grave
+MATES = {
+ ("cc184522493316", 94): ("matemio", "Era jaque, pero su rey escapa a c4. Seguías ganando.", "Tu dama se pega al rey y tu peón de c6 la cuida: no la puede comer.", "Tu peón de c6 cuidaba b5, justo al lado de su rey."),
+ ("cc184528118990", 55): ("matemio", "Era jaque, pero su rey escapa a e7. Seguías ganando.", "Tu dama se pega al rey y tu alfil de c6 la cuida. Su propia torre le tapa la salida.", "Tu alfil de c6 cuidaba d7, justo al lado de su rey."),
+ ("cc184528118990", 57): ("matemio", "Era jaque, pero su rey escapa a d8. Seguías ganando.", "Tu torre da jaque pegada al rey y tu alfil de c6 la cuida.", "Otra vez tu alfil de c6 cuidaba d7."),
+ ("cc189753814004", 46): ("matemio", "Te llevas un caballo, pero su alfil se come tu torre. Seguías ganando.", "Tu dama da jaque por la primera fila. Su caballo no puede comerla: destaparía a tu torre.", "Su caballo de e2 estaba atado por tu torre de e3."),
+}
+# Posiciones normales de las mismas partidas: jugó bien y hay más de una buena, o una captura natural
+NORMAL = [("cc184235106022", 24), ("cc184283286354", 13), ("cc184283286354", 25), ("cc184530167836", 14), ("cc184530167836", 18), ("cc189191542844", 15), ("cc189753814004", 16), ("cc189753814004", 18),
+          ("cc189753814004", 20), ("cc189755640878", 15), ("cc189755640878", 21), ("cc189958105790", 21), ("cc189958105790", 37), ("cc190364459292", 14), ("cc190367449362", 23)]
 # Otros 3 errores graves confirmados a profundidad 24 que no estaban entre los 38: cuentan en las cifras, no se practican
 EXTRA = {("cc184530457996", 17): "otro", ("cc189191542844", 31): "cae", ("cc190364459292", 8): "amenaza"}
 
@@ -78,14 +89,15 @@ def moment(j, tx, kind="err"):
         loss = w - wp(s); mate1 = s >= 9999
         k = 0 if loss < GOOD or (uci in extra and loss < BAD) or uci == best[0] else 1 if loss < BAD else 2
         if j.get("mate1"): k = 0 if mate1 else max(k, 1)
-        m[uci] = [0] if k == 0 else [k] + pv[:1]
+        m[uci] = [0] if k == 0 else [k] + pv[:1 if k == 1 else 4]
     played = b.parse_san(j["played"]).uci()
     if kind == "err" and not j.get("mate1") and m[played][0] == 0: raise SystemExit("la jugada marcada como error sale buena: %s" % j)
-    if kind == "err": m[played] = [max(m[played][0], 1 if j.get("mate1") else 2)] + j["after"][1][:1]
+    if kind == "err": m[played] = [2] + j["after"][1][:4]
     assert len(m) == b.legal_moves.count(), "faltan jugadas"
     o = {"id": "%s:%d" % (j["g"], j["ply"]), "g": j["g"], "ply": j["ply"], "t": j["t"], "fen": j["fen"], "color": j["color"], "last": j["last"], "played": j["played"],
          "secs": j["secs"], "k": kind, "best": b.san(chess.Move.from_uci(best[0])), "line": best[2][:5], "ev": [best[1], j["after"][0] if "after" in j else 9999]}
-    if kind == "err":
+    if kind == "mate": m[played] = [1] + j["after"][1][:1]
+    if kind != "ok":
         o["pun"] = j["after"][1][:5]; o["loss"] = round(w - wp(o["ev"][1]))
         o["tipo"], o["que"], o["por"], o["sen"] = tx
         if j.get("gift"): o["gift"] = 1
@@ -96,11 +108,13 @@ def moment(j, tx, kind="err"):
 def build():
     D = json.load(open(SRC, encoding="utf-8"))
     J = {(j["g"], j["ply"]): j for j in D["pos"]}
-    M = [moment(J[k], T[k]) for k in T]
+    M = [moment(J[k], T[k]) for k in T] + [moment(J[k], MATES[k], "mate") for k in MATES] + [moment(J[k], None, "ok") for k in NORMAL]
+    for o in M:
+        if o["k"] == "ok": assert o["m"][chess.Board(o["fen"]).parse_san(o["played"]).uci()][0] == 0, o["id"]
     M.sort(key=lambda o: (o["t"], o["ply"]))
     P = []
     for g in D["games"]:
-        gr = [{"ply": o["ply"], "tipo": o["tipo"], "loss": o["loss"], "secs": o["secs"]} for o in M if o["g"] == g["id"] and o["loss"] >= 20]
+        gr = [{"ply": o["ply"], "tipo": o["tipo"], "loss": o["loss"], "secs": o["secs"]} for o in M if o["g"] == g["id"] and o["k"] == "err" and o["loss"] >= 20]
         for (gid, ply), tipo in EXTRA.items():
             if gid == g["id"]: j = J[(gid, ply)]; gr.append({"ply": ply, "tipo": tipo, "loss": round(wp(j["best"][0][1]) - wp(j["after"][0])), "secs": j["secs"]})
         P.append(dict(g, graves=sorted(gr, key=lambda x: x["ply"])))
@@ -119,6 +133,6 @@ def main():
     for f, o in (("momentos.json", M), ("partidas.json", P), ("indice.json", idx)):
         open(os.path.join(REPO, "data", f), "w", encoding="utf-8", newline="\n").write(datos.fmt(o))
     from collections import Counter
-    print(len(M), "momentos", Counter(o["tipo"] for o in M), "·", len(P), "partidas ·", sum(len(p["graves"]) for p in P), "graves en", sum(p["n"] for p in P), "jugadas")
+    print(len(M), "momentos", Counter(o.get("tipo", "normal") for o in M), "·", len(P), "partidas ·", sum(len(p["graves"]) for p in P), "graves en", sum(p["n"] for p in P), "jugadas")
 
 if __name__ == "__main__": main()
