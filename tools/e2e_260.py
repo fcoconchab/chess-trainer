@@ -127,20 +127,19 @@ async def test_ui(p, R):
 
         G = "Hoy"
         await page.evaluate("() => { delete S.plan4; save(); go('hoy'); }"); await page.wait_for_timeout(300)
-        st = await page.evaluate("""(() => { const c = document.querySelector('#view .card'); return { first: !!c && c.id === 'plan4', k: c ? c.querySelector('.p4-k').textContent : '',
-          t: c ? c.querySelector('.p4-t').textContent : '', chk: document.querySelectorAll('#plan4 [data-p4]').length }; })()""")
-        R.check(G, "la tarjeta del plan va primero: semana y día, ¿Es segura? y 2 casillas para después", st["first"] and "semana" in st["k"] and st["t"] == "¿Es segura?" and st["chk"] == 2, st)
-        await page.click("#p4go"); await page.wait_for_timeout(300)
-        st = await page.evaluate("({ k: run && run.key, n: run && run.items.length, p4: run && run.p4 })")
-        R.check(G, "Empezar abre ¿Es segura? con 10 posiciones", st["k"] == "segura" and st["n"] == 10 and st["p4"], st)
-        await page.evaluate("() => { run.ok = 8; run.total = 10; run.time = 120000; deckFinish(); }"); await page.wait_for_timeout(200)
+        # 2.10.0: la tarea del día son sus posiciones; las casillas y ¿Es segura? ya no salen en Hoy
+        st = await page.evaluate("""(() => { const c = document.querySelector('#view .card'); return { first: !!c && c.id === 'tarea', k: c ? c.querySelector('.p4-k').textContent : '',
+          t: c ? c.querySelector('.p4-t').textContent : '', chk: document.querySelectorAll('#view input').length }; })()""")
+        R.check(G, "la tarjeta del plan va primero: el día y volver a jugar tus partidas, sin casillas", st["first"] and "día 1 de 20" in st["k"] and "partida" in st["t"] and st["chk"] == 0, st)
+        await page.click("#tareaGo"); await page.wait_for_timeout(300)
+        st = await page.evaluate("({ k: run && run.key, n: run && run.items.length, dia: run && run.dia === dayKey() })")
+        R.check(G, "Empezar abre la tarea, con 5 posiciones", st["k"] == "momentos" and st["n"] == 5 and st["dia"], st)
+        await page.evaluate("() => { run.items.forEach((i, k) => logItem(i.id, k > 0, 60000)); deckFinish(); }"); await page.wait_for_timeout(200)
         await page.evaluate("go('hoy')"); await page.wait_for_timeout(300)
-        st = await page.evaluate("""(() => ({ done: (document.querySelector('#plan4 .p4-done') || {}).textContent || '', bars: document.querySelectorAll('#avance .av-bars i').length,
-          cap: (document.querySelector('#avance > .tiny') || {}).textContent || '', app: !!(S.plan4.days[dayKey()] || {}).app }))()""")
-        R.check(G, "al terminar: hecho hoy, una barra de 80% y 12 s por posición", st["done"].startswith("Hecho hoy") and st["bars"] == 1 and "12 s" in st["cap"] and st["app"], st)
-        await page.locator("#plan4 [data-p4='game']").check()
-        await page.reload(); await page.wait_for_function("typeof S === 'object' && document.querySelector('#plan4')", timeout=15000)
-        R.check(G, "la casilla de la partida queda marcada al recargar", await page.evaluate("document.querySelector(\"#plan4 [data-p4='game']\").checked"))
+        st = await page.evaluate("""(() => ({ done: document.querySelector('.plan4 .p4-k').textContent, h: S.plan4.hist.slice(-1)[0], app: !!(S.plan4.days[dayKey()] || {}).app }))()""")
+        R.check(G, "al terminar: hecho, con su nota guardada", "hecho" in st["done"] and st["h"]["ok"] == 4 and st["h"]["n"] == 5 and st["app"], st)
+        await page.reload(); await page.wait_for_function("typeof S === 'object' && document.querySelector('.plan4')", timeout=15000)
+        R.check(G, "sigue hecho al recargar", "hecho" in await E.text(page, ".plan4 .p4-k"))
         await page.evaluate("() => { delete S.plan4; save(); }")
         # iPhone SE: la señal primero, "Ver por qué" abre el resto y Siguiente queda a la vista sin scroll
         await page.set_viewport_size({"width": 375, "height": 667})
@@ -165,8 +164,8 @@ async def test_ui(p, R):
     try:
         await E.boot(page, srv.url())
         await page.evaluate("go('hoy')"); await page.wait_for_timeout(300)
-        c = await page.evaluate("""(() => { const rgb = s => s.match(/\\d+/g).slice(0, 3).map(Number); const e = document.querySelector('#plan4');
-          return { bg: rgb(getComputedStyle(e).backgroundColor), fg: rgb(getComputedStyle(e.querySelector('.p4-s')).color), btn: rgb(getComputedStyle(e.querySelector('#p4go')).backgroundColor), bfg: rgb(getComputedStyle(e.querySelector('#p4go')).color) }; })()""")
+        c = await page.evaluate("""(() => { const rgb = s => s.match(/\\d+/g).slice(0, 3).map(Number); const e = document.querySelector('#tarea');
+          return { bg: rgb(getComputedStyle(e).backgroundColor), fg: rgb(getComputedStyle(e.querySelector('.p4-s')).color), btn: rgb(getComputedStyle(e.querySelector('#tareaGo')).backgroundColor), bfg: rgb(getComputedStyle(e.querySelector('#tareaGo')).color) }; })()""")
         R.check("Oscuro", "tarjeta del plan legible (texto 4,5:1, botón 4,5:1)", E.contrast(c["fg"], c["bg"]) >= 4.5 and E.contrast(c["bfg"], c["btn"]) >= 4.5,
                 "%.1f · %.1f" % (E.contrast(c["fg"], c["bg"]), E.contrast(c["bfg"], c["btn"])))
         R.check("Oscuro", "sin errores en consola", not errs, errs[:3])
@@ -195,7 +194,7 @@ async def test_upgrade(p, R):
         await page.click("#updGo")
         await page.wait_for_function("typeof APP_VERSION === 'string' && APP_VERSION === '%s' && typeof S === 'object' && document.querySelector('#tabbar button')" % cur, timeout=20000)
         st = await page.evaluate("""async a => ({ v: APP_VERSION, caches: (await caches.keys()).filter(k => k.indexOf('ajedrez-v') === 0),
-          plan: !!document.getElementById('plan4'), s: S.items[a.s], r: S.items[a.r], br: S.branches.sc_2qf3 })""", seed)
+          plan: !!document.getElementById('tarea'), s: S.items[a.s], r: S.items[a.r], br: S.branches.sc_2qf3 })""", seed)
         R.check(G, "Actualizar carga la %s con la tarjeta del plan y el progreso intacto" % cur,
                 st["v"] == cur and st["caches"] == ["ajedrez-v" + cur] and st["plan"] and st["s"]["n"] == 4 and st["r"]["cs"] == 3 and st["br"]["runs"] == 1, st)
         await ctx.set_offline(True)

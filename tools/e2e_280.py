@@ -65,8 +65,9 @@ async def test_app(p, R):
         b, ctx, page, errs = await E7.open_app(p, srv, net); await E7.idle(page)
         # ── entradas ──
         G = "Entradas"; await page.evaluate("go('hoy')"); await page.wait_for_timeout(150)
-        o = await page.evaluate("[...document.getElementById('view').children].map(x => x.className)"); R.check(G, "en Hoy, el foco lleva su práctica justo bajo el plan", o[1] == "focow" and await page.evaluate("!!document.querySelector('.focow .regla') && document.querySelectorAll('.regla').length === 1"), o)
-        await page.click("[data-dos]"); await page.wait_for_timeout(200); mix = await page.evaluate("[...Array(15)].map(() => { startDos(); return [run.items.filter(i => i.mom.amz).length, run.items.length]; })")
+        # desde la 2.10.0 Hoy tiene un solo botón: Dos preguntas entra en la tarea, y suelta se abre desde Cómo vas y Táctica
+        o = await page.evaluate("[...document.getElementById('view').children].map(x => x.className)"); R.check(G, "Hoy muestra el foco, sin otro botón de práctica", await page.evaluate("document.querySelectorAll('.regla').length === 1 && !document.querySelector('[data-dos]')"), o)
+        await page.evaluate("go('vas')"); await page.click("#cuando [data-dos]"); await page.wait_for_timeout(200); R.check(G, "Cómo vas abre Dos preguntas", await page.evaluate("scr.name === 'drill' && run.key === 'dos'")); mix = await page.evaluate("[...Array(15)].map(() => { startDos(); return [run.items.filter(i => i.mom.amz).length, run.items.length]; })")
         R.check(G, "tanda de 4: 3 con amenaza y 1 sin", all(x == [3, 4] for x in mix), mix[:3])
         await page.evaluate("() => { run = null; go('tactica'); }"); await page.click('[data-deck="dos"]'); R.check(G, "también desde Táctica", await page.evaluate("scr.name === 'drill' && run.key === 'dos'"))
         # ── primera pregunta, a mano ──

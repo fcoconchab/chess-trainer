@@ -94,6 +94,6 @@ WebKit y Chromium con perfil de iPhone. 93 pruebas · todo OK
 | Respuesta regular · chromium | la señal va después de «Esa vez»: habla de la jugada de la partida, no de la que acabas de hacer | **OK** | ['La buena', 'Esa vez', 'Señal'] |
 | Respuesta regular · chromium | la etiqueta no dice «sin defensa» | **OK** |  |
 | Respuesta regular · chromium | sin errores | **OK** | [] |
-| Paso 2.9.1 → actual | Actualizar carga la 2.9.2 con todo el progreso idéntico | **OK** |  |
+| Paso 2.9.1 → actual | Actualizar carga la 2.10.0 con todo el progreso idéntico | **OK** |  |
 | Paso 2.9.1 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.9.1 → actual | sin errores en consola | **OK** | [] |

@@ -5,7 +5,7 @@ Pruebas v2.7.1: vuelves a jugar el momento, sin aviso.
   1. Datos: 4 mates del Taller y 15 posiciones normales; Stockfish completo confirma lo que se acepta y lo que se rechaza.
   2. A ciegas: la pregunta es igual en un error y en una posición normal; nada en pantalla delata la jugada ni el error.
   3. Respuesta: el castigo se juega en el tablero; qué pasó, la buena, la señal y el tiempo real; repetir no cuenta.
-  4. Tres aciertos en días distintos: el segundo del mismo día no suma, fallar no borra lo ganado, y resuelta deja de salir.
+  4. Dos aciertos en días distintos (eran tres hasta la 2.10.0): el segundo del mismo día no suma, fallar no borra lo ganado, y resuelta deja de salir.
   5. Partida nueva (sintética): las jugadas sin tabla las juzga el motor del teléfono; motor caído no castiga.
   6. Paso real desde la 2.6.3 (publicada) y la 2.7.0 con el progreso intacto.
 
@@ -54,7 +54,7 @@ async def test_app(p, R):
     try:
         b, ctx, page, errs = await E7.open_app(p, srv, net); await E7.idle(page)
         # ── a ciegas ──
-        G = "A ciegas"; await page.evaluate("go('hoy')"); await page.click("#momBtn"); await page.wait_for_timeout(250)
+        G = "A ciegas"; await page.evaluate("go('errores')"); await page.click("#rev"); await page.wait_for_timeout(250)
         it = await page.evaluate("run.items.map(i => ({ id: i.id, err: !!i.card, ask: i.steps[0].ask, hint: i.steps[0].hint, line: i.line.replace(/[0-9]+/, 'N') }))")
         R.check(G, "tanda de 6: 4 con error y 2 normales", len(it) == 6 and sum(x["err"] for x in it) == 4, [x["err"] for x in it])
         R.check(G, "la pregunta es idéntica en las dos clases", len({(x["ask"], x["hint"], x["line"]) for x in it}) == 1)
@@ -94,13 +94,13 @@ async def test_app(p, R):
         n0 = await page.evaluate("JSON.stringify(S.cards.find(c => c.mo === '%s'))" % m["id"]); await page.click("#retryM"); await page.wait_for_timeout(150); u = chess.Board(m["fen"]).parse_san(m["best"]).uci(); await E.play(page, u[:2], u[2:4]); await page.wait_for_function("document.querySelector('#panel h3') && document.querySelector('#panel h3').textContent === 'Esa es'", timeout=8000)
         R.check(G, "Repetir deja jugar la buena y no cambia tu avance", n0 == await page.evaluate("JSON.stringify(S.cards.find(c => c.mo === '%s'))" % m["id"])); await page.click("#next"); await page.wait_for_timeout(200)
         R.check(G, "la que fallaste vuelve mañana y sale en el resultado", await page.evaluate("scr.r.misses.length === 1 && /mañana/.test(document.getElementById('view').textContent)"))
-        # ── tres aciertos en días distintos ──
-        G = "Tres aciertos"; r = await page.evaluate("""() => { const c = S.cards.find(c => c.mo && !c.box && !c.done) || S.cards.find(c => c.mo); c.box = 0; c.hitDay = null; c.done = 0; const D0 = Date, out = []; let off = new D0().setHours(12, 0, 0, 0) - D0.now();
+        # ── dos aciertos en días distintos (eran tres hasta la 2.10.0) ──
+        G = "Dos aciertos"; r = await page.evaluate("""() => { const c = S.cards.find(c => c.mo && !c.box && !c.done) || S.cards.find(c => c.mo); c.box = 0; c.hitDay = null; c.done = 0; const D0 = Date, out = []; let off = new D0().setHours(12, 0, 0, 0) - D0.now();
           class FD extends D0 { constructor(...a) { if (a.length) super(...a); else super(D0.now() + off); } static now() { return D0.now() + off; } } window.Date = FD;
-          const go = k => { const h = scheduleMoment(c, k); out.push([h.n, h.done, Math.round((c.due - Date.now()) / DAY * 10) / 10, dueCards().includes(c)]); };
-          go(0); go(0); off += DAY; out.push(dueCards().includes(c)); go(0); off += DAY; go(2); off += 4 * DAY; go(0); const left = JSON.parse(JSON.stringify(c)); off += 400 * DAY; out.push(dueCards().includes(c)); window.Date = D0; return { out, done: left.done, due: left.due, lab: dueLabel(c), row: cardRow(c).includes('Resuelta'), solved: solved() }; }""")
-        o = r["out"]; R.check(G, "mismo día no suma; 1 día, 3 días y resuelta; fallar no borra lo ganado", [o[0][0], o[1][0], o[3][0], o[4][0], o[5][0]] == [1, 1, 2, 2, 3] and o[2] is True and o[5][1] is True and 2 <= o[3][2] <= 3, o)
-        R.check(G, "resuelta no vuelve a salir y se cuenta", o[6] is False and r["done"] == 1 and r["due"] and r["lab"] == "resuelta" and r["row"] and r["solved"] >= 1, r)
+          const go = k => { const h = scheduleMoment(c, k); out.push([h.n, h.done]); }, toca = d => { off += d * DAY; out.push(dueCards().includes(c)); };
+          go(0); go(0); toca(1); toca(2); go(2); toca(1); go(0); const left = JSON.parse(JSON.stringify(c)); toca(400); window.Date = D0; return { out, done: left.done, due: left.due, lab: dueLabel(c), row: cardRow(c).includes('Resuelta'), solved: solved() }; }""")
+        o = r["out"]; R.check(G, "el mismo día no suma; el primero la aleja 3 días; fallar no borra lo ganado y vuelve al día siguiente; el segundo la resuelve", o[:7] == [[1, False], [1, False], False, True, [1, False], True, [2, True]], o)
+        R.check(G, "resuelta no vuelve a salir y se cuenta", o[7] is False and r["done"] == 1 and r["due"] and r["lab"] == "resuelta" and r["row"] and r["solved"] >= 1, r)
         # ── partida nueva: motor en vivo ──
         G = "Partida nueva"; await page.evaluate("() => { run = null; go('hoy'); }"); net.games[cur] = [E7.ccgame(990000000001, "fcoconchab1", "RivalUno", E7.MOVES)]; await page.evaluate("syncChesscom({ manual: true })"); await E7.idle(page, 240000)
         s = await page.evaluate("({ norm: S.norm, cs: S.cards.filter(c => c.gameId === 'cc990000000001').length, tot: S.cards.length })"); ns = s["norm"]
@@ -135,13 +135,13 @@ async def test_app(p, R):
 
 
 async def test_progress(p, R):
-    """Momentos ya practicados en la 2.7.0: conservan sus aciertos; los de 3 quedan resueltos."""
+    """Momentos ya practicados en la 2.7.0: conservan sus aciertos; desde la 2.10.0, con 2 quedan resueltos."""
     G = "Avance de la 2.7.0"; srv = E.Server(REPO); D = datos.load_data(REPO)["MOMENTOS"]; m = [x for x in D if x["k"] == "err"][:2]
     mk = lambda x, box: {"id": "mo:" + x["id"], "mo": x["id"], "src": "imp", "rule": "M", "tipo": x["tipo"], "gameId": x["g"], "ply": x["ply"], "mn": 9, "fen": x["fen"], "orient": x["color"], "played": x["played"], "cat": "tactica", "last": x["last"], "from": "a1", "to": "a2", "san": x["best"], "alts": [], "note": "", "eng": 1, "box": box, "due": 9e12, "created": 1, "lapses": 2}
     init = json.dumps({"days": {}, "seed270": 1, "games": [], "cards": [mk(m[0], 2), mk(m[1], 3)], "set": {"sound": False}})
     try:
         b, ctx, page, errs = await E7.open_app(p, srv, E7.Net(), init); s = await page.evaluate("S.cards.map(c => [c.mo, c.box, c.done || 0, c.lapses || 0])")
-        R.check(G, "2 aciertos siguen siendo 2, con 3 queda resuelta y llegan los 4 mates", s[0][1:] == [2, 0, 2] and s[1][1:] == [3, 1, 2] and len(s) == 6, s); await page.reload(); await page.wait_for_timeout(500)
+        R.check(G, "con 2 o 3 aciertos quedan resueltas, sin perder la cuenta, y llegan los 4 mates", s[0][1:] == [2, 1, 2] and s[1][1:] == [3, 1, 2] and len(s) == 6, s); await page.reload(); await page.wait_for_timeout(500)
         R.check(G, "abrir de nuevo no agrega nada", await page.evaluate("S.cards.length") == 6); await b.close()
     finally: srv.close()
 

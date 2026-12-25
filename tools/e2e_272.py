@@ -27,7 +27,7 @@ async def test_app(p, R):
         b, ctx, page, errs = await E7.open_app(p, srv, net); await E7.idle(page)
         A = "Cifras"; R.check(A, "3 damas regaladas en las primeras 12, como en el plan", sum(any(x.get("q") for x in g["graves"]) for g in P[:12]) == 3 and not any(x.get("q") for g in P[12:] for x in g["graves"]))
         await page.evaluate("go('hoy')"); await page.wait_for_timeout(150); order = await page.evaluate("[...document.getElementById('view').children].map(x => x.className.split(' ')[0] + (x.classList.contains('plan4') ? ' plan4' : ''))")
-        R.check("Hoy", "el foco va justo bajo el plan y no queda otra regla", order[0].endswith("plan4") and order[1] == "focow" and await page.evaluate("document.querySelectorAll('.regla').length === 1"), order)
+        R.check("Hoy", "el foco va justo bajo el plan y no queda otra regla", order[0].endswith("plan4") and order[1] == "regla" and await page.evaluate("document.querySelectorAll('.regla').length === 1"), order)
         await page.click(".regla.foco"); await page.wait_for_timeout(150); t = await E.text(page, "#vasTop")
         R.check(A, "un error grave cada N jugadas: últimas 8 y las 8 anteriores", "cada%d jugadas" % rate(now) in t.replace("\n", "") and "1 cada %d" % rate(bef) in t, (rate(now), rate(bef), t))
         rows = await page.evaluate("[...document.querySelectorAll('.card:not(#cuando) .tr')].map(r => [r.querySelector('span').textContent, +r.querySelector('b').textContent, +r.querySelector('small').textContent.replace('antes ', '')])"); T = await page.evaluate("TIPOS")
@@ -72,8 +72,8 @@ async def test_app(p, R):
             if await page.evaluate("document.documentElement.scrollWidth > innerWidth || [...document.querySelectorAll('.wb span, .wl span, .pm b, .tr b')].some(x => x.scrollWidth > x.clientWidth + 2)"): bad.append(w)
         t = await E.text(page, "#view"); R.check(A, "sin desborde ni texto raro", not bad and not any(x in t for x in ("undefined", "NaN", "null", "Infinity")), bad)
         await page.evaluate("() => { S.games = []; S.foco = null; save(); go('vas'); }"); a = await E.text(page, "#view"); await page.evaluate("go('hoy')"); h = await E.text(page, ".regla")
-        R.check(A, "sin partidas: lo dice, y Hoy muestra la regla de siempre", "Todavía no hay partidas" in a and "Antes de soltar la pieza" in h, a[:80])
-        await page.evaluate("p => { PLAN4.end = p; go('hoy'); }", "2026-12-18"); await page.click(".plan4 [data-vas]"); R.check(A, "al terminar el plan, lleva a la medición", await page.evaluate("scr.name === 'vas'"))
+        R.check(A, "sin partidas: lo dice, y Hoy muestra la pregunta de siempre", "Todavía no hay partidas" in a and "¿Qué amenaza él?" in h, a[:80])
+        await page.evaluate("() => { for (let i = 1; i <= PLAN4.days; i++) { const d = new Date(); d.setDate(d.getDate() - i); p4day(dayKey(d)).app = true; } go('hoy'); }"); await page.click(".card.vas"); R.check(A, "al terminar el plan, lleva a la medición", await page.evaluate("scr.name === 'vas'"))
         real = [x for x in errs if "ERR_FAILED" not in x]; R.check("General", "sin errores en consola", not real, real[:3]); await b.close()
         # ── guardado en la 2.7.0, sin el dato de la dama ──
         old = [dict(g, src="chesscom", eventIds=[], graves=[{k: v for k, v in x.items() if k != "q"} for x in g["graves"]]) for g in P]
