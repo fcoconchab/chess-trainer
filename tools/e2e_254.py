@@ -19,7 +19,7 @@ Uso:
   python tools/e2e_254.py --chrome RUTA
 Informe en tools/e2e_254_report.md. Solo usa PGN sintéticos: ninguna partida real entra al repositorio.
 """
-import argparse, asyncio, functools, http.server, os, shutil, subprocess, sys, tempfile, threading, time
+import argparse, asyncio, functools, http.server, os, re, shutil, subprocess, sys, tempfile, threading, time
 from playwright.async_api import async_playwright
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -58,6 +58,8 @@ def copy_app(root):
 
 class Server:
     """Servidor local con caché HTTP de 10 minutos (como GitHub Pages) y modo lento para index.html."""
+    todos = []  # los que están abiertos, para cortar la red en WebKit
+
     def __init__(self, root):
         self.root, self.slow = root, 0.0
         srv = self
@@ -72,13 +74,20 @@ class Server:
                 super().end_headers()
             def log_message(self, *a):
                 pass
-        self.httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, directory=root))
+        self.H, self.port = functools.partial(H, directory=root), 0
+        self.abre(); Server.todos.append(self)
+    def abre(self):
+        http.server.ThreadingHTTPServer.allow_reuse_address = True
+        self.httpd = http.server.ThreadingHTTPServer(("127.0.0.1", self.port), self.H)
         self.port = self.httpd.server_address[1]
         threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
+    def corta(self):
+        self.httpd.shutdown(); self.httpd.server_close()
     def url(self, path="index.html"):
         return "http://127.0.0.1:%d/%s" % (self.port, path)
     def close(self):
         self.httpd.shutdown()
+        if self in Server.todos: Server.todos.remove(self)
 
 
 class Results:
@@ -130,6 +139,11 @@ async def no_chesscom(ctx):
 WEBKIT = os.environ.get("MOTOR") == "webkit"  # v2.9.1: MOTOR=webkit corre la misma prueba en el motor de Safari, sin reescribir el informe
 
 
+async def sin_red(on):
+    """En WebKit, set_offline con service worker da un error interno de Playwright: se apaga el servidor, que es lo mismo para la app."""
+    for s in Server.todos: s.corta() if on else s.abre()
+
+
 async def launch(p, chrome=""):
     if WEBKIT: return await p.webkit.launch()
     return await p.chromium.launch(executable_path=chrome or None, args=["--no-sandbox"])
@@ -141,8 +155,11 @@ async def new_ctx(p, chrome, dark=False, sw=False):
     await no_chesscom(ctx)
     page = await ctx.new_page()
     errs = []
-    page.on("pageerror", lambda e: errs.append("pageerror: " + str(e)))
-    page.on("console", lambda m: errs.append("console." + m.type + ": " + m.text) if m.type == "error" else None)
+    # en WebKit, lo que pide la página con service worker no pasa por la red simulada: esos avisos son de la prueba, no de la app
+    ajeno = lambda t: WEBKIT and sw and re.search(r"api\.chess\.com|Access-Control-Allow-Origin|access control checks|Could not connect", t)
+    page.on("pageerror", lambda e: None if ajeno(str(e)) else errs.append("pageerror: " + str(e)))
+    page.on("console", lambda m: errs.append("console." + m.type + ": " + m.text) if m.type == "error" and not ajeno(m.text) else None)
+    if WEBKIT: ctx.set_offline = sin_red
     return b, ctx, page, errs
 
 

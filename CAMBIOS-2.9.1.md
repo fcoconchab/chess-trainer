@@ -17,5 +17,5 @@ Fase 1 de la auditoría del 24 de diciembre (hallazgos P1, P2 y P3). No cambia e
 ## Verificación
 - `tools/e2e_291.py`: 81 comprobaciones en WebKit y Chromium, con el motor real y partidas sintéticas. En la 2.9.0 fallan las del aviso, las de la copia y las de partidas nuevas después de borrar.
 - Paso real de 2.9.0 a 2.9.1 con el progreso idéntico, en los dos navegadores.
-- Las pruebas anteriores ahora también corren en WebKit con `MOTOR=webkit`.
+- Las 16 pruebas anteriores pasan completas en Chromium y, ahora también, en WebKit (`MOTOR=webkit`). En WebKit la falta de conexión se prueba apagando el servidor, porque la función de Playwright da un error interno.
 - `tools/e2e_271.py`: una comprobación fallaba entre las 00:00 y las 04:00 porque medía la espera de 3 días desde la hora actual. Se corrigió la prueba, no la app.
