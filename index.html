@@ -157,6 +157,7 @@ button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 textarea,input[type=text]{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink);margin-bottom:10px}
 textarea{min-height:80px;resize:vertical}
 .tiny{font-size:.8rem;color:var(--ink-soft)}
+.antes{display:block;margin-top:8px;font-size:.9rem;color:var(--ink-soft)}
 .moves{display:flex;flex-wrap:wrap;gap:6px}
 .mv{border:1px solid var(--rule);border-radius:8px;padding:6px 9px;font-size:.9rem;background:var(--card)}
 .mv[aria-pressed="true"]{background:var(--cta);color:#F2F2EC;border-color:var(--cta)}
@@ -2722,16 +2723,18 @@ function lineItem(k, o, tag) {
   return '<button class="item" data-line="' + k + '">' + ringHtml(m) + '<div class="t"><b>' + esc(o.name) + '</b><span class="mono">' + esc(o.line) + " · " + o.branches.length + (o.branches.length === 1 ? " variante" : " variantes") + "</span></div>" +
     '<span class="n">' + (tag || (runs ? runs + (runs === 1 ? " ronda" : " rondas") : "")) + '</span><span class="chev">›</span></button>';
 }
+// cada plan final se midió contra respuestas tranquilas (tools/fines_292.py): si su última jugada ataca algo, primero eso (v2.9.2)
+const finHtml = t => esc(t) + (/Plan|juega |sigue igual/.test(t) ? '<span class="antes">Antes de cada paso del plan, mira qué amenaza su última jugada. Si te ataca algo, eso va primero.</span>' : "");
 function conceptHtml(op, endNote, br) {
   const c = op.concept;
   if (br && br.ownPlan && endNote) return '<div class="card"><h3>' + esc(br.name) + '</h3>' +
-    '<div class="kv" style="display:block"><span class="tiny">Dónde terminó esta variante y qué hacer después</span><div>' + esc(endNote) + '</div></div></div>';
+    '<div class="kv" style="display:block"><span class="tiny">Dónde terminó esta variante y qué hacer después</span><div>' + finHtml(endNote) + '</div></div></div>';
   return '<div class="card"><h3>' + esc(op.name) + '</h3>' +
     '<div class="kv" style="display:block"><span class="tiny">Idea</span><div>' + esc(c.idea) + '</div></div>' +
     '<div class="kv" style="display:block"><span class="tiny">Cómo quedan tus piezas</span><div>' + esc(c.setup) + '</div></div>' +
     '<div class="kv" style="display:block"><span class="tiny">Trampa a evitar</span><div>' + esc(c.trap) + '</div></div>' +
     '<div class="kv" style="display:block"><span class="tiny">Ya terminaste la apertura cuando</span><div>' + esc(c.signal) + '</div></div>' +
-    (endNote ? '<div class="kv" style="display:block"><span class="tiny">Dónde terminó esta variante</span><div>' + esc(endNote) + '</div></div>' : "") +
+    (endNote ? '<div class="kv" style="display:block"><span class="tiny">Dónde terminó esta variante</span><div>' + finHtml(endNote) + '</div></div>' : "") +
     '<div style="margin-top:6px"><span class="tiny">Plan para después</span><ol class="plan">' + c.plan.map(p => "<li>" + esc(p) + "</li>").join("") + "</ol></div></div>";
 }
 // Mapa de la apertura (v2.5.8, datos en op.mapa): tronco común, el único momento de decidir, las dos variantes
@@ -5577,7 +5580,7 @@ const _conceptHtml262 = conceptHtml;
 conceptHtml = function (op, endNote, br) {
   const old = _conceptHtml262(op, endNote, br);
   if (!op.laminas || (br && br.ownPlan && endNote)) return old;
-  return laminasHtml(op, endNote ? "plan" : "casa") + (endNote ? fold("fin", "Dónde terminó esta variante", "", '<p class="idea">' + esc(endNote) + "</p>") : "") + '<details class="lam-txt"><summary>Leer el resumen en texto</summary>' + old + "</details>";
+  return laminasHtml(op, endNote ? "plan" : "casa") + (endNote ? fold("fin", "Dónde terminó esta variante", "", '<p class="idea">' + finHtml(endNote) + "</p>") : "") + '<details class="lam-txt"><summary>Leer el resumen en texto</summary>' + old + "</details>";
 };
 // App instalada en el iPhone: el alto útil llega recortado (la franja vacía bajo las pestañas). Se usa el alto real.
 // v2.6.3: solo si la app aún dibuja bajo la hora (black-translucent); con la barra de estado normal el alto ya viene bien.
