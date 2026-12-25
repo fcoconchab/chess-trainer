@@ -17,7 +17,7 @@ Fase 2 de la auditoría del 24 de diciembre (F1 a F4, F9 a F15, N8, N9 y N13). N
 ## En el código
 - Bloque "Frases que el tablero puede comprobar": `takeGain`, `canWin`, `firmWin`, `mateNext`, `signalText`, `replyFact`, `lossText`, `whyGood`. `autoTexts`, `threatText` y `whyBest` usan solo eso.
 - `settle` sigue hasta una posición tranquila o marca `.open`. `rewriteCards()` corre una vez por versión (`S.txtVer`). `matesIn()` en Mate en dos. `repReset292`.
-- Datos: 561 líneas alargadas con Stockfish 19 (`tools/lineas_292.py`), textos de aperturas en `tools/textos_aperturas_292.py`.
+- Datos: 501 líneas alargadas con Stockfish 19 (`tools/lineas_292.py`), textos de aperturas en `tools/textos_aperturas_292.py`.
 
 ## Verificación
 - `tools/verify_textos.py` abre la app, responde cada ejercicio, lee lo que sale en pantalla y lo compara con el tablero usando otro programa. En la 2.9.0 encuentra 1.447 frases o cuentas falsas y 1.473 frases de relleno, en 12.678 textos. En la 2.9.2, cero en 12.734 textos y 32.049 comprobaciones. También revisa las tarjetas que crea el teléfono con las 17 partidas reales (ese archivo no se sube).
