@@ -491,7 +491,9 @@ async def test_sw(p, chrome, R):
         await page.wait_for_function("document.getElementById('upd').classList.contains('on')", timeout=20000)
         R.check(G, "versión nueva publicada: aparece Hay una versión nueva", True)
         await page.click("#updGo")
-        await page.wait_for_function("typeof APP_VERSION === 'string' && document.querySelector('#tabbar button')", timeout=20000)
+        # se espera a la versión nueva: con el equipo ocupado, la página vieja sigue a la vista un momento antes de recargar
+        try: await page.wait_for_function("typeof APP_VERSION === 'string' && APP_VERSION === '9.9.9' && document.querySelector('#tabbar button')", timeout=20000)
+        except Exception: pass
         v = await page.evaluate("APP_VERSION")
         on = await page.evaluate("document.getElementById('upd').classList.contains('on')")
         R.check(G, "Actualizar recarga con la versión nueva y sin aviso", v == "9.9.9" and not on, v)
