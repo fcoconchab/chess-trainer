@@ -19,7 +19,7 @@ SWEEP = """async () => { const out = []; let n = 0; const v = document.getElemen
   const chk = name => { n++; document.querySelectorAll('details').forEach(d => d.open = true);
     const w = [...v.querySelectorAll('*')].filter(e => !e.closest('svg') && !e.closest('.moves') && e.getBoundingClientRect().width && e.getBoundingClientRect().right > innerWidth + 1);
     if (v.scrollWidth > v.clientWidth + 1 || w.length) out.push(name + ' ' + v.scrollWidth + '>' + v.clientWidth + ' ' + w.slice(0, 2).map(e => e.tagName + '.' + e.className).join(',')); };
-  for (const s of ['hoy', 'aperturas', 'tactica', 'finales', 'errores', 'ajustes', 'partidas', 'lecciones', 'ciclos']) { go(s); await nap(30); chk(s); }
+  for (const s of ['hoy', 'aperturas', 'tactica', 'finales', 'errores', 'ajustes', 'partidas', 'lecciones']) { go(s); await nap(30); chk(s); }
   for (const k of Object.keys(ALL_LINES)) { go('linecard', { key: k }); chk('ficha ' + k); }
   for (const k of Object.keys(DECKS)) { if (!DECKS[k].items || !DECKS[k].items.length) continue; startDeck(k); await nap(60); chk('mazo ' + k);
     const o = document.querySelector('#opts .opt, .yn button, [data-safe]'); if (o) { o.click(); await nap(120); chk('mazo ' + k + ' respondido'); } }
@@ -35,7 +35,7 @@ async def main():
             await E.no_chesscom(ctx)
             page = await ctx.new_page(); errs = []; page.on("pageerror", lambda e: errs.append(str(e)))
             await E.boot(page, srv.url()); r = await page.evaluate(SWEEP)
-            R.check("Ancho", "%d px: %d pantallas, ninguna se sale por el lado" % (w, r["n"]), r["n"] > 35 and not r["out"], r["out"][:4])
+            R.check("Ancho", "%d px: %d pantallas, ninguna se sale por el lado" % (w, r["n"]), r["n"] > 25 and not r["out"], r["out"][:4])
             R.check("Ancho", "%d px: sin errores" % w, not errs, errs[:3])
         await page.evaluate("go('tactica')")
         t = await page.evaluate("({ first: document.querySelector('#view .item b').textContent, th: [...document.querySelectorAll('.th')].map(e => [e.dataset.th, DATA.MOTIVOS.filter(i => i.theme === e.dataset.th).length]), chips: document.querySelectorAll('#view .chip').length })")

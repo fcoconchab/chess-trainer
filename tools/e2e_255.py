@@ -25,7 +25,8 @@ BASE_254 = "606c439"  # main con la 2.5.4 publicada (merge del PR #11)
 # 2.5.6: RADAR (pregunta 2 como jugada real, ver tools/radar_256.py y tools/e2e_256.py).
 # 2.5.7: REP, PLAN y PLAN_META (ramas principales y planes de medio juego, ver tools/contenido_257.py y tools/e2e_257.py).
 # 2.6.1: LATER y REP, solo el campo wrongs (tools/errores_261.py; e2e_261.py comprueba que nada más cambió).
-CHANGED = ["RADAR", "REP", "LATER", "PLAN", "PLAN_META", "SEGURA", "MOTIVOS", "NADA", "CONVERTIR", "MATE1", "MATE2", "DEFEND", "CONCEPTOS"]  # desde SEGURA, en la 2.9.2: textos corregidos y una posición menos
+CHANGED = ["RADAR", "REP", "PLAN", "PLAN_META", "SEGURA", "MOTIVOS", "CONVERTIR", "MATE1", "MATE2", "DEFEND", "CONCEPTOS"]  # desde SEGURA, en la 2.9.2: textos corregidos
+GONE = ["LATER", "ESCANEO", "NADA", "CASTIGA", "REMONTAR"]  # salieron de la app en la 2.11.0
 
 
 def git_show(rev, path):
@@ -69,25 +70,24 @@ async def test_equal(p, chrome, R):
     O = json.loads(old)
     D2 = {k: v for k, v in D.items() if k not in datos.NEW_KEYS}
     for k in CHANGED: D2[k] = O[k]
-    R.check(G, "Python: data/ rearmado es byte a byte la línea DATA de la 2.5.4 (salvo %s, cambiadas después)" % ", ".join(CHANGED), datos.compact(D2) == old, "%d bytes" % len(old.encode()))
+    for k in GONE: O.pop(k)
+    R.check(G, "Python: data/ rearmado es byte a byte la línea DATA de la 2.5.4 (salvo %s, cambiadas después, y %s, que ya no están)" % (", ".join(CHANGED), ", ".join(GONE)), datos.compact(D2) == datos.compact(O), "%d bytes" % len(old.encode()))
     srv = E.Server(REPO)
     root = root_254()
     srv_old = E.Server(root)
     b, ctx, page, errs = await E.new_ctx(p, chrome)
     try:
         await E.boot(page, srv.url())
-        raw = await page.evaluate("async a => { const D = await loadData(); const n = Object.keys(D).length; delete D.MOMENTOS; delete D.PARTIDAS; delete D.AMENAZAS; delete D.LINEAS; const O = JSON.parse(a.old); a.ch.forEach(k => { D[k] = O[k]; }); return { same: JSON.stringify(D) === JSON.stringify(O), keys: n }; }", {"old": old, "ch": CHANGED})
-        R.check(G, "navegador: loadData() es idéntico a DATA de la 2.5.4 (mismo orden, salvo %s)" % ", ".join(CHANGED), raw["same"] and raw["keys"] == 23, raw)
+        raw = await page.evaluate("async a => { const D = await loadData(); const n = Object.keys(D).length; delete D.MOMENTOS; delete D.PARTIDAS; delete D.AMENAZAS; delete D.LINEAS; delete D.BUENAS; const O = JSON.parse(a.old); a.gone.forEach(k => delete O[k]); a.ch.forEach(k => { D[k] = O[k]; }); return { same: JSON.stringify(D) === JSON.stringify(O), keys: n }; }", {"old": old, "ch": CHANGED, "gone": GONE})
+        R.check(G, "navegador: loadData() es idéntico a DATA de la 2.5.4 (mismo orden, salvo %s)" % ", ".join(CHANGED), raw["same"] and raw["keys"] == 19, raw)
         live_new = await page.evaluate("JSON.stringify(DATA)")
         await E.boot(page, srv_old.url())
         v_old = await page.evaluate("APP_VERSION")
         live_old = await page.evaluate("JSON.stringify(DATA)")
         Ln, Lo = json.loads(live_new), json.loads(live_old)
+        for k in GONE: Lo.pop(k, None)
         for k in CHANGED: Ln[k] = Lo[k]
         for k in datos.NEW_KEYS: Ln.pop(k, None)
-        # 2.5.6: al arrancar, Escaneo agrega a cada pregunta qué casillas se pueden señalar (pick); no es un dato
-        for it in Ln.get("ESCANEO", []):
-            for st in it.get("steps", []): st.pop("pick", None)
         R.check(G, "navegador: DATA ya arrancada la app es idéntico en 2.5.4 y en la actual (salvo %s)" % ", ".join(CHANGED), v_old == "2.5.4" and json.dumps(Ln, ensure_ascii=False) == json.dumps(Lo, ensure_ascii=False), "%d caracteres" % len(live_new))
         R.check(G, "sin errores en consola", not errs, errs[:3])
     finally:
@@ -119,7 +119,7 @@ async def test_upgrade(p, chrome, R):
         await page.wait_for_function("typeof APP_VERSION === 'string' && APP_VERSION === '%s' && typeof S === 'object' && document.querySelector('#tabbar button')" % cur, timeout=20000)
         st = await page.evaluate("""async () => ({ v: APP_VERSION, keys: Object.keys(DATA).length, lines: Object.keys(ALL_LINES).length, on: document.getElementById('upd').classList.contains('on'),
           caches: (await caches.keys()).filter(k => k.indexOf('ajedrez-v') === 0) })""")
-        R.check(G, "Actualizar carga la %s completa, sin aviso y solo con su caché" % cur, st["v"] == cur and st["keys"] == 23 and st["lines"] == 14 and not st["on"] and st["caches"] == ["ajedrez-v" + cur], st)
+        R.check(G, "Actualizar carga la %s completa, sin aviso y solo con su caché" % cur, st["v"] == cur and st["keys"] == 19 and st["lines"] == 4 and not st["on"] and st["caches"] == ["ajedrez-v" + cur], st)
         cached = await page.evaluate("""async () => { const c = await caches.open('ajedrez-v' + APP_VERSION); return (await c.keys()).map(r => new URL(r.url).pathname.split('/').slice(-2).join('/') + new URL(r.url).search); }""")
         n_data = sum(1 for u in cached if "?v=" + cur in u)
         R.check(G, "la copia guardada tiene index.html y los %d archivos de datos con ?v=%s" % (len(datos.files_of(datos.load_index(REPO))) + 1, cur),
@@ -129,7 +129,7 @@ async def test_upgrade(p, chrome, R):
         await page.reload()
         await page.wait_for_function("typeof S === 'object' && document.querySelector('#tabbar button')", timeout=15000)
         off = await page.evaluate("({ v: APP_VERSION, keys: Object.keys(DATA).length })")
-        R.check(G, "sin conexión abre igual (index y datos desde la copia guardada)", off["v"] == cur and off["keys"] == 23, off)
+        R.check(G, "sin conexión abre igual (index y datos desde la copia guardada)", off["v"] == cur and off["keys"] == 19, off)
         await ctx.set_offline(False)
         await page.evaluate("() => { go('aperturas'); }")
         await page.wait_for_timeout(300)

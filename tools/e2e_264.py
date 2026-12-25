@@ -3,7 +3,7 @@
 Pruebas v2.6.4: pantallas ordenadas.
 
   1. Hoy: un solo botón principal (el del plan), todo a la vista en poco más de una pantalla, sin el consejo que contradecía el plan.
-  2. Aperturas: Londres, Escandinava y Eslava primero, con tablero; repaso de 8 jugadas como máximo; "Para más adelante" plegado.
+  2. Aperturas: Londres, Escandinava y Eslava primero, con tablero; repaso de 8 jugadas como máximo.
   3. Mis partidas y Errores vacías: explican qué hacer y tienen botón. Pegar una partida funciona desde ahí.
   4. Ninguna pantalla usa palabras de programador o de experto (árbol, caja, rama, vencidas, núcleo).
   5. Con todas las secciones abiertas nada se sale por el lado en 375, 396 y 430 px, claro y oscuro, y todo botón mide 36 px o más.
@@ -25,7 +25,7 @@ SCREENS = """async () => { const out = { wide: [], words: [], small: [], n: 0 };
     if (v.scrollWidth > v.clientWidth + 1 || w.length) out.wide.push(name + ' ' + w.slice(0, 2).map(e => e.tagName + '.' + e.className).join(','));
     const m = BAD.exec(v.textContent) || /NaN/.exec(v.textContent); if (m) out.words.push(name + ': ' + v.textContent.slice(Math.max(0, m.index - 25), m.index + 25));
     v.querySelectorAll('button,a.act').forEach(b => { const r = b.getBoundingClientRect(); if (r.width && r.height < 30 && !b.classList.contains('sw')) out.small.push(name + ' ' + (b.textContent || b.id).slice(0, 20) + ' ' + Math.round(r.height)); }); };
-  for (const s of ['hoy', 'aperturas', 'tactica', 'finales', 'errores', 'ajustes', 'partidas', 'lecciones', 'ciclos', 'partida']) { go(s); await nap(20); chk(s); }
+  for (const s of ['hoy', 'aperturas', 'tactica', 'finales', 'errores', 'ajustes', 'partidas', 'lecciones']) { go(s); await nap(20); chk(s); }
   for (const k of ['londres', 'escandinava', 'eslava', 'otras_b']) { go('linecard', { key: k }); await nap(20); chk('ficha ' + k); }
   for (const k of Object.keys(PLAN_META)) { go('plan', { k }); chk('plan ' + k); }
   go('hoy'); return out; }"""
@@ -53,10 +53,10 @@ async def test_ui(p, R):
         await page.click("#tareaGo"); await page.wait_for_timeout(200)
         R.check("Hoy", "Empezar abre la tarea del día: posiciones de sus partidas", await page.evaluate("scr.name === 'drill' && run.key === 'momentos' && run.dia === dayKey() && run.items.every(i => /^(card|no|am):/.test(i.id))"))
         await page.evaluate("""() => { run = null; ['londres', 'eslava'].forEach(k => ALL_LINES[k].branches.slice(0, 3).forEach(b => branchKeys(ALL_LINES[k], b).forEach(x => { S.rep[x.k] = { box: 1, due: 1, n: 1, ok: 1, f: 0, slow: 0, last: 1 }; }))); save(); go('aperturas'); }""")
-        a = await page.evaluate("""(() => { const v = document.getElementById('view'); const c = [...v.querySelectorAll('.ocard')]; const f = v.querySelector('[data-fold=luego]'); return { first: v.querySelectorAll('.ocard,.item,.card')[0] === c[0], k: c.map(x => x.dataset.line), boards: c.map(x => x.querySelectorAll('.mini .pc').length > 20), rep: document.getElementById('repaso').textContent, later: f && !f.open, names: [...f.querySelectorAll('b')].map(x => x.textContent).join('|') }; })()""")
+        a = await page.evaluate("""(() => { const v = document.getElementById('view'); const c = [...v.querySelectorAll('.ocard')]; const f = v.querySelector('[data-fold=luego]'); return { first: v.querySelectorAll('.ocard,.item,.card')[0] === c[0], k: c.map(x => x.dataset.line), boards: c.map(x => x.querySelectorAll('.mini .pc').length > 20), rep: document.getElementById('repaso').textContent, later: !f && !/más adelante/i.test(v.textContent) }; })()""")
         R.check("Aperturas", "Londres, Escandinava y Eslava primero, cada una con su tablero", a["first"] and a["k"] == ["londres", "escandinava", "eslava"] and all(a["boards"]), a["k"])
         R.check("Aperturas", "repaso corto: 8 jugadas", a["rep"] == "Repasar 8 jugadas", a["rep"])
-        R.check("Aperturas", "Para más adelante plegado y sin repetir la etiqueta", a["later"] and "adelante" not in a["names"], a["names"][:80])
+        R.check("Aperturas", "2.11.0: sin «Para más adelante»: solo las que juegas", a["later"], a["later"])
         await page.click("#repaso"); await page.wait_for_timeout(300)
         R.check("Aperturas", "Repasar abre la práctica", await page.evaluate("scr.name === 'line' && line.repaso"))
         await page.evaluate("() => { line = null; S.games = []; S.cards = []; go('partidas'); }")

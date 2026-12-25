@@ -99,6 +99,7 @@ def esqueleto(o):
     if "concept" in o: o["concept"].pop("plan", None)
     return json.loads(json.dumps(o), object_hook=lambda d: {k: v for k, v in d.items() if k not in ("wrongs", "laminas", "why", "exp", "end", "name", "d", "alt", "idea", "porque")})
 TEXTOS_292 = {"data/" + x for x in ("conceptos.json", "convertir.json", "defend.json", "mate1.json", "mate2.json", "motivos.json", "nada.json", "plan.json", "plan_meta.json", "radar.json", "segura.json")}  # 2.9.2: textos corregidos y una posición menos
+QUITADOS_2110 = {"data/%s.json" % x for x in ("castiga", "remontar", "escaneo", "nada")} | {"data/mas-adelante/%s.json" % x for x in ("carokann", "carokann_w", "escandinava_w", "espanola", "francesa", "gambito", "italiana", "otras_b_gdd", "otras_w", "siciliana")}  # 2.11.0
 
 
 class Results:
@@ -193,11 +194,11 @@ async def test_smoke(page, errs, R):
     for k in ("londres", "eslava"):
         await page.evaluate("k => go('plan', { k })", k)
         await page.wait_for_timeout(150)
-    await page.evaluate("() => { go('hoy'); startSession(); }")
+    await page.evaluate("() => { go('hoy'); startTarea(); }")
     await page.wait_for_timeout(1500)
-    await page.evaluate("() => { session = null; line = null; run = null; go('hoy'); }")
+    await page.evaluate("() => { line = null; run = null; go('hoy'); }")
     await page.wait_for_timeout(300)
-    R.check(G, "recorre pantallas, fichas, planes y una sesión sin errores", len(errs) == n0, errs[n0:n0 + 3])
+    R.check(G, "recorre pantallas, fichas, planes y una tarea sin errores", len(errs) == n0, errs[n0:n0 + 3])
 
 
 # ───────────────────────── U3 + U4 + U7: runner de aperturas ─────────────────────────

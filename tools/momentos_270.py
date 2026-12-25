@@ -86,13 +86,20 @@ EXTRA = {("cc184530457996", 17): "otro", ("cc189191542844", 31): "cae", ("cc1903
 def wp(c): return 100.0 if c >= 9000 else 0.0 if c <= -9000 else 50 + 50 * (2 / (1 + math.exp(-0.00368208 * max(-1000, min(1000, c)))) - 1)
 
 
+# v2.11.0: la medida a fondo manda (tools/buenas_2110.py). Una jugada que pierde menos de 6 puntos nunca queda como fallo, y una que pierde 8 o más no queda como buena
+_B = os.path.join(REPO, "tools", "buenas_2110_datos.json"); BUENAS = json.load(open(_B, encoding="utf-8")) if os.path.exists(_B) else {}
+def afina(k, fen, u, best):
+    L = BUENAS.get(" ".join(fen.split()[:4])); x = L.get(u, 99) if L else None
+    return k if x is None else 0 if k == 2 and x < 6 else 1 if k == 0 and x >= 8 and u != best else k
+
+
 def moment(j, tx, kind="err"):
     b = chess.Board(j["fen"]); best = j["best"][0]; w = wp(best[1]); extra = set(j.get("ok_extra", []))
     m = {}
     for uci, s, pv, dep in j["m"]:
         loss = w - wp(s); mate1 = s >= 9999
         k = 0 if loss < GOOD or (uci in extra and loss < BAD) or uci == best[0] else 1 if loss < BAD else 2
-        if j.get("mate1"): k = 0 if mate1 else max(k, 1)
+        k = (0 if mate1 else max(k, 1)) if j.get("mate1") else afina(k, j["fen"], uci, (MEJOR.get((j["g"], j["ply"])) or [best[0]])[0])
         m[uci] = [0] if k == 0 else [k] + pv[:1 if k == 1 else 4]
     played = b.parse_san(j["played"]).uci()
     if kind == "err" and not j.get("mate1") and m[played][0] == 0: raise SystemExit("la jugada marcada como error sale buena: %s" % j)

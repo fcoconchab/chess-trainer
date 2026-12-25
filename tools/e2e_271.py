@@ -38,7 +38,8 @@ def test_data(R):
         ks = [u for u, v in m["m"].items() if v[0] == 0][:3] + [u for u, v in m["m"].items() if v[0] == 2][:3]
         for u in ks:
             loss = top - W(sc(e.analyse(b, lim, root_moves=[chess.Move.from_uci(u)]))); n += 1
-            if (m["m"][u][0] == 0 and loss > 10) or (m["m"][u][0] == 2 and loss < 9): bad.append((m["id"], u, m["m"][u][0], round(loss)))
+            # desde la 2.11.0 la tabla sale de Stockfish 19. En una posición ganada con las dos jugadas (más de 3 puntos arriba, 75 % o más) este motor, más viejo, marca más distancia
+            if (m["m"][u][0] == 0 and loss > (10 if top - loss < 75 else 16)) or (m["m"][u][0] == 2 and loss < 9): bad.append((m["id"], u, m["m"][u][0], round(loss)))
     e.quit(); R.check(G, "Stockfish completo coincide con la tabla en %d jugadas" % n, len(bad) == 0, bad[:6])
 
 

@@ -13,7 +13,7 @@ WebKit y Chromium con perfil de iPhone. 93 pruebas · todo OK
 | Generador de errores · webkit | Be3: nombra las piezas que caen | **OK** | Be3? dxe4 y al final pierdes un alfil. |
 | Generador de errores · webkit | e6: nombra las piezas que caen | **OK** | e6? Bxd8 y al final pierdes la dama por un alfil. |
 | Generador de errores · webkit | Qd2: sin texto, porque el peón se recupera | **OK** | None |
-| Datos · webkit | Como en partida ya no trae la posición con una sola jugada buena | **OK** |  |
+| Datos · webkit | 2.11.0: Como en partida ya no está, y con ella la posición con una sola jugada buena | **OK** |  |
 | Datos · webkit | contra 6.g4 enseña el enroque largo y acepta e6 | **OK** | {'n': 'O-O-O', 'alt': ['e6'], 'mal': ['Nb6', 'Qxc3'], 'q': [['Ng4', 'Nc6'], ['Bc5', 'Bg4']]} |
 | Datos · webkit | contra 2.Qf3, Nc6 ya no es un error | **OK** | [['Ng4', 'Nc6'], ['Bc5', 'Bg4']] |
 | Datos · webkit | los planes con que termina cada variante están medidos con Stockfish y ninguno es inferior | **OK** | al día: 60 variantes, 276 reglas medidas |
@@ -31,7 +31,7 @@ WebKit y Chromium con perfil de iPhone. 93 pruebas · todo OK
 | La cuenta · webkit | con el cambio completo, la cifra es la final | **OK** | [False, 'Ganas 9 puntos. En total vas 5 puntos arriba.', 4] |
 | La cuenta · webkit | si quien acaba de mover todavía gana algo, la cuenta sigue: no dice «pierdes alfil» cuando después lo recuperas | **OK** | {'corta': [True, ''], 'larga': [False, 1, 6, '']} |
 | La cuenta · webkit | en el tablero: muestra lo que cayó y no inventa un total | **OK** | [False, 'Pierdes: nada · Él pierde: dama'] |
-| La cuenta · webkit | las 2456 líneas de tus posiciones llegan hasta el final de la cuenta; las 26 que se asientan después de 10 jugadas no dan cifras | **OK** | (0, [], 26) |
+| La cuenta · webkit | las 2454 líneas de tus posiciones llegan hasta el final de la cuenta; las 26 que se asientan después de 10 jugadas no dan cifras | **OK** | (0, [], 26) |
 | La cuenta · webkit | sin errores | **OK** | [] |
 | Lo ya guardado · webkit | la tarjeta vieja cambia el relleno por lo que hace la jugada | **OK** | ['Dama come en f7 es mate.', 'Paras su mate: amenazaba dama come en f7 (Qxf7).', 'Su dama de f3 ya atacaba tu peón de f7 antes de que movieras.'] |
 | Lo ya guardado · webkit | sin tocar aciertos, fechas ni jugadas | **OK** | {} |
@@ -58,7 +58,7 @@ WebKit y Chromium con perfil de iPhone. 93 pruebas · todo OK
 | Generador de errores · chromium | Be3: nombra las piezas que caen | **OK** | Be3? dxe4 y al final pierdes un alfil. |
 | Generador de errores · chromium | e6: nombra las piezas que caen | **OK** | e6? Bxd8 y al final pierdes la dama por un alfil. |
 | Generador de errores · chromium | Qd2: sin texto, porque el peón se recupera | **OK** | None |
-| Datos · chromium | Como en partida ya no trae la posición con una sola jugada buena | **OK** |  |
+| Datos · chromium | 2.11.0: Como en partida ya no está, y con ella la posición con una sola jugada buena | **OK** |  |
 | Datos · chromium | contra 6.g4 enseña el enroque largo y acepta e6 | **OK** | {'n': 'O-O-O', 'alt': ['e6'], 'mal': ['Nb6', 'Qxc3'], 'q': [['Ng4', 'Nc6'], ['Bc5', 'Bg4']]} |
 | Datos · chromium | contra 2.Qf3, Nc6 ya no es un error | **OK** | [['Ng4', 'Nc6'], ['Bc5', 'Bg4']] |
 | Datos · chromium | los planes con que termina cada variante están medidos con Stockfish y ninguno es inferior | **OK** | al día: 60 variantes, 276 reglas medidas |
@@ -76,7 +76,7 @@ WebKit y Chromium con perfil de iPhone. 93 pruebas · todo OK
 | La cuenta · chromium | con el cambio completo, la cifra es la final | **OK** | [False, 'Ganas 9 puntos. En total vas 5 puntos arriba.', 4] |
 | La cuenta · chromium | si quien acaba de mover todavía gana algo, la cuenta sigue: no dice «pierdes alfil» cuando después lo recuperas | **OK** | {'corta': [True, ''], 'larga': [False, 1, 6, '']} |
 | La cuenta · chromium | en el tablero: muestra lo que cayó y no inventa un total | **OK** | [False, 'Pierdes: nada · Él pierde: dama'] |
-| La cuenta · chromium | las 2456 líneas de tus posiciones llegan hasta el final de la cuenta; las 26 que se asientan después de 10 jugadas no dan cifras | **OK** | (0, [], 26) |
+| La cuenta · chromium | las 2454 líneas de tus posiciones llegan hasta el final de la cuenta; las 26 que se asientan después de 10 jugadas no dan cifras | **OK** | (0, [], 26) |
 | La cuenta · chromium | sin errores | **OK** | [] |
 | Lo ya guardado · chromium | la tarjeta vieja cambia el relleno por lo que hace la jugada | **OK** | ['Dama come en f7 es mate.', 'Paras su mate: amenazaba dama come en f7 (Qxf7).', 'Su dama de f3 ya atacaba tu peón de f7 antes de que movieras.'] |
 | Lo ya guardado · chromium | sin tocar aciertos, fechas ni jugadas | **OK** | {} |
@@ -94,6 +94,6 @@ WebKit y Chromium con perfil de iPhone. 93 pruebas · todo OK
 | Respuesta regular · chromium | la señal va después de «Esa vez»: habla de la jugada de la partida, no de la que acabas de hacer | **OK** | ['La buena', 'Esa vez', 'Señal'] |
 | Respuesta regular · chromium | la etiqueta no dice «sin defensa» | **OK** |  |
 | Respuesta regular · chromium | sin errores | **OK** | [] |
-| Paso 2.9.1 → actual | Actualizar carga la 2.10.0 con todo el progreso idéntico | **OK** |  |
+| Paso 2.9.1 → actual | Actualizar carga la 2.11.0 con todo el progreso idéntico | **OK** |  |
 | Paso 2.9.1 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.9.1 → actual | sin errores en consola | **OK** | [] |

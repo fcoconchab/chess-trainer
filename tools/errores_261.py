@@ -178,7 +178,7 @@ def collect(D):
     """Posiciones donde te toca (FEN completo) con sus jugadas, alternativas y errores."""
     pos = {}
     for grp in ("REP", "LATER"):
-        for op in D[grp]:
+        for op in D.get(grp) or []:
             for br in op["branches"]:
                 b = chess.Board()
                 for m in br["moves"]:
@@ -192,7 +192,7 @@ def collect(D):
 def apply(D, cache):
     n_rep = n_add = 0
     for grp in ("REP", "LATER"):
-        for op in D[grp]:
+        for op in D.get(grp) or []:
             for br in op["branches"]:
                 b = chess.Board()
                 for m in br["moves"]:

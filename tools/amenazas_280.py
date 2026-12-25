@@ -29,6 +29,13 @@ CALMA = {("84064", 35), ("93316", 24), ("93316", 26), ("93316", 42), ("67836", 2
 FUERA = {("06022", 50), ("14004", 24), ("05790", 49)}
 
 
+# v2.11.0: la medida a fondo manda (tools/buenas_2110.py). Una jugada que pierde menos de 6 puntos nunca queda como fallo, y una que pierde 8 o más no queda como buena
+_B = os.path.join(REPO, "tools", "buenas_2110_datos.json"); BUENAS = json.load(open(_B, encoding="utf-8")) if os.path.exists(_B) else {}
+def afina(k, fen, u, best):
+    L = BUENAS.get(" ".join(fen.split()[:4])); x = L.get(u, 99) if L else None
+    return k if x is None else 0 if k == 2 and x < 6 else 1 if k == 0 and x >= 8 and u != best else k
+
+
 def other(fen):
     """La misma posición con el turno del rival."""
     p = fen.split(); p[1] = "b" if p[1] == "w" else "w"; p[3] = "-"; return " ".join(p)
@@ -46,7 +53,7 @@ def build():
         for u in o["th"]: o["th"][u] = [o["th"][u][0]] + (LARGAS.get("am:" + o["id"] + ":th:" + u) or o["th"][u][1:])
         o["best"] = b.san(chess.Move.from_uci(r["pv"][0])); o["line"] = r["pv"][:5]; o["ev"] = [r["s2"], r["s2"]]; m = {}
         for u, s, pv in r["m"]:
-            L = w - W(s); k = 0 if L < 6 else 1 if L < 15 else 2; m[u] = [0] if k == 0 else [k] + pv[1:2 if k == 1 else 5]
+            L = w - W(s); k = afina(0 if L < 6 else 1 if L < 15 else 2, r["fen"], u, r["pv"][0]); m[u] = [0] if k == 0 else [k] + pv[1:2 if k == 1 else 5]
         for u in m:
             if m[u][0] == 2 and "am:" + o["id"] + ":" + u in LARGAS: m[u] = [2] + LARGAS["am:" + o["id"] + ":" + u]
         o["line"] = LARGAS.get("am:" + o["id"] + ":line") or o["line"]

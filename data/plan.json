@@ -352,12 +352,6 @@
         "ctx": "Jugó b5.",
         "alts": [
           {
-            "from": "h2",
-            "to": "h4",
-            "san": "h4",
-            "why": "h4 también es buena según el motor (gana espacio)."
-          },
-          {
             "from": "e2",
             "to": "d1",
             "san": "Bd1",
@@ -622,19 +616,19 @@
             "san": "dxe5"
           }
         ],
-        "wrongs": [
-          {
-            "from": "f4",
-            "to": "e5",
-            "san": "Bxe5",
-            "why": "Bxe5 recupera la pieza, pero su caballo de f6 no tiene que irse. Recaptura con el peón."
-          }
-        ],
         "opp": {
           "from": "f6",
           "to": "d7",
           "san": "Nd7"
-        }
+        },
+        "alts": [
+          {
+            "from": "f4",
+            "to": "e5",
+            "san": "Bxe5",
+            "why": "Recupera la pieza, pero su caballo de f6 no tiene que irse."
+          }
+        ]
       },
       {
         "kind": "square",
@@ -737,12 +731,12 @@
             "san": "Ne5"
           }
         ],
-        "wrongs": [
+        "alts": [
           {
             "from": "e1",
             "to": "g1",
             "san": "O-O",
-            "why": "Enrocar es natural, pero deja llegar ...e5. Primero ocupa la casilla."
+            "why": "Deja que él juegue ...e5."
           }
         ]
       }
@@ -772,18 +766,18 @@
             "san": "Ne5"
           }
         ],
-        "wrongs": [
+        "alts": [
           {
             "from": "e1",
             "to": "g1",
             "san": "O-O",
-            "why": "Si enrocas, ...e5 llega y su juego se libera (motor: −0,1 contra +0,5)."
+            "why": "Deja que él juegue ...e5."
           },
           {
             "from": "e3",
             "to": "e4",
             "san": "e4",
-            "why": "e4 abre el centro justo cuando su torre ya está en e8."
+            "why": "Abre el centro con su torre ya en e8."
           }
         ]
       }
@@ -1365,12 +1359,14 @@
             "to": "e2",
             "san": "Be2",
             "why": "Be2 deja de mirar h7. El alfil tiene que seguir en la diagonal de su rey."
-          },
+          }
+        ],
+        "alts": [
           {
             "from": "d3",
             "to": "b1",
             "san": "Bb1",
-            "why": "Bb1 sigue en la diagonal, pero c2 es mejor (motor −0,6)."
+            "why": "Sigue en la diagonal de su rey, pero encierra tu torre de a1."
           }
         ]
       }

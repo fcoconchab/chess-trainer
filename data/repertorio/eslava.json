@@ -4289,8 +4289,8 @@
               "why": "e5? dxe5 y regalas el peón."
             },
             {
-              "n": "c5",
-              "why": "c5? dxc5: su peón de d4 se come tu peón."
+              "n": "g5",
+              "why": "g5? Nxg5: regalas el peón."
             }
           ],
           "alt": [
@@ -4305,6 +4305,10 @@
             {
               "n": "Qc7",
               "why": "Qc7 también es buena según el motor. Tu repertorio juega e6."
+            },
+            {
+              "n": "c5",
+              "why": "c5 pierde poco, pero dxc5 se come tu peón y cuesta recuperarlo."
             }
           ]
         },
@@ -5255,15 +5259,20 @@
           "mn": 5,
           "wrongs": [
             {
-              "n": "Nd5",
-              "why": "Nd5? e4: su peón echa a tu caballo de d5 y toma todo el centro."
-            },
-            {
               "n": "Qxd4",
               "why": "Qxd4? Qxd4: su dama de c4 te recupera y entregas tu dama por un peón."
+            },
+            {
+              "n": "Qd5",
+              "why": "Qd5? Nxd5 y entregas la dama por un caballo."
             }
           ],
-          "alt": []
+          "alt": [
+            {
+              "n": "Nd5",
+              "why": "Nd5 pierde poco, pero e4 echa a tu caballo y toma todo el centro."
+            }
+          ]
         },
         {
           "n": "Qd3",
@@ -5593,15 +5602,20 @@
           "mn": 5,
           "wrongs": [
             {
-              "n": "Nd5",
-              "why": "Nd5? e4: su peón echa a tu caballo de d5 y toma todo el centro."
-            },
-            {
               "n": "Qxd4",
               "why": "Qxd4? Qxd4: su dama de c4 te recupera y entregas tu dama por un peón."
+            },
+            {
+              "n": "Qd5",
+              "why": "Qd5? Nxd5 y entregas la dama por un caballo."
             }
           ],
-          "alt": []
+          "alt": [
+            {
+              "n": "Nd5",
+              "why": "Nd5 pierde poco, pero e4 echa a tu caballo y toma todo el centro."
+            }
+          ]
         },
         {
           "n": "Qd3",
@@ -6750,8 +6764,8 @@
               "why": "Kd7? e4 y pierdes el enroque cediendo el centro."
             },
             {
-              "n": "Bd7",
-              "why": "Bd7? Bxf6 gxf6 Nxd5 y pierdes un peón."
+              "n": "e5",
+              "why": "e5? dxe5: su peón se come el tuyo y ataca tu caballo de f6."
             }
           ],
           "alt": [
@@ -6762,6 +6776,10 @@
             {
               "n": "Nbd7",
               "why": "Nbd7 también es buena según el motor. Tu repertorio juega c6."
+            },
+            {
+              "n": "Bd7",
+              "why": "Bd7 pierde poco, pero después de Bxf6 gxf6 Nxd5 te falta un peón."
             }
           ]
         },

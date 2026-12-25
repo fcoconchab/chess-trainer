@@ -19,9 +19,19 @@
             "from": "d8",
             "to": "e7",
             "san": "Qe7"
+          },
+          {
+            "from": "d8",
+            "to": "f6",
+            "san": "Qf6"
+          },
+          {
+            "from": "g8",
+            "to": "h6",
+            "san": "Nh6"
           }
         ],
-        "why": "Cubre f7 o tapa la diagonal. La mejor es g6, que además desarrolla el alfil después; Qe7 también está bien. Qf6 y Nh6 paran el mate, pero dejan la pieza peor colocada. Nunca respondas Nf6 aquí: deja f7 sin defensa."
+        "why": "g6 es la mejor: tapa la diagonal hacia f7 y ataca su dama. Qe7, Qf6 y Nh6 también cuidan f7. Nunca respondas Nf6 aquí: deja f7 sin defensa."
       }
     ]
   },
@@ -50,9 +60,14 @@
             "from": "f7",
             "to": "f5",
             "san": "f5"
+          },
+          {
+            "from": "d8",
+            "to": "e7",
+            "san": "Qe7"
           }
         ],
-        "why": "Contra Qf3 la defensa es una pieza que cubra f7: Nf6 (la mejor: desarrolla y tapa la columna f), Qf6 o f5. Qe7, Nh6 y f6 también paran el mate, pero son peores. Mira por dónde viene la dama antes de elegir la defensa."
+        "why": "Contra Qf3 hay que tapar la columna f o cuidar f7: Nf6 (la mejor: desarrolla y tapa la columna f), Qf6, f5 o Qe7. Nh6 y f6 también paran el mate, pero son peores. Mira por dónde viene la dama antes de elegir la defensa."
       }
     ]
   },
@@ -230,11 +245,6 @@
         "sols": [
           {
             "from": "d5",
-            "to": "d6",
-            "san": "Qd6"
-          },
-          {
-            "from": "d5",
             "to": "a5",
             "san": "Qa5"
           },
@@ -242,9 +252,14 @@
             "from": "d5",
             "to": "d8",
             "san": "Qd8"
+          },
+          {
+            "from": "d5",
+            "to": "d6",
+            "san": "Qd6"
           }
         ],
-        "why": "Contra Nxd5: Qd6, Qa5, Qd8. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+        "why": "Contra Nxd5 sirven Qa5, Qd8 y Qd6: tu dama se va a una casilla donde nada la ataca."
       }
     ]
   },
@@ -263,13 +278,18 @@
         "sols": [
           {
             "from": "a5",
+            "to": "c7",
+            "san": "Qc7"
+          },
+          {
+            "from": "a5",
             "to": "d8",
             "san": "Qd8"
           },
           {
             "from": "a5",
-            "to": "c7",
-            "san": "Qc7"
+            "to": "a4",
+            "san": "Qa4"
           },
           {
             "from": "a5",
@@ -277,7 +297,7 @@
             "san": "Qb6"
           }
         ],
-        "why": "Contra Bxa5: Qd8, Qc7, Qb6. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+        "why": "Contra Bxa5 sirven Qc7, Qd8, Qa4 y Qb6: tu dama se va a una casilla donde nada la ataca."
       }
     ]
   },
@@ -296,11 +316,6 @@
         "sols": [
           {
             "from": "g4",
-            "to": "f3",
-            "san": "Bxf3"
-          },
-          {
-            "from": "g4",
             "to": "e6",
             "san": "Be6"
           },
@@ -313,9 +328,24 @@
             "from": "g4",
             "to": "h5",
             "san": "Bh5"
+          },
+          {
+            "from": "g4",
+            "to": "f3",
+            "san": "Bxf3"
+          },
+          {
+            "from": "g4",
+            "to": "d7",
+            "san": "Bd7"
+          },
+          {
+            "from": "g4",
+            "to": "c8",
+            "san": "Bc8"
           }
         ],
-        "why": "Contra hxg4: Bxf3, Be6, Bf5, Bh5. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+        "why": "Contra hxg4 sirven Be6, Bf5, Bh5, Bd7 y Bc8, que retiran tu alfil, y Bxf3, que lo cambia por su caballo."
       }
     ]
   },
@@ -415,9 +445,14 @@
             "from": "d8",
             "to": "e7",
             "san": "Qxe7"
+          },
+          {
+            "from": "d5",
+            "to": "e7",
+            "san": "Nxe7"
           }
         ],
-        "why": "Contra Bxd8: Qxe7. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+        "why": "Contra Bxd8 sirven Qxe7 y Nxe7: te comes el alfil que ataca tu dama."
       }
     ]
   },
@@ -435,14 +470,19 @@
         "hint": "Amenaza Bxd1 y ganar material.",
         "sols": [
           {
-            "from": "d1",
-            "to": "b3",
-            "san": "Qb3"
-          },
-          {
             "from": "g1",
             "to": "f3",
             "san": "Nf3"
+          },
+          {
+            "from": "g1",
+            "to": "e2",
+            "san": "Ne2"
+          },
+          {
+            "from": "d1",
+            "to": "b3",
+            "san": "Qb3"
           },
           {
             "from": "d1",
@@ -450,12 +490,32 @@
             "san": "Qc2"
           },
           {
-            "from": "g1",
+            "from": "d3",
             "to": "e2",
-            "san": "Ne2"
+            "san": "Be2"
+          },
+          {
+            "from": "d1",
+            "to": "d2",
+            "san": "Qd2"
+          },
+          {
+            "from": "d1",
+            "to": "a4",
+            "san": "Qa4"
+          },
+          {
+            "from": "f2",
+            "to": "f3",
+            "san": "f3"
+          },
+          {
+            "from": "d1",
+            "to": "c1",
+            "san": "Qc1"
           }
         ],
-        "why": "Contra Bxd1: Qb3, Nf3, Qc2, Ne2. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+        "why": "Contra Bxd1 sirven dos ideas: tapar la diagonal (Nf3, Ne2, Be2 o f3) o mover tu dama (Qb3, Qc2, Qd2, Qa4 o Qc1)."
       }
     ]
   },
@@ -478,7 +538,7 @@
             "san": "Nxd8"
           }
         ],
-        "why": "Contra dxc6: Nxd8. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+        "why": "Contra dxc6, Nxd8: tu caballo se come su dama antes de que él lo coma."
       }
     ]
   },
@@ -501,7 +561,7 @@
             "san": "Qxh8"
           }
         ],
-        "why": "Contra Qxe5: Qxh8. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+        "why": "Contra Qxe5, Qxh8: tu dama se va comiendo una torre."
       }
     ]
   },
@@ -520,8 +580,8 @@
         "sols": [
           {
             "from": "d5",
-            "to": "d8",
-            "san": "Qd8"
+            "to": "a5",
+            "san": "Qa5"
           },
           {
             "from": "d5",
@@ -530,11 +590,26 @@
           },
           {
             "from": "d5",
-            "to": "a5",
-            "san": "Qa5"
+            "to": "d8",
+            "san": "Qd8"
+          },
+          {
+            "from": "d5",
+            "to": "e5",
+            "san": "Qe5+"
+          },
+          {
+            "from": "d5",
+            "to": "d7",
+            "san": "Qd7"
+          },
+          {
+            "from": "d5",
+            "to": "e6",
+            "san": "Qe6+"
           }
         ],
-        "why": "Contra Nxd5: Qd8, Qd6, Qa5. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+        "why": "Contra Nxd5 sirven Qa5, Qd6, Qd8, Qd7 y los jaques Qe5+ y Qe6+: tu dama se va a una casilla donde nada la ataca."
       }
     ]
   },
@@ -562,7 +637,7 @@
             "san": "hxg5#"
           }
         ],
-        "why": "Contra Qxc1+: Bxg5#, hxg5#. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+        "why": "Aquí hay algo mejor que defenderse: Bxg5# y hxg5# son mate en una."
       }
     ]
   },
@@ -585,17 +660,22 @@
             "san": "Be4"
           },
           {
+            "from": "e8",
+            "to": "g8",
+            "san": "O-O"
+          },
+          {
             "from": "f5",
             "to": "g6",
             "san": "Bg6"
           },
           {
             "from": "e8",
-            "to": "g8",
-            "san": "O-O"
+            "to": "c8",
+            "san": "O-O-O"
           }
         ],
-        "why": "Contra Nxf5: Be4, Bg6, O-O. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+        "why": "Contra Nxf5 sirven Be4 y Bg6, que sacan tu alfil. También O-O y O-O-O: si Nxf5, recuperas con exf5."
       }
     ]
   },
@@ -616,9 +696,19 @@
             "from": "b3",
             "to": "a4",
             "san": "Qa4+"
+          },
+          {
+            "from": "b3",
+            "to": "b5",
+            "san": "Qb5+"
+          },
+          {
+            "from": "b3",
+            "to": "a3",
+            "san": "Qa3"
           }
         ],
-        "why": "Contra Nxb3: Qa4+. Mueve la pieza atacada, defiéndela o crea una amenaza mayor."
+        "why": "Contra Nxb3 sirven Qa4+ y Qb5+, que sacan tu dama con jaque, y Qa3."
       }
     ]
   }

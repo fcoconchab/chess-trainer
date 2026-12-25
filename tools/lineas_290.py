@@ -16,7 +16,7 @@ REPO = datos.REPO_DIR; OUT = os.path.join(REPO, "data", "lineas.json"); MAX = 6
 
 
 def jobs():
-    D = {k: json.load(open(os.path.join(REPO, "data", f + ".json"), encoding="utf-8")) for k, f in (("radar", "radar"), ("contar", "contar"), ("motivos", "motivos"), ("defiende", "defend"), ("castiga", "castiga"), ("remontar", "remontar"), ("segura", "segura"))}
+    D = {k: json.load(open(os.path.join(REPO, "data", f + ".json"), encoding="utf-8")) for k, f in (("radar", "radar"), ("contar", "contar"), ("motivos", "motivos"), ("defiende", "defend"), ("segura", "segura"))}
     for k, L in D.items():
         for it in L:
             fen = it["fen"]; b = chess.Board(fen)
@@ -38,7 +38,7 @@ def job(j):
     import chess.engine
     key, turn, fen, seq = j; b = chess.Board(other(fen) if turn else fen); [b.push_uci(u) for u in seq]
     if not b.is_game_over():
-        e = chess.engine.SimpleEngine.popen_uci("/usr/games/stockfish"); pv = e.analyse(b, chess.engine.Limit(depth=20)).get("pv", []); e.quit(); seq = seq + [m.uci() for m in pv]
+        e = chess.engine.SimpleEngine.popen_uci(os.environ.get("STOCKFISH", "/usr/games/stockfish")); pv = e.analyse(b, chess.engine.Limit(depth=20)).get("pv", []); e.quit(); seq = seq + [m.uci() for m in pv]
     return key, [turn] + seq[:MAX]
 
 
@@ -59,7 +59,8 @@ if __name__ == "__main__":
     if "--check" in sys.argv:
         b = check(json.load(open(OUT, encoding="utf-8"))); print("al día" if not b else b[:5]); sys.exit(1 if b else 0)
     from multiprocessing import Pool
-    J = list(jobs()); print(len(J), "ejercicios", flush=True)
-    with Pool(2) as p: L = dict(p.map(job, J, chunksize=4))
-    L = {j[0]: L[j[0]] for j in J}; assert not check(L), check(L)[:4]
+    J = list(jobs()); V = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}; mal = {x[0] for x in check(V)}  # las que ya sirven no se tocan
+    H = [j for j in J if j[0] not in V or j[0] in mal]; print(len(J), "ejercicios,", len(H), "por rehacer", flush=True)
+    with Pool(2) as p: V.update(p.map(job, H, chunksize=1))
+    L = {j[0]: V[j[0]] for j in J}; assert not check(L), check(L)[:4]
     open(OUT, "w", encoding="utf-8").write(datos.fmt(L)); print("listo", os.path.getsize(OUT))

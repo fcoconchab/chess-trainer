@@ -85,12 +85,13 @@ def test_static(R):
             shutil.copy(os.path.join(REPO, "tools", f), os.path.join(work, "tools", f))
         subprocess.run([sys.executable, os.path.join(work, "tools", "mapa_258.py")], check=True, capture_output=True)
         # Versiones posteriores que tocan estos archivos se aplican encima, en orden (2.5.9: rama 2.Qf3).
-        for later in ("rama_259.py", "errores_261.py", "laminas_262.py", "textos_aperturas_292.py"):  # 2.6.1: errores creíbles (usa tools/errores_261_datos.json)
+        for later in ("rama_259.py", "errores_261.py", "laminas_262.py", "textos_aperturas_292.py", "ajustes_2110.py"):  # 2.6.1: errores creíbles (usa tools/errores_261_datos.json)
             if os.path.exists(os.path.join(REPO, "tools", later)):
                 shutil.copy(os.path.join(REPO, "tools", later), os.path.join(work, "tools", later))
                 if later == "rama_259.py": shutil.copy(os.path.join(REPO, "tools", "fines_292.py"), os.path.join(work, "tools", "fines_292.py"))  # los textos finales (2.9.2)
                 if later == "errores_261.py": [shutil.copy(os.path.join(REPO, "tools", x), os.path.join(work, "tools", x)) for x in ("errores_261_datos.json", "tablero.py")]
                 if later == "textos_aperturas_292.py": [shutil.copy(os.path.join(REPO, "tools", x), os.path.join(work, "tools", x)) for x in ("igual_292_datos.json",)]
+                if later == "ajustes_2110.py": shutil.copy(os.path.join(REPO, "tools", "buenas_2110_datos.json"), os.path.join(work, "tools", "buenas_2110_datos.json"))
                 subprocess.run([sys.executable, os.path.join(work, "tools", later)], check=True, capture_output=True)
         same = all(open(os.path.join(work, "data", f), "rb").read() == open(os.path.join(REPO, "data", f), "rb").read() for f in CHANGED_FILES)
         R.check(G, "tools/mapa_258.py (y lo posterior) sobre la 2.5.7 reproduce exactamente data/", same)

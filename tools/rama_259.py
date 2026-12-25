@@ -35,9 +35,11 @@ BRANCH = {
         {"n": "dxe4", "isUser": True, "mn": 2,
          "exp": "Comes el peón. Para recuperarlo tiene que comer con la dama, y en e4 tu caballo la ataca con Nf6: ganas tiempo.",
          "wrongs": [
-             W("e6", "e6 no pierde nada, pero le das tiempo: d4 y sostiene e4. Así empezó tu partida del 21 dic; después vinieron f6 y gxf6, y tu rey quedó abierto. Come en e4."),
              W("Bg4", "Bg4? Qxg4: atacas la dama, pero nada defiende tu alfil."),
-         ]},
+             W("Bd7", "Bd7? exd5 y pierdes un peón."),
+         ],
+         # 2.11.0: pierde 4 puntos, no es un error
+         "alt": [W("e6", "e6 no pierde nada, pero le das tiempo: d4 y sostiene e4. Así empezó tu partida del 21 dic; después vinieron f6 y gxf6, y tu rey quedó abierto. Come en e4.")]},
         {"n": "Qxe4", "isUser": False, "mn": 3,
          "exp": "Recupera el peón con la dama. Su dama queda en el centro, donde tus piezas la pueden atacar."},
         {"n": "Nf6", "isUser": True, "mn": 3,

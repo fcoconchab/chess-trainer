@@ -20,29 +20,29 @@ WebKit y Chromium con perfil de iPhone. 135 pruebas · todo OK
 | Hoy · chromium | ¿Es segura? sigue en Táctica | **OK** |  |
 | Hoy · chromium | con una partida nueva: lo dice y sigue habiendo un solo botón | **OK** | (39, 'Plan: día 1 de 20Llegó tu partidaPerdiste contra Rival con blancas. 5 posiciones, unos 8 minutos.EmpezarTu foco¿Qué quiere él? Miro sus jaques y capturas. |
 | Hoy · chromium | sin errores | **OK** | [] |
-| La tarea · webkit | 5 posiciones de tus partidas: errores, una tranquila y una de Dos preguntas | **OK** | ['card:mo:cc189191542844:33', 'card:mo:cc184530457996:13', 'no:cc184235106022:24', 'card:mo:cc189755640878:27', 'am:cc189755640878:39'] |
+| La tarea · webkit | 5 posiciones de tus partidas: errores, una tranquila y una de Dos preguntas | **OK** | ['card:mo:cc189755640878:27', 'no:cc184530167836:18', 'card:mo:cc184530457996:13', 'card:mo:cc189191542844:33', 'am:cc184227384064:31'] |
 | La tarea · webkit | no avisa cuál es un error | **OK** |  |
 | La tarea · webkit | si cierras a la mitad, dice cuántas te quedan | **OK** | Plan: día 1 de 20Vuelve a jugar tus partidasTe quedan 3 de 5 posiciones.SeguirTu foco¿Qué quiere él? Miro sus jaques y capturas.Repasar aperturas8 jugadas, 3 mi |
-| La tarea · webkit | y siguen las que faltaban, no otras nuevas | **OK** | (['card:mo:cc189191542844:33', 'card:mo:cc184530457996:13', 'no:cc184235106022:24', 'card:mo:cc189755640878:27', 'am:cc189755640878:39'], ['card:mo:cc1845304579 |
+| La tarea · webkit | y siguen las que faltaban, no otras nuevas | **OK** | (['card:mo:cc189755640878:27', 'no:cc184530167836:18', 'card:mo:cc184530457996:13', 'card:mo:cc189191542844:33', 'am:cc184227384064:31'], ['card:mo:cc1897556408 |
 | La tarea · webkit | al terminar cuenta las 5, no solo las de ahora | **OK** | 4 de 5La que fallaste vuelve mañana.Ahora juega una partida 15+10Con esta pregunta en mente: ¿Qué quiere él? Miro sus ja |
 | La tarea · webkit | el día queda hecho y anotado | **OK** | {'app': True, 'h': [True, 'mias', 4, 5, True]} |
-| La tarea · webkit | una partida nueva entra en la tarea con sus 3 errores, y también la que fallaste ayer | **OK** | ('no:cc184235106022:24', ['card:mo:cc777:52', 'am:cc777:25', 'card:mo:cc777:16', 'no:cc184235106022:24', 'card:mo:cc777:17']) |
-| La tarea · webkit | la tranquila es de esa misma partida | **OK** | ['card:mo:cc777:52', 'am:cc777:25', 'card:mo:cc777:16', 'no:cc184235106022:24', 'card:mo:cc777:17'] |
+| La tarea · webkit | una partida nueva entra en la tarea con sus 3 errores, y también la que fallaste ayer | **OK** | ('card:mo:cc184530457996:13', ['card:mo:cc777:16', 'no:cc777:21', 'card:mo:cc777:52', 'card:mo:cc184530457996:13', 'card:mo:cc777:17']) |
+| La tarea · webkit | la tranquila es de esa misma partida | **OK** | ['card:mo:cc777:16', 'no:cc777:21', 'card:mo:cc777:52', 'card:mo:cc184530457996:13', 'card:mo:cc777:17'] |
 | La tarea · webkit | al terminar, la partida queda revisada | **OK** |  |
 | La tarea · webkit | si la partida nueva no tuvo errores graves, lo dice y la tarea es la de siempre | **OK** | Plan: día 3 de 20Vuelve a jugar tus partidasLa última, sin errores graves. 5 posiciones, unos 8 minutos.EmpezarTu foco¿Qué quiere él? Miro sus jaques y capturas |
-| La tarea · webkit | si ya no queda ninguna por resolver, la tarea sigue con Dos preguntas y tranquilas | **OK** | ['am:cc189191542844:29', 'no:cc190364459292:14', 'am:cc184530167836:26', 'am:cc190364459292:32', 'am:cc189191542844:31'] |
+| La tarea · webkit | si ya no queda ninguna por resolver, la tarea sigue con Dos preguntas y tranquilas | **OK** | ['am:cc189191542844:27', 'no:cc189753814004:18', 'am:cc189755640878:23', 'am:cc189958105790:33', 'am:cc189191542844:29'] |
 | La tarea · webkit | sin errores | **OK** | [] |
-| La tarea · chromium | 5 posiciones de tus partidas: errores, una tranquila y una de Dos preguntas | **OK** | ['card:mo:cc189755640878:27', 'card:mo:cc189191542844:33', 'no:cc189958105790:21', 'am:cc189755640878:39', 'card:mo:cc184530457996:13'] |
+| La tarea · chromium | 5 posiciones de tus partidas: errores, una tranquila y una de Dos preguntas | **OK** | ['card:mo:cc189755640878:27', 'card:mo:cc189191542844:33', 'no:cc189753814004:20', 'am:cc184522493316:42', 'card:mo:cc184530457996:13'] |
 | La tarea · chromium | no avisa cuál es un error | **OK** |  |
 | La tarea · chromium | si cierras a la mitad, dice cuántas te quedan | **OK** | Plan: día 1 de 20Vuelve a jugar tus partidasTe quedan 3 de 5 posiciones.SeguirTu foco¿Qué quiere él? Miro sus jaques y capturas.Repasar aperturas8 jugadas, 3 mi |
-| La tarea · chromium | y siguen las que faltaban, no otras nuevas | **OK** | (['card:mo:cc189755640878:27', 'card:mo:cc189191542844:33', 'no:cc189958105790:21', 'am:cc189755640878:39', 'card:mo:cc184530457996:13'], ['card:mo:cc1891915428 |
+| La tarea · chromium | y siguen las que faltaban, no otras nuevas | **OK** | (['card:mo:cc189755640878:27', 'card:mo:cc189191542844:33', 'no:cc189753814004:20', 'am:cc184522493316:42', 'card:mo:cc184530457996:13'], ['card:mo:cc1891915428 |
 | La tarea · chromium | al terminar cuenta las 5, no solo las de ahora | **OK** | 4 de 5La que fallaste vuelve mañana.Ahora juega una partida 15+10Con esta pregunta en mente: ¿Qué quiere él? Miro sus ja |
 | La tarea · chromium | el día queda hecho y anotado | **OK** | {'app': True, 'h': [True, 'mias', 4, 5, True]} |
-| La tarea · chromium | una partida nueva entra en la tarea con sus 3 errores, y también la que fallaste ayer | **OK** | ('no:cc189958105790:21', ['card:mo:cc777:52', 'no:cc189958105790:21', 'card:mo:cc777:17', 'am:cc777:25', 'card:mo:cc777:16']) |
-| La tarea · chromium | la tranquila es de esa misma partida | **OK** | ['card:mo:cc777:52', 'no:cc189958105790:21', 'card:mo:cc777:17', 'am:cc777:25', 'card:mo:cc777:16'] |
+| La tarea · chromium | una partida nueva entra en la tarea con sus 3 errores, y también la que fallaste ayer | **OK** | ('no:cc189753814004:20', ['card:mo:cc777:16', 'no:cc189753814004:20', 'card:mo:cc777:52', 'am:cc777:25', 'card:mo:cc777:17']) |
+| La tarea · chromium | la tranquila es de esa misma partida | **OK** | ['card:mo:cc777:16', 'no:cc189753814004:20', 'card:mo:cc777:52', 'am:cc777:25', 'card:mo:cc777:17'] |
 | La tarea · chromium | al terminar, la partida queda revisada | **OK** |  |
 | La tarea · chromium | si la partida nueva no tuvo errores graves, lo dice y la tarea es la de siempre | **OK** | Plan: día 3 de 20Vuelve a jugar tus partidasLa última, sin errores graves. 5 posiciones, unos 8 minutos.EmpezarTu foco¿Qué quiere él? Miro sus jaques y capturas |
-| La tarea · chromium | si ya no queda ninguna por resolver, la tarea sigue con Dos preguntas y tranquilas | **OK** | ['am:cc189191542844:31', 'am:cc184530167836:40', 'am:cc189191542844:29', 'am:cc189753814004:28', 'no:cc190367449362:23'] |
+| La tarea · chromium | si ya no queda ninguna por resolver, la tarea sigue con Dos preguntas y tranquilas | **OK** | ['am:cc184522493316:28', 'am:cc189755640878:31', 'am:cc190364459292:40', 'no:cc189958105790:21', 'am:cc189191542844:31'] |
 | La tarea · chromium | sin errores | **OK** | [] |
 | Al terminar · webkit | dice el resultado y manda a jugar | **OK** | ('5 de 5Todas a la primera.Ahora juega una partida 15+10Con esta pregunta en mente: ¿Qué quiere él? Miro sus jaques y capturas.Abrir Chess.com', [['Abrir Chess. |
 | Al terminar · webkit | recuerda la pregunta de tu foco y nada más | **OK** | 5 de 5Todas a la primera.Ahora juega una partida 15+10Con esta pregunta en mente: ¿Qué quiere él? Miro sus jaques y capturas.Abrir Chess.com |
@@ -66,35 +66,35 @@ WebKit y Chromium con perfil de iPhone. 135 pruebas · todo OK
 | Al terminar · chromium | tampoco al cerrar la tarea | **OK** | 5 de 5Todas a la primera.Por hoy, descansaDos derrotas seguidas. Mañana juegas mejor. |
 | Al terminar · chromium | si la app quedó abierta desde ayer, al volver muestra la tarea de hoy | **OK** | Plan: día 2 de 20Vuelve a jugar tus partidas5 posiciones, unos 8 minutos.EmpezarTu foco¿Qué quiere él? Miro sus jaques y capturas.Repasar aperturas8 jugadas, 3  |
 | Al terminar · chromium | sin errores | **OK** | [] |
-| Lo fallado se repite · webkit | las 2 que fallaste salen otra vez al final de la misma ronda | **OK** | (['card:mo:cc184530457996:13', 'card:mo:cc189755640878:27'], ['card:mo:cc184530457996:13', 'card:mo:cc189755640878:27']) |
+| Lo fallado se repite · webkit | las 2 que fallaste salen otra vez al final de la misma ronda | **OK** | (['card:mo:cc189755640878:27', 'card:mo:cc189191542844:33'], ['card:mo:cc189755640878:27', 'card:mo:cc189191542844:33']) |
 | Lo fallado se repite · webkit | avisa que son las que fallaste, con su propia cuenta | **OK** | ('Las que fallaste', '1/2', '5/5') |
 | Lo fallado se repite · webkit | el botón lo anuncia | **OK** | Repetir las que fallaste |
-| Lo fallado se repite · webkit | dice que la repetición no cuenta | **OK** | ['s una repetición: no cuenta para la nota.En la partida: caballo a d2, en 20 s. Ahora: 0 s.', 'una repetición: no cuenta para la nota.En la partida: peón come  |
+| Lo fallado se repite · webkit | dice que la repetición no cuenta | **OK** | ['una repetición: no cuenta para la nota.En la partida: peón come en d4, en 9 s. Ahora: 0 s.', 'una repetición: no cuenta para la nota.En la partida: peón come  |
 | Lo fallado se repite · webkit | la repetición no cambia nota, aciertos ni fecha | **OK** | {'n': [1, 1], 'cs': [0, 0], 'hoy': 5, 'box': [0, 0], 'lap': [1, 1], 'due': [1798268400000, 1798268400000]} |
 | Lo fallado se repite · webkit | el resultado es el de la primera vez y dice cuándo vuelven | **OK** | 3 de 5Las que fallaste vuelven mañana.Ahora juega una partida 15+10Con esta pregunta en mente: ¿Qué quiere él? Miro sus jaques y capturas.Ab |
-| Lo fallado se repite · webkit | al día siguiente están las 2 en la tarea | **OK** | (['card:mo:cc184530457996:13', 'card:mo:cc189755640878:27'], ['card:mo:cc184530457996:13', 'am:cc189755640878:39', 'no:cc184530167836:18', 'card:mo:cc1897556408 |
-| Lo fallado se repite · webkit | también en los mazos de Táctica | **OK** | (['seg_43783833'], '3 de 4Bien. La que fallaste sale primero desde mañana. 0 s por posición.Otra rondaListoLa que fallaste12345678hgfedcbaSegura: nada queda col |
+| Lo fallado se repite · webkit | al día siguiente están las 2 en la tarea | **OK** | (['card:mo:cc189755640878:27', 'card:mo:cc189191542844:33'], ['am:cc189191542844:21', 'no:cc184530167836:14', 'card:mo:cc189191542844:33', 'card:mo:cc1897556408 |
+| Lo fallado se repite · webkit | también en los mazos de Táctica | **OK** | (['seg_6f8dabca'], '3 de 4Bien. La que fallaste sale primero desde mañana. 0 s por posición.Otra rondaListoLa que fallaste87654321abcdefghSegura: nada queda col |
 | Lo fallado se repite · webkit | un ejercicio suelto no se repite de inmediato | **OK** | 1 |
 | Lo fallado se repite · webkit | sin errores | **OK** | [] |
-| Lo fallado se repite · chromium | las 2 que fallaste salen otra vez al final de la misma ronda | **OK** | (['card:mo:cc189755640878:27', 'card:mo:cc184530457996:13'], ['card:mo:cc189755640878:27', 'card:mo:cc184530457996:13']) |
+| Lo fallado se repite · chromium | las 2 que fallaste salen otra vez al final de la misma ronda | **OK** | (['card:mo:cc184530457996:13', 'card:mo:cc189191542844:33'], ['card:mo:cc184530457996:13', 'card:mo:cc189191542844:33']) |
 | Lo fallado se repite · chromium | avisa que son las que fallaste, con su propia cuenta | **OK** | ('Las que fallaste', '1/2', '5/5') |
 | Lo fallado se repite · chromium | el botón lo anuncia | **OK** | Repetir las que fallaste |
-| Lo fallado se repite · chromium | dice que la repetición no cuenta | **OK** | ['una repetición: no cuenta para la nota.En la partida: peón come en d4, en 9 s. Ahora: 0 s.', 's una repetición: no cuenta para la nota.En la partida: caballo  |
+| Lo fallado se repite · chromium | dice que la repetición no cuenta | **OK** | ['s una repetición: no cuenta para la nota.En la partida: caballo a d2, en 20 s. Ahora: 0 s.', 'una repetición: no cuenta para la nota.En la partida: peón come  |
 | Lo fallado se repite · chromium | la repetición no cambia nota, aciertos ni fecha | **OK** | {'n': [1, 1], 'cs': [0, 0], 'hoy': 5, 'box': [0, 0], 'lap': [1, 1], 'due': [1798268400000, 1798268400000]} |
 | Lo fallado se repite · chromium | el resultado es el de la primera vez y dice cuándo vuelven | **OK** | 3 de 5Las que fallaste vuelven mañana.Ahora juega una partida 15+10Con esta pregunta en mente: ¿Qué quiere él? Miro sus jaques y capturas.Ab |
-| Lo fallado se repite · chromium | al día siguiente están las 2 en la tarea | **OK** | (['card:mo:cc189755640878:27', 'card:mo:cc184530457996:13'], ['card:mo:cc184530457996:13', 'card:mo:cc189958105790:27', 'am:cc189755640878:39', 'no:cc1897556408 |
-| Lo fallado se repite · chromium | también en los mazos de Táctica | **OK** | (['seg_506933fa'], '3 de 4Bien. La que fallaste sale primero desde mañana. 0 s por posición.Otra rondaListoLa que fallaste12345678hgfedcbaSu alfil de e7 ya atac |
+| Lo fallado se repite · chromium | al día siguiente están las 2 en la tarea | **OK** | (['card:mo:cc184530457996:13', 'card:mo:cc189191542844:33'], ['card:mo:cc184530457996:13', 'card:mo:cc189958105790:27', 'card:mo:cc189191542844:33', 'am:cc18975 |
+| Lo fallado se repite · chromium | también en los mazos de Táctica | **OK** | (['seg_97536d0f'], '3 de 4Bien. La que fallaste sale primero desde mañana. 0 s por posición.Otra rondaListoLa que fallaste87654321abcdefghSegura: nada queda col |
 | Lo fallado se repite · chromium | un ejercicio suelto no se repite de inmediato | **OK** | 1 |
 | Lo fallado se repite · chromium | sin errores | **OK** | [] |
-| Lo fallado vuelve · webkit | simulación de 400 rondas en 9 mazos: el 100 % de lo fallado sale en la primera ronda del día siguiente | **OK** | {'segura': [1126, 0], 'radar': [1408, 0], 'contar': [1020, 0], 'motivos': [1122, 0], 'remates': [906, 0], 'mate2': [734, 0], 'defiende': [704, 0], 'convertir':  |
-| Lo fallado vuelve · webkit | Dos preguntas: igual | **OK** | [712, 0] |
-| Lo fallado vuelve · webkit | 120 días de tareas, con partidas nuevas cada 3 días: todo lo fallado está al día siguiente | **OK** | {'falla': 319, 'falta': 0, 'min': 5, 'max': 7, 'med': 5, 'dias': 120, 'resueltas': 86} |
-| Lo fallado vuelve · webkit | y la tarea sigue siendo corta: 5 o 6 posiciones casi siempre, nunca más de 8 | **OK** | {'falla': 319, 'falta': 0, 'min': 5, 'max': 7, 'med': 5, 'dias': 120, 'resueltas': 86} |
+| Lo fallado vuelve · webkit | simulación de 400 rondas en 7 mazos: el 100 % de lo fallado sale en la primera ronda del día siguiente | **OK** | {'segura': [1085, 0], 'radar': [1430, 0], 'motivos': [1089, 0], 'remates': [905, 0], 'defiende': [699, 0], 'convertir': [727, 0], 'conceptos': [1077, 0]} |
+| Lo fallado vuelve · webkit | Dos preguntas: igual | **OK** | [713, 0] |
+| Lo fallado vuelve · webkit | 120 días de tareas, con partidas nuevas cada 3 días: todo lo fallado está al día siguiente | **OK** | {'falla': 293, 'falta': 0, 'min': 5, 'max': 7, 'med': 5, 'dias': 120, 'resueltas': 104} |
+| Lo fallado vuelve · webkit | y la tarea sigue siendo corta: 5 o 6 posiciones casi siempre, nunca más de 8 | **OK** | {'falla': 293, 'falta': 0, 'min': 5, 'max': 7, 'med': 5, 'dias': 120, 'resueltas': 104} |
 | Lo fallado vuelve · webkit | sin errores | **OK** | [] |
-| Lo fallado vuelve · chromium | simulación de 400 rondas en 9 mazos: el 100 % de lo fallado sale en la primera ronda del día siguiente | **OK** | {'segura': [1093, 0], 'radar': [1431, 0], 'contar': [1094, 0], 'motivos': [1093, 0], 'remates': [887, 0], 'mate2': [713, 0], 'defiende': [721, 0], 'convertir':  |
-| Lo fallado vuelve · chromium | Dos preguntas: igual | **OK** | [725, 0] |
-| Lo fallado vuelve · chromium | 120 días de tareas, con partidas nuevas cada 3 días: todo lo fallado está al día siguiente | **OK** | {'falla': 290, 'falta': 0, 'min': 5, 'max': 7, 'med': 5, 'dias': 120, 'resueltas': 99} |
-| Lo fallado vuelve · chromium | y la tarea sigue siendo corta: 5 o 6 posiciones casi siempre, nunca más de 8 | **OK** | {'falla': 290, 'falta': 0, 'min': 5, 'max': 7, 'med': 5, 'dias': 120, 'resueltas': 99} |
+| Lo fallado vuelve · chromium | simulación de 400 rondas en 7 mazos: el 100 % de lo fallado sale en la primera ronda del día siguiente | **OK** | {'segura': [1070, 0], 'radar': [1457, 0], 'motivos': [1041, 0], 'remates': [910, 0], 'defiende': [727, 0], 'convertir': [702, 0], 'conceptos': [1063, 0]} |
+| Lo fallado vuelve · chromium | Dos preguntas: igual | **OK** | [708, 0] |
+| Lo fallado vuelve · chromium | 120 días de tareas, con partidas nuevas cada 3 días: todo lo fallado está al día siguiente | **OK** | {'falla': 331, 'falta': 0, 'min': 5, 'max': 7, 'med': 5, 'dias': 120, 'resueltas': 94} |
+| Lo fallado vuelve · chromium | y la tarea sigue siendo corta: 5 o 6 posiciones casi siempre, nunca más de 8 | **OK** | {'falla': 331, 'falta': 0, 'min': 5, 'max': 7, 'med': 5, 'dias': 120, 'resueltas': 94} |
 | Lo fallado vuelve · chromium | sin errores | **OK** | [] |
 | Dos aciertos · webkit | el primer acierto la aleja 3 días | **OK** | ([1, 3, False, 2], ' buena⏱ 0 sEn la partida: dama a d3, en 9 s. Ahora: 0 s. 1 acierto de 2. Vuelve en 3 días.') |
 | Dos aciertos · webkit | el segundo, otro día, la resuelve | **OK** | ⏱ 0 sEn la partida: dama a d3, en 9 s. Ahora: 0 s. Resuelta: 2 aciertos en días distintos. |
@@ -136,6 +136,6 @@ WebKit y Chromium con perfil de iPhone. 135 pruebas · todo OK
 | Sin porcentajes engañosos · chromium | los golpes por tema, igual | **OK** | Pieza colgada1 de 11› / Ataque doble2 posiciones› / Clavada5 posiciones› / Ataque descubierto3 posiciones› / Mate del pasillo6 posiciones› |
 | Sin porcentajes engañosos · chromium | las seis ideas de Finales no muestran 100 % por una respuesta | **OK** | ✓Mejora tu peor piezaMedio juego› |
 | Sin porcentajes engañosos · chromium | sin errores | **OK** | [] |
-| Paso 2.9.2 → actual | Actualizar carga la 2.10.0 con todo el progreso idéntico | **OK** |  |
+| Paso 2.9.2 → actual | Actualizar carga la 2.11.0 con todo el progreso idéntico | **OK** |  |
 | Paso 2.9.2 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.9.2 → actual | sin errores en consola | **OK** | [] |

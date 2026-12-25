@@ -2,7 +2,7 @@
 """
 v2.6.2: láminas de cada apertura. La ficha deja de ser texto: cada idea se ve y se juega en un tablero.
 
-Escribe op["laminas"] en data/repertorio/*.json y data/mas-adelante/*.json (con tools/datos.py):
+Escribe op["laminas"] en data/repertorio/*.json (con tools/datos.py):
   casa     tus piezas solas, una por una, hasta el esquema completo (de, a, jugada, para qué)
   cuidado  las alarmas y trampas: qué amenaza el rival, tu respuesta y, si ayuda, qué pasa si te equivocas
   plan     qué hacer después, con flechas
@@ -633,13 +633,13 @@ def build(op, sink=None):
 
 def ops(D):
     for g in ("REP", "LATER"):
-        for op in D[g]: yield op
+        for op in D.get(g) or []: yield op
 
 
 def apply(D):
     ks = set()
     for op in ops(D): op["laminas"] = build(op); ks.add(op["key"])
-    assert ks == set(L), ks ^ set(L)
+    assert ks <= set(L), ks - set(L)  # las de "Para más adelante" salieron de la app en la 2.11.0
     return D
 
 

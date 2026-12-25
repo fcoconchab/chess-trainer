@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Los textos contra el tablero (v2.9.2). Abre la app, responde cada ejercicio, lee lo que sale en pantalla y comprueba cada
+Los textos contra el tablero (v2.9.2, al día con la 2.11.0). Abre la app, responde cada ejercicio, lee lo que sale en pantalla y comprueba cada
 afirmación con python-chess: quién llega a una casilla, qué línea estaba libre, qué se pierde, si la cuenta quedó a mitad de camino,
 si el texto habla de otra jugada. No usa el código de la app para comprobar (ver tablero.py).
 
@@ -13,8 +13,6 @@ si el texto habla de otra jugada. No usa el código de la app para comprobar (ve
   python tools/verify_textos.py --tarjetas X.json    agrega lo que creó un teléfono, { cards, norm, amz } (partidas reales: no se suben al repo)
   python tools/verify_textos.py --muestra 40         imprime una muestra al azar para leerla a mano
   python tools/verify_textos.py --guardar X.json     guarda los textos extraídos · --desde X.json los relee sin abrir la app
-
-No cubre Castiga su apertura, Remontar ni "Para más adelante": salen de la app en la fase 4 de la auditoría.
 """
 import argparse, asyncio, collections, json, os, random, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -370,6 +368,42 @@ def _(m, c):
     k = c.b0.king(not c.b0.turn); r = chess.square_rank(k) + (1 if chess.square_rank(k) == 0 else -1)
     for f in range(max(0, chess.square_file(k) - 1), min(7, chess.square_file(k) + 1) + 1):
         if not c.es(c.b0, not c.b0.turn, 1, chess.square(f, r)): return "no hay un peón en " + nm(chess.square(f, r))
+BUENAS = os.path.join(REPO, "tools", "buenas_2110_datos.json"); BUENAS = json.load(open(BUENAS, encoding="utf-8")) if os.path.exists(BUENAS) else {}
+LSAN = r"((?:" + SAN[1:-1] + r")(?:(?:, | y | o )(?:" + SAN[1:-1] + r"))*)"
+@regla("no todas sirven", r"^Contra " + SAN + r" sirven (?:dos ideas: )?([^:]*?)(?:: | que |$|\.)")
+def _(m, c):  # Defiende: la amenaza existe y cada jugada que nombra pierde menos de 6 puntos
+    try: con_turno(c.b0, c.op).parse_san(m[1])
+    except ValueError: return m[1] + " no es una amenaza"
+    L = BUENAS.get(" ".join(c.b0.fen().split()[:4]), {})
+    for x in re.findall(SAN, m.string[:m.string.index(". ")] if ". " in m.string else m.string.split(": si ")[0])[1:]:
+        try: u = c.b0.parse_san(x).uci()
+        except ValueError: return x + " no se puede jugar"
+        if L.get(u, 99) >= 6: return "%s pierde %s" % (x, L.get(u, "más de 16"))
+@regla("sí la ataca algo", r"sirven " + r"(.*): tu dama se va a una casilla donde nada la ataca")
+def _(m, c):
+    for x in re.findall(SAN, m[1]):
+        b = c.b0.copy(); z = b.parse_san(x); b.push(z)
+        if b.piece_type_at(z.to_square) != 5 or b.attackers(c.op, z.to_square): return x + " no"
+@regla("pierde más que poco", r"^" + SAN + r" (?:no pierde nada|pierde poco), pero ")
+def _(m, c):  # otra jugada buena de una apertura: pierde menos de 6 puntos
+    v = BUENAS.get(" ".join(c.b0.fen().split()[:4]), {}).get(c.b0.parse_san(m[1]).uci())
+    if v is None or v >= 6: return "%s pierde %s" % (m[1], v or "más de 16")
+@regla("sí le queda una casilla", r"^" + SAN + r"\? " + SAN + r": su " + P + " ataca (?:tu|a tu) " + P + " de " + C + " y no le queda una casilla segura")
+def _(m, c):
+    b = c.b0.copy(); b.push_san(m[1]); b.push_san(m[2]); q = cq(m[5])
+    if not c.es(b, c.me, m[4], q) or b.move_stack[-1].to_square not in b.attackers(c.op, q): return "no ataca esa pieza"
+    for z in [z for z in list(b.legal_moves) if z.from_square == q]:
+        g = V[capturada(b, z)] if b.is_capture(z) else 0; b.push(z); r = max([cambio(b, x) for x in list(b.legal_moves) if x.to_square == z.to_square] or [0]); b.pop()
+        if g - r >= 0: return "puede ir a " + nm(z.to_square)
+@regla("la cuenta no da un peón", r"después de " + SAN + " " + SAN + " " + SAN + r" te falta un peón")
+def _(m, c):
+    b = c.b0.copy(); b.push_san(re.match(SAN, m.string)[1]); n = saldo(b, c.me)
+    for x in m.groups(): b.push_san(x)
+    if saldo(b, c.me) - n != -1 or not tranquila(b): return "queda en %+d" % (saldo(b, c.me) - n)
+@regla("no la tapa", r"[Tt]apar la (diagonal|columna) \(" + LSAN + r"\)")
+def _(m, c):
+    a = re.match(r"Contra " + SAN, m.string); k = con_turno(c.b0, c.op).parse_san(a[1]) if a else None
+    if k: return next((x + " no la tapa" for x in re.findall(SAN, m[2]) if not entre(k.from_square, c.b0.parse_san(x).to_square, k.to_square)), None)
 @regla("explica otra jugada", r"^Te enrocas")
 def _(m, c):
     if buena(c) and not c.b0.is_castling(c.bm): return "la buena es " + c.x["best"]

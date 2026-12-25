@@ -26,9 +26,9 @@ Chrome con perfil de iPhone. 28 pruebas · todo OK
 | Planes | pl_s_hist: la historia se juega entera y limpia (2 preguntas) | **OK** | ({'ok': 1, 'total': 1, 'pct': 100}, 2) |
 | Planes | captura al paso (exf6): correcta y el peón de f5 desaparece | **OK** | {'h': 'Correcto · exf6', 'f5': None, 'f6': 'wP'} |
 | Planes | Castiga: dxe5 también recupera la pieza | **OK** | Correcto · dxe5 |
-| General | recorre pantallas, fichas, planes y una sesión sin errores | **OK** | [] |
+| General | recorre pantallas, fichas, planes y una tarea sin errores | **OK** | [] |
 | General | sin errores en consola en las pruebas de interfaz | **OK** | [] |
 | Paso 2.5.6 → actual | con la 2.5.6 abierta aparece Hay una versión nueva | **OK** | ('2.5.6', 'Hay una versión nueva de la app.Actualizar') |
-| Paso 2.5.6 → actual | Actualizar carga la 2.10.0 con su caché, los planes nuevos y el progreso intacto | **OK** | {'v': '2.10.0', 'caches': ['ajedrez-v2.10.0'], 'plans': ['londres', 'eslava', 'escandinava'], 'title': 'El ataque e4-e5', 'item': {'n': 2, 'ok': 2, 'f': 0, 'las |
-| Paso 2.5.6 → actual | sin conexión abre la 2.10.0 y el plan de la Escandinava | **OK** |  |
+| Paso 2.5.6 → actual | Actualizar carga la 2.11.0 con su caché, los planes nuevos y el progreso intacto | **OK** | {'v': '2.11.0', 'caches': ['ajedrez-v2.11.0'], 'plans': ['londres', 'eslava', 'escandinava'], 'title': 'El ataque e4-e5', 'item': {'n': 2, 'ok': 2, 'f': 0, 'las |
+| Paso 2.5.6 → actual | sin conexión abre la 2.11.0 y el plan de la Escandinava | **OK** |  |
 | Paso 2.5.6 → actual | sin errores en consola | **OK** | [] |

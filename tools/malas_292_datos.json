@@ -807,6 +807,10 @@ null,
 -1,
 19.9
 ],
+"rn1qkb1r/pp2pppp/2p2n2/3p4/3P4/3QPN2/PPP2PPP/RNB2RK1 b kq - g7g5": [
+null,
+15.6
+],
 "rn1qkb1r/pp2pppp/2p2n2/5b2/P1pP4/2N1PN2/1P3PPP/R1BQKB1R b KQkq - d8d4": [
 -9,
 44.6
@@ -1375,6 +1379,10 @@ null,
 -2,
 9.9
 ],
+"rnb1kb1r/pp2pppp/2p2n2/q7/2BP4/2N5/PPPB1PPP/R2QK1NR b KQkq - a5c3": [
+-6,
+37.3
+],
 "rnb1kb1r/ppp1pp1p/3q1np1/1N6/3P4/5N2/P1P2PPP/1RBQKB1R b Kkq - b8c6": [
 -6,
 48.0
@@ -1863,6 +1871,10 @@ null,
 -8,
 46.6
 ],
+"rnbqkb1r/pp2pppp/2p2n2/8/2QP4/2N5/PP2PPPP/R1B1KBNR b KQkq - d8d5": [
+-12,
+46.3
+],
 "rnbqkb1r/pp2pppp/2p2n2/8/2pP4/2N1PN2/PP3PPP/R1BQKB1R b KQkq - d8a5": [
 -1,
 12.3
@@ -1942,10 +1954,6 @@ null,
 "rnbqkb1r/ppp1pppp/3p1n2/8/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - f4d6": [
 -2,
 45.7
-],
-"rnbqkb1r/ppp1pppp/5n2/3p2B1/3P4/2N5/PPP1PPPP/R2QKBNR b KQkq - c8d7": [
--1,
-7.1
 ],
 "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - c8h3": [
 -3,
@@ -2146,6 +2154,10 @@ null,
 "rnbqkbnr/ppp1pppp/8/3p4/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - e7e5": [
 -1,
 13.3
+],
+"rnbqkbnr/ppp1pppp/8/3p4/4P3/5Q2/PPPP1PPP/RNB1KBNR b KQkq - c8d7": [
+-1,
+14.1
 ],
 "rnbqkbnr/ppp1pppp/8/3p4/8/5NP1/PPPPPP1P/RNBQKB1R b KQkq - c8h3": [
 -3,

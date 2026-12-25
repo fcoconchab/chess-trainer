@@ -33,7 +33,7 @@ def load_base():
 
 def walk(D):
     for grp in ("REP", "LATER"):
-        for op in D[grp]:
+        for op in D.get(grp) or []:
             for br in op["branches"]:
                 b = chess.Board()
                 for i, m in enumerate(br["moves"]):
