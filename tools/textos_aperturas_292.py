@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Correcciones de texto en las aperturas activas (v2.9.2). Cada una se comprobó con Stockfish 19 (la respuesta que nombra es la mejor o casi)
+Correcciones de texto en las aperturas activas y en Plan de juego (v2.9.2). Cada una se comprobó con Stockfish 19 (la respuesta que nombra es la mejor o casi)
 y tools/verify_textos.py las contrasta con el tablero. Se aplican a todas las ramas que comparten la posición.
 
-  python tools/textos_aperturas_292.py          escribe data/repertorio/*.json
+  python tools/textos_aperturas_292.py          escribe data/repertorio/*.json y data/plan.json
   python tools/textos_aperturas_292.py --check  confirma que ya están aplicadas
 """
 import json, os, re, sys
@@ -178,6 +178,29 @@ EXPLICA = {
 }
 
 
+# Plan de juego: texto anterior -> texto corregido (los demás están en su generador, tools/planes_257.py)
+PLAN = {
+ "Ningún peón negro puede echar a un caballo de e5, salvo ...f6, que deja a su rey sin protección. Por eso e5 es tu puesto de vigilancia.":
+  "Ningún peón negro puede echar a un caballo de e5, salvo ...f6, que debilita a su rey. Por eso e5 es tu puesto de vigilancia.",
+ "Bxe5 recupera la pieza pero no ataca nada. Recaptura con el peón.":
+  "Bxe5 recupera la pieza, pero su caballo de f6 no tiene que irse. Recaptura con el peón.",
+ "¿Qué casilla de su enroque quedó defendida solo por el rey?":
+  "Al irse el caballo, ¿qué casilla que mira tu alfil quedó cuidada solo por el rey?",
+ "dxe5: el peón ataca el alfil de d6 y el caballo de f6. Su dama en e7 no puede defender los dos y pierde una pieza (motor +6).":
+  "dxe5: el peón ataca el alfil de d6 y el caballo de f6. Su dama cuida a los dos, pero da igual: cambias un peón por una pieza (motor +6).",
+ "Qxh7#: dama y alfil contra h7. Es el mate que amenazaba Qh5.":
+  "Qxh7# es mate: dama y alfil contra h7, lo que amenazaba Qh5. Bxh7+ también gana, pero tarda más.",
+ "exf6: tu peón de e5 se come el caballo gratis. Por eso, después de dxe5, su caballo ya no puede volver a f6 (motor +9).":
+  "exf6: tu peón se come el caballo. Si gxf6 o Bxf6, Qxh7 es mate. Por eso su caballo ya no puede volver a f6 (motor +9).",
+ "exd4: el peón de d4 sigue sosteniendo tu caballo y se abre la columna e para tu torre. Es la mejor del motor (+0,5); con cxd4 la columna e sigue cerrada.":
+  "exd4: el peón de d4 sigue sosteniendo tu caballo y se abre la columna e para tu torre. Con cxd4 la columna e sigue cerrada.",
+ "...Rfe8, ...h6 o ...Rfd8: piezas mejores sin abrir nada. Son las primeras del motor (igualdad).":
+  "...Rfe8, ...h6, ...Rfd8 o ...Qa5: mejoras tu posición sin abrir nada (igualdad según el motor).",
+ "...Bxg3 hxg3 y ahora sí ...Qb6: tu dama ya no tiene que cuidar d6. Es la línea del motor.":
+  "...Bxg3 hxg3 y ahora sí ...Qb6: tu dama ya no tiene que cuidar d6.",
+}
+
+
 def mucho(b, san, t):
     """«al final pierdes dos peones» o «mucho material» eran puntos, no piezas: se dice qué entregas y qué recuperas en esa casilla."""
     a = b.copy(); mv = a.parse_san(san); mia = capturada(b, mv); a.push(mv); r = a.parse_san(re.match(r"^\S+\? (\S+?)[: ]", t)[1].rstrip("+#")); cae = capturada(a, r); por = [mia] if mia else []; a.push(r)
@@ -200,6 +223,7 @@ def cambias(b, san, t):
 JUGADA_10 = {"n": "O-O-O", "isUser": True, "exp": "Enrocas largo: tu rey sale del centro y el suyo sigue ahí. Tienes un peón de más.", "mn": 10, "wrongs": [{"n": "Nb6", "why": "Nb6? Nb5 Qxb5 Bxb5+ Nfd7 y entregas la dama por un caballo."}, {"n": "Qxc3", "why": "Qxc3? Bxc3 y entregas la dama por un caballo."}], "alt": [{"n": "e6", "why": "e6 también te deja ganando, pero enrocar es más fuerte según el motor."}]}
 JUGADA_5 = {"n": "Bd6", "isUser": True, "mn": 5, "exp": "Defiendes e5 con el alfil y despejas el camino para enrocar.", "wrongs": [{"n": "Bc5", "why": "Bc5? Qxc5: atacas la dama, pero ella se come tu alfil."}, {"n": "Bg4", "why": "Bg4? Nxe5: sacas el alfil, pero nadie defiende e5 y pierdes el peón."}], "alt": [{"n": "Ng4", "why": "Ng4 también es buena: vuelve a atacar la dama. Bd6 es más simple: defiende e5 y prepara el enroque."}, {"n": "Nc6", "why": "Nc6 también es buena: entregas el peón y sigues algo mejor. Bd6 es más simple: lo defiende."}]}
 FIN_6G4 = "Peón de más, tu rey ya enrocado y el suyo en el centro. Plan: e5 para abrir el centro mientras su rey siga ahí."
+ORDEN = {("ob_c4", 5): ["b5", "Bh3"]}  # b5 dejó de tener texto de fórmula: errores_261.py la pone primero
 FIN_5BC4 = "Desarrollo completo y la columna f abierta para tu torre. Plan: enroque corto, que deja tu torre en esa columna, y presión sobre f2; tu caballo de b4 molesta en c2 y d3."
 IDEA_ESLAVA = "Es casi el mismo esquema que ya usas en la Escandinava: peón a c6, caballo a f6, alfil de c8 a f5 antes de jugar e6, y enroque corto. Aquí tienes además un peón en d5. Así aprendes una sola estructura contra 1.e4 y contra 1.d4."
 def ramas(o):
@@ -238,11 +262,25 @@ def aplica(ops):
             if t != w["why"]: w["why"] = t; n += 1
         t = E.get((k, m["n"]))
         if t and m.get("exp") != t: m["exp"] = t; n += 1
+        o = ORDEN.get((br["id"], i))
+        if o and [w["n"] for w in m["wrongs"]] != o: m["wrongs"].sort(key=lambda w: o.index(w["n"])); n += 1
     recorre(pone); return n
 
 
+def plan(o):
+    """Corrige en memoria los textos de Plan de juego y devuelve cuántos cambió."""
+    n = 0
+    def baja(x):
+        nonlocal n
+        for k in (x if isinstance(x, dict) else range(len(x))):
+            if isinstance(x[k], (dict, list)): baja(x[k])
+            elif x[k] in PLAN: x[k] = PLAN[x[k]]; n += 1
+    baja(o); return n
+
+
 if __name__ == "__main__":
-    O = {f: json.load(open(os.path.join(D, f), encoding="utf-8")) for f in sorted(os.listdir(D))}; n = aplica(list(O.values()))
+    O = {f: json.load(open(os.path.join(D, f), encoding="utf-8")) for f in sorted(os.listdir(D))}; O["../plan.json"] = json.load(open(os.path.join(REPO, "data", "plan.json"), encoding="utf-8"))
+    n = aplica([o for f, o in O.items() if f != "../plan.json"]) + plan(O["../plan.json"])
     if "--check" in sys.argv: print("al día" if not n else "%d textos por corregir" % n); sys.exit(1 if n else 0)
     for f, o in O.items():
         p = os.path.join(D, f); s = open(p, encoding="utf-8").read(); open(p, "w", encoding="utf-8").write(json.dumps(o, ensure_ascii=False, indent=2) + ("\n" if s.endswith("\n") else ""))

@@ -181,8 +181,8 @@ def test_static(R):
         for later in ("mapa_258.py", "rama_259.py", "errores_261.py", "laminas_262.py", "textos_aperturas_292.py"):  # 2.6.1: errores creíbles (usa tools/errores_261_datos.json)
             if os.path.exists(os.path.join(REPO, "tools", later)):
                 shutil.copy(os.path.join(REPO, "tools", later), os.path.join(work, "tools", later))
-                if later == "errores_261.py": shutil.copy(os.path.join(REPO, "tools", "errores_261_datos.json"), os.path.join(work, "tools", "errores_261_datos.json"))
-                if later == "textos_aperturas_292.py": [shutil.copy(os.path.join(REPO, "tools", x), os.path.join(work, "tools", x)) for x in ("tablero.py", "igual_292_datos.json")]
+                if later == "errores_261.py": [shutil.copy(os.path.join(REPO, "tools", x), os.path.join(work, "tools", x)) for x in ("errores_261_datos.json", "tablero.py")]
+                if later == "textos_aperturas_292.py": [shutil.copy(os.path.join(REPO, "tools", x), os.path.join(work, "tools", x)) for x in ("igual_292_datos.json",)]
                 subprocess.run([sys.executable, os.path.join(work, "tools", later)], check=True, capture_output=True)
         same = all(open(os.path.join(work, "data", f), "rb").read() == before[f] for f in CHANGED_FILES)
         R.check(G, "tools/contenido_257.py (y lo posterior) sobre la 2.5.6 reproduce exactamente data/", same)

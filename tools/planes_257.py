@@ -183,7 +183,7 @@ def london_items(D):
     out.append(x.done())
     x = Item(D, *B, ["Qc7"], "pl_l2_qb6_re1", "londres", "ejecuta", "Contra ...Qb6: torre y caballo", "w", LINE_L + "Ejecuta")
     x.move("Lleva una torre al centro.", "La torre de f1.",
-           "Rfe1: la torre protege tu peón de e5 y deja libre f1 para tu caballo. Es la mejor del motor.",
+           "Rfe1: la torre deja libre f1 para tu caballo y, cuando se mueva tu alfil de e2, apoyará e5. Es la mejor del motor.",
            ["Rfe1"], alts=[("Bd1", "Bd1 también es buena según el motor. Aquí practicas Rfe1."),
                            ("Rfd1", "Rfd1 también es buena según el motor. Aquí practicas Rfe1.")],
            opp="b5")
@@ -194,7 +194,7 @@ def london_items(D):
     out.append(x.done())
     x = Item(D, *B, ["f5"], "pl_l2_qb6_f5", "londres", "ejecuta", "Contra ...Qb6: ...f5", "w", LINE_L + "Ejecuta")
     x.move("Su peón de f pasó al lado del tuyo de e5. ¿Qué haces?", "Al paso, o golpea su peón de c4.",
-           "exf6 al paso abre su enroque. b3 también es buena: cambia su peón de c4. Las dos son las mejores del motor.",
+           "exf6 al paso abre su enroque. b3 también es buena: ataca su peón de c4.",
            ["exf6", "b3"])
     out.append(x.done())
     # ── castiga ──
@@ -209,7 +209,7 @@ def london_items(D):
     out.append(x.done())
     x = Item(D, *B, ["Ncxe5"], "pl_l2_qb6_nxe5", "londres", "castiga", "Contra ...Qb6: ...Nxe5", "w", LINE_L + "Castiga")
     x.move("Su caballo comió tu peón de e5. ¿Qué haces?", "¿Cuántas piezas tuyas defendían e5?",
-           "Recupera: tu peón de d4, tu caballo de f3 y tu alfil de f4 defendían e5. Ganas una pieza.",
+           "Recupera: tu peón de d4, tu caballo de f3 y tu alfil de f4 defendían e5. Ganas una pieza por un peón.",
            ["Nxe5", "Bxe5", "dxe5"])
     out.append(x.done())
     return out
@@ -232,7 +232,7 @@ def scandi_items(D):
                            ("Rfe8", "Rfe8 también es buena según el motor. Aquí practicas la torre a d8.")],
            opp="a4")
     x.move("Ahora sí: golpea su centro.", "Un peón.",
-           "c5: con tu torre en d8, la ruptura llega con apoyo. Si dxc5, Nxc5 y tus piezas quedan activas. Es la mejor del motor.",
+           "c5: con tu torre en d8, la ruptura llega con apoyo. Si dxc5, Nxc5 y tus piezas quedan activas. Está entre las mejores del motor.",
            ["c5"], alts=[("h6", "h6 también es buena según el motor. Aquí practicas la ruptura c5."),
                          ("Rac8", "Rac8 también es buena según el motor. Aquí practicas la ruptura c5.")],
            ctx="Jugó a4.", arrows=[["c5", "d4", "y"]])

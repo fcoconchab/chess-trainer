@@ -5,12 +5,12 @@ Chrome con perfil de iPhone. 14 pruebas · todo OK
 | Grupo | Prueba | Estado | Detalle |
 |---|---|---|---|
 | Coherencia | sw.js y index.html declaran la misma versión | **OK** | ('2.9.2', '2.9.2') |
-| Coherencia | index.html ya no trae DATA adentro | **OK** | 488124 bytes |
+| Coherencia | index.html ya no trae DATA adentro | **OK** | 489701 bytes |
 | Coherencia | índice completo y todos los archivos en formato estándar (indentados) | **OK** | [] |
 | Coherencia | ningún archivo de datos va en una sola línea | **OK** | [] |
-| Igualdad | Python: data/ rearmado es byte a byte la línea DATA de la 2.5.4 (salvo RADAR, REP, LATER, PLAN, PLAN_META, SEGURA, MOTIVOS, NADA, CONVERTIR, cambiadas después) | **OK** | 652943 bytes |
-| Igualdad | navegador: loadData() es idéntico a DATA de la 2.5.4 (mismo orden, salvo RADAR, REP, LATER, PLAN, PLAN_META, SEGURA, MOTIVOS, NADA, CONVERTIR) | **OK** | {'same': True, 'keys': 23} |
-| Igualdad | navegador: DATA ya arrancada la app es idéntico en 2.5.4 y en la actual (salvo RADAR, REP, LATER, PLAN, PLAN_META, SEGURA, MOTIVOS, NADA, CONVERTIR) | **OK** | 936594 caracteres |
+| Igualdad | Python: data/ rearmado es byte a byte la línea DATA de la 2.5.4 (salvo RADAR, REP, LATER, PLAN, PLAN_META, SEGURA, MOTIVOS, NADA, CONVERTIR, MATE1, MATE2, DEFEND, CONCEPTOS, cambiadas después) | **OK** | 652943 bytes |
+| Igualdad | navegador: loadData() es idéntico a DATA de la 2.5.4 (mismo orden, salvo RADAR, REP, LATER, PLAN, PLAN_META, SEGURA, MOTIVOS, NADA, CONVERTIR, MATE1, MATE2, DEFEND, CONCEPTOS) | **OK** | {'same': True, 'keys': 23} |
+| Igualdad | navegador: DATA ya arrancada la app es idéntico en 2.5.4 y en la actual (salvo RADAR, REP, LATER, PLAN, PLAN_META, SEGURA, MOTIVOS, NADA, CONVERTIR, MATE1, MATE2, DEFEND, CONCEPTOS) | **OK** | 946922 caracteres |
 | Igualdad | sin errores en consola | **OK** | [] |
 | Paso 2.5.4 → actual | con la 2.5.4 abierta aparece Hay una versión nueva | **OK** | ('2.5.4', '2.5.4') |
 | Paso 2.5.4 → actual | Actualizar carga la 2.9.2 completa, sin aviso y solo con su caché | **OK** | {'v': '2.9.2', 'keys': 23, 'lines': 14, 'on': False, 'caches': ['ajedrez-v2.9.2']} |
