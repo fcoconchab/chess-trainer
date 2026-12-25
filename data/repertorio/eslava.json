@@ -420,7 +420,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: el blanco abrió el centro con e4 y respondiste con e5. Plan: cambia en d4 cuando te convenga y lleva las torres a d8 y e8."
+      "end": "Señal de contraataque: el blanco abrió el centro con e4 y respondiste con e5. Plan: cambia en d4 cuando te convenga, torre a e8 y dama a c7."
     },
     {
       "id": "esl_nf3",
@@ -998,7 +998,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: peón extra defendido y desarrollo sólido. Plan: saca el alfil a e7 o b4, enroca corto y haz valer tu mayoría en el flanco de dama."
+      "end": "Señal cumplida: peón extra defendido y desarrollo sólido. Plan: saca el alfil a b4, enroca corto y haz valer tu mayoría en el flanco de dama."
     },
     {
       "id": "esl_cambio",
@@ -1322,7 +1322,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: rey enrocado y simetría tranquila sin debilidades. Plan: lleva una torre a c8 y el caballo por a5 a c4, o busca cambios ordenados."
+      "end": "Señal cumplida: rey enrocado y simetría tranquila sin debilidades. Plan: lleva una torre a c8 y el caballo por a5 a c4. Si su dama llega a b5, primero a6."
     },
     {
       "id": "esl_e3",
@@ -2309,7 +2309,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: Regla B aplicada, rey enrocado y b7 a salvo. Plan: saca Nc6, lleva la torre a b8 o e8 y luego activa tu alfil de c8 por d7 o b7."
+      "end": "Señal cumplida: Regla B aplicada, rey enrocado y b7 a salvo. Plan: Nc6 y Na5, que ataca su dama de b3; después alfil a d7 y una torre a c8."
     },
     {
       "id": "esl_nc3_5qb3",
@@ -2573,7 +2573,7 @@
           ]
         }
       ],
-      "end": "Final sin damas e igualado. Tus peones de b7 y b6 quedaron doblados, pero la columna a es de tu torre. Plan: e6, Bd6 y f6 para controlar e5, y tu rey a d7 o e7: sin damas, el rey es una pieza más."
+      "end": "Final sin damas e igualado. Tus peones de b7 y b6 quedaron doblados, pero la columna a es de tu torre. Plan: e6, Bd6 y tu rey a e7: sin damas, el rey es una pieza más."
     },
     {
       "id": "esl_qb3",
@@ -3193,7 +3193,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: c5 rompió su centro con tus piezas desarrolladas. Plan: lleva la dama a b6 o a5 y una torre a c8."
+      "end": "Señal de contraataque: c5 rompió su centro con tus piezas desarrolladas. Plan: enroca corto, dama a b6 y una torre a c8. Si salta Ne5 o juega Ba6, cambia: Nxe5 o Bxa6."
     },
     {
       "id": "esl_nf3_e4",
@@ -4093,7 +4093,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: c5 abre el centro con su rey todavía en e2. Plan: cambia alfiles con Bxf4, que le dobla los peones de la columna f. Después Nc6 y una torre a c8. Cuanto más se abra, peor para su rey."
+      "end": "Señal de contraataque: c5 abre el centro con su rey todavía en e2. Plan: cambia alfiles con Bxf4, que le dobla los peones de la columna f. Después Nc6 y, si su dama sigue en b3, Na5 la ataca junto con su peón de c4. Cuanto más se abra, peor para su rey."
     },
     {
       "id": "esl_colle",
@@ -4435,7 +4435,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: el blanco abrió con e4 y respondiste con c5. Plan: cambia en d4 y lleva la dama y las torres al centro."
+      "end": "Señal de contraataque: el blanco abrió con e4 y respondiste con c5. Plan: cambia en d4 y saca el caballo a c6. Después, torres al centro."
     },
     {
       "id": "esl_2bg5",
@@ -6383,7 +6383,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: tu caballo en e4 manda en el centro. Plan: Nbd7 y luego b6 o e5 para romper su cadena de peones."
+      "end": "Señal de contraataque: tu caballo en e4 manda en el centro. Plan: Nbd7, a6 para frenar su peón de b y una torre a e8."
     },
     {
       "id": "esl_catalan_nh4",

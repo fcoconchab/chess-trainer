@@ -1251,7 +1251,7 @@
           ]
         }
       ],
-      "end": "Tu alfil quedó a salvo y tu caballo frena su peón de h. Plan: Nd7, Be7 y enroque; si cambia en h5 o en g6, recupera y sigue igual. Si su caballo de f3 se mueve, su dama también mira h5: cambia tú primero en g3 (Nxg3)."
+      "end": "Tu alfil quedó a salvo y tu caballo frena su peón de h. Plan: Nd7, Be7 y dama a c7. No enroques corto todavía: su peón de h4 y sus caballos ya apuntan ahí. Si cambia en h5 o en g6, recupera. Si su caballo de f3 se mueve, su dama también mira h5: cambia tú primero en g3 (Nxg3)."
     },
     {
       "id": "sc_nf3_3",
@@ -1923,7 +1923,7 @@
           ]
         }
       ],
-      "end": "Final sin damas e igualado. Plan: Re8, Nc6 y desarrollar el alfil de c8. Sin damas, tu rey puede ir al centro si hace falta."
+      "end": "Final sin damas e igualado. Plan: Re8, Nc6 y el alfil de c8 a e6. Sin damas, tu rey puede ir al centro si hace falta."
     },
     {
       "id": "sc_bdg",
@@ -2251,7 +2251,7 @@
           ]
         }
       ],
-      "end": "Peón de más y reyes en lados opuestos. Plan: b4, que echa a su caballo de c3, y a5 para sostener ese peón. Si empuja h4, cambia con Bxh6 el alfil que ataca a tu rey; si recupera con la dama, échala con Ng4. Si él cambia en g7, tu rey sigue bien defendido por los peones f7, g6 y h7.",
+      "end": "Peón de más y reyes en lados opuestos. Plan: b4, que echa a su caballo de c3, y a5 para sostener ese peón. Si ya jugó a3, no: primero Bb7. Si empuja h4, cambia con Bxh6 el alfil que ataca a tu rey; si recupera con la dama, échala con Ng4. Si él cambia en g7, tu rey sigue bien defendido por los peones f7, g6 y h7.",
       "extra": true,
       "shared": "bdg"
     },
@@ -2617,7 +2617,7 @@
           ]
         }
       ],
-      "end": "Estructura tipo Francesa con tu alfil fuera de la cadena. Plan: Rc8 por la columna c abierta, Nf5 contra d4 y f6 cuando tus piezas estén listas.",
+      "end": "Estructura tipo Francesa con tu alfil fuera de la cadena. Plan: Nf5 contra d4 y Rc8 por la columna c abierta. Si juega a3, cambia con Bxc3; si después de Nf5 juega Bg5, tapa con Be7.",
       "extra": true
     },
     {
@@ -3673,7 +3673,7 @@
           ]
         }
       ],
-      "end": "Final sin damas y sus peones del flanco de rey rotos. Plan: e6 y c6, que echa a su caballo de b5; después Be7 y enroque. Mientras ese caballo siga en b5, no muevas el tuyo de a6: cuida c7.",
+      "end": "Final sin damas y sus peones del flanco de rey rotos. Plan: e6 y c6, que echa a su caballo de b5; después lleva el tuyo de a6 a c7, juega Be7 y enroca corto. Si el suyo se va antes de c6, trae el tuyo a c5. Mientras siga en b5, no muevas el tuyo: cuida c7.",
       "extra": true
     },
     {
@@ -4654,7 +4654,7 @@
           ]
         }
       ],
-      "end": "Final sin damas, igualado. Tu caballo de b4 mira c2. Plan: si no cuida esa casilla, salta ahí; si la cuida, N8c6, que ataca d4. Después e6 y enroque largo.",
+      "end": "Final sin damas, igualado. Tu caballo de b4 mira c2. Plan: si no cuida esa casilla, salta ahí; si la cuida, N8c6, que ataca d4, y enroque largo. Si él avanza d5, lleva ese caballo a a5.",
       "extra": true
     },
     {
@@ -5677,7 +5677,7 @@
           ]
         }
       ],
-      "end": "Tu alfil de e4 ataca su torre de h1: si la descuida, cómetela. Pero si enroca, su caballo de c3 queda libre y puede comer tu alfil. Plan: alfil a d5; después Be7 o Bb4 y enroque.",
+      "end": "Tu alfil de e4 ataca su torre de h1: si la descuida, cómetela. Pero si enroca, su caballo de c3 queda libre y puede comer tu alfil. Plan: alfil a d5 y enroque largo, para sacar a tu rey del centro.",
       "extra": true
     }
   ],
