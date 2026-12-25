@@ -16,6 +16,7 @@ import copy, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chess
 import datos
+from fines_292 import FIN  # el texto final vive con los demás planes
 
 AFTER = "sc_2nc3"  # se inserta después de las otras segundas jugadas del blanco
 
@@ -60,9 +61,10 @@ BRANCH = {
          "exp": "Defiendes e5 con el alfil y despejas el camino para enrocar.",
          "wrongs": [
              W("Bc5", "Bc5? Qxc5: atacas la dama, pero ella se come tu alfil."),
-             W("Nc6", "Nc6? Nxe5 Nxe5 Qxe5+: te atacan dos y defiende uno, y pierdes el peón con jaque."),
+             W("Bg4", "Bg4? Nxe5: sacas el alfil, pero nadie defiende e5 y pierdes el peón."),
          ],
-         "alt": [W("Ng4", "Ng4 también es buena: vuelve a atacar la dama. Bd6 es más simple: defiende e5 y prepara el enroque.")]},
+         "alt": [W("Ng4", "Ng4 también es buena: vuelve a atacar la dama. Bd6 es más simple: defiende e5 y prepara el enroque."),
+                 W("Nc6", "Nc6 también es buena: entregas el peón y sigues algo mejor. Bd6 es más simple: lo defiende.")]},  # 2.9.2: pierde 2,3
         {"n": "Bc4", "isUser": False, "mn": 6, "exp": "Saca el alfil apuntando a f7."},
         {"n": "O-O", "isUser": True, "mn": 6,
          "exp": "Enroque en la jugada 6: rey a salvo antes de la 10, como dice tu regla. Y tu torre de f8 ya cuida f7.",
@@ -79,7 +81,7 @@ BRANCH = {
              W("Ne4", "Ne4? dxe4: el peón de d3 cuida e4 y pierdes el caballo."),
          ]},
     ],
-    "end": "Señal cumplida: rey enrocado en la jugada 6, caballos y alfil de d6 fuera, y quedas mejor (el motor da cerca de +0,8 a tu favor). Su dama ya se movió tres veces. Plan: h6 para que nada salte a g5, Na5 para cambiar su alfil de c4 (el que mira f7), Re8, y recién entonces tu alfil de c8. Si su dama va a otra casilla en la jugada 4, la idea es la misma: centro, piezas fuera y enroque.",
+    "end": FIN["sc_2qf3"],
     "extra": True,
     "ownPlan": True,  # el final muestra su propio plan (estructura con e5, no la casa c6-e6 de la línea principal)
 }

@@ -89,7 +89,7 @@ L["londres"] = {
             ("e4", "Abres el centro y amenazas seguir con e5.", "e4e5g")]),
         ("Caballo a e5", "d4 Nc6 Nf3 d5 Bf4 Bf5 e3 e6 c3 Bd6 Bd3 Bxf4 exf4 Nce7", [
             ("", "Tus peones de d4 y f4 cuidan e5: es una casilla para tu caballo.", "d4e5g f4e5g"),
-            ("Ne5", "Se instala en el centro y ningún peón lo echa con facilidad.", "e5f7g")]),
+            ("Ne5", "Se instala en el centro, cuidado por tus peones de d4 y f4.", "d4e5g f4e5g")]),
         ("Si cambia alfiles en g3", "d4 d5 Bf4 Nf6 e3 e6 Nd2 c5 c3 Nc6 Ngf3 Bd6 Bg3", [
             ("Bxg3", "Cambia su alfil por el tuyo.", ""),
             ("hxg3", "Comes con el peón de h: tu torre queda con la columna abierta hacia h7.", "h1h7g")]),
@@ -104,7 +104,7 @@ L["escandinava"] = {
         ("c8", "f5", "Bf5", "El alfil sale antes de e6. Si no, queda encerrado."),
         ("e7", "e6", "e6", "Ahora sí. Le abre paso al otro alfil."),
         ("c7", "c6", "c6", "Cuida d5 y b5, y le da salida a tu dama."),
-        ("f8", "b4", "Bb4", "Clava su caballo de c3."),
+        ("f8", "b4", "Bb4", "Ataca su caballo de c3."),
         ("x", "b4", "Bxc3", "Lo cambias por ese caballo cuando te ataque con a3."),
         ("a5", "c7", "Qc7", "La dama vuelve a casa, segura."),
         ("b8", "d7", "Nbd7", "El último caballo, apoyando al de f6."),
@@ -174,7 +174,7 @@ L["eslava"] = {
             ("e3", "Quiere recuperar el peón con el alfil.", "f1c4r"),
             ("b5", "Lo cuidas con b5.", "b5c4g")]),
         ("Regla A: si juega a4", "d4 d5 c4 c6 Nc3 Nf6 Nf3 dxc4", [
-            ("a4", "Te impide jugar b5.", "a4b5r"),
+            ("a4", "Frena tu b5.", "a4b5r"),
             ("Bf5", "Vuelves a tu casa de siempre: alfil afuera, después e6.", "e7e6g")]),
         ("Regla A: también con Bg5", "d4 d5 c4 c6 Nc3 Nf6", [
             ("Bg5", "El alfil también cuenta: salió antes que el tuyo.", "g5f6r"),
@@ -255,7 +255,7 @@ L["otras_b"] = {
     "plan": [
         ("Torres y ruptura", "c4 c6 Nf3 d5 e3 Nf6 b3 Bf5 Bb2 e6 Be2 h6 O-O Nbd7 d4 Bd6 Nc3 O-O", [
             ("", "Terminó la apertura. Tus torres van a c8 y e8.", "a8c8g f8e8g"),
-            ("", "Después rompes con e5 o c5 para despertar tus piezas.", "e6e5g c6c5g")]),
+            ("", "No rompas con e5 ni c5 mientras su peón de c4 ataque d5: pierdes un peón.", "c4d5r e6e5y c6c5y")]),
         ("Si vuelve a la Eslava", "c4 c6 Nf3 d5 e3 Nf6 b3 Bf5 Bb2 e6 Be2 h6 O-O Nbd7", [
             ("d4", "Si juega d4, ya es tu Eslava: sigues exactamente igual.", "")]),
     ],

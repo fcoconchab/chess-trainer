@@ -20,7 +20,7 @@
             "san": "Bxb5"
           }
         ],
-        "why": "Su dama en b5 no la defendía nadie (o la defendía algo que vale más). Pieza gratis. Sigue: 8. Bxb5 Bd7 9. h4 h6."
+        "why": "Su dama en b5 no la defendía nadie: la comes gratis. Sigue: 8. Bxb5 Bd7 9. h4 h6."
       }
     ]
   },
@@ -45,7 +45,7 @@
             "san": "Nxh5"
           }
         ],
-        "why": "Su dama en h5 no la defendía nadie (o la defendía algo que vale más). Pieza gratis. Sigue: 8... Nxh5 9. Bxe7 Qxe7 10. Nf3."
+        "why": "Su dama en h5 no la defendía nadie: la comes gratis. Sigue: 8... Nxh5 9. Bxe7 Qxe7 10. Nf3."
       }
     ]
   },
@@ -70,7 +70,7 @@
             "san": "Nxh7"
           }
         ],
-        "why": "Su alfil en h7 no lo defendía nadie (o lo defendía algo que vale más). Pieza gratis. Sigue: 10... Nxh7 11. h4 Ndf8 12. O-O-O."
+        "why": "Su alfil en h7 solo lo cuidaba su dama. Si te come el caballo, tu rey se come la dama. Sigue: 10... Nxh7 11. h4 Ndf8 12. O-O-O."
       }
     ]
   },
@@ -95,7 +95,7 @@
             "san": "Nxg4"
           }
         ],
-        "why": "Su dama en g4 no la defendía nadie (o la defendía algo que vale más). Pieza gratis. Sigue: 6... Nxg4 7. Bxe7 Qxe7 8. h3."
+        "why": "Su dama en g4 no la defendía nadie: la comes gratis. Sigue: 6... Nxg4 7. Bxe7 Qxe7 8. h3."
       }
     ]
   },
@@ -170,7 +170,7 @@
             "san": "Qxb7"
           }
         ],
-        "why": "Su peón en b7 no lo defendía nadie (o lo defendía algo que vale más). Pieza gratis. Sigue: 8. Qxb7 c6 9. Qxa8 Qc7."
+        "why": "Su peón en b7 no lo defendía nadie: lo comes gratis y tu dama ataca su torre de a8. Sigue: 8. Qxb7 c6 9. Qxa8 Qc7."
       }
     ]
   },
@@ -195,7 +195,7 @@
             "san": "Bxd5"
           }
         ],
-        "why": "Su caballo en d5 no lo defendía nadie (o lo defendía algo que vale más). Pieza gratis. Sigue: 8. Bxd5 g5 9. O-O Bg7."
+        "why": "Su caballo en d5 no lo defendía nadie: lo comes gratis. Sigue: 8. Bxd5 g5 9. O-O Bg7."
       }
     ]
   },
@@ -345,7 +345,7 @@
             "san": "Nxb8"
           }
         ],
-        "why": "Su dama de b8 está atacada por tu caballo de d7 y solo la defiende la torre: Nxb8 Rxb8 y ganas dama por caballo. Sigue: 11. Nxb8 Rxb8 12. Nc3 e6."
+        "why": "Su dama de b8 está atacada por tu caballo de d7. Si la comes, solo puede recapturar la torre, porque su caballo de c6 queda clavado: Nxb8 Rxb8 y ganas dama por caballo. Sigue: 11. Nxb8 Rxb8 12. Nc3 e6."
       }
     ]
   },

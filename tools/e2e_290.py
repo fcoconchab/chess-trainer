@@ -42,21 +42,25 @@ async def test_app(p, R):
         b, ctx, page, errs = await E7.open_app(p, srv, E7.Net()); await E7.idle(page)
         # ── la cuenta ──
         G = "Cuenta"; raw = await page.evaluate("""() => { const out = [], all = {}; for (const d in DECKS) { try { DECKS[d].items.forEach(i => all[i.id] = i); } catch (e) {} }
-          for (const k in DATA.LINEAS) { const it = all[k.slice(0, k.lastIndexOf(':'))], L = DATA.LINEAS[k]; if (!it) { out.push([k]); continue; } const f = L[0] ? otherTurn(it.fen) : it.fen, w = settle(f, L.slice(1), it.orient), z = w[w.length - 1]; out.push([k, f, it.orient, w.slice(1).map(s => uciOf(s.mv)), z.bal - w[0].bal, z.bal, pasoEnd(w, it.orient, false), !!z.hot]); } return out; }""")
+          for (const k in DATA.LINEAS) { const it = all[k.slice(0, k.lastIndexOf(':'))], L = DATA.LINEAS[k]; if (!it) { out.push([k]); continue; } const f = L[0] ? otherTurn(it.fen) : it.fen, w = settle(f, L.slice(1), it.orient), z = w[w.length - 1]; out.push([k, f, it.orient, w.slice(1).map(s => uciOf(s.mv)), z.bal - w[0].bal, z.bal, pasoEnd(w, it.orient, false), !!z.hot, !!w.open]); } return out; }""")
         bad = []
         for r in raw:
             if len(r) < 2: bad.append((r, "sin ejercicio")); continue
-            k, f, o, us, d, tot, txt, hot = r; bd = chess.Board(f); me = o == "w"; b0 = bal(bd, me); [bd.push_uci(u) for u in us]; dd = bal(bd, me) - b0
+            k, f, o, us, d, tot, txt, hot, abierta = r; bd = chess.Board(f); me = o == "w"; b0 = bal(bd, me); [bd.push_uci(u) for u in us]; dd = bal(bd, me) - b0
+            if abierta:  # 2.9.2: si la cuenta se asienta muy lejos, no da cifras
+                if txt: bad.append((k, txt))
+                continue
             if dd != d or bal(bd, me) != tot or (not bd.is_checkmate() and ((d < 0) != ("menos" in txt) or (d > 0) != ("Ganas" in txt))): bad.append((k, d, dd, txt))
         R.check(G, "%d líneas: puntos y texto iguales a un conteo aparte" % len(raw), not bad, bad[:3])
         # ── las dos posiciones del reporte ──
         G = "Reporte 22 dic"; IT = "i => { run = null; startDeck('dos', { items: [dosItem(DATA.AMENAZAS.find(m => m.id.endsWith(i)))] }); }"
         await page.evaluate(IT, "14004:26"); await page.wait_for_timeout(200); R.check(G, "su última jugada (f4) está marcada en el tablero", await page.evaluate("(() => { const c = [...document.querySelectorAll('.sq.last')]; return c.length === 1; })()"))
         await E.play(page, "d4", "e5"); await page.wait_for_function("run.answered"); await page.wait_for_timeout(150); t = await E.text(page, "#panel")
-        R.check(G, "dama por dama: dice que igual quedas con 3 puntos menos", "Pierdes caballo y dama; él, dama. Quedas con 3 puntos menos." in t, t)
+        # 2.9.2: las piezas se nombran de mayor a menor valor (dama y caballo)
+        R.check(G, "dama por dama: dice que igual quedas con 3 puntos menos", "Pierdes dama y caballo; él, dama. Quedas con 3 puntos menos." in t, t)
         n0 = await page.evaluate("JSON.stringify(Board.getPos())"); await page.click("#seeNext"); seen = []
         for _ in range(3): await page.click("#pfwd"); await page.wait_for_timeout(450); seen.append(await page.evaluate("[document.querySelector('.pnav b').textContent, document.querySelector('.pcount').textContent]"))
-        R.check(G, "tres pasos: él come el caballo, tú la dama, él la tuya", [s[0] for s in seen] == ["Él: dama come tu caballo", "Tú: dama come su dama", "Él: peón come tu dama"] and "Pierdes: caballo y dama · Él pierde: dama" in seen[2][1], seen)
+        R.check(G, "tres pasos: él come el caballo, tú la dama, él la tuya", [s[0] for s in seen] == ["Él: dama come tu caballo", "Tú: dama come su dama", "Él: peón come tu dama"] and "Pierdes: dama y caballo · Él pierde: dama" in seen[2][1], seen)
         await page.click("#pback"); a = await page.evaluate("[Board.pieceAt('e5'), document.getElementById('pfwd').disabled]"); await page.click("#panel"); still = await page.evaluate("!!document.getElementById('paso') && run.answered"); await page.click("#seeNext")
         R.check(G, "Atrás retrocede, tocar el panel no lo salta y Volver deja todo como estaba", a == ["bQ", False] and still and n0 == await page.evaluate("JSON.stringify(Board.getPos())") and await page.evaluate("document.querySelectorAll('#board svg g.r').length === 1"), a)
         await page.click("#seeNext"); await page.click("#pfwd"); await page.click("#next"); await page.wait_for_timeout(700); m = next(x for x in A if x["id"].endswith("14004:26"))
@@ -76,7 +80,7 @@ async def test_app(p, R):
             for i in ids:
                 r = await page.evaluate("""async ([k, id]) => { run = null; const it = DECKS[k].items.find(x => x.id === id); startDeck(k, { items: [it] }); const res = []; const w = ms => new Promise(r => setTimeout(r, ms));
                   for (let s = 0; s < curSteps().length; s++) { const has = !!DATA.LINEAS[id + ':' + run.step]; finishStep(false, 'Era prueba', curStep().why || it.why || 'x'); const b = document.getElementById('seeNext'); if (has && !b) res.push('sin botón ' + s);
-                    if (b) { b.click(); let c = 0; while (!document.getElementById('pfwd').disabled && c++ < 9) { document.getElementById('pfwd').click(); await w(5); } const e = document.querySelector('.pend'); if (!e || !e.textContent) res.push('sin resultado ' + s); res.push('T' + document.getElementById('paso').textContent); b.click(); }
+                    if (b) { b.click(); let c = 0; while (!document.getElementById('pfwd').disabled && c++ < 12) { document.getElementById('pfwd').click(); await w(5); } const e = document.querySelector('.pend'); if (!e || !e.textContent) res.push('sin resultado ' + s); res.push('T' + document.getElementById('paso').textContent); b.click(); }
                     if (s + 1 < curSteps().length) { advance(); await w(10); } } return res; }""", [k, i]); n += 1
                 e = [x for x in r if not x.startswith("T")] + [x for x in r if any(q in x for q in BAD)]
                 if e: bad.append((k, i, e[:2]))

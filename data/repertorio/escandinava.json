@@ -16,7 +16,7 @@
     "extra": [
       {
         "t": "Si el blanco enroca largo",
-        "d": "Nd5 es la mejor respuesta: ataca su caballo de c3 y cambia piezas."
+        "d": "Sigue con Nbd7 o Nd5: las dos son buenas. Con Nd5 atacas lo que haya en c3."
       },
       {
         "t": "Si persigue tu alfil con g4",
@@ -376,7 +376,7 @@
             },
             {
               "n": "Bg6",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             }
           ]
         },
@@ -578,7 +578,7 @@
             },
             {
               "n": "Qxc3",
-              "why": "Qxc3? Bxc3: comes, pero su alfil de d2 te recupera y al final pierdes una pieza."
+              "why": "Qxc3? Bxc3 y entregas la dama por un caballo."
             }
           ],
           "alt": [
@@ -649,7 +649,7 @@
           ]
         }
       ],
-      "end": "Llegaste a la misma posición que contra 5.Nf3: sigue igual con Bb4, Qc7, Nbd7 y enroque corto. Si salta Nd5 o Ne4, no comas (tu dama está a tiro de su alfil de d2): retírala con Qd8."
+      "end": "Llegaste a la misma posición que contra 5.Nf3: sigue igual con Bb4 (si no jugó a3), Qc7, Nbd7 y enroque corto. Si salta Nd5 o Ne4, no comas (tu dama está a tiro de su alfil de d2): retírala con Qd8."
     },
     {
       "id": "sc_8nd5",
@@ -926,7 +926,7 @@
           ]
         }
       ],
-      "end": "Cambiaste caballos y tu dama quedó activa en f6. Plan: Nd7 y Be7 para enrocar corto. Si 8.Ne4 Qd8 9.Nxf6+ Qxf6, llegas a esta misma posición."
+      "end": "Cambiaste caballos y tu dama quedó activa en f6. Plan: Bd6, Nd7 y enroque corto. Cuida esa dama: su alfil puede atacarla con Bg5, o desde c3 si después avanza d5. Si lo prepara con Bc3, h4 o Qc1, devuélvela a d8. Si 8.Ne4 Qd8 9.Nxf6+ Qxf6, llegas a esta misma posición."
     },
     {
       "id": "sc_8ne4",
@@ -1180,7 +1180,7 @@
             },
             {
               "n": "Bb4",
-              "why": "Bb4? tapa a tu dama, pero Nd6+ da jaque y después Nxb7: pierdes un peón y el enroque."
+              "why": "Bb4? tapa a tu dama, pero Nd6+ da jaque: si comes con Bxd6, Bxa5 se lleva tu dama, y si mueves el rey pierdes el enroque."
             }
           ],
           "alt": [
@@ -1240,7 +1240,7 @@
             },
             {
               "n": "Qxd4",
-              "why": "Qxd4? Nxd4: comes, pero su caballo de f3 te recupera y al final pierdes mucho material."
+              "why": "Qxd4? Nxd4 y entregas la dama por un peón."
             }
           ],
           "alt": [
@@ -1251,7 +1251,7 @@
           ]
         }
       ],
-      "end": "Tu alfil quedó a salvo y tu caballo frena su peón de h. Plan: Nd7, Be7 y enroque; si cambia en h5 o en g6, recupera y sigue igual."
+      "end": "Tu alfil quedó a salvo y tu caballo frena su peón de h. Plan: Nd7, Be7 y dama a c7. No enroques corto todavía: su peón de h4 y sus caballos ya apuntan ahí. Si cambia en h5 o en g6, recupera. Si su caballo de f3 se mueve, su dama también mira h5: cambia tú primero en g3 (Nxg3)."
     },
     {
       "id": "sc_nf3_3",
@@ -1461,11 +1461,11 @@
           "wrongs": [
             {
               "n": "Bxh3",
-              "why": "Bxh3? gxh3 g5 Nxg5 y pierdes el alfil."
+              "why": "Bxh3? gxh3 y entregas el alfil por un peón."
             },
             {
               "n": "Qxd4",
-              "why": "Qxd4? cxd4: comes, pero su peón de c3 te recupera y al final pierdes mucho material."
+              "why": "Qxd4? cxd4 y entregas la dama por un peón."
             }
           ]
         },
@@ -1487,7 +1487,7 @@
             },
             {
               "n": "Qxd4",
-              "why": "Qxd4? cxd4: comes, pero su peón de c3 te recupera y al final pierdes mucho material."
+              "why": "Qxd4? cxd4 y entregas la dama por un peón."
             }
           ],
           "alt": [
@@ -1515,11 +1515,11 @@
           "wrongs": [
             {
               "n": "Be7",
-              "why": "Be7? hxg4 exd4 g5: entregas el alfil y su peón echa a tu caballo de f6."
+              "why": "Be7? hxg4: se come tu alfil de g4, y con hxg4 solo recuperas un peón."
             },
             {
               "n": "Ng8",
-              "why": "Ng8? dxe5: pierdes un peón y deshaces tu desarrollo."
+              "why": "Ng8? dxe5: pierdes un peón, deshaces tu desarrollo y tu alfil de g4 sigue atacado."
             }
           ]
         },
@@ -1684,7 +1684,7 @@
             },
             {
               "n": "Bg4",
-              "why": "Bg4? Qxg4 y al final pierdes dos peones."
+              "why": "Bg4? Qxg4: su dama de d1 se come tu alfil."
             }
           ],
           "alt": [
@@ -1923,7 +1923,7 @@
           ]
         }
       ],
-      "end": "Final sin damas e igualado. Plan: Re8, Nc6 y desarrollar el alfil de c8. Sin damas, tu rey puede ir al centro si hace falta."
+      "end": "Final sin damas e igualado. Plan: Re8, Nc6 y el alfil de c8 a e6. Sin damas, tu rey puede ir al centro si hace falta."
     },
     {
       "id": "sc_bdg",
@@ -2064,13 +2064,13 @@
             },
             {
               "n": "Qd5",
-              "why": "Qd5? Nxd5 y al final pierdes mucho material."
+              "why": "Qd5? Nxd5 y entregas la dama por un caballo."
             }
           ],
           "alt": [
             {
               "n": "a6",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             },
             {
               "n": "c6",
@@ -2078,7 +2078,7 @@
             },
             {
               "n": "Be6",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             },
             {
               "n": "Bf5",
@@ -2142,7 +2142,7 @@
           "alt": [
             {
               "n": "c5",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             },
             {
               "n": "O-O",
@@ -2236,7 +2236,7 @@
           "wrongs": [
             {
               "n": "e5",
-              "why": "e5? Bxg7 Kxg7 dxe5 y pierdes un peón."
+              "why": "e5? Bxg7 Kxg7 dxe5: pierdes un peón, y el suyo ataca tu caballo de f6."
             },
             {
               "n": "Ne5",
@@ -2251,7 +2251,7 @@
           ]
         }
       ],
-      "end": "Peón de más y reyes en lados opuestos. Plan: b4 y Bb7 contra su rey; si cambia en g7, tu rey sigue bien defendido por los peones f7, g6 y h7.",
+      "end": "Peón de más y reyes en lados opuestos. Plan: b4, que echa a su caballo de c3, y a5 para sostener ese peón. Si ya jugó a3, no: primero Bb7. Si empuja h4, cambia con Bxh6 el alfil que ataca a tu rey; si recupera con la dama, échala con Ng4. Si él cambia en g7, tu rey sigue bien defendido por los peones f7, g6 y h7.",
       "extra": true,
       "shared": "bdg"
     },
@@ -2318,7 +2318,7 @@
             },
             {
               "n": "Nf6",
-              "why": "Nf6? exf6 y al final pierdes dos peones."
+              "why": "Nf6? exf6 y entregas el caballo por un peón."
             }
           ],
           "alt": [
@@ -2414,7 +2414,7 @@
             },
             {
               "n": "Qg5",
-              "why": "Qg5? Bxg5 y al final pierdes mucho material."
+              "why": "Qg5? Bxg5: su alfil de c1 se come tu dama."
             }
           ],
           "alt": [
@@ -2617,7 +2617,7 @@
           ]
         }
       ],
-      "end": "Estructura tipo Francesa con tu alfil fuera de la cadena. Plan: Rc8 por la columna c abierta, Nf5 contra d4 y f6 cuando tus piezas estén listas.",
+      "end": "Estructura tipo Francesa con tu alfil fuera de la cadena. Plan: Nf5 contra d4 y Rc8 por la columna c abierta. Si juega a3, cambia con Bxc3; si después de Nf5 juega Bg5, tapa con Be7.",
       "extra": true
     },
     {
@@ -2809,7 +2809,7 @@
             },
             {
               "n": "Be6",
-              "why": "Be6? Bxe6 y al final pierdes un peón."
+              "why": "Be6? Bxe6 fxe6: te quedan dos peones doblados en la columna e."
             }
           ]
         },
@@ -2925,7 +2925,7 @@
             },
             {
               "n": "Qf6",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             }
           ]
         },
@@ -2972,7 +2972,7 @@
           "mn": 11
         }
       ],
-      "end": "Ganaste espacio en el centro con d4 y e5. Plan: libera tu alfil de f8 moviendo el caballo de e7 (Nec6), refuerza e5 con f6 o Qd6, y juega b5 si su alfil sigue en a2.",
+      "end": "Ganaste espacio en el centro con d4 y e5. Plan: libera tu alfil de f8 moviendo el caballo de e7 (Nec6), refuerza e5 con Qd6 y saca ese alfil por e7.",
       "extra": true
     },
     {
@@ -3109,14 +3109,18 @@
               "why": "Bc5? Qxc5: atacas la dama, pero ella se come tu alfil."
             },
             {
-              "n": "Nc6",
-              "why": "Nc6? Nxe5 Nxe5 Qxe5+: te atacan dos y defiende uno, y pierdes el peón con jaque."
+              "n": "Bg4",
+              "why": "Bg4? Nxe5: sacas el alfil, pero nadie defiende e5 y pierdes el peón."
             }
           ],
           "alt": [
             {
               "n": "Ng4",
               "why": "Ng4 también es buena: vuelve a atacar la dama. Bd6 es más simple: defiende e5 y prepara el enroque."
+            },
+            {
+              "n": "Nc6",
+              "why": "Nc6 también es buena: entregas el peón y sigues algo mejor. Bd6 es más simple: lo defiende."
             }
           ]
         },
@@ -3171,7 +3175,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: rey enrocado en la jugada 6, caballos y alfil de d6 fuera, y quedas mejor (el motor da cerca de +0,8 a tu favor). Su dama ya se movió tres veces. Plan: h6 para que nada salte a g5, Na5 para cambiar su alfil de c4 (el que mira f7), Re8, y recién entonces tu alfil de c8. Si su dama va a otra casilla en la jugada 4, la idea es la misma: centro, piezas fuera y enroque.",
+      "end": "Señal cumplida: rey enrocado en la jugada 6, caballos y alfil de d6 fuera, y quedas mejor (el motor da cerca de +0,8 a tu favor). Su dama ya se movió tres veces. Plan: Na5 para cambiar su alfil de c4 (el que mira f7), h6 para que nada salte a g5, Re8, y recién entonces tu alfil de c8. Si enroca, salta con Nd4: ataca c2. Si su dama va a otra casilla en la jugada 4, la idea es la misma: centro, piezas fuera y enroque.",
       "extra": true,
       "ownPlan": true
     },
@@ -3549,7 +3553,7 @@
         {
           "n": "d3",
           "isUser": false,
-          "exp": "Juega d3 en vez de d4: su caballo de c3 no queda clavado.",
+          "exp": "Juega d3 en vez de d4: ocupa menos centro. Su caballo de c3 queda clavado igual, por tu dama de a5.",
           "mn": 6
         },
         {
@@ -3564,7 +3568,7 @@
             },
             {
               "n": "Qe5+",
-              "why": "Qe5+? Nxe5 y al final pierdes mucho material."
+              "why": "Qe5+? Nxe5: su caballo de f3 se come tu dama."
             }
           ],
           "alt": [
@@ -3669,7 +3673,7 @@
           ]
         }
       ],
-      "end": "Final sin damas y sus peones del flanco de rey rotos. Plan: e6, Be7 y enroque; tu caballo de a6 vuelve al juego por c5.",
+      "end": "Final sin damas y sus peones del flanco de rey rotos. Plan: e6 y c6, que echa a su caballo de b5; después lleva el tuyo de a6 a c7, juega Be7 y enroca corto. Si el suyo se va antes de c6, trae el tuyo a c5. Mientras siga en b5, no muevas el tuyo: cuida c7.",
       "extra": true
     },
     {
@@ -3929,7 +3933,7 @@
           "wrongs": [
             {
               "n": "e5",
-              "why": "e5? dxe5 y pierdes un peón."
+              "why": "e5? dxe5: pierdes un peón, y el suyo ataca tu caballo de f6."
             },
             {
               "n": "e6",
@@ -3989,11 +3993,11 @@
           "wrongs": [
             {
               "n": "O-O",
-              "why": "O-O? Bxb7 Bxb7 Rxb7 y pierdes un peón."
+              "why": "O-O? Bxb7 Bxb7 Rxb7: no recuperaste el caballo que te comió en a6, y además pierdes un peón."
             },
             {
               "n": "c6",
-              "why": "c6? Bxb7 Bxb7 Rxb7 y pierdes un peón."
+              "why": "c6? Bxb7 Bxb7 Rxb7: no recuperaste el caballo que te comió en a6, y además pierdes un peón."
             }
           ]
         },
@@ -4030,7 +4034,7 @@
           ]
         }
       ],
-      "end": "Peón de más. Plan: Bb7, Rb8 por la columna b, c5 contra d4 y cambiar piezas: en un final el peón extra decide.",
+      "end": "Peón de más. Plan: alfil a e6, c5 contra su peón de d4 y cambiar piezas: en un final el peón extra decide. No lleves el alfil a b7: su torre de b1 se lo come.",
       "extra": true
     },
     {
@@ -4206,11 +4210,11 @@
             },
             {
               "n": "c6",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             },
             {
               "n": "Bf5",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             }
           ]
         },
@@ -4322,7 +4326,7 @@
           "wrongs": [
             {
               "n": "e5",
-              "why": "e5? Nxe5 y pierdes un peón."
+              "why": "e5? Nxe5: si comes con Qxe5, Re1 clava tu dama contra tu rey."
             },
             {
               "n": "c6",
@@ -4331,12 +4335,12 @@
           ]
         }
       ],
-      "end": "Desarrollo completo y la columna f abierta para tu torre. Plan: enroque corto, Rf8 y presión sobre f2; tu caballo de b4 molesta en c2 y d3.",
+      "end": "Desarrollo completo y la columna f abierta para tu torre. Plan: enroque corto, que deja tu torre en esa columna, y presión sobre f2; tu caballo de b4 molesta en c2 y d3.",
       "extra": true
     },
     {
       "id": "sc_bb5",
-      "name": "5.Bb5+ (clava)",
+      "name": "5.Bb5+ (jaque)",
       "weight": 6,
       "moves": [
         {
@@ -4650,7 +4654,7 @@
           ]
         }
       ],
-      "end": "Final sin damas, igualado. Plan: e6, Nc6 y enroque largo o el rey a e7; tu caballo de b4 vigila c2 y d3.",
+      "end": "Final sin damas, igualado. Tu caballo de b4 mira c2. Plan: si no cuida esa casilla, salta ahí; si la cuida, N8c6, que ataca d4, y enroque largo. Si él avanza d5, lleva ese caballo a a5.",
       "extra": true
     },
     {
@@ -4852,7 +4856,7 @@
             },
             {
               "n": "Qxc3+",
-              "why": "Qxc3+? bxc3: comes, pero su peón de b2 te recupera y al final pierdes una torre."
+              "why": "Qxc3+? bxc3 y entregas la dama por un caballo."
             }
           ]
         },
@@ -4881,18 +4885,18 @@
         {
           "n": "Rg1",
           "isUser": false,
-          "exp": "Torre a la columna g abierta: mira g7.",
+          "exp": "Torre a la columna g, donde ya no tiene peón: mira g7.",
           "mn": 8
         },
         {
           "n": "h6",
           "isUser": true,
-          "exp": "Controlas g5: así su torre o su alfil no pueden atacar tu alfil desde g5.",
+          "exp": "Controlas g5: así su torre no puede ir ahí a atacar tu alfil, ni su alfil a atacar tu caballo de f6.",
           "mn": 8,
           "wrongs": [
             {
               "n": "e5",
-              "why": "e5? dxe5 y pierdes un peón."
+              "why": "e5? dxe5: pierdes un peón, y el suyo ataca tu caballo de f6."
             },
             {
               "n": "Ng4",
@@ -4914,7 +4918,7 @@
           "wrongs": [
             {
               "n": "e5",
-              "why": "e5? dxe5 y pierdes un peón."
+              "why": "e5? dxe5: pierdes un peón, y el suyo ataca tu caballo de f6."
             },
             {
               "n": "Ng4",
@@ -4928,7 +4932,7 @@
             },
             {
               "n": "g6",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             }
           ]
         },
@@ -4939,9 +4943,9 @@
           "mn": 10
         },
         {
-          "n": "e6",
+          "n": "O-O-O",
           "isUser": true,
-          "exp": "Abres tu alfil de f8. Peón de más.",
+          "exp": "Enrocas largo: tu rey sale del centro y el suyo sigue ahí. Tienes un peón de más.",
           "mn": 10,
           "wrongs": [
             {
@@ -4955,25 +4959,13 @@
           ],
           "alt": [
             {
-              "n": "O-O-O",
-              "why": "O-O-O también es muy buena: tu rey se va al flanco de dama."
-            },
-            {
-              "n": "Qb6",
-              "why": "Igual de buena según el motor."
-            },
-            {
-              "n": "g6",
-              "why": "Igual de buena según el motor."
-            },
-            {
-              "n": "a6",
-              "why": "Igual de buena según el motor."
+              "n": "e6",
+              "why": "e6 también te deja ganando, pero enrocar es más fuerte según el motor."
             }
           ]
         }
       ],
-      "end": "Peón de más y su rey sin enrocar. Plan: Be7 y enroque, y abrir el centro con c5 o e5 mientras su rey siga en el centro.",
+      "end": "Peón de más, tu rey ya enrocado y el suyo en el centro. Plan: e5 para abrir el centro mientras su rey siga ahí. Si su caballo de c3 salta a b5 o a e4, su alfil de d2 ataca tu dama: llévala a b6.",
       "extra": true
     },
     {
@@ -5362,7 +5354,7 @@
           ]
         }
       ],
-      "end": "Reyes en lados opuestos por venir. Plan: Nxc3 si te deja, enroque corto y b5-b4 contra su rey en c1. No cambies damas salvo que ganes material.",
+      "end": "Tu caballo de d5 ataca su alfil de c3 y el de d7 ataca su caballo de e5. Plan: cambia caballos con Nxe5 y después, si puedes, come en c3 y enroca. Si él come en d5, recupera con cxd5.",
       "extra": true
     },
     {
@@ -5570,7 +5562,7 @@
           "alt": [
             {
               "n": "Be6",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             }
           ]
         },
@@ -5592,7 +5584,7 @@
             },
             {
               "n": "Bxc2",
-              "why": "Bxc2? Bxf7+ y pierdes un peón."
+              "why": "Bxc2? Bxf7+ Kd8 Qxc2: comes un peón, pero pierdes tu alfil."
             }
           ]
         },
@@ -5614,7 +5606,7 @@
             },
             {
               "n": "Nd5",
-              "why": "Nd5? Bxd5 y pierdes el caballo."
+              "why": "Nd5? gxf5: tu alfil de f5 ya estaba atacado y no lo salvaste."
             }
           ]
         },
@@ -5685,7 +5677,7 @@
           ]
         }
       ],
-      "end": "Posición jugable: tu alfil de e4 es muy activo. Plan: Bb4 o Be7 y enroque, y presión sobre su torre de h1 y su peón de c2.",
+      "end": "Tu alfil de e4 ataca su torre de h1: si la descuida, cómetela. Pero si enroca, su caballo de c3 queda libre y puede comer tu alfil. Plan: alfil a d5 y enroque largo, para sacar a tu rey del centro.",
       "extra": true
     }
   ],
@@ -5807,7 +5799,7 @@
           "b4"
         ],
         "san": "Bb4",
-        "di": "Clava su caballo de c3."
+        "di": "Ataca su caballo de c3."
       },
       {
         "fen": "rn2k2r/pp3ppp/2p1pn2/q4b2/8/8/8/8",

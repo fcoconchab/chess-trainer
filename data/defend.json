@@ -52,7 +52,7 @@
             "san": "f5"
           }
         ],
-        "why": "Contra Qf3 la defensa es una pieza que cubra f7: Nf6 (la mejor, desarrolla y ataca la dama), Qf6 o f5. Qe7, Nh6 y f6 también paran el mate, pero son peores. Mira por dónde viene la dama antes de elegir la defensa."
+        "why": "Contra Qf3 la defensa es una pieza que cubra f7: Nf6 (la mejor: desarrolla y tapa la columna f), Qf6 o f5. Qe7, Nh6 y f6 también paran el mate, pero son peores. Mira por dónde viene la dama antes de elegir la defensa."
       }
     ]
   },
@@ -203,7 +203,7 @@
       {
         "kind": "move",
         "ask": "Te amenazan. ¿Cómo lo paras?",
-        "hint": "Amenaza Nxf7: horquilla a dama y torre. Y si el rey come, Qf3+.",
+        "hint": "Amenaza Nxf7: ataca a la vez tu dama y tu torre, y su alfil de c4 defiende el caballo.",
         "sols": [
           {
             "from": "d7",
@@ -211,7 +211,7 @@
             "san": "d5"
           }
         ],
-        "why": "La respuesta es d5, que bloquea el alfil y ataca. Esta es la misma trampa que tú usas con blancas: reconócela desde el otro lado."
+        "why": "La respuesta es d5: tapa la diagonal de su alfil hacia f7 y lo ataca."
       }
     ]
   },

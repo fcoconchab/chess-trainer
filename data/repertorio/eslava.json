@@ -4,7 +4,7 @@
   "color": "black",
   "line": "1.d4 d5 2.c4 c6",
   "concept": {
-    "idea": "Es el mismo esquema que ya usas en la Escandinava: peones en d5 y c6, caballo a f6, alfil de c8 a f5 antes de jugar e6, y enroque corto. Así aprendes una sola estructura contra 1.e4 y contra 1.d4.",
+    "idea": "Es casi el mismo esquema que ya usas en la Escandinava: peón a c6, caballo a f6, alfil de c8 a f5 antes de jugar e6, y enroque corto. Aquí tienes además un peón en d5. Así aprendes una sola estructura contra 1.e4 y contra 1.d4.",
     "setup": "d5, c6, Nf6, Bf5 (antes de e6), e6, Be7, Nbd7 y enroque corto. Solo cambias este orden en cinco situaciones simples (reglas A, B, C, D y E).",
     "trap": "Vigila b7 ante Qb3 (Regla B: cuenta d5. Si tu peón de c6 lo sostiene, Qb6; si ya cambiaron en d5 con su caballo en c3, retira Bc8; si su dama llega a b3 antes de tu Bf5, dxc4). Y si su alfil ya está en d3, nunca juegues Bf5?? (Regla E: nada recaptura en f5; juega e6 o Bg4).",
     "signal": "Rey enrocado, cadena c6-d5-e6 sólida, alfil de casillas claras fuera o cambiado y caballos desarrollados.",
@@ -89,11 +89,11 @@
           "wrongs": [
             {
               "n": "Bg4",
-              "why": "Bg4? cxd5 y pierdes un peón."
+              "why": "Bg4? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             },
             {
               "n": "Qd7",
-              "why": "Qd7? cxd5 y pierdes un peón."
+              "why": "Qd7? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             }
           ],
           "alt": [
@@ -193,11 +193,11 @@
           "wrongs": [
             {
               "n": "Ne4",
-              "why": "Ne4? Qb3 ataca b7 antes de asegurar el centro y deja al blanco con clara ventaja."
+              "why": "Ne4? Qb3: su dama ataca b7, que nadie cuida."
             },
             {
               "n": "Qd7",
-              "why": "Qd7? cxd5 y pierdes un peón."
+              "why": "Qd7? Ne5: su caballo ataca tu dama, que tiene que moverse otra vez."
             }
           ],
           "alt": [
@@ -225,11 +225,11 @@
           "wrongs": [
             {
               "n": "Qc7",
-              "why": "Qc7? Bxf5 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qc7? Bxf5 exf5: te quedan peones doblados en la columna f y tu peón de d5 pierde el apoyo del de e6."
             },
             {
               "n": "Qc8",
-              "why": "Qc8? Bxf5 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qc8? Bxf5 exf5: te quedan peones doblados en la columna f y tu peón de d5 pierde el apoyo del de e6."
             }
           ],
           "alt": [
@@ -301,7 +301,7 @@
             },
             {
               "n": "Nc5",
-              "why": "Nc5? dxc5 y al final pierdes dos peones."
+              "why": "Nc5? dxc5 y entregas el caballo por un peón."
             }
           ],
           "alt": [
@@ -347,7 +347,7 @@
             },
             {
               "n": "Qb6",
-              "why": "También es igual de fuerte atacando b2. Tu repertorio saca primero el alfil a f5."
+              "why": "Qb6 también es buena según el motor. Tu repertorio juega O-O."
             },
             {
               "n": "h6",
@@ -373,7 +373,7 @@
             },
             {
               "n": "Bc5",
-              "why": "Bc5? dxc5 y pierdes el alfil."
+              "why": "Bc5? dxc5 Nxc5: entregas el alfil y solo recuperas peones."
             }
           ],
           "alt": [
@@ -420,7 +420,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: el blanco abrió el centro con e4 y respondiste con e5. Plan: cambia en d4 cuando te convenga y lleva las torres a d8 y e8."
+      "end": "Señal de contraataque: el blanco abrió el centro con e4 y respondiste con e5. Plan: cambia en d4 cuando te convenga, torre a e8 y dama a c7."
     },
     {
       "id": "esl_nf3",
@@ -473,11 +473,11 @@
           "wrongs": [
             {
               "n": "Bg4",
-              "why": "Bg4? cxd5 y pierdes un peón."
+              "why": "Bg4? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             },
             {
               "n": "Qd7",
-              "why": "Qd7? cxd5 y pierdes un peón."
+              "why": "Qd7? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             }
           ],
           "alt": [
@@ -668,7 +668,7 @@
         {
           "n": "O-O",
           "isUser": true,
-          "exp": "Enrocas corto con todas tus piezas activas y sin debilidades.",
+          "exp": "Enrocas corto: tu rey queda a salvo. Te falta sacar el caballo de b8.",
           "mn": 8,
           "wrongs": [
             {
@@ -677,7 +677,7 @@
             },
             {
               "n": "Bxc3",
-              "why": "Bxc3? bxc3 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Bxc3? bxc3: cambias tu alfil por su caballo sin que te obliguen, y él se queda con sus dos alfiles."
             }
           ],
           "alt": [
@@ -709,7 +709,7 @@
             },
             {
               "n": "e5",
-              "why": "e5? dxe5 y el rival toma una clara ventaja."
+              "why": "e5? dxe5: regalas el peón y el suyo ataca tu caballo de f6."
             }
           ],
           "alt": [
@@ -728,7 +728,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: tu caballo en e4 frena su ruptura. Plan: Nbd7 y luego e5 o c5 para golpear el centro."
+      "end": "Señal de contraataque: tu caballo en e4 frena su ruptura. Plan: primero mira si atacó una pieza tuya (el alfil de f5, el de b4 o ese caballo) y sálvala. Si no, Nbd7 y después e5 o c5 para golpear el centro."
     },
     {
       "id": "esl_bg5",
@@ -781,11 +781,11 @@
           "wrongs": [
             {
               "n": "Bg4",
-              "why": "Bg4? cxd5 y pierdes un peón."
+              "why": "Bg4? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             },
             {
               "n": "Qd7",
-              "why": "Qd7? cxd5 y pierdes un peón."
+              "why": "Qd7? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             }
           ],
           "alt": [
@@ -838,7 +838,7 @@
         {
           "n": "Bg5",
           "isUser": false,
-          "exp": "Clava tu caballo antes de que saques el alfil: aplica la Regla A.",
+          "exp": "Ataca tu caballo de f6: aplica la Regla A.",
           "mn": 4
         },
         {
@@ -849,11 +849,11 @@
           "wrongs": [
             {
               "n": "Qc7",
-              "why": "Qc7? Bxf6 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qc7? Bxf6 exf6 cxd5: te quedan peones doblados y pierdes un peón."
             },
             {
               "n": "Qd6",
-              "why": "Qd6? e3 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qd6? e3: tu dama salió temprano y queda a tiro de su alfil, que puede atacarla desde f4."
             }
           ],
           "alt": [
@@ -903,7 +903,7 @@
             },
             {
               "n": "bxa4",
-              "why": "bxa4? Qxa4 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "bxa4? Qxa4: recupera el peón, y tu peón de c4 queda sin defensa."
             }
           ]
         },
@@ -916,7 +916,7 @@
         {
           "n": "a5",
           "isUser": true,
-          "exp": "Sostienes el peón de b5 y ganas espacio en el flanco de dama.",
+          "exp": "Frenas a5, que echaría a tu dama de b6, y ganas espacio en el flanco de dama. Tu dama y tu peón de c6 cuidan b5.",
           "mn": 7,
           "wrongs": [
             {
@@ -961,7 +961,7 @@
             },
             {
               "n": "bxa4",
-              "why": "bxa4? Ne5 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "bxa4? Ne5: tu peón de b5 cuidaba c4. Al irse, su caballo y su alfil lo atacan y nadie lo defiende."
             }
           ],
           "alt": [
@@ -993,12 +993,12 @@
             },
             {
               "n": "bxa4",
-              "why": "bxa4? Ne5 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "bxa4? Nd2: tu peón de b5 cuidaba c4. Al irse, su caballo y su alfil lo atacan y nadie lo defiende."
             }
           ]
         }
       ],
-      "end": "Señal cumplida: peón extra defendido y desarrollo sólido. Plan: saca el alfil a e7 o b4, enroca corto y haz valer tu mayoría en el flanco de dama."
+      "end": "Señal cumplida: peón extra defendido y desarrollo sólido. Plan: saca el alfil a b4, enroca corto y haz valer tu mayoría en el flanco de dama."
     },
     {
       "id": "esl_cambio",
@@ -1051,11 +1051,11 @@
           "wrongs": [
             {
               "n": "Bg4",
-              "why": "Bg4? cxd5 y pierdes un peón."
+              "why": "Bg4? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             },
             {
               "n": "Qd7",
-              "why": "Qd7? cxd5 y pierdes un peón."
+              "why": "Qd7? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             }
           ],
           "alt": [
@@ -1083,11 +1083,11 @@
           "wrongs": [
             {
               "n": "Qxd5",
-              "why": "Qxd5? Nc3 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qxd5? Nc3: su caballo sale atacando tu dama, que tiene que moverse otra vez."
             },
             {
               "n": "Qa5+",
-              "why": "Qa5+? Bd2 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qa5+? Bd2: tapa el jaque atacando tu dama, que tiene que moverse otra vez."
             }
           ]
         },
@@ -1213,7 +1213,7 @@
             },
             {
               "n": "Qa5",
-              "why": "Qa5? Qb3 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qa5? Qb3: su dama ataca b7, que nadie cuida."
             }
           ]
         },
@@ -1317,12 +1317,12 @@
             },
             {
               "n": "Qb6",
-              "why": "También es igual de fuerte atacando b2. Tu repertorio saca primero el alfil a f5."
+              "why": "Qb6 también es buena según el motor: ataca b2. Tu repertorio juega O-O."
             }
           ]
         }
       ],
-      "end": "Señal cumplida: rey enrocado y simetría tranquila sin debilidades. Plan: lleva una torre a c8, coloca el caballo en a5-c4 o busca cambios ordenados."
+      "end": "Señal cumplida: rey enrocado y simetría tranquila sin debilidades. Plan: lleva una torre a c8 y el caballo por a5 a c4. Si su dama llega a b5, primero a6."
     },
     {
       "id": "esl_e3",
@@ -1375,11 +1375,11 @@
           "wrongs": [
             {
               "n": "Bg4",
-              "why": "Bg4? cxd5 y pierdes un peón."
+              "why": "Bg4? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             },
             {
               "n": "Qd7",
-              "why": "Qd7? cxd5 y pierdes un peón."
+              "why": "Qd7? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             }
           ],
           "alt": [
@@ -1475,11 +1475,11 @@
           "wrongs": [
             {
               "n": "Ne4",
-              "why": "Ne4? Qb3 ataca b7 antes de asegurar el centro y deja al blanco con clara ventaja."
+              "why": "Ne4? Qb3: su dama ataca b7, que nadie cuida."
             },
             {
               "n": "Qd7",
-              "why": "Qd7? cxd5 y pierdes un peón."
+              "why": "Qd7? Ne5: su caballo ataca tu dama, que tiene que moverse otra vez."
             }
           ],
           "alt": [
@@ -1507,11 +1507,11 @@
           "wrongs": [
             {
               "n": "Qc7",
-              "why": "Qc7? Bxf5 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qc7? Bxf5 exf5: te quedan peones doblados en la columna f y tu peón de d5 pierde el apoyo del de e6."
             },
             {
               "n": "Qc8",
-              "why": "Qc8? Bxf5 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qc8? Bxf5 exf5: te quedan peones doblados en la columna f y tu peón de d5 pierde el apoyo del de e6."
             }
           ],
           "alt": [
@@ -1583,7 +1583,7 @@
             },
             {
               "n": "Nc5",
-              "why": "Nc5? dxc5 y al final pierdes dos peones."
+              "why": "Nc5? dxc5 y entregas el caballo por un peón."
             }
           ],
           "alt": [
@@ -1629,7 +1629,7 @@
             },
             {
               "n": "Qb6",
-              "why": "También es igual de fuerte atacando b2. Tu repertorio saca primero el alfil a f5."
+              "why": "Qb6 también es buena según el motor. Tu repertorio juega O-O."
             },
             {
               "n": "h6",
@@ -1655,7 +1655,7 @@
             },
             {
               "n": "Bc5",
-              "why": "Bc5? dxc5 y pierdes el alfil."
+              "why": "Bc5? dxc5 Nxc5: entregas el alfil y solo recuperas peones."
             }
           ],
           "alt": [
@@ -1942,7 +1942,7 @@
             },
             {
               "n": "Qb6",
-              "why": "También es igual de fuerte atacando b2. Tu repertorio saca primero el alfil a f5."
+              "why": "Qb6 también es igual de fuerte: ataca b2. Tu repertorio juega Nc6."
             },
             {
               "n": "cxd4",
@@ -2076,11 +2076,11 @@
           "wrongs": [
             {
               "n": "Bg4",
-              "why": "Bg4? cxd5 y pierdes un peón."
+              "why": "Bg4? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             },
             {
               "n": "Qd7",
-              "why": "Qd7? cxd5 y pierdes un peón."
+              "why": "Qd7? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             }
           ],
           "alt": [
@@ -2180,7 +2180,7 @@
           "wrongs": [
             {
               "n": "Qb6",
-              "why": "Qb6? dxc6 y pierdes un peón."
+              "why": "Qb6? dxc6 Nxc6: no recuperaste en d5 y te quedas con un peón menos."
             },
             {
               "n": "Qxd5",
@@ -2206,7 +2206,7 @@
             },
             {
               "n": "Qa5",
-              "why": "Qa5? Qxb7 y pierdes un peón."
+              "why": "Qa5? Qxb7: su dama come el peón y ataca tu torre de a8, que no puede moverse."
             }
           ],
           "alt": [
@@ -2234,7 +2234,7 @@
             },
             {
               "n": "Qa5",
-              "why": "Qa5? Bd2 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qa5? Bd2: su alfil queda frente a tu dama. Cuando su caballo de c3 salte, la ataca."
             }
           ],
           "alt": [
@@ -2309,7 +2309,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: Regla B aplicada, rey enrocado y b7 a salvo. Plan: saca Nc6, lleva la torre a b8 o e8 y luego activa tu alfil de c8 por d7 o b7."
+      "end": "Señal cumplida: Regla B aplicada, rey enrocado y b7 a salvo. Plan: Nc6 y Na5, que ataca su dama de b3; después alfil a d7 y una torre a c8."
     },
     {
       "id": "esl_nc3_5qb3",
@@ -2362,11 +2362,11 @@
           "wrongs": [
             {
               "n": "Bg4",
-              "why": "Bg4? cxd5 y pierdes un peón."
+              "why": "Bg4? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             },
             {
               "n": "Qd7",
-              "why": "Qd7? cxd5 y pierdes un peón."
+              "why": "Qd7? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             }
           ],
           "alt": [
@@ -2499,7 +2499,7 @@
         {
           "n": "cxd5",
           "isUser": false,
-          "exp": "El blanco cambia en d5: recupera tu peón.",
+          "exp": "El blanco se come tu peón de d5.",
           "mn": 7
         },
         {
@@ -2554,7 +2554,7 @@
           "wrongs": [
             {
               "n": "Rxa2",
-              "why": "Rxa2? Rxa2 y pierdes la torre."
+              "why": "Rxa2? Rxa2 y entregas la torre por un peón."
             },
             {
               "n": "Bd3",
@@ -2573,7 +2573,7 @@
           ]
         }
       ],
-      "end": "Final sin damas e igualado. Tus peones de b7 y b6 quedaron doblados, pero la columna a es de tu torre. Plan: e6, Bd6 y f6 para controlar e5, y tu rey a d7 o e7: sin damas, el rey es una pieza más."
+      "end": "Final sin damas e igualado. Tus peones de b7 y b6 quedaron doblados, pero la columna a es de tu torre. Plan: e6, Bd6 y tu rey a e7: sin damas, el rey es una pieza más."
     },
     {
       "id": "esl_qb3",
@@ -2626,11 +2626,11 @@
           "wrongs": [
             {
               "n": "Bg4",
-              "why": "Bg4? cxd5 y pierdes un peón."
+              "why": "Bg4? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             },
             {
               "n": "Qd7",
-              "why": "Qd7? cxd5 y pierdes un peón."
+              "why": "Qd7? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             }
           ],
           "alt": [
@@ -2730,7 +2730,7 @@
             },
             {
               "n": "dxc4",
-              "why": "dxc4? Bxc4 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "dxc4? Qxb7: su dama come b7 y ataca tu torre de a8."
             }
           ],
           "alt": [
@@ -2780,7 +2780,7 @@
             },
             {
               "n": "Qa5",
-              "why": "Qa5? Qxb7 y pierdes un peón."
+              "why": "Qa5? Qxb7: tu dama ya no cuida b7, y la suya ataca tu torre de a8, que no puede moverse."
             }
           ],
           "alt": [
@@ -2834,13 +2834,13 @@
             },
             {
               "n": "Nxc5",
-              "why": "Nxc5? dxc5 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Nxc5? dxc5 Bxc5: entregas el caballo por dos peones."
             }
           ],
           "alt": [
             {
               "n": "e4",
-              "why": "También es una primera jugada excelente. Tu repertorio con blancas es 1.d4 (Sistema Londres)."
+              "why": "e4 también es buena según el motor. Tu repertorio juega Be7."
             }
           ]
         }
@@ -2898,11 +2898,11 @@
           "wrongs": [
             {
               "n": "Bg4",
-              "why": "Bg4? cxd5 y pierdes un peón."
+              "why": "Bg4? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             },
             {
               "n": "Qd7",
-              "why": "Qd7? cxd5 y pierdes un peón."
+              "why": "Qd7? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             }
           ],
           "alt": [
@@ -3134,7 +3134,7 @@
           "wrongs": [
             {
               "n": "e5",
-              "why": "e5? dxe5 y el rival toma una clara ventaja."
+              "why": "e5? dxe5: regalas el peón y el suyo ataca tu caballo de f6."
             },
             {
               "n": "Qxd4",
@@ -3193,7 +3193,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: c5 rompió su centro con tus piezas desarrolladas. Plan: lleva la dama a b6 o a5 y una torre a c8."
+      "end": "Señal de contraataque: c5 rompió su centro con tus piezas desarrolladas. Plan: enroca corto, dama a b6 y una torre a c8. Si salta Ne5 o juega Ba6, cambia: Nxe5 o Bxa6."
     },
     {
       "id": "esl_nf3_e4",
@@ -3246,11 +3246,11 @@
           "wrongs": [
             {
               "n": "Bg4",
-              "why": "Bg4? cxd5 y pierdes un peón."
+              "why": "Bg4? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             },
             {
               "n": "Qd7",
-              "why": "Qd7? cxd5 y pierdes un peón."
+              "why": "Qd7? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             }
           ],
           "alt": [
@@ -3395,7 +3395,7 @@
         {
           "n": "a5",
           "isUser": true,
-          "exp": "Refuerzas b5 contra a4 y ganas espacio en el flanco de dama.",
+          "exp": "Ganas espacio en el flanco de dama: si él juega a4, respondes b4.",
           "mn": 7,
           "wrongs": [
             {
@@ -3456,11 +3456,11 @@
           "wrongs": [
             {
               "n": "Nd5",
-              "why": "Nd5? exd5 y pierdes el caballo."
+              "why": "Nd5? exd5: un peón se come tu caballo. Aunque respondas Bxg5, dxc6 te deja peor."
             },
             {
               "n": "e5",
-              "why": "e5? axb5 y el rival toma una clara ventaja."
+              "why": "e5? dxe5: regalas el peón y el suyo ataca tu caballo de f6."
             }
           ],
           "alt": [
@@ -3475,7 +3475,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: b4 echa a su caballo y tu mayoría del flanco de dama avanza. Plan: consolida el peón de c4 y saca el alfil a b7 o a6."
+      "end": "Señal de contraataque: b4 ataca su caballo de c3 y tu mayoría del flanco de dama avanza. Plan: si lo deja ahí, cómelo con bxc3; si lo lleva a b1, come en e4 con el caballo; si lo lleva a a2, alfil a a6."
     },
     {
       "id": "esl_bg5_e4",
@@ -3528,11 +3528,11 @@
           "wrongs": [
             {
               "n": "Bg4",
-              "why": "Bg4? cxd5 y pierdes un peón."
+              "why": "Bg4? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             },
             {
               "n": "Qd7",
-              "why": "Qd7? cxd5 y pierdes un peón."
+              "why": "Qd7? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             }
           ],
           "alt": [
@@ -3585,7 +3585,7 @@
         {
           "n": "Bg5",
           "isUser": false,
-          "exp": "Clava tu caballo: aplica la Regla A.",
+          "exp": "Ataca tu caballo de f6: aplica la Regla A.",
           "mn": 4
         },
         {
@@ -3596,11 +3596,11 @@
           "wrongs": [
             {
               "n": "Qc7",
-              "why": "Qc7? Bxf6 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qc7? Bxf6 exf6 cxd5: te quedan peones doblados y pierdes un peón."
             },
             {
               "n": "Qd6",
-              "why": "Qd6? e3 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qd6? e3: tu dama salió temprano y queda a tiro de su alfil, que puede atacarla desde f4."
             }
           ],
           "alt": [
@@ -3641,7 +3641,7 @@
         {
           "n": "h6",
           "isUser": true,
-          "exp": "Preguntas al alfil de g5 para quitarte la clavada.",
+          "exp": "Preguntas al alfil de g5: tiene que cambiarse o retroceder.",
           "mn": 6,
           "wrongs": [
             {
@@ -3667,13 +3667,13 @@
         {
           "n": "Bh4",
           "isUser": false,
-          "exp": "El alfil mantiene la clavada desde h4.",
+          "exp": "El alfil retrocede a h4 y sigue mirando tu caballo de f6.",
           "mn": 7
         },
         {
           "n": "g5",
           "isUser": true,
-          "exp": "Rompes la clavada de raíz expulsando el alfil.",
+          "exp": "Echas al alfil otra vez y le cierras esa diagonal.",
           "mn": 7,
           "wrongs": [
             {
@@ -3701,7 +3701,7 @@
         {
           "n": "Bg7",
           "isUser": true,
-          "exp": "Fianchettas el alfil protegiendo tu rey y presionando d4.",
+          "exp": "Sacas el alfil a g7: cuida a tu rey y, cuando tu caballo de f6 se mueva, mirará d4.",
           "mn": 8,
           "wrongs": [
             {
@@ -3732,7 +3732,7 @@
             },
             {
               "n": "Nxe4",
-              "why": "Nxe4? Nxe4 y entregas el caballo por un peón."
+              "why": "Nxe4? Nxe4 f5: recuperas la pieza, pero tu rey queda abierto y él ataca."
             }
           ],
           "alt": [
@@ -3800,7 +3800,7 @@
           "wrongs": [
             {
               "n": "Nxe4",
-              "why": "Nxe4? Nxe4 y pierdes el caballo."
+              "why": "Nxe4? Nxe4 y entregas el caballo por un peón."
             },
             {
               "n": "Ra6",
@@ -3815,7 +3815,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: b4 echa a su caballo de c3 mientras él empuja en el flanco de rey. Plan: presiona e4 con tus piezas y mantén el peón de más."
+      "end": "Señal de contraataque: b4 ataca su caballo de c3 mientras él empuja en el flanco de rey. Plan: si come en g5, recupera con hxg5; si avanza e5, come su caballo con bxc3. Después, mantén el peón de más."
     },
     {
       "id": "esl_london2",
@@ -3972,7 +3972,7 @@
             },
             {
               "n": "Qd6",
-              "why": "Qd6? Bxd6 y al final pierdes mucho material."
+              "why": "Qd6? Bxd6 y entregas la dama por un alfil."
             }
           ],
           "alt": []
@@ -3986,16 +3986,16 @@
         {
           "n": "Bb4+",
           "isUser": true,
-          "exp": "Jaque táctico que obliga al rey blanco a moverse y perder el derecho a enrocar.",
+          "exp": "Jaque: si lo tapa con Nd2 pierde material, así que su rey tiene que moverse y se queda sin enroque.",
           "mn": 6,
           "wrongs": [
             {
               "n": "c6",
-              "why": "c6? Qb3 y ataca b7 con ventaja blanca."
+              "why": "c6? c5: su peón tapa la diagonal y ya no puedes dar jaque en b4 para quitarle el enroque."
             },
             {
               "n": "Qd6",
-              "why": "Qd6? Bxd6 y al final pierdes mucho material."
+              "why": "Qd6? Bxd6 y entregas la dama por un alfil."
             }
           ],
           "alt": []
@@ -4003,7 +4003,7 @@
         {
           "n": "Ke2",
           "isUser": false,
-          "exp": "El rey blanco debe salir al centro (Nd2 perdería tiempo y coordinación).",
+          "exp": "Su rey sale al centro: es su mejor jugada, pero ya no puede enrocar.",
           "mn": 7
         },
         {
@@ -4014,11 +4014,11 @@
           "wrongs": [
             {
               "n": "c5",
-              "why": "c5? dxc5 y dejas tu centro expuesto sin enrocar."
+              "why": "c5? a3: echa a tu alfil de b4, que cuidaba c5, y después dxc5 se come el peón."
             },
             {
               "n": "Qd6",
-              "why": "Qd6? Bxd6 y al final pierdes mucho material."
+              "why": "Qd6? Bxd6 y entregas la dama por un alfil."
             }
           ],
           "alt": [
@@ -4070,11 +4070,11 @@
           "wrongs": [
             {
               "n": "Nfd7",
-              "why": "Nfd7? Qxb7 y el rival toma una clara ventaja."
+              "why": "Nfd7? Qxb7: su dama come b7 y ataca tu torre de a8."
             },
             {
               "n": "g5",
-              "why": "g5? Bxg5 y el rival toma una clara ventaja."
+              "why": "g5? Bxg5: regalas el peón."
             }
           ],
           "alt": [
@@ -4093,7 +4093,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: c5 abre el centro con su rey todavía en e2. Plan: Nc6 y una torre a c8. Cuanto más se abra, peor para su rey."
+      "end": "Señal de contraataque: c5 abre el centro con su rey todavía en e2. Plan: cambia alfiles con Bxf4, que le dobla los peones de la columna f. Después Nc6 y, si su dama sigue en b3, Na5 la ataca junto con su peón de c4. Cuanto más se abra, peor para su rey."
     },
     {
       "id": "esl_colle",
@@ -4394,11 +4394,11 @@
           "wrongs": [
             {
               "n": "g5",
-              "why": "g5? Nxg5 y el rival toma una clara ventaja."
+              "why": "g5? Nxg5: regalas el peón."
             },
             {
               "n": "Qd6",
-              "why": "Qd6? e5 y al final pierdes dos peones."
+              "why": "Qd6? e5: el peón ataca a la vez tu dama y tu caballo de f6."
             }
           ],
           "alt": [
@@ -4421,7 +4421,7 @@
         {
           "n": "c5",
           "isUser": true,
-          "exp": "Golpeas d4 con c5: tu ruptura llega con todas tus piezas listas.",
+          "exp": "Golpeas d4 con c5: tu ruptura llega con tu rey ya enrocado.",
           "mn": 10,
           "wrongs": [
             {
@@ -4430,12 +4430,12 @@
             },
             {
               "n": "Bb4",
-              "why": "Bb4? Nxf6+ y el rival toma una clara ventaja."
+              "why": "Bb4? Nxf6+: cambia caballos con jaque y, si recuperas con la dama, Bg5 la ataca."
             }
           ]
         }
       ],
-      "end": "Señal de contraataque: el blanco abrió con e4 y respondiste con c5. Plan: cambia en d4 y lleva la dama y las torres al centro."
+      "end": "Señal de contraataque: el blanco abrió con e4 y respondiste con c5. Plan: cambia en d4 y saca el caballo a c6. Después, torres al centro."
     },
     {
       "id": "esl_2bg5",
@@ -4492,7 +4492,7 @@
             },
             {
               "n": "e6",
-              "why": "e6? Bxd8 y pierdes mucho material."
+              "why": "e6? Bxd8: tu peón de e7 tapaba la diagonal hacia tu dama. La entregas por un alfil."
             }
           ],
           "alt": [
@@ -4528,7 +4528,7 @@
             },
             {
               "n": "e6",
-              "why": "e6? Bxd8 y pierdes mucho material."
+              "why": "e6? Bxd8: tu peón de e7 tapaba la diagonal hacia tu dama. La entregas por un alfil."
             }
           ],
           "alt": [
@@ -4560,7 +4560,7 @@
           "wrongs": [
             {
               "n": "Qa5+",
-              "why": "Qa5+? b4 aprovecha la debilidad y el rival toma una clara ventaja."
+              "why": "Qa5+? b4: tapa el jaque atacando tu dama, y tu alfil de f5 sigue colgado."
             },
             {
               "n": "Qb6",
@@ -4914,7 +4914,7 @@
             },
             {
               "n": "Qd5",
-              "why": "Qd5? Nxd5 y al final pierdes mucho material."
+              "why": "Qd5? Nxd5 y entregas la dama por un caballo."
             }
           ],
           "alt": [
@@ -4976,7 +4976,7 @@
           "alt": [
             {
               "n": "c5",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             },
             {
               "n": "O-O",
@@ -5066,7 +5066,7 @@
           "wrongs": [
             {
               "n": "e5",
-              "why": "e5? Bxg7 Kxg7 dxe5 y pierdes un peón."
+              "why": "e5? Bxg7 Kxg7 dxe5: pierdes un peón, y el suyo ataca tu caballo de f6."
             },
             {
               "n": "Ne5",
@@ -5094,11 +5094,11 @@
           "wrongs": [
             {
               "n": "Nb8",
-              "why": "Nb8? Bxg7 y el rival toma una clara ventaja."
+              "why": "Nb8? Bxg7 Kxg7 h5: empuja el peón para abrir la columna h contra tu rey."
             },
             {
               "n": "e6",
-              "why": "e6? Bxg7 y el rival toma una clara ventaja."
+              "why": "e6? Bxg7 Kxg7 h5: empuja el peón para abrir la columna h contra tu rey."
             }
           ],
           "alt": [
@@ -5109,7 +5109,7 @@
           ]
         }
       ],
-      "end": "Señal de ataque: reyes en lados opuestos y tu b4 ya llega a su enroque. Plan: suma alfil, dama y torre contra su rey en c1. Gana el que ataque primero.",
+      "end": "Señal de ataque: reyes en lados opuestos y tu b4 ya llega a su enroque. Plan: cambia con Bxh6 el alfil que ataca a tu rey; si recupera con la dama, échala con Ng4. Después suma alfil, dama y torre contra su rey en c1. Gana el que ataque primero.",
       "extra": true,
       "shared": "bdg"
     },
@@ -5164,11 +5164,11 @@
           "wrongs": [
             {
               "n": "Bg4",
-              "why": "Bg4? cxd5 y pierdes un peón."
+              "why": "Bg4? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             },
             {
               "n": "Qd7",
-              "why": "Qd7? cxd5 y pierdes un peón."
+              "why": "Qd7? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             }
           ],
           "alt": [
@@ -5256,7 +5256,7 @@
           "wrongs": [
             {
               "n": "Nd5",
-              "why": "Nd5? Nxd5 y pierdes el peón de c6."
+              "why": "Nd5? e4: su peón echa a tu caballo de d5 y toma todo el centro."
             },
             {
               "n": "Qxd4",
@@ -5279,7 +5279,7 @@
           "wrongs": [
             {
               "n": "e5",
-              "why": "e5? dxe5 y regalas un peón cambiando damas en mala posición."
+              "why": "e5? dxe5: regalas el peón y el suyo ataca tu caballo de f6."
             },
             {
               "n": "Qxd4",
@@ -5315,7 +5315,7 @@
             },
             {
               "n": "Qd5",
-              "why": "Qd5? Nxd5 y al final pierdes mucho material."
+              "why": "Qd5? Nxd5 y entregas la dama por un caballo."
             }
           ],
           "alt": [
@@ -5343,11 +5343,11 @@
           "wrongs": [
             {
               "n": "Bb7",
-              "why": "Bb7? e5 y pierdes espacio y tiempos en el centro."
+              "why": "Bb7? e5: su peón echa a tu caballo de f6."
             },
             {
               "n": "h5",
-              "why": "h5? e5 y cedes clara ventaja al rival."
+              "why": "h5? e5: su peón echa a tu caballo de f6."
             }
           ],
           "alt": []
@@ -5366,7 +5366,7 @@
           "wrongs": [
             {
               "n": "Nxe4",
-              "why": "Nxe4? Qxe4 y regalas el caballo."
+              "why": "Nxe4? Qxe4 y entregas el caballo por un peón."
             },
             {
               "n": "Ne5",
@@ -5398,11 +5398,11 @@
           "wrongs": [
             {
               "n": "Nxe4",
-              "why": "Nxe4? Qxe4 y regalas el caballo."
+              "why": "Nxe4? Qxe4 y entregas el caballo por un peón."
             },
             {
               "n": "Ba6",
-              "why": "Ba6? Qxa6 y al final pierdes dos peones."
+              "why": "Ba6? Qxa6: su dama de d3 se come tu alfil."
             }
           ],
           "alt": [
@@ -5434,7 +5434,7 @@
             },
             {
               "n": "Ba6",
-              "why": "Ba6? Qxa6 y al final pierdes dos peones."
+              "why": "Ba6? Qxa6: su dama de d3 se come tu alfil."
             }
           ],
           "alt": [
@@ -5445,7 +5445,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: c5 rompe su centro con tu rey a salvo. Plan: Bb7 y cambia en d4 para presionar e4."
+      "end": "Señal de contraataque: c5 rompe su centro con tu rey a salvo. Plan: Bb7 y cambia en d4 para presionar e4. Si avanza d5, dama a c7; si avanza e5, caballo a d5."
     },
     {
       "id": "esl_nc3_4qb3",
@@ -5498,11 +5498,11 @@
           "wrongs": [
             {
               "n": "Bg4",
-              "why": "Bg4? cxd5 y pierdes un peón."
+              "why": "Bg4? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             },
             {
               "n": "Qd7",
-              "why": "Qd7? cxd5 y pierdes un peón."
+              "why": "Qd7? cxd5: si recuperas con Qxd5, Nc3 ataca tu dama y pierdes tiempo."
             }
           ],
           "alt": [
@@ -5594,7 +5594,7 @@
           "wrongs": [
             {
               "n": "Nd5",
-              "why": "Nd5? Nxd5 y pierdes el peón de c6."
+              "why": "Nd5? e4: su peón echa a tu caballo de d5 y toma todo el centro."
             },
             {
               "n": "Qxd4",
@@ -5617,7 +5617,7 @@
           "wrongs": [
             {
               "n": "e5",
-              "why": "e5? dxe5 y regalas un peón cambiando damas en mala posición."
+              "why": "e5? dxe5: regalas el peón y el suyo ataca tu caballo de f6."
             },
             {
               "n": "Qxd4",
@@ -5653,7 +5653,7 @@
             },
             {
               "n": "Qd5",
-              "why": "Qd5? Nxd5 y al final pierdes mucho material."
+              "why": "Qd5? Nxd5 y entregas la dama por un caballo."
             }
           ],
           "alt": [
@@ -5681,11 +5681,11 @@
           "wrongs": [
             {
               "n": "Bb7",
-              "why": "Bb7? e5 y pierdes espacio y tiempos en el centro."
+              "why": "Bb7? e5: su peón echa a tu caballo de f6."
             },
             {
               "n": "h5",
-              "why": "h5? e5 y cedes clara ventaja al rival."
+              "why": "h5? e5: su peón echa a tu caballo de f6."
             }
           ],
           "alt": []
@@ -5704,7 +5704,7 @@
           "wrongs": [
             {
               "n": "Nxe4",
-              "why": "Nxe4? Qxe4 y regalas el caballo."
+              "why": "Nxe4? Qxe4 y entregas el caballo por un peón."
             },
             {
               "n": "Ne5",
@@ -5736,11 +5736,11 @@
           "wrongs": [
             {
               "n": "Nxe4",
-              "why": "Nxe4? Qxe4 y regalas el caballo."
+              "why": "Nxe4? Qxe4 y entregas el caballo por un peón."
             },
             {
               "n": "Ba6",
-              "why": "Ba6? Qxa6 y al final pierdes dos peones."
+              "why": "Ba6? Qxa6: su dama de d3 se come tu alfil."
             }
           ],
           "alt": [
@@ -5772,7 +5772,7 @@
             },
             {
               "n": "Ba6",
-              "why": "Ba6? Qxa6 y al final pierdes dos peones."
+              "why": "Ba6? Qxa6: su dama de d3 se come tu alfil."
             }
           ],
           "alt": [
@@ -5783,7 +5783,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: c5 rompe su centro con tu rey a salvo. Plan: Bb7 y cambia en d4 para presionar e4.",
+      "end": "Señal de contraataque: c5 rompe su centro con tu rey a salvo. Plan: Bb7 y cambia en d4 para presionar e4. Si avanza d5, dama a c7; si avanza e5, caballo a d5.",
       "transposesTo": "esl_3qb3"
     },
     {
@@ -5869,7 +5869,7 @@
           "wrongs": [
             {
               "n": "Kd7",
-              "why": "Kd7? c4 y cedes clara ventaja al rival."
+              "why": "Kd7? c4: tu rey queda en el centro, sin poder enrocar, y él abre el juego."
             },
             {
               "n": "g5",
@@ -5929,11 +5929,11 @@
           "wrongs": [
             {
               "n": "Bxh3",
-              "why": "Bxh3? Rxh3 y regalas el alfil sin compensación."
+              "why": "Bxh3? Rxh3 y entregas el alfil por un peón."
             },
             {
               "n": "Nbd7",
-              "why": "Nbd7? hxg4 y pierdes dos peones."
+              "why": "Nbd7? hxg4: tu alfil de g4 ya estaba atacado. Con Nxg4 solo recuperas un peón."
             }
           ],
           "alt": []
@@ -5952,7 +5952,7 @@
           "wrongs": [
             {
               "n": "Kd7",
-              "why": "Kd7? c4 y cedes clara ventaja al rival."
+              "why": "Kd7? c4: tu rey queda en el centro, sin poder enrocar, y él abre el juego."
             },
             {
               "n": "Ng4",
@@ -5975,11 +5975,11 @@
           "wrongs": [
             {
               "n": "e5",
-              "why": "e5? dxe5 y pierdes el peón de e5 sin compensación."
+              "why": "e5? dxe5: su peón se come el tuyo y ataca tu caballo de f6."
             },
             {
               "n": "Ne4",
-              "why": "Ne4? Nxe4 y cedes clara ventaja al rival."
+              "why": "Ne4? Nxe4 dxe4 Bxe4 y pierdes un peón."
             }
           ],
           "alt": [
@@ -6003,7 +6003,7 @@
           "wrongs": [
             {
               "n": "Ne4",
-              "why": "Ne4? Bxe4 y cedes clara ventaja al rival."
+              "why": "Ne4? Bxe4 dxe4 Nxe4 y pierdes un peón."
             },
             {
               "n": "Ng4",
@@ -6035,7 +6035,7 @@
           "wrongs": [
             {
               "n": "Qb6",
-              "why": "Qb6? c5 y cedes clara ventaja al rival."
+              "why": "Qb6? c5: el peón ataca a la vez tu dama y tu alfil de d6."
             },
             {
               "n": "Ng4",
@@ -6235,7 +6235,7 @@
           "wrongs": [
             {
               "n": "Ng4",
-              "why": "Ng4? cxd5 y pierdes el peón de d5 sin compensación."
+              "why": "Ng4? cxd5 cxd5 Nc3: tu caballo ya no cuida d5, y el suyo lo ataca."
             },
             {
               "n": "Bc2",
@@ -6364,7 +6364,7 @@
             },
             {
               "n": "Bxc5",
-              "why": "Bxc5? dxc5 y pierdes el alfil."
+              "why": "Bxc5? dxc5 y entregas el alfil por un peón."
             }
           ],
           "alt": [
@@ -6383,7 +6383,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: tu caballo en e4 manda en el centro. Plan: Nbd7 y luego b6 o e5 para romper su cadena de peones."
+      "end": "Señal de contraataque: tu caballo en e4 manda en el centro. Plan: Nbd7, a6 para frenar su peón de b y una torre a e8."
     },
     {
       "id": "esl_catalan_nh4",
@@ -6564,7 +6564,7 @@
           "wrongs": [
             {
               "n": "Nh5",
-              "why": "Nh5? e4 y cedes clara ventaja al rival."
+              "why": "Nh5? e4: abre la diagonal de su dama, que ahora ataca tu caballo de h5."
             },
             {
               "n": "Bf5",
@@ -6592,11 +6592,11 @@
           "wrongs": [
             {
               "n": "c5",
-              "why": "c5? Nc3 y cedes clara ventaja al rival."
+              "why": "c5? Nc3: su caballo suma otro ataque contra tu peón de d5."
             },
             {
               "n": "Bh6",
-              "why": "Bh6? Bxh6 y al final pierdes dos peones."
+              "why": "Bh6? Bxh6: su alfil de c1 se come tu alfil."
             }
           ],
           "alt": []
@@ -6610,12 +6610,12 @@
         {
           "n": "O-O",
           "isUser": true,
-          "exp": "Enrocas y completas el desarrollo con todas tus piezas coordinadas.",
+          "exp": "Enrocas: tu rey queda a salvo. Te falta sacar el caballo de b8.",
           "mn": 8,
           "wrongs": [
             {
               "n": "Nh5",
-              "why": "Nh5? Qb3 y cedes clara ventaja al rival."
+              "why": "Nh5? Qb3: su dama ataca b7, que nadie cuida."
             },
             {
               "n": "c5",
@@ -6643,11 +6643,11 @@
           "wrongs": [
             {
               "n": "Bxh3",
-              "why": "Bxh3? Bxh3 y pierdes el alfil."
+              "why": "Bxh3? Bxh3 y entregas el alfil por un peón."
             },
             {
               "n": "g5",
-              "why": "g5? Bxg5 y el rival toma una clara ventaja."
+              "why": "g5? Bxg5: regalas el peón."
             }
           ],
           "alt": [
@@ -6666,7 +6666,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: tu caballo en e4 frena su centro. Plan: Nd7 y luego c5 o e5."
+      "end": "Señal de contraataque: tu caballo en e4 frena su centro. Plan: cámbialo en c3 (Nxc3). Si recupera con el peón, come en c4 (dxc4) y quedas con un peón más."
     },
     {
       "id": "esl_veresov",
@@ -6736,7 +6736,7 @@
         {
           "n": "Bg5",
           "isUser": false,
-          "exp": "Ataque Veresov: el blanco clava tu caballo de f6.",
+          "exp": "Ataque Veresov: su alfil ataca tu caballo de f6.",
           "mn": 3
         },
         {
@@ -6751,7 +6751,7 @@
             },
             {
               "n": "Bd7",
-              "why": "Bd7? Bxf6 y pierdes un peón."
+              "why": "Bd7? Bxf6 gxf6 Nxd5 y pierdes un peón."
             }
           ],
           "alt": [
@@ -6779,7 +6779,7 @@
           "wrongs": [
             {
               "n": "e5",
-              "why": "e5? dxe5 y pierdes un peón quedando en clara desventaja."
+              "why": "e5? dxe5: regalas el peón y el suyo ataca tu caballo de f6."
             },
             {
               "n": "Nh5",
@@ -6904,11 +6904,11 @@
           "wrongs": [
             {
               "n": "g5",
-              "why": "g5? Bg3 y cedes clara ventaja al rival."
+              "why": "g5? Bg3: tu peón ya no puede ir a g6 a cuidar el de f5."
             },
             {
               "n": "f4",
-              "why": "f4? Bxf6 y regalas el caballo sin compensación."
+              "why": "f4? exf4: regalas el peón."
             }
           ],
           "alt": []
@@ -6978,7 +6978,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: tu caballo en e4, apoyado por el peón de f5, es tu mejor pieza. Plan: enroca y lleva una torre a la columna e."
+      "end": "Señal de contraataque: tu caballo en e4, apoyado por el peón de f5, es tu mejor pieza. Plan: si cambia en e7, recupera con la dama; si cambia en e4, con el peón de f. Después enroca largo."
     },
     {
       "id": "esl_london_qb3",
@@ -7094,7 +7094,7 @@
         {
           "n": "e6",
           "isUser": true,
-          "exp": "Sostienes d5 y abres el camino a tu alfil de f8 (si 5.Nf3 transpone a esl_london2 con 5...Bb4+).",
+          "exp": "Sostienes d5 y abres el camino a tu alfil de f8 (si 5.Nf3, llegas a tu otra línea contra el Londres y sigues con 5...Bxb1).",
           "mn": 4,
           "wrongs": [
             {
@@ -7145,7 +7145,7 @@
         {
           "n": "Bb4",
           "isUser": true,
-          "exp": "Clavas el caballo de c3 y preparas enrocar manteniendo b7 a salvo (si Qxb7 viene ...Na5 y ...Rb8).",
+          "exp": "Clavas el caballo de c3 y tapas la columna b: su dama ya no llega a b7. Y quedas listo para enrocar.",
           "mn": 6,
           "wrongs": [
             {
@@ -7154,7 +7154,7 @@
             },
             {
               "n": "Nb4",
-              "why": "Nb4? Rc1 y tu caballo queda sin apoyo."
+              "why": "Nb4? Rc1: su torre cuida c2, tu caballo no logra nada y a3 lo echa después."
             }
           ],
           "alt": []
@@ -7173,7 +7173,7 @@
           "wrongs": [
             {
               "n": "Bg4",
-              "why": "Bg4? Ne5 y pierdes tiempos dejando c6 bajo presión."
+              "why": "Bg4? Ne5: su caballo ataca a la vez tu alfil de g4 y tu caballo de c6."
             },
             {
               "n": "Bd6",
@@ -7188,7 +7188,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: resolviste 4.c4 y 5.Qb3 con 5...Nc6, clavaste con ...Bb4 y enrocaste seguro. Plan: jugar ...dxc4 o ...Na5 para dominar el centro."
+      "end": "Señal cumplida: resolviste 4.c4 y 5.Qb3 con 5...Nc6, clavaste con ...Bb4 y enrocaste seguro. Plan: juega ...dxc4 o gana espacio con ...a5. No muevas tu caballo de c6: cuida tu alfil de b4."
     }
   ],
   "laminas": {
@@ -7351,7 +7351,7 @@
             ],
             "san": "a4",
             "fen": "rnbqkb1r/pp2pppp/2p2n2/8/P1pP4/2N2N2/1P2PPPP/R1BQKB1R",
-            "di": "Te impide jugar b5.",
+            "di": "Frena tu b5.",
             "fl": [
               [
                 "a4",

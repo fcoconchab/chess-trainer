@@ -19,7 +19,7 @@ Uso:
   python tools/e2e_254.py --chrome RUTA
 Informe en tools/e2e_254_report.md. Solo usa PGN sintéticos: ninguna partida real entra al repositorio.
 """
-import argparse, asyncio, functools, http.server, os, re, shutil, subprocess, sys, tempfile, threading, time
+import argparse, asyncio, functools, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading, time
 from playwright.async_api import async_playwright
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -88,6 +88,17 @@ class Server:
     def close(self):
         self.httpd.shutdown()
         if self in Server.todos: Server.todos.remove(self)
+
+
+def esqueleto(o):
+    """Una apertura sin lo que cambió después sin tocar las jugadas: errores (2.6.1), láminas (2.6.2) y textos (2.9.2). La única jugada
+    enseñada que cambió, la 10 de sc_6g4 (2.9.2), se compara aparte en tools/e2e_292.py."""
+    o = json.loads(json.dumps(o))
+    for br in o.get("branches", []):
+        if br["id"] == "sc_6g4": br["moves"][19] = {}
+    if "concept" in o: o["concept"].pop("plan", None)
+    return json.loads(json.dumps(o), object_hook=lambda d: {k: v for k, v in d.items() if k not in ("wrongs", "laminas", "why", "exp", "end", "name", "d", "alt", "idea", "porque")})
+TEXTOS_292 = {"data/" + x for x in ("conceptos.json", "convertir.json", "defend.json", "mate1.json", "mate2.json", "motivos.json", "nada.json", "plan.json", "plan_meta.json", "radar.json", "segura.json")}  # 2.9.2: textos corregidos y una posición menos
 
 
 class Results:
@@ -481,7 +492,9 @@ async def test_sw(p, chrome, R):
         await page.wait_for_function("document.getElementById('upd').classList.contains('on')", timeout=20000)
         R.check(G, "versión nueva publicada: aparece Hay una versión nueva", True)
         await page.click("#updGo")
-        await page.wait_for_function("typeof APP_VERSION === 'string' && document.querySelector('#tabbar button')", timeout=20000)
+        # se espera a la versión nueva: con el equipo ocupado, la página vieja sigue a la vista un momento antes de recargar
+        try: await page.wait_for_function("typeof APP_VERSION === 'string' && APP_VERSION === '9.9.9' && document.querySelector('#tabbar button')", timeout=20000)
+        except Exception: pass
         v = await page.evaluate("APP_VERSION")
         on = await page.evaluate("document.getElementById('upd').classList.contains('on')")
         R.check(G, "Actualizar recarga con la versión nueva y sin aviso", v == "9.9.9" and not on, v)

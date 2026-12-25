@@ -11,7 +11,7 @@ Pruebas v2.7.0: las partidas de Chess.com llegan solas.
 
 Solo partidas sintéticas en la red simulada. Uso: python tools/e2e_270.py   (informe en tools/e2e_270_report.md)
 """
-import asyncio, json, os, subprocess, sys, time
+import asyncio, json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chess
 import datos, e2e_254 as E, e2e_264 as E4
@@ -107,7 +107,7 @@ async def test_app(p, R):
         R.check(G, "el motor del teléfono encuentra los errores graves", len(plies & set(BLUNDERS)) >= 4, sorted(plies))
         cs = g["cards"]; worst = sorted((x["loss"] for x in g["gr"]), reverse=True)
         R.check(G, "como máximo 3 momentos, los de mayor pérdida", len(cs) == 3 and all(x["ply"] in BLUNDERS for x in cs) and min(x["loss"] for x in cs) >= worst[2] - 3, [(x["ply"], x["loss"]) for x in cs])
-        R.check(G, "cada momento con tiempo real, tipo y explicación", all(x["secs"] == 7 and x["tipo"] and x["que"] and x["por"] and x["sen"] for x in cs), cs[0])
+        R.check(G, "cada momento con tiempo real, tipo y qué pasó; sin frases de relleno", all(x["secs"] == 7 and x["tipo"] and x["que"] and not re.search(r"según el motor|Tenías que mirar", x["por"] + x["sen"]) for x in cs), cs[0])  # 2.9.2: el porqué y la señal quedan en blanco si no hay un hecho claro
         nat = subprocess.run(["which", "stockfish"], capture_output=True, text=True).stdout.strip() or ("/usr/games/stockfish" if os.path.exists("/usr/games/stockfish") else "")
         if nat:
             import chess.engine

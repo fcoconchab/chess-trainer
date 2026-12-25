@@ -65,7 +65,7 @@
         "kind": "move",
         "ask": "Recaptura.",
         "hint": "Con el peón que va hacia el centro.",
-        "why": "hxg3: el peón va hacia el centro y tu torre gana la columna h. Es la mejor del motor.",
+        "why": "hxg3: el peón va hacia el centro y se abre la columna h. Es la mejor del motor.",
         "sols": [
           {
             "from": "h2",
@@ -309,7 +309,7 @@
         "kind": "move",
         "ask": "Lleva una torre al centro.",
         "hint": "La torre de f1.",
-        "why": "Rfe1: la torre protege tu peón de e5 y deja libre f1 para tu caballo. Es la mejor del motor.",
+        "why": "Rfe1: la torre deja libre f1 para tu caballo y, cuando se mueva tu alfil de e2, apoyará e5. Es la mejor del motor.",
         "sols": [
           {
             "from": "f1",
@@ -387,7 +387,7 @@
         "kind": "move",
         "ask": "Su peón de f pasó al lado del tuyo de e5. ¿Qué haces?",
         "hint": "Al paso, o golpea su peón de c4.",
-        "why": "exf6 al paso abre su enroque. b3 también es buena: cambia su peón de c4. Las dos son las mejores del motor.",
+        "why": "exf6 al paso abre su enroque. b3 también es buena: ataca su peón de c4.",
         "sols": [
           {
             "from": "e5",
@@ -495,7 +495,7 @@
         "kind": "move",
         "ask": "Su caballo comió tu peón de e5. ¿Qué haces?",
         "hint": "¿Cuántas piezas tuyas defendían e5?",
-        "why": "Recupera: tu peón de d4, tu caballo de f3 y tu alfil de f4 defendían e5. Ganas una pieza.",
+        "why": "Recupera: tu peón de d4, tu caballo de f3 y tu alfil de f4 defendían e5. Ganas una pieza por un peón.",
         "sols": [
           {
             "from": "f3",
@@ -555,7 +555,7 @@
             }
           },
           {
-            "say": "Ningún peón negro puede echar a un caballo de e5, salvo ...f6, que deja a su rey sin protección. Por eso e5 es tu puesto de vigilancia.",
+            "say": "Ningún peón negro puede echar a un caballo de e5, salvo ...f6, que debilita a su rey. Por eso e5 es tu puesto de vigilancia.",
             "arrows": [
               [
                 "f7",
@@ -627,7 +627,7 @@
             "from": "f4",
             "to": "e5",
             "san": "Bxe5",
-            "why": "Bxe5 recupera la pieza pero no ataca nada. Recaptura con el peón."
+            "why": "Bxe5 recupera la pieza, pero su caballo de f6 no tiene que irse. Recaptura con el peón."
           }
         ],
         "opp": {
@@ -638,7 +638,7 @@
       },
       {
         "kind": "square",
-        "ask": "¿Qué casilla de su enroque quedó defendida solo por el rey?",
+        "ask": "Al irse el caballo, ¿qué casilla que mira tu alfil quedó cuidada solo por el rey?",
         "hint": "Mira hacia dónde apunta tu alfil de d3.",
         "ctx": "El caballo se fue: ...Nd7.",
         "why": "h7. El caballo de f6 ya no la cuida y tu alfil de d3 la apunta. Falta una pieza más.",
@@ -979,7 +979,7 @@
         "kind": "move",
         "ask": "Otra vez cambió en e5. ¿Cómo recapturas?",
         "hint": "Mira qué piezas quedan delante del peón.",
-        "why": "dxe5: el peón ataca el alfil de d6 y el caballo de f6. Su dama en e7 no puede defender los dos y pierde una pieza (motor +6).",
+        "why": "dxe5: el peón ataca el alfil de d6 y el caballo de f6. Su dama cuida a los dos, pero da igual: cambias un peón por una pieza (motor +6).",
         "arrows": [
           [
             "e5",
@@ -1107,7 +1107,7 @@
       {
         "kind": "move",
         "ask": "Ignoró tu amenaza. Remata.",
-        "why": "Qxh7#: dama y alfil contra h7. Es el mate que amenazaba Qh5.",
+        "why": "Qxh7# es mate: dama y alfil contra h7, lo que amenazaba Qh5. Bxh7+ también gana, pero tarda más.",
         "sols": [
           {
             "from": "h5",
@@ -1138,7 +1138,7 @@
         "kind": "move",
         "ask": "Su caballo volvió a f6 para defender h7. ¿Qué haces?",
         "hint": "¿Quién ataca f6?",
-        "why": "exf6: tu peón de e5 se come el caballo gratis. Por eso, después de dxe5, su caballo ya no puede volver a f6 (motor +9).",
+        "why": "exf6: tu peón se come el caballo. Si gxf6 o Bxf6, Qxh7 es mate. Por eso su caballo ya no puede volver a f6 (motor +9).",
         "sols": [
           {
             "from": "e5",
@@ -1391,7 +1391,7 @@
         "kind": "move",
         "ask": "Cambió en d4. ¿Con qué recapturas?",
         "hint": "Tu caballo necesita un peón en d4.",
-        "why": "exd4: el peón de d4 sigue sosteniendo tu caballo y se abre la columna e para tu torre. Es la mejor del motor (+0,5); con cxd4 la columna e sigue cerrada.",
+        "why": "exd4: el peón de d4 sigue sosteniendo tu caballo y se abre la columna e para tu torre. Con cxd4 la columna e sigue cerrada.",
         "sols": [
           {
             "from": "e3",
@@ -1543,7 +1543,7 @@
         "kind": "move",
         "ask": "Mejora una pieza mientras esperas.",
         "hint": "Una torre al centro, o un respiro para tu rey.",
-        "why": "...Rfe8, ...h6 o ...Rfd8: piezas mejores sin abrir nada. Son las primeras del motor (igualdad).",
+        "why": "...Rfe8, ...h6, ...Rfd8 o ...Qa5: mejoras tu posición sin abrir nada (igualdad según el motor).",
         "sols": [
           {
             "from": "f8",
@@ -1621,7 +1621,7 @@
         "kind": "move",
         "ask": "Primero, resuelve la tensión de los alfiles.",
         "hint": "Cambia tú.",
-        "why": "...Bxg3 hxg3 y ahora sí ...Qb6: tu dama ya no tiene que cuidar d6. Es la línea del motor.",
+        "why": "...Bxg3 hxg3 y ahora sí ...Qb6: tu dama ya no tiene que cuidar d6.",
         "sols": [
           {
             "from": "d6",
@@ -1923,7 +1923,7 @@
         "kind": "move",
         "ask": "Ahora sí: golpea su centro.",
         "hint": "Un peón.",
-        "why": "c5: con tu torre en d8, la ruptura llega con apoyo. Si dxc5, Nxc5 y tus piezas quedan activas. Es la mejor del motor.",
+        "why": "c5: con tu torre en d8, la ruptura llega con apoyo. Si dxc5, Nxc5 y tus piezas quedan activas. Está entre las mejores del motor.",
         "sols": [
           {
             "from": "c6",
@@ -2009,7 +2009,7 @@
             "from": "c6",
             "to": "c5",
             "san": "c5",
-            "why": "dxc5: todavía no tienes la torre en d8. Aunque recuperes el peón, sus alfiles quedan muy activos y él toma ventaja."
+            "why": "c5? dxc5: todavía no tienes la torre en d8. Aunque recuperes el peón, sus alfiles quedan muy activos y él toma ventaja."
           }
         ]
       }

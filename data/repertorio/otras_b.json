@@ -10,7 +10,7 @@
     "signal": "Rey enrocado, estructura c6-d5-e6 sólida, alfil de f5 con refugio en h7 y ambos caballos fuera.",
     "plan": [
       "Conecta las torres y llévalas a e8 y c8.",
-      "Prepara la ruptura e5 o c5 para activar tus piezas en el centro.",
+      "Tus rupturas son e5 y c5, pero no mientras su peón de c4 ataque d5: pierdes un peón.",
       "Si el rival transpone a d4 con c4 o Nf3, sigues exactamente igual que en tu Eslava."
     ]
   },
@@ -101,12 +101,12 @@
           "mn": 3,
           "wrongs": [
             {
-              "n": "Bh3",
-              "why": "Bh3? gxh3 y pierdes el alfil."
+              "n": "b5",
+              "why": "b5? cxd5: si recuperas con cxd5, Bxb5+ gana un peón con jaque."
             },
             {
-              "n": "b5",
-              "why": "b5? cxd5 y pierdes un peón."
+              "n": "Bh3",
+              "why": "Bh3? gxh3 y pierdes el alfil."
             }
           ],
           "alt": [
@@ -138,7 +138,7 @@
           "wrongs": [
             {
               "n": "Kd7",
-              "why": "Kd7? cxd5 y pierdes un peón."
+              "why": "Kd7? cxd5: tu rey queda en el centro, sin poder enrocar, y él abre el juego."
             },
             {
               "n": "Bh3",
@@ -256,7 +256,7 @@
             },
             {
               "n": "Bc5",
-              "why": "Bc5? dxc5 y al final pierdes un peón."
+              "why": "Bc5? dxc5 y entregas el alfil por un peón."
             }
           ],
           "alt": [
@@ -292,7 +292,7 @@
             },
             {
               "n": "Qb6",
-              "why": "Qb6? c5 Bxh2+ castiga el error y el rival queda con gran ventaja material."
+              "why": "Qb6? c5: el peón ataca a la vez tu dama y tu alfil de d6."
             }
           ],
           "alt": [
@@ -311,7 +311,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: rey enrocado, Regla D aplicada con h6 y estructura c6-d5-e6 intacta. Plan: retira el alfil a h7 si viene Nh4, lleva tus torres a e8 y c8 y busca la ruptura e5 o c5."
+      "end": "Señal cumplida: rey enrocado, Regla D aplicada con h6 y estructura c6-d5-e6 intacta. Plan: dama a e7, torres a e8 y c8 y, cuando puedas, un caballo a e4. Si viene Nh4, retira el alfil a h7. No rompas con e5 ni con c5 mientras su peón de c4 ataque d5: pierdes un peón."
     },
     {
       "id": "ob_nf3",
@@ -534,7 +534,7 @@
             },
             {
               "n": "Qd6",
-              "why": "Qd6? cxd5 y pierdes un peón."
+              "why": "Qd6? cxd5: si recuperas con cxd5, e4 ataca tu alfil y amenaza e5, contra tu dama y tu caballo a la vez."
             }
           ],
           "alt": [
@@ -566,7 +566,7 @@
             },
             {
               "n": "Qc8",
-              "why": "Qc8? cxd5 y pierdes un peón."
+              "why": "Qc8? cxd5 cxd5 e4: su peón ataca tu alfil de f5 y abre el centro con tu rey todavía sin enrocar."
             }
           ],
           "alt": [
@@ -599,7 +599,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: rey enrocado, Regla D aplicada con h6 y todas tus piezas coordinadas. Plan: coloca las torres en e8 y c8, retira Bh7 si viene Nh4 y busca contrajuego con e5 o a5."
+      "end": "Señal cumplida: rey enrocado, Regla D aplicada con h6 y todas tus piezas coordinadas. Plan: coloca las torres en e8 y c8, retira Bh7 si viene Nh4 y gana espacio con a5."
     },
     {
       "id": "ob_g3",
@@ -669,7 +669,7 @@
         {
           "n": "Nf3",
           "isUser": false,
-          "exp": "El blanco desarrolla el caballo y transpone al esquema de ob_nf3.",
+          "exp": "El blanco desarrolla el caballo y llega al mismo esquema que en la Réti (1.Nf3).",
           "mn": 3
         },
         {
@@ -680,7 +680,7 @@
           "wrongs": [
             {
               "n": "Kd7",
-              "why": "Kd7? c4 y cedes clara ventaja al rival."
+              "why": "Kd7? c4: tu rey queda en el centro, sin poder enrocar."
             },
             {
               "n": "g5",
@@ -748,7 +748,7 @@
             },
             {
               "n": "Kd7",
-              "why": "Kd7? Qxb7 y pierdes el peón de b7 dejando tu rey en el centro."
+              "why": "Kd7? Qxb7+: su dama come con jaque y ataca tu torre de a8, que no puede moverse."
             }
           ],
           "alt": [
@@ -800,7 +800,7 @@
           "wrongs": [
             {
               "n": "Bb4",
-              "why": "Bb4? a3 y pierdes tiempos."
+              "why": "Bb4? Be3: ataca tu dama de b6, que es la única que cuida tu alfil de b4."
             },
             {
               "n": "Qxf2+",
@@ -843,7 +843,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: defendiste b7 con 5...Qb6, completaste tu desarrollo y enrocaste corto. Plan: sacar Nbd7 y disputar el centro con ...c5 o ...e5."
+      "end": "Señal cumplida: defendiste b7 con 5...Qb6 y enrocaste corto. Te falta sacar el caballo de b8. Plan: cambia damas con Qxb3, lleva ese caballo a d7 y las torres al centro."
     }
   ],
   "laminas": {
@@ -1146,17 +1146,22 @@
           },
           {
             "fen": "r2q1rk1/pp1n1pp1/2pbpn1p/3p1b2/2PP4/1PN1PN2/PB2BPPP/R2Q1RK1",
-            "di": "Después rompes con e5 o c5 para despertar tus piezas.",
+            "di": "No rompas con e5 ni c5 mientras su peón de c4 ataque d5: pierdes un peón.",
             "fl": [
+              [
+                "c4",
+                "d5",
+                "r"
+              ],
               [
                 "e6",
                 "e5",
-                "g"
+                "y"
               ],
               [
                 "c6",
                 "c5",
-                "g"
+                "y"
               ]
             ]
           }
