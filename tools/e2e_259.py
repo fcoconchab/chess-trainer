@@ -98,7 +98,7 @@ async def test_ui(p, R):
         R.check(G, "la línea principal (sc_nf3) sigue ofreciendo al final el plan Torre a d8", plan_cards == 1, plan_cards)
         i = await page.evaluate("b => ALL_LINES.escandinava.branches.find(x => x.id === b).moves.findIndex(m => m.isUser && m.n === 'dxe4')", BID)
         fb = await e2e_257.play_line(page, "escandinava", BID, wrong_at=(i, "e6"))
-        R.check(G, "al jugar 2...e6 sale la explicación de tu partida del 21 dic", fb is not None and "21 dic" in fb and "dxe4" in fb.replace("Come en e4", "dxe4"), (fb or "")[:200])
+        R.check(G, "al jugar 2...e6 sale la explicación de tu partida del 21 dic, sin contar como fallo ni decir cuál era (2.11.0)", fb is not None and "21 dic" in fb and "Come en e4" not in fb and "No cuenta como fallo" in fb, (fb or "")[-260:])
         await page.evaluate("() => { line = null; go('hoy'); }")
         await E.test_smoke(page, errs, R)
         R.check("General", "sin errores en consola", len(errs) == 0, errs[:3])

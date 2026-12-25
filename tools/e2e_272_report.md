@@ -27,9 +27,9 @@ Chromium con perfil de iPhone. 29 pruebas · todo OK
 | Pantallas | al terminar el plan, lleva a la medición | **OK** |  |
 | General | sin errores en consola | **OK** | [] |
 | Avance anterior | a las partidas ya guardadas se les agrega el dato de la dama | **OK** |  |
-| Paso 2.6.3 → actual | Actualizar carga la 2.10.0 con todo el progreso idéntico | **OK** |  |
+| Paso 2.6.3 → actual | Actualizar carga la 2.11.0 con todo el progreso idéntico | **OK** |  |
 | Paso 2.6.3 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.6.3 → actual | sin errores en consola | **OK** | [] |
-| Paso 2.7.1 → actual | Actualizar carga la 2.10.0 con todo el progreso idéntico | **OK** |  |
+| Paso 2.7.1 → actual | Actualizar carga la 2.11.0 con todo el progreso idéntico | **OK** |  |
 | Paso 2.7.1 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.7.1 → actual | sin errores en consola | **OK** | [] |

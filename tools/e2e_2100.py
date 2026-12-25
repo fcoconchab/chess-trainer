@@ -160,10 +160,10 @@ async def test_repite(p, R, motor):
 async def test_vuelve(p, R, motor):
     G = "Lo fallado vuelve · " + motor; srv = E.Server(REPO); b, page, errs = await abre(p, motor, srv.url())
     try:
-        r = await page.evaluate("""() => { const out = {}; for (const k of ['segura', 'radar', 'contar', 'motivos', 'remates', 'mate2', 'defiende', 'convertir', 'conceptos']) { S.items = {}; let falla = 0, falta = 0, prev = [];
+        r = await page.evaluate("""() => { const out = {}; for (const k of ['segura', 'radar', 'motivos', 'remates', 'defiende', 'convertir', 'conceptos']) { S.items = {}; let falla = 0, falta = 0, prev = [];
           for (let d = 0; d < 400; d++) { __dia(d); const its = selectItems(DECKS[k].items, DECKS[k].n), ids = its.map(i => i.id); if (new Set(ids).size !== ids.length) falta += 1000; prev.forEach(id => { if (!ids.includes(id)) falta++; }); prev = []; ids.forEach(id => { const ok = Math.random() < .55; logItem(id, ok, 9000); if (!ok) { falla++; prev.push(id); } }); }
           out[k] = [falla, falta]; } __dia(0); S.items = {}; return out; }""")
-        R.check(G, "simulación de 400 rondas en 9 mazos: el 100 % de lo fallado sale en la primera ronda del día siguiente", all(v[0] > 300 and v[1] == 0 for v in r.values()), r)
+        R.check(G, "simulación de 400 rondas en 7 mazos: el 100 % de lo fallado sale en la primera ronda del día siguiente", all(v[0] > 300 and v[1] == 0 for v in r.values()), r)
         r = await page.evaluate("""() => { S.items = {}; let falla = 0, falta = 0, prev = []; for (let d = 0; d < 400; d++) { __dia(d); startDos(); const ids = run.items.map(i => i.id); run = null; prev.forEach(id => { if (!ids.includes(id)) falta++; }); prev = []; ids.forEach(id => { const ok = Math.random() < .55; logItem(id, ok, 9000); if (!ok) { falla++; prev.push(id); } }); } __dia(0); S.items = {}; return [falla, falta]; }""")
         R.check(G, "Dos preguntas: igual", r[0] > 300 and r[1] == 0, r)
         r = await page.evaluate("""nueva => { nueva = eval(nueva); S.items = {}; let falla = 0, falta = 0, prev = [], tam = []; for (let d = 0; d < 120; d++) { __dia(d); if (d % 3 === 1) nueva('cc8' + (100 + d), 1 + d % 3); startTarea(); const R = run, ids = R.items.map(i => i.id); tam.push(ids.length); prev.forEach(id => { if (!ids.includes(id)) falta++; }); prev = [];

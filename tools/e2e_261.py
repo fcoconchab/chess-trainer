@@ -35,13 +35,13 @@ def test_static(R):
     r = subprocess.run([sys.executable, os.path.join(REPO, "tools", "errores_261.py"), "--check"], capture_output=True, text=True)
     R.check(G, "errores_261.py --check: data/ coincide con los resultados guardados del motor", r.returncode == 0, r.stdout.strip())
     diff = []
-    for f in sorted(glob.glob(os.path.join(REPO, "data", "repertorio", "*.json")) + glob.glob(os.path.join(REPO, "data", "mas-adelante", "*.json"))):
+    for f in sorted(glob.glob(os.path.join(REPO, "data", "repertorio", "*.json"))):
         rel = os.path.relpath(f, REPO)
         if E.esqueleto(strip(json.load(open(f, encoding="utf-8")))) != E.esqueleto(strip(json.loads(git_show(BASE_260, rel)))): diff.append(rel)
-    other = [x for x in subprocess.check_output(["git", "-C", REPO, "diff", "--name-only", BASE_260, "--", "data"], text=True).split() if "/repertorio/" not in x and "/mas-adelante/" not in x and x not in {"data/indice.json", "data/momentos.json", "data/partidas.json", "data/amenazas.json", "data/lineas.json"} | E.TEXTOS_292]  # 2.7.0 y 2.9.2
+    other = [x for x in subprocess.check_output(["git", "-C", REPO, "diff", "--name-only", BASE_260, "--", "data"], text=True).split() if "/repertorio/" not in x and "/mas-adelante/" not in x and x not in {"data/indice.json", "data/momentos.json", "data/partidas.json", "data/amenazas.json", "data/lineas.json", "data/buenas.json"} | E.TEXTOS_292 | E.QUITADOS_2110]  # 2.7.0, 2.9.2 y 2.11.0
     R.check(G, "respecto de la 2.6.0 solo cambian los errores (ramas, textos y finales iguales; ningún otro archivo)", not diff and not other, (diff, other))
     edge = tot = two = 0
-    for f in glob.glob(os.path.join(REPO, "data", "repertorio", "*.json")) + glob.glob(os.path.join(REPO, "data", "mas-adelante", "*.json")):
+    for f in glob.glob(os.path.join(REPO, "data", "repertorio", "*.json")):
         for b in json.load(open(f, encoding="utf-8"))["branches"]:
             for m in b["moves"]:
                 if not m["isUser"]: continue

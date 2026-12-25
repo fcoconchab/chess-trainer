@@ -20,8 +20,7 @@ REPO = datos.REPO_DIR; OUT = os.path.join(REPO, "tools", "lineas_292_datos.json"
 def todas():
     """(clave, posición, línea completa desde ahí, cuántas jugadas del comienzo no se guardan, cuántas se muestran siempre)"""
     lee = lambda f: json.load(open(os.path.join(REPO, "data", f + ".json"), encoding="utf-8")); D = {}
-    for f in ("radar", "contar", "motivos", "defend", "castiga", "remontar", "segura"):
-        if os.path.exists(os.path.join(REPO, "data", f + ".json")): D.update({it["id"]: it for it in lee(f)})
+    for f in ("radar", "contar", "motivos", "defend", "segura"): D.update({it["id"]: it for it in lee(f)})
     for k, v in lee("lineas").items(): f = D[k.split(":")[0]]["fen"]; yield "lineas:" + k, other(f) if v[0] else f, v[1:], 0, 1
     for f, pre in (("momentos", ""), ("amenazas", "am:")):
         for m in lee(f):

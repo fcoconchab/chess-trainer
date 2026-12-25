@@ -82,6 +82,6 @@ WebKit y Chromium con perfil de iPhone. 81 pruebas · todo OK
 | Partida nueva · chromium | una copia de la 2.4 (sin nada de lo nuevo): se revisa con el motor y deja 3 momentos | **OK** | {'err': '', 'n': 1, 'partida': True, 'momentos': 3, 'normales': 1, 'amenazas': 1, 'texto': False} |
 | Partida nueva · chromium | una copia de la 2.4 (sin nada de lo nuevo): también entran sus posiciones tranquilas y amenazas | **OK** | {'err': '', 'n': 1, 'partida': True, 'momentos': 3, 'normales': 1, 'amenazas': 1, 'texto': False} |
 | Partida nueva · chromium | una copia de la 2.4 (sin nada de lo nuevo): queda guardado | **OK** | [] |
-| Paso 2.9.0 → actual | Actualizar carga la 2.9.1 con todo el progreso idéntico | **OK** |  |
+| Paso 2.9.0 → actual | Actualizar carga la 2.11.0 con todo el progreso idéntico | **OK** |  |
 | Paso 2.9.0 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.9.0 → actual | sin errores en consola | **OK** | [] |

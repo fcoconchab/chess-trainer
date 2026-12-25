@@ -4,7 +4,7 @@ Chrome con perfil de iPhone. 26 pruebas · todo OK
 
 | Grupo | Prueba | Estado | Detalle |
 |---|---|---|---|
-| Datos | respecto de la 2.5.9 no cambia nada en data/ (salvo lo de versiones posteriores) | **OK** | ['data/amenazas.json', 'data/convertir.json', 'data/indice.json', 'data/lineas.json', 'data/mas-adelante/carokann.json', 'data/mas-adelante/carokann_w.json', 'd |
+| Datos | respecto de la 2.5.9 no cambia nada en data/ (salvo lo de versiones posteriores) | **OK** | ['data/amenazas.json', 'data/castiga.json', 'data/conceptos.json', 'data/convertir.json', 'data/defend.json', 'data/escaneo.json', 'data/indice.json', 'data/lin |
 | Enseñanza | 72 de ¿Es segura? y 152 pasos de Radar con panel completo y flechas válidas | **OK** | [] |
 | Enseñanza | cada posición que regala algo tiene 'Ver cómo sigue' legal | **OK** | (33, 33) |
 | ¿Es segura? | regala la dama: panel Rival · Por qué · Señal · La próxima, flecha roja de Bxg4 y amarilla de tu Qg4 | **OK** | {'dts': ['Rival', 'Por qué', 'Señal', 'La próxima'], 'sen': 'Su alfil de c8 ya llegaba a g4 por la diagonal, que estaba libre.', 'r': 1, 'y': 1, 'see': True, 'n |
@@ -20,13 +20,13 @@ Chrome con perfil de iPhone. 26 pruebas · todo OK
 | Hoy | Empezar abre la tarea, con 5 posiciones | **OK** | {'k': 'momentos', 'n': 5, 'dia': True} |
 | Hoy | al terminar: hecho, con su nota guardada | **OK** | {'done': 'Plan: día 1 de 20 · hecho ✓', 'h': {'d': '2026-12-25', 'k': 'mias', 'ok': 4, 'n': 5, 'ms': 300000}, 'app': True} |
 | Hoy | sigue hecho al recargar | **OK** |  |
-| Pantalla chica | iPhone SE: se ve la Señal y Siguiente sin scroll; 'Ver por qué' abre el resto | **OK** | {'bottom': 620, 'h': 667, 'dts': ['Señal'], 'more': True} |
+| Pantalla chica | iPhone SE: se ve la Señal y Siguiente sin scroll; 'Ver por qué' abre el resto | **OK** | {'bottom': 624, 'h': 667, 'dts': ['Señal'], 'more': True} |
 | Pantalla chica | Ver por qué muestra Rival, Por qué, Señal y La próxima | **OK** |  |
-| General | recorre pantallas, fichas, planes y una sesión sin errores | **OK** | [] |
+| General | recorre pantallas, fichas, planes y una tarea sin errores | **OK** | [] |
 | General | sin errores en consola | **OK** | [] |
 | Oscuro | tarjeta del plan legible (texto 4,5:1, botón 4,5:1) | **OK** | 12.5 · 10.0 |
 | Oscuro | sin errores en consola | **OK** | [] |
 | Paso 2.5.9 → actual | con la 2.5.9 abierta aparece Hay una versión nueva | **OK** | 2.5.9 |
-| Paso 2.5.9 → actual | Actualizar carga la 2.10.0 con la tarjeta del plan y el progreso intacto | **OK** | {'v': '2.10.0', 'caches': ['ajedrez-v2.10.0'], 'plan': True, 's': {'n': 4, 'ok': 3, 'f': 1, 'last': 1, 'cs': 2}, 'r': {'n': 5, 'ok': 5, 'f': 0, 'last': 1, 'cs': |
+| Paso 2.5.9 → actual | Actualizar carga la 2.11.0 con la tarjeta del plan y el progreso intacto | **OK** | {'v': '2.11.0', 'caches': ['ajedrez-v2.11.0'], 'plan': True, 's': {'n': 4, 'ok': 3, 'f': 1, 'last': 1, 'cs': 2}, 'r': {'n': 5, 'ok': 5, 'f': 0, 'last': 1, 'cs': |
 | Paso 2.5.9 → actual | sin conexión: ¿Es segura? muestra el panel y las flechas | **OK** |  |
 | Paso 2.5.9 → actual | sin errores en consola | **OK** | [] |

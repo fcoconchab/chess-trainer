@@ -252,21 +252,6 @@ async def test_point(page, R):
     await E.tap_sq(page, empty)
     s2 = await st(page)
     R.check(G, "¿Es segura? paso 2: modo señalar visible y casilla vacía no gasta intento", s["point"] and s["ptag"] and s["opts"] == 0 and s2["attempts"] == 0 and "vacía" in (s2["fb"] or ""), (s, s2["fb"]))
-    # Escaneo: pregunta 2 (capturas: solo piezas rivales)
-    esc = await page.evaluate("DATA.ESCANEO.find(i => i.caps.length).id")
-    await page.evaluate("""id => { const it = DATA.ESCANEO.find(i => i.id === id); startDeck('escaneo', { items: [it] }); }""", esc)
-    await page.wait_for_function("run && document.querySelector('#panel .ask')", timeout=4000)
-    await page.click("#multiGo")  # paso 1 (lo que sea)
-    await page.click("#next")
-    await page.wait_for_function("run && run.step === 1 && !run.answered", timeout=3000)
-    own = await page.evaluate("(() => { const o = run.items[0].orient; for (const f of 'abcdefgh') for (let r = 1; r <= 8; r++) { const p = Board.pieceAt(f + r); if (p && p[0] === o) return f + r; } })()")
-    await E.tap_sq(page, own)
-    sel = await page.evaluate("run.sel.slice()")
-    fb = await E.text(page, "#fb")
-    cap = await page.evaluate("run.items[0].caps[0]")
-    await E.tap_sq(page, cap)
-    sel2 = await page.evaluate("run.sel.slice()")
-    R.check(G, "Escaneo: en capturas, tocar una pieza tuya no se marca (aviso); una rival sí", sel == [] and "rival" in (fb or "") and sel2 == [cap], (sel, sel2, fb))
     # Mis errores sin jugada correcta: "¿qué pieza tuya queda regalada?"
     await page.evaluate("""() => { const c = { id: 'tst1', fen: 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', fenAfter: 'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3',
       orient: 'w', played: 'Bc4', cat: 'suelta', threatTo: 'c4', note: 'prueba', box: 0, due: 0 };

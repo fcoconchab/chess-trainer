@@ -33,7 +33,7 @@ async def test_mate(p, R, motor):
           const mates = ch.moves({ verbose: true }).filter(m => /#$/.test(m.san) && (!m.promotion || m.promotion === 'q')).map(m => m.from + m.to).sort(), ok = matesIn(ch, s.mate).map(m => m.from + m.to).sort(); n++; if (JSON.stringify(mates) !== JSON.stringify(ok)) mal.push([it.id, s.san, mates, ok]); } return [n, mal]; }""")
         R.check(G, "en las %d respuestas de los 6 problemas se aceptan todos los mates y solo ellos" % r[0], r[0] >= 6 and not r[1], r[1])
         for a, m2 in (("f6f7", "a1h1"), ("f6g6", "a1g7")):
-            await page.evaluate("() => { const it = DATA.MATE2.find(i => i.id === 'n1ubk6vo'); run = null; startDeck('mate2', { items: [it] }); judgeMove('%s', '%s'); }" % (a[:2], a[2:]))
+            await page.evaluate("() => { const it = DATA.MATE2.find(i => i.id === 'n1ubk6vo'); run = null; startDeck('remates', { items: [it] }); judgeMove('%s', '%s'); }" % (a[:2], a[2:]))
             await page.wait_for_function("run && run.step === 1 && !run.answered", timeout=8000); await responde(page, "judgeMove('%s', '%s')" % (m2[:2], m2[2:])); t = await E.text(page, "#panel h3")
             R.check(G, "«%s» y después %s: es mate y cuenta" % (a, m2), await page.evaluate("run.ch ? true : true") and "Era" not in t and await page.evaluate("!run.wrong && (run.ok || 0) >= 1 || /Correcto|Bien|Eso/.test(document.querySelector('#panel h3').textContent)"), t)
         R.check(G, "sin errores", not errs, errs[:3])
@@ -43,7 +43,7 @@ async def test_mate(p, R, motor):
 async def test_datos(p, R, motor):
     generador(R, motor); G = "Datos · " + motor; srv = E.Server(REPO); b, page, errs = await E1.abrir(p, motor, srv.url(), ESTADO)
     try:
-        R.check(G, "Como en partida ya no trae la posición con una sola jugada buena", await page.evaluate("!(DATA.NADA || []).some(x => x.id === 'nada_b9ed4233') && DATA.NADA.length === 33"))
+        R.check(G, "2.11.0: Como en partida ya no está, y con ella la posición con una sola jugada buena", await page.evaluate("!DATA.NADA && !DECKS.partida"))
         r = await page.evaluate("""() => { const br = DATA.REP.escandinava ? DATA.REP.escandinava.branches : Object.values(DATA.REP).flatMap(o => o.branches), b = br.find(x => x.id === 'sc_6g4'), m = b.moves[19], q = br.find(x => x.id === 'sc_2qf3').moves.find((m, i) => m.isUser && i === 9);
           return { n: m.n, alt: (m.alt || []).map(a => a.n), mal: (m.wrongs || []).map(a => a.n), q: [(q.alt || []).map(a => a.n), (q.wrongs || []).map(a => a.n)] }; }""")
         R.check(G, "contra 6.g4 enseña el enroque largo y acepta e6", r["n"] == "O-O-O" and "e6" in r["alt"] and "e6" not in r["mal"], r)

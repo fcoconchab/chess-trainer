@@ -29,13 +29,13 @@ def test_static(R):
     G = "Datos"
     r = subprocess.run([sys.executable, os.path.join(REPO, "tools", "laminas_262.py"), "--check"], capture_output=True, text=True)
     R.check(G, "laminas_262.py --check: data/ tiene las láminas tal cual", r.returncode == 0, r.stdout.strip())
-    fs = [os.path.relpath(f, REPO) for f in glob.glob(REPO + "/data/repertorio/*.json") + glob.glob(REPO + "/data/mas-adelante/*.json")]
+    fs = [os.path.relpath(f, REPO) for f in glob.glob(REPO + "/data/repertorio/*.json")]
     bad = []
     for f in fs:
         d = json.load(open(os.path.join(REPO, f), encoding="utf-8")); L = d.pop("laminas", None)
         if not L or E.esqueleto(d) != E.esqueleto(json.loads(git_show(f))): bad.append(f)  # 2.9.2 corrigió textos
-    other = [x for x in subprocess.check_output(["git", "-C", REPO, "diff", "--name-only", BASE, "--", "data"], text=True).split() if x not in fs and x not in {"data/indice.json", "data/momentos.json", "data/partidas.json", "data/amenazas.json", "data/lineas.json"} | E.TEXTOS_292]  # 2.7.0 y 2.9.2
-    R.check(G, "las 14 aperturas tienen láminas y nada más cambió en data/", len(fs) == 14 and not bad and not other, (bad, other))
+    other = [x for x in subprocess.check_output(["git", "-C", REPO, "diff", "--name-only", BASE, "--", "data"], text=True).split() if x not in fs and x not in {"data/indice.json", "data/momentos.json", "data/partidas.json", "data/amenazas.json", "data/lineas.json", "data/buenas.json"} | E.TEXTOS_292 | E.QUITADOS_2110]  # 2.7.0, 2.9.2 y 2.11.0
+    R.check(G, "las 4 aperturas tienen láminas y nada más cambió en data/", len(fs) == 4 and not bad and not other, (bad, other))
 
 
 WALK = """() => { const bad = []; let n = 0;
@@ -57,7 +57,7 @@ async def test_ui(p, R):
     try:
         await E.boot(page, srv.url())
         w = await page.evaluate(WALK)
-        R.check(G, "14 aperturas, cuatro pestañas, cada cuadro con tablero, texto y jugada en palabras", w["ops"] == 14 and not w["bad"], (w["n"], w["bad"][:5]))
+        R.check(G, "4 aperturas, cuatro pestañas, cada cuadro con tablero, texto y jugada en palabras", w["ops"] == 4 and not w["bad"], (w["n"], w["bad"][:5]))
         W = await page.evaluate("['Qxb2+','O-O','Ngf3','exd5','Qc1#','O-O-O','Rfe1'].map(sanWords)")
         R.check(G, "la notación se dice en palabras", W == ["Dama come en b2, jaque", "Enroque corto", "Caballo a f3", "Peón come en d5", "Dama a c1, mate", "Enroque largo", "Torre a e1"], W)
         await page.evaluate("go('linecard', { key: 'londres' })"); await page.wait_for_timeout(200)

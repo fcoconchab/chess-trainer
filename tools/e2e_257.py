@@ -24,7 +24,7 @@ REPORT = os.path.join(REPO, "tools", "e2e_257_report.md")
 BASE_256 = "3d189e5"  # main con la 2.5.6 publicada (merge del PR #13)
 CHROME = "/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else ""
 CHANGED_FILES = {"repertorio/londres.json", "repertorio/escandinava.json", "plan.json", "plan_meta.json", "repertorio/eslava.json", "repertorio/otras_b.json"}  # las dos últimas, en la 2.9.2
-TEXTOS_292 = {"radar.json", "motivos.json", "segura.json", "nada.json", "convertir.json", "conceptos.json", "defend.json", "mate1.json", "mate2.json"}  # 2.9.2: textos corregidos y una posición menos (los comprueba tools/verify_textos.py)
+TEXTOS_292 = {"radar.json", "motivos.json", "segura.json", "convertir.json", "conceptos.json", "defend.json", "mate1.json", "mate2.json"}  # 2.9.2: textos corregidos y una posición menos (los comprueba tools/verify_textos.py)
 
 
 def git_show(rev, path):
@@ -178,12 +178,13 @@ def test_static(R):
             os.makedirs(os.path.join(work, "tools"), exist_ok=True); shutil.copy(os.path.join(REPO, "tools", f), os.path.join(work, "tools", f))
         subprocess.run([sys.executable, os.path.join(work, "tools", "contenido_257.py")], check=True, capture_output=True)
         # Versiones posteriores que tocan estos archivos se aplican encima, en orden (2.5.8: mapa de la apertura; 2.5.9: rama 2.Qf3).
-        for later in ("mapa_258.py", "rama_259.py", "errores_261.py", "laminas_262.py", "textos_aperturas_292.py"):  # 2.6.1: errores creíbles (usa tools/errores_261_datos.json)
+        for later in ("mapa_258.py", "rama_259.py", "errores_261.py", "laminas_262.py", "textos_aperturas_292.py", "ajustes_2110.py"):  # 2.6.1: errores creíbles (usa tools/errores_261_datos.json)
             if os.path.exists(os.path.join(REPO, "tools", later)):
                 shutil.copy(os.path.join(REPO, "tools", later), os.path.join(work, "tools", later))
                 if later == "rama_259.py": shutil.copy(os.path.join(REPO, "tools", "fines_292.py"), os.path.join(work, "tools", "fines_292.py"))  # los textos finales (2.9.2)
                 if later == "errores_261.py": [shutil.copy(os.path.join(REPO, "tools", x), os.path.join(work, "tools", x)) for x in ("errores_261_datos.json", "tablero.py")]
                 if later == "textos_aperturas_292.py": [shutil.copy(os.path.join(REPO, "tools", x), os.path.join(work, "tools", x)) for x in ("igual_292_datos.json",)]
+                if later == "ajustes_2110.py": shutil.copy(os.path.join(REPO, "tools", "buenas_2110_datos.json"), os.path.join(work, "tools", "buenas_2110_datos.json"))
                 subprocess.run([sys.executable, os.path.join(work, "tools", later)], check=True, capture_output=True)
         same = all(open(os.path.join(work, "data", f), "rb").read() == before[f] for f in CHANGED_FILES)
         R.check(G, "tools/contenido_257.py (y lo posterior) sobre la 2.5.6 reproduce exactamente data/", same)

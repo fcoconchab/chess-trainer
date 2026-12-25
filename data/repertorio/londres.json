@@ -4916,15 +4916,20 @@
           "mn": 8,
           "wrongs": [
             {
-              "n": "dxc5",
-              "why": "dxc5? Nxc5 y mejoras el caballo negro."
-            },
-            {
               "n": "g4",
               "why": "g4? c4: su peón ataca tu alfil de d3, y tu enroque queda debilitado."
+            },
+            {
+              "n": "Nbd2",
+              "why": "Nbd2? c4: su peón ataca tu alfil de d3 y no le queda una casilla segura."
             }
           ],
-          "alt": []
+          "alt": [
+            {
+              "n": "dxc5",
+              "why": "dxc5 pierde poco, pero Nxc5 deja su caballo en una casilla mejor, atacando tu alfil de d3."
+            }
+          ]
         },
         {
           "n": "Be7",

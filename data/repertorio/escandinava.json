@@ -605,18 +605,22 @@
           "exp": "Sacas el alfil antes de jugar e6. Si juegas e6 primero, el alfil de c8 queda encerrado detrás de tus peones. Si ahora juega Qf3, e6 defiende tu alfil: c6 ya tapa b7.",
           "wrongs": [
             {
-              "n": "e6",
-              "why": "e6? Encierras tu alfil de c8 detrás de tus peones. Y Nd5 te obliga a mover la dama: pierdes tiempo."
-            },
-            {
               "n": "b5",
               "why": "b5? Nxb5: su caballo come el peón y destapa su alfil de d2 contra tu dama (si cxb5, Bxa5). Tu dama tiene que huir y él queda muy adelantado en desarrollo."
+            },
+            {
+              "n": "Qxc3",
+              "why": "Qxc3? Bxc3: su alfil de d2 te recupera y entregas tu dama por un caballo."
             }
           ],
           "alt": [
             {
               "n": "Qb6",
               "why": "Igual de buena según el motor."
+            },
+            {
+              "n": "e6",
+              "why": "e6 pierde poco, pero encierra tu alfil de c8 detrás de tus peones, y Nd5 te obliga a mover la dama."
             }
           ]
         },
@@ -3033,12 +3037,18 @@
           "exp": "Comes el peón. Para recuperarlo tiene que comer con la dama, y en e4 tu caballo la ataca con Nf6: ganas tiempo.",
           "wrongs": [
             {
-              "n": "e6",
-              "why": "e6 no pierde nada, pero le das tiempo: d4 y sostiene e4. Así empezó tu partida del 21 dic; después vinieron f6 y gxf6, y tu rey quedó abierto. Come en e4."
-            },
-            {
               "n": "Bg4",
               "why": "Bg4? Qxg4: atacas la dama, pero nada defiende tu alfil."
+            },
+            {
+              "n": "Bd7",
+              "why": "Bd7? exd5 y pierdes un peón."
+            }
+          ],
+          "alt": [
+            {
+              "n": "e6",
+              "why": "e6 no pierde nada, pero le das tiempo: d4 y sostiene e4. Así empezó tu partida del 21 dic; después vinieron f6 y gxf6, y tu rey quedó abierto. Come en e4."
             }
           ]
         },

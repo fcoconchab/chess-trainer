@@ -36,7 +36,7 @@ Chromium con perfil de iPhone. 45 pruebas · todo OK
 | Hoy | Empezar abre la tarea del día: posiciones de sus partidas | **OK** |  |
 | Aperturas | Londres, Escandinava y Eslava primero, cada una con su tablero | **OK** | ['londres', 'escandinava', 'eslava'] |
 | Aperturas | repaso corto: 8 jugadas | **OK** | Repasar 8 jugadas |
-| Aperturas | Para más adelante plegado y sin repetir la etiqueta | **OK** | Española/Caro-Kann/Italiana/Contra la Siciliana: Alapin/Contra la Francesa: Avan |
+| Aperturas | 2.11.0: sin «Para más adelante»: solo las que juegas | **OK** | True |
 | Aperturas | Repasar abre la práctica | **OK** |  |
 | Vacías | Mis partidas explica cómo traer una y tiene botón | **OK** |  |
 | Vacías | Partidas sin nada pendiente: lo dice y no ofrece repasar | **OK** |  |
@@ -46,6 +46,6 @@ Chromium con perfil de iPhone. 45 pruebas · todo OK
 | Resultado | lo que fallaste se ve en un tablero con flechas | **OK** |  |
 | Resultado | Listo vuelve a Táctica: ¿Es segura? ya no es la tarea del día | **OK** |  |
 | Pantallas | sin errores en consola | **OK** | [] |
-| Paso 2.6.3 → actual | Actualizar carga la 2.10.0 con todo el progreso idéntico | **OK** |  |
+| Paso 2.6.3 → actual | Actualizar carga la 2.11.0 con todo el progreso idéntico | **OK** |  |
 | Paso 2.6.3 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.6.3 → actual | sin errores en consola | **OK** | [] |

@@ -24,7 +24,7 @@ def bal(b, me): return sum(V[p.piece_type] * (1 if p.color == me else -1) for p 
 
 
 def test_data(R):
-    G = "Datos"; D = datos.load_data(REPO); L = D["LINEAS"]; b = L9.check(L); R.check(G, "%d ejercicios con su línea, todas legales" % len(L), not b and len(L) > 180, b[:3])
+    G = "Datos"; D = datos.load_data(REPO); L = D["LINEAS"]; b = L9.check(L); R.check(G, "%d ejercicios con su línea, todas legales" % len(L), not b and len(L) > 150, b[:3])  # 2.11.0: 38 menos, las de Castiga y Remontar
     if not os.path.exists(SF): return
     e = chess.engine.SimpleEngine.popen_uci(SF); bad = []; J = {j[0]: j for j in L9.jobs()}; ks = random.Random(290).sample(sorted(L), 60)
     for k in ks:  # desde la primera respuesta, cada jugada mostrada es buena para quien la hace
@@ -75,7 +75,7 @@ async def test_app(p, R):
         await page.evaluate(IT, "14004:26"); await page.click("#dosHint"); s = await page.evaluate("[run.attempts, document.querySelectorAll('.sq.target').length, !!document.getElementById('dosHint'), document.getElementById('panel').textContent]"); R.check(G, "la pista enciende la pieza y gasta el primer intento", s[0] == 1 and s[1] == 1 and not s[2] and "Mira su" in s[3], s)
         # ── todos los mazos ──
         G = "Todos los mazos"; bad = []; n = 0; decks = {}
-        for k in ("segura", "radar", "contar", "motivos", "defiende", "castiga", "remontar"):
+        for k in ("segura", "radar", "motivos", "defiende"):  # 2.11.0: Radar incluye Cuenta los cambios; Castiga y Remontar salieron
             ids = await page.evaluate("k => DECKS[k].items.filter(i => i.steps.some((s, j) => DATA.LINEAS[i.id + ':' + j]) || DATA.LINEAS[i.id + ':0']).map(i => i.id).slice(0, 12)", k); decks[k] = len(ids)
             for i in ids:
                 r = await page.evaluate("""async ([k, id]) => { run = null; const it = DECKS[k].items.find(x => x.id === id); startDeck(k, { items: [it] }); const res = []; const w = ms => new Promise(r => setTimeout(r, ms));
@@ -84,7 +84,7 @@ async def test_app(p, R):
                     if (s + 1 < curSteps().length) { advance(); await w(10); } } return res; }""", [k, i]); n += 1
                 e = [x for x in r if not x.startswith("T")] + [x for x in r if any(q in x for q in BAD)]
                 if e: bad.append((k, i, e[:2]))
-        R.check(G, "%d ejercicios de 7 mazos: botón, recorrido y resultado" % n, not bad and all(decks.values()), (bad[:3], decks))
+        R.check(G, "%d ejercicios de 4 mazos: botón, recorrido y resultado" % n, not bad and all(decks.values()), (bad[:3], decks))
         r = await page.evaluate("""async () => { run = null; const it = DECKS.radar.items.find(i => DATA.LINEAS[i.id + ':0']); startDeck('radar', { items: [it] }); finishStep(false, 'x', 'x'); const p0 = JSON.stringify(Board.getPos()); document.getElementById('seeNext').click(); document.getElementById('pfwd').click(); await new Promise(r => setTimeout(r, 450)); const p1 = JSON.stringify(Board.getPos()); advance(); return [p0 !== p1, p0 === JSON.stringify(Board.getPos()), run.step]; }""")
         R.check(G, "Radar: pasar a la segunda pregunta con el recorrido abierto no cambia la posición", r == [True, True, 1], r)
         bad = []

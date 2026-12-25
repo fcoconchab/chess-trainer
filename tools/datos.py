@@ -4,7 +4,6 @@ Datos de la app (v2.5.5+): ya no viven en una línea de index.html sino en data/
 
   data/indice.json            orden de las claves de DATA y archivo de cada una
   data/repertorio/<key>.json  una apertura de DATA.REP por archivo
-  data/mas-adelante/<key>.json  una apertura de DATA.LATER por archivo
   data/<clave>.json           el resto de los módulos (radar.json, plan.json, ...)
 
 Todos los archivos van indentados (2 espacios, UTF-8, salto de línea final) para que un PR muestre
@@ -21,7 +20,7 @@ Línea de comandos:
 import json, os, re, sys
 
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GROUPS = {"REP": "repertorio", "LATER": "mas-adelante"}  # listas de aperturas: un archivo por apertura
+GROUPS = {"REP": "repertorio", "LATER": "mas-adelante"}  # listas de aperturas: un archivo por apertura (LATER salió en la 2.11.0; sigue aquí para leer versiones viejas)
 
 
 def fmt(obj):
@@ -61,7 +60,7 @@ def files_of(idx):
     return out
 
 
-NEW_KEYS = {"MOMENTOS": "momentos.json", "PARTIDAS": "partidas.json", "AMENAZAS": "amenazas.json", "LINEAS": "lineas.json"}  # v2.7.0: módulos que no existían antes
+NEW_KEYS = {"MOMENTOS": "momentos.json", "PARTIDAS": "partidas.json", "AMENAZAS": "amenazas.json", "LINEAS": "lineas.json", "BUENAS": "buenas.json"}  # v2.7.0: módulos que no existían antes
 
 
 def old_files(repo=REPO_DIR):
