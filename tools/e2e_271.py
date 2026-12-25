@@ -95,7 +95,7 @@ async def test_app(p, R):
         R.check(G, "Repetir deja jugar la buena y no cambia tu avance", n0 == await page.evaluate("JSON.stringify(S.cards.find(c => c.mo === '%s'))" % m["id"])); await page.click("#next"); await page.wait_for_timeout(200)
         R.check(G, "la que fallaste vuelve mañana y sale en el resultado", await page.evaluate("scr.r.misses.length === 1 && /mañana/.test(document.getElementById('view').textContent)"))
         # ── tres aciertos en días distintos ──
-        G = "Tres aciertos"; r = await page.evaluate("""() => { const c = S.cards.find(c => c.mo && !c.box && !c.done) || S.cards.find(c => c.mo); c.box = 0; c.hitDay = null; c.done = 0; const D0 = Date, out = []; let off = 0;
+        G = "Tres aciertos"; r = await page.evaluate("""() => { const c = S.cards.find(c => c.mo && !c.box && !c.done) || S.cards.find(c => c.mo); c.box = 0; c.hitDay = null; c.done = 0; const D0 = Date, out = []; let off = new D0().setHours(12, 0, 0, 0) - D0.now();
           class FD extends D0 { constructor(...a) { if (a.length) super(...a); else super(D0.now() + off); } static now() { return D0.now() + off; } } window.Date = FD;
           const go = k => { const h = scheduleMoment(c, k); out.push([h.n, h.done, Math.round((c.due - Date.now()) / DAY * 10) / 10, dueCards().includes(c)]); };
           go(0); go(0); off += DAY; out.push(dueCards().includes(c)); go(0); off += DAY; go(2); off += 4 * DAY; go(0); const left = JSON.parse(JSON.stringify(c)); off += 400 * DAY; out.push(dueCards().includes(c)); window.Date = D0; return { out, done: left.done, due: left.due, lab: dueLabel(c), row: cardRow(c).includes('Resuelta'), solved: solved() }; }""")

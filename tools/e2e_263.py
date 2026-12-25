@@ -29,7 +29,7 @@ SWEEP = """async () => { const out = []; let n = 0; const v = document.getElemen
 async def main():
     R = E.Results(); srv = E.Server(E.REPO)
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=CHROME or None, args=["--no-sandbox"])
+        b = await E.launch(p, CHROME)
         for w, h in ((375, 667), (396, 858), (430, 932)):
             ctx = await b.new_context(viewport={"width": w, "height": h}, is_mobile=True, has_touch=True, service_workers="block")
             await E.no_chesscom(ctx)
@@ -57,7 +57,8 @@ async def main():
     srv.close()
     L = ["# Pruebas v2.6.3 (ancho y encabezado)", "", "%d pruebas · %s" % (len(R.rows), "todo OK" if not R.fails else "%d con falla" % R.fails), "", "| Grupo | Prueba | Estado | Detalle |", "|---|---|---|---|"]
     L += ["| %s | %s | **%s** | %s |" % (g, n, "OK" if ok else "FALLA", str(d).replace("|", "/")[:160]) for g, n, ok, d in R.rows]
-    open(REPORT, "w", encoding="utf-8").write("\n".join(L) + "\n"); print("OK" if not R.fails else "FALLAS: %d" % R.fails); sys.exit(1 if R.fails else 0)
+    if not E.WEBKIT: open(REPORT, "w", encoding="utf-8").write("\n".join(L) + "\n")
+    print("OK" if not R.fails else "FALLAS: %d" % R.fails); sys.exit(1 if R.fails else 0)
 
 if __name__ == "__main__":
     asyncio.run(main())

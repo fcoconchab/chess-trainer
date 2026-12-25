@@ -88,7 +88,7 @@ async def test_ui(p, R):
     finally:
         await b.close(); srv.close()
     # app instalada (navigator.standalone) con el alto recortado, como en el iPhone
-    srv = E.Server(REPO); b = await p.chromium.launch(executable_path=CHROME or None, args=["--no-sandbox"])
+    srv = E.Server(REPO); b = await E.launch(p, CHROME)
     try:
         ctx = await b.new_context(viewport={"width": 402, "height": 818}, screen={"width": 402, "height": 874}, service_workers="block")
         await E.no_chesscom(ctx)
@@ -141,7 +141,7 @@ async def main():
     L = ["# Pruebas de extremo a extremo v2.6.2 (láminas)", "", "Chrome con perfil de iPhone. %d pruebas · %s" % (len(R.rows), "todo OK" if not R.fails else "%d con falla" % R.fails), "",
          "| Grupo | Prueba | Estado | Detalle |", "|---|---|---|---|"]
     L += ["| %s | %s | **%s** | %s |" % (g, n, "OK" if ok else "FALLA", str(d).replace("|", "/")[:160]) for g, n, ok, d in R.rows]
-    open(REPORT, "w", encoding="utf-8").write("\n".join(L) + "\n")
+    if not E.WEBKIT: open(REPORT, "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("OK" if not R.fails else "FALLAS: %d" % R.fails); sys.exit(1 if R.fails else 0)
 
 

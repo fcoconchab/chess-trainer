@@ -116,10 +116,11 @@ async def test_upgrade(p, R, base=BASE, v0="2.6.3", extra=""):
         await b.close(); srv.close(); shutil.rmtree(root, ignore_errors=True)
 
 
-def write_report(R, path, title):
-    L = ["# " + title, "", "Chromium con perfil de iPhone. %d pruebas · %s" % (len(R.rows), "todo OK" if not R.fails else "%d con falla" % R.fails), "", "| Grupo | Prueba | Estado | Detalle |", "|---|---|---|---|"]
+def write_report(R, path, title, nav="Chromium con perfil de iPhone"):
+    L = ["# " + title, "", nav + ". %d pruebas · %s" % (len(R.rows), "todo OK" if not R.fails else "%d con falla" % R.fails), "", "| Grupo | Prueba | Estado | Detalle |", "|---|---|---|---|"]
     L += ["| %s | %s | **%s** | %s |" % (g, n, "OK" if ok else "FALLA", str(d).replace("|", "/").replace("\n", " ")[:160]) for g, n, ok, d in R.rows]
-    open(path, "w", encoding="utf-8").write("\n".join(L) + "\n"); print("OK" if not R.fails else "FALLAS: %d" % R.fails); sys.exit(1 if R.fails else 0)
+    if not E.WEBKIT: open(path, "w", encoding="utf-8").write("\n".join(L) + "\n")
+    print("OK" if not R.fails else "FALLAS: %d" % R.fails); sys.exit(1 if R.fails else 0)
 
 
 async def main():
