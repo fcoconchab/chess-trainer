@@ -4074,7 +4074,7 @@
             },
             {
               "n": "g5",
-              "why": "g5? Bxg5 y regalas el peón."
+              "why": "g5? Bxg5: regalas el peón."
             }
           ],
           "alt": [
@@ -4394,7 +4394,7 @@
           "wrongs": [
             {
               "n": "g5",
-              "why": "g5? Nxg5 y regalas el peón."
+              "why": "g5? Nxg5: regalas el peón."
             },
             {
               "n": "Qd6",
@@ -6647,7 +6647,7 @@
             },
             {
               "n": "g5",
-              "why": "g5? Bxg5 y regalas el peón."
+              "why": "g5? Bxg5: regalas el peón."
             }
           ],
           "alt": [

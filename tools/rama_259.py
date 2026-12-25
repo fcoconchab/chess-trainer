@@ -60,9 +60,10 @@ BRANCH = {
          "exp": "Defiendes e5 con el alfil y despejas el camino para enrocar.",
          "wrongs": [
              W("Bc5", "Bc5? Qxc5: atacas la dama, pero ella se come tu alfil."),
-             W("Nc6", "Nc6? Nxe5 Nxe5 Qxe5+: te atacan dos y defiende uno, y pierdes el peón con jaque."),
+             W("Bg4", "Bg4? Nxe5: sacas el alfil, pero nadie defiende e5 y pierdes el peón."),
          ],
-         "alt": [W("Ng4", "Ng4 también es buena: vuelve a atacar la dama. Bd6 es más simple: defiende e5 y prepara el enroque.")]},
+         "alt": [W("Ng4", "Ng4 también es buena: vuelve a atacar la dama. Bd6 es más simple: defiende e5 y prepara el enroque."),
+                 W("Nc6", "Nc6 también es buena: entregas el peón y sigues algo mejor. Bd6 es más simple: lo defiende.")]},  # 2.9.2: pierde 2,3
         {"n": "Bc4", "isUser": False, "mn": 6, "exp": "Saca el alfil apuntando a f7."},
         {"n": "O-O", "isUser": True, "mn": 6,
          "exp": "Enroque en la jugada 6: rey a salvo antes de la 10, como dice tu regla. Y tu torre de f8 ya cuida f7.",

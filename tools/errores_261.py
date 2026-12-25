@@ -237,7 +237,8 @@ def main():
         eng.quit(); json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
         print("textos rehechos: %d" % n)
     if a.check:
-        D2 = json.loads(json.dumps(D)); apply(D2, cache)
+        import textos_aperturas_292  # 2.9.2: corrige encima los textos que decían algo falso o vago
+        D2 = json.loads(json.dumps(D)); apply(D2, cache); textos_aperturas_292.aplica(D2["REP"])
         same = D2 == D
         print("errores_261 --check:", "OK" if same else "FALLA (data/ no coincide con el caché)")
         sys.exit(0 if same else 1)

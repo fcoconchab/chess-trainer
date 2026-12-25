@@ -5278,7 +5278,7 @@ function mateNext(fen, x) {
 // La señal: qué se podía ver antes de mover. b: posición de antes · a: después de tu jugada · r: su respuesta
 function signalText(b, mv, a, r) {
   const me = mv.color, op = otherColor(me), to = r.to, t = r.piece, who = "u " + PZ[t] + " de " + r.from, line = lineWord(r.from, to), jaque = /\+/.test(r.san) ? " Y llega con jaque." : "";
-  if (t === "k" || (t === "p" && !r.captured)) return ""; if (r.flags.includes("e")) return "Tu peón avanzó dos casillas y quedó al lado del suyo: lo puede comer al paso.";
+  if ((t === "k" || t === "p") && !r.captured) return ""; if (r.flags.includes("e")) return "Tu peón avanzó dos casillas y quedó al lado del suyo: lo puede comer al paso.";
   const d0 = attackersSafe(b, to, me), d1 = attackersSafe(a, to, me), his = attackersSafe(a, to, op), was = attackersSafe(b, to, op).includes(r.from), his1 = r.captured && to !== mv.to;
   if (his1) {
     const left = d0.includes(mv.from) && !d1.includes(mv.to), hid = d0.find(q => q !== mv.from && !d1.includes(q) && a.get(q)); // dejaste de cuidarla, o tapaste a la que la cuidaba

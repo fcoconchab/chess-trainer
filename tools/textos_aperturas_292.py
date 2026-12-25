@@ -62,8 +62,8 @@ JUGADAS = {
  ("esl_london2", 11, "c6"): "c6? c5: su peón tapa la diagonal y ya no puedes dar jaque en b4 para quitarle el enroque.",
  ("esl_london2", 13, "c5"): "c5? a3: echa a tu alfil de b4, que cuidaba c5, y después dxc5 se come el peón.",
  ("esl_london2", 17, "Nfd7"): "Nfd7? Qxb7: su dama come b7 y ataca tu torre de a8.",
- ("esl_london2", 17, "g5"): "g5? Bxg5 y regalas el peón.",
- ("esl_colle", 17, "g5"): "g5? Nxg5 y regalas el peón.",
+ ("esl_london2", 17, "g5"): "g5? Bxg5: regalas el peón.",
+ ("esl_colle", 17, "g5"): "g5? Nxg5: regalas el peón.",
  ("esl_colle", 17, "Qd6"): "Qd6? e5: el peón ataca a la vez tu dama y tu caballo de f6.",
  ("esl_colle", 19, "Bb4"): "Bb4? Nxf6+: cambia caballos con jaque y, si recuperas con la dama, Bg5 la ataca.",
  ("esl_2bg5", 7, "Qa5+"): "Qa5+? b4: tapa el jaque atacando tu dama, y tu alfil de f5 sigue colgado.",
@@ -81,7 +81,7 @@ JUGADAS = {
  ("esl_catalan_nh4", 11, "Nh5"): "Nh5? e4: abre la diagonal de su dama, que ahora ataca tu caballo de h5.",
  ("esl_catalan_nh4", 13, "c5"): "c5? Nc3: su caballo suma otro ataque contra tu peón de d5.",
  ("esl_catalan_nh4", 15, "Nh5"): "Nh5? Qb3: su dama ataca b7, que nadie cuida.",
- ("esl_catalan_nh4", 17, "g5"): "g5? Bxg5 y regalas el peón.",
+ ("esl_catalan_nh4", 17, "g5"): "g5? Bxg5: regalas el peón.",
  ("esl_veresov", 7, "e5"): "e5? dxe5: regalas el peón y el suyo ataca tu caballo de f6.",
  ("esl_veresov", 17, "g5"): "g5? Bg3: tu peón ya no puede ir a g6 a cuidar el de f5.",
  ("esl_london_qb3", 13, "Bg4"): "Bg4? Ne5: su caballo ataca a la vez tu alfil de g4 y tu caballo de c6.",
@@ -131,34 +131,49 @@ def mucho(b, san, t):
     return "%s: su %s de %s se come tu %s." % (cab, ART[b.piece_type_at(r.from_square) or 1].split()[1], chess.square_name(r.from_square), ART[cae].split()[1])
 
 
-def aplica():
-    n = 0; vistos = set(); O = {f: json.load(open(os.path.join(D, f), encoding="utf-8")) for f in sorted(os.listdir(D))}; T, E = {}, {}
-    for o in O.values():
-        for br in o["branches"]:
-            b = chess.Board()
-            for i, m in enumerate(br["moves"]):
-                f = " ".join(b.fen().split()[:4])
-                for k, t in JUGADAS.items():
-                    if k[:2] == (br["id"], i): assert any(w["n"] == k[2] for w in (m.get("wrongs") or []) + (m.get("alt") or [])), k; T[f, k[2]] = t; vistos.add(k)
-                if (br["id"], i) in EXPLICA: E[f, m["n"]] = EXPLICA[br["id"], i]; vistos.add((br["id"], i))
-                b.push_san(m["n"])
-    falta = (set(JUGADAS) | set(EXPLICA)) - vistos; assert not falta, falta
-    for o in O.values():
-        for br in o["branches"]:
-            b = chess.Board()
-            for m in br["moves"]:
-                f = " ".join(b.fen().split()[:4])
-                for w in (m.get("wrongs") or []) + (m.get("alt") or []):
-                    t = T.get((f, w["n"])) or (mucho(b, w["n"], w["why"]) if re.search(r"al final pierdes ", w["why"]) else w["why"])
-                    if t != w["why"]: w["why"] = t; n += 1
-                t = E.get((f, m["n"]))
-                if t and m.get("exp") != t: m["exp"] = t; n += 1
-                b.push_san(m["n"])
-    return n, O
+# Lo que no es solo texto: la única jugada enseñada que cambia, una jugada que dejó de ser error, una ficha y un nombre
+JUGADA_10 = {"n": "O-O-O", "isUser": True, "exp": "Enrocas largo: tu rey sale del centro y el suyo sigue ahí. Tienes un peón de más.", "mn": 10, "wrongs": [{"n": "Nb6", "why": "Nb6? Nb5 Qxb5 Bxb5+ Nfd7 y entregas la dama por un caballo."}, {"n": "Qxc3", "why": "Qxc3? Bxc3 y entregas la dama por un caballo."}], "alt": [{"n": "e6", "why": "e6 también te deja ganando, pero enrocar es más fuerte según el motor."}]}
+JUGADA_5 = {"n": "Bd6", "isUser": True, "mn": 5, "exp": "Defiendes e5 con el alfil y despejas el camino para enrocar.", "wrongs": [{"n": "Bc5", "why": "Bc5? Qxc5: atacas la dama, pero ella se come tu alfil."}, {"n": "Bg4", "why": "Bg4? Nxe5: sacas el alfil, pero nadie defiende e5 y pierdes el peón."}], "alt": [{"n": "Ng4", "why": "Ng4 también es buena: vuelve a atacar la dama. Bd6 es más simple: defiende e5 y prepara el enroque."}, {"n": "Nc6", "why": "Nc6 también es buena: entregas el peón y sigues algo mejor. Bd6 es más simple: lo defiende."}]}
+FIN_6G4 = "Peón de más, tu rey ya enrocado y el suyo en el centro. Plan: e5 para abrir el centro mientras su rey siga ahí."
+def ramas(o):
+    """Devuelve cuántos cambios hizo."""
+    n = 0
+    def pon(d, k, v):
+        nonlocal n
+        if d[k] != v: d[k] = v; n += 1
+    B = {br["id"]: br for br in o["branches"]}
+    if "sc_6g4" in B:
+        pon(B["sc_6g4"]["moves"], 19, json.loads(json.dumps(JUGADA_10))); pon(B["sc_6g4"], "end", FIN_6G4); pon(B["sc_2qf3"]["moves"], 9, json.loads(json.dumps(JUGADA_5))); pon(B["sc_bb5"], "name", "5.Bb5+ (jaque)")
+        pon(next(x for x in o["concept"]["extra"] if x["t"] == "Si el blanco enroca largo"), "d", "Sigue con Nbd7 o Nd5: las dos son buenas. Con Nd5 atacas lo que haya en c3.")
+    return n
+
+
+def aplica(ops):
+    """Corrige en memoria las aperturas activas (lista de aperturas) y devuelve cuántos cambios hizo."""
+    vistos, T, E = set(), {}, {}; n = sum(ramas(o) for o in ops); igual = json.load(open(os.path.join(REPO, "tools", "igual_292_datos.json"), encoding="utf-8"))
+    def recorre(f):
+        for o in ops:
+            for br in o["branches"]:
+                b = chess.Board()
+                for i, m in enumerate(br["moves"]): f(br, i, m, b, " ".join(b.fen().split()[:4])); b.push_san(m["n"])
+    def junta(br, i, m, b, k):
+        for q, t in JUGADAS.items():
+            if q[:2] == (br["id"], i): assert any(w["n"] == q[2] for w in (m.get("wrongs") or []) + (m.get("alt") or [])), q; T[k, q[2]] = t; vistos.add(q)
+        if (br["id"], i) in EXPLICA: E[k, m["n"]] = EXPLICA[br["id"], i]; vistos.add((br["id"], i))
+    recorre(junta); falta = (set(JUGADAS) | set(EXPLICA)) - vistos; assert not falta, falta
+    def pone(br, i, m, b, k):
+        nonlocal n
+        for w in (m.get("wrongs") or []) + (m.get("alt") or []):
+            t = T.get((k, w["n"])) or (mucho(b, w["n"], w["why"]) if re.search(r"al final pierdes ", w["why"]) else w["why"])
+            if t == "Igual de buena según el motor." and igual[k + " " + b.parse_san(w["n"]).uci()] >= 3: t = "También es buena según el motor."
+            if t != w["why"]: w["why"] = t; n += 1
+        t = E.get((k, m["n"]))
+        if t and m.get("exp") != t: m["exp"] = t; n += 1
+    recorre(pone); return n
 
 
 if __name__ == "__main__":
-    n, O = aplica()
+    O = {f: json.load(open(os.path.join(D, f), encoding="utf-8")) for f in sorted(os.listdir(D))}; n = aplica(list(O.values()))
     if "--check" in sys.argv: print("al día" if not n else "%d textos por corregir" % n); sys.exit(1 if n else 0)
     for f, o in O.items():
         p = os.path.join(D, f); s = open(p, encoding="utf-8").read(); open(p, "w", encoding="utf-8").write(json.dumps(o, ensure_ascii=False, indent=2) + ("\n" if s.endswith("\n") else ""))

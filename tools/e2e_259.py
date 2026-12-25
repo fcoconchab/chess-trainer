@@ -59,8 +59,8 @@ def test_static(R):
     new = json.load(open(os.path.join(REPO, "data", "repertorio", "escandinava.json"), encoding="utf-8"))
     nw = lambda bs: [dict(b, moves=[{k: v for k, v in m.items() if k != "wrongs"} for m in b["moves"]]) for b in bs]  # 2.6.1 cambió errores
     rest = [b for b in new["branches"] if b["id"] != BID]
-    same = nw(rest) == nw(old["branches"]) and {k: v for k, v in new.items() if k not in ("branches", "laminas")} == {k: v for k, v in old.items() if k != "branches"}
-    R.check(G, "las demás ramas, el concepto y el mapa de la Escandinava quedan iguales (salvo errores de la 2.6.1)", same)
+    same = E.esqueleto(dict(new, branches=nw(rest))) == E.esqueleto(dict(old, branches=nw(old["branches"])))  # 2.9.2 corrigió textos
+    R.check(G, "las demás ramas, el concepto y el mapa de la Escandinava quedan iguales (salvo errores de la 2.6.1 y textos de la 2.9.2)", same)
     br = next(b for b in new["branches"] if b["id"] == BID)
     moves = " ".join(m["n"] for m in br["moves"])
     R.check(G, "la rama es 1.e4 d5 2.Qf3 dxe4 ... y termina en tu 7...Nc6, como extra",
