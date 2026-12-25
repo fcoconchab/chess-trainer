@@ -130,6 +130,9 @@ async def test_nuevas(p, R, motor):
         R.check(G, "si no se puede explicar con certeza, queda en blanco", r["por"] == "" and "motor" not in json.dumps(r, ensure_ascii=False), r)
         await responde(page, "const m = DATA.AMENAZAS.find(m => { const it = dosItem(m); return !whyBest(m, new Chess(m.fen).move(m.best)); }); run = null; startDeck('dos', { items: [dosItem(m)] }); run.step = 1; render(); const b = new Chess(m.fen).move(m.best); judgeMomento(b.from, b.to);"); r = await panel(page)
         R.check(G, "Dos preguntas: sin porqué cierto, no aparece la fila", "Por qué" not in r and not any("ya no te hace daño" in v for v in r.values()), r)
+        await page.set_viewport_size({"width": 375, "height": 667}); await responde(page, "const m = DATA.AMENAZAS.find(m => !whyBest(m, new Chess(m.fen).move(m.best))); run = null; startDeck('dos', { items: [dosItem(m)] }); run.step = 1; render(); const b = new Chess(m.fen).move(m.best); judgeMomento(b.from, b.to);")
+        a = await page.evaluate("!!document.getElementById('teachMore')"); await responde(page, "const m = DATA.AMENAZAS.find(m => m.amz && whyBest(m, new Chess(m.fen).move(m.best))); run = null; startDeck('dos', { items: [dosItem(m)] }); run.step = 1; render(); const b = new Chess(m.fen).move(m.best); judgeMomento(b.from, b.to);")
+        R.check(G, "en pantalla chica, «Ver por qué» sale solo si hay algo que ver", not a and await page.evaluate("!!document.getElementById('teachMore')"), a)
         R.check(G, "sin errores", not errs, errs[:3])
     finally: await b.close(); srv.close()
 

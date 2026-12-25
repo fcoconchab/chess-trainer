@@ -25,7 +25,7 @@ BASE_254 = "606c439"  # main con la 2.5.4 publicada (merge del PR #11)
 # 2.5.6: RADAR (pregunta 2 como jugada real, ver tools/radar_256.py y tools/e2e_256.py).
 # 2.5.7: REP, PLAN y PLAN_META (ramas principales y planes de medio juego, ver tools/contenido_257.py y tools/e2e_257.py).
 # 2.6.1: LATER y REP, solo el campo wrongs (tools/errores_261.py; e2e_261.py comprueba que nada más cambió).
-CHANGED = ["RADAR", "REP", "LATER", "PLAN", "PLAN_META"]
+CHANGED = ["RADAR", "REP", "LATER", "PLAN", "PLAN_META", "SEGURA", "MOTIVOS", "NADA", "CONVERTIR"]  # las cuatro últimas, en la 2.9.2: textos corregidos y una posición menos
 
 
 def git_show(rev, path):

@@ -5448,7 +5448,7 @@ function applyTeach(T) {
   if (T.arrows && T.arrows.length) Board.arrows(T.arrows);
   // pantalla baja (iPhone SE): primero la señal; el resto se abre con un toque, así Siguiente queda a la vista
   if (innerHeight < 740) {
-    const dl = p.querySelector("dl.teach"); if (!dl) return;
+    const dl = p.querySelector("dl.teach"); if (!dl || T.rows.every(r => r[2])) return; // no hay nada más que abrir
     dl.classList.add("short"); v.classList.add("short");
     v.querySelector("h3").insertAdjacentHTML("beforeend", '<button class="teach-more" id="teachMore">Ver por qué</button>');
     $("teachMore").onclick = e => { e.stopPropagation(); dl.classList.remove("short"); v.classList.remove("short"); e.currentTarget.remove(); };
