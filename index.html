@@ -174,6 +174,9 @@ textarea{min-height:80px;resize:vertical}
 .upd{display:none;align-items:center;gap:10px;margin:0 16px 8px;padding:8px 8px 8px 14px;border-radius:12px;background:var(--ink);color:var(--desk);font-size:.9rem}
 .upd.on{display:flex}.upd span{flex:1}
 .upd button{background:var(--desk);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.88rem;min-height:36px}
+/* v2.9.1: no se está guardando (rojo fijo, igual en claro y oscuro) y recordatorio de copia */
+#nosave{background:#B8281A;color:#fff}#nosave button{background:#fff;color:#8A1C11}#nosave button,#copia button{min-height:44px}
+#copia #copiaNo{background:none;color:inherit;padding:7px 8px;font-weight:600}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70;display:flex;align-items:center;justify-content:center;padding:24px}
 .overlay .card{width:100%;max-width:420px}
 @media (min-width:700px){ #view{padding-bottom:24px} }
@@ -378,6 +381,8 @@ dl.teach dd.sen{margin-left:-10px;padding-left:10px;border-radius:0 5px 5px 0} /
 <div id="app">
   <header id="hdr"></header>
   <div class="upd" id="upd" role="status"><span>Hay una versión nueva de la app.</span><button id="updGo">Actualizar</button></div>
+  <div class="upd" id="nosave" role="alert"><span>No se está guardando. Guarda una copia ahora.</span><button id="nosaveGo">Guardar copia</button></div>
+  <div class="upd" id="copia" role="status"><span></span><button id="copiaNo">Ahora no</button><button id="copiaGo">Guardar copia</button></div>
   <main id="view"><div class="sub" style="padding-top:24px">Cargando…</div></main>
   <nav class="tabbar" id="tabbar"></nav>
 </div>
@@ -2388,7 +2393,7 @@ return exports;})();
 const Chess = ChessLib.Chess;
 </script>
 <script>
-const APP_VERSION = "2.9.0";
+const APP_VERSION = "2.9.1";
 /* ═══════════ DATOS (v2.5.5) ═══════════
    Viven en data/: un JSON legible por apertura o módulo, y data/indice.json con el orden de DATA.
    Se piden con ?v=APP_VERSION, así un index.html nuevo nunca se mezcla con datos guardados de otra versión.
@@ -2435,16 +2440,18 @@ let toastT = null;
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1800); }
 
 /* ═══════════ STATE ═══════════ */
+// v2.9.1: antes, si el teléfono no podía guardar, seguía en silencio y lo respondido se perdía al cerrar. Ahora set dice si
+// quedó guardado, y la franja roja (#nosave) sigue a la vista hasta que vuelva a poder. mem guarda lo último mientras tanto.
 const Store = (() => {
-  let mem = {}, ok = false;
-  try { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); ok = true; } catch (e) { ok = false; }
+  const mem = {}; let fail = false;
+  const mark = f => { fail = f; $("nosave").classList.toggle("on", f); };
   return {
-    get(k) { try { return ok ? localStorage.getItem(k) : (mem[k] ?? null); } catch (e) { return mem[k] ?? null; } },
-    set(k, v) { try { if (ok) localStorage.setItem(k, v); else mem[k] = v; } catch (e) { mem[k] = v; } },
-    ok
+    get fail() { return fail; },
+    get(k) { if (k in mem) return mem[k]; try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); delete mem[k]; mark(false); } catch (e) { mem[k] = v; mark(true); } return !fail; }
   };
 })();
-function defaultState() { return { v: 4, rev: {}, lessons: [], lessonsSeen: 0, fp: {}, rep: {}, repInit: false, cycles: { set: null, hist: [], target: null }, seg: [], vis: {}, days: {}, lines: {}, branches: {}, games: [], items: {}, cards: [], imp: { last: null, lastT: 0, n: 0, missing: {} }, set: { stage: 0, eloManual: 0, mode: "guiado", auto: true, sound: true, lichessUser: "", chesscomUser: "", blitz: false } }; }
+function defaultState() { return { v: 4, rev: {}, lessons: [], lessonsSeen: 0, fp: {}, rep: {}, repInit: false, cycles: { set: null, hist: [], target: null }, seg: [], vis: {}, days: {}, lines: {}, branches: {}, games: [], items: {}, cards: [], imp: { last: null, lastT: 0, n: 0, missing: {}, cc: {} }, norm: [], amz: [], copia: { t: 0, desde: 0 }, set: { stage: 0, eloManual: 0, mode: "guiado", auto: true, sound: true, lichessUser: "", chesscomUser: "", blitz: false } }; }
 function loadState() {
   let s = null;
   try { s = JSON.parse(Store.get("ct2") || "null"); } catch (e) { s = null; }
@@ -2454,11 +2461,11 @@ function loadState() {
   for (const k of Object.keys(d.set)) if (s.set[k] == null) s.set[k] = d.set[k];
   if (typeof s.imp !== "object" || !s.imp) s.imp = d.imp;
   for (const k of Object.keys(d.imp)) if (s.imp[k] == null) s.imp[k] = d.imp[k];
-  if (!Array.isArray(s.games)) s.games = []; if (!Array.isArray(s.cards)) s.cards = [];
+  for (const k of ["games", "cards", "norm", "amz"]) if (!Array.isArray(s[k])) s[k] = [];
   s.v = 4; return s;
 }
 let S = loadState();
-function save() { Store.set("ct2", JSON.stringify(S)); }
+function save() { return Store.set("ct2", JSON.stringify(S)); }
 function dayRec(k) { k = k || dayKey(); if (!S.days[k]) S.days[k] = { n: 0, ok: 0, s: 0 }; return S.days[k]; }
 function logItem(id, ok, ms) {
   const it = S.items[id] || (S.items[id] = { n: 0, ok: 0, f: 0, last: 0 });
@@ -2678,6 +2685,7 @@ function render() {
   renderTabs();
   const v = $("view"); v.scrollTop = 0;
   const fn = SCREENS[scr.name]; if (fn) fn(v); else SCREENS.hoy(v);
+  copiaStrip();
 }
 
 /* ═══════════ SELECCIÓN DE POSICIONES ═══════════ */
@@ -5746,7 +5754,7 @@ SCREENS.ajustes = v => {
   const kv = (a, b) => '<div class="kv"><span>' + a + "</span><b>" + b + "</b></div>";
   v.innerHTML = '<div class="card"><h3>Tus cuentas</h3><p style="margin-bottom:8px">Sirven para saber con qué color jugaste. Se guardan solo en este teléfono.</p>' + inp("chesscomUser", "Chess.com", S.set.chesscomUser, "tu usuario") + inp("lichessUser", "Lichess", S.set.lichessUser, "tu usuario, si juegas ahí") + "</div>" +
     '<div class="card">' + sw('data-k="sound"', S.set.sound, "Sonido", "Un tono corto al acertar o fallar.") + sw('data-k="auto"', S.set.auto, "Pasar solo", "Avanza sin tocar Siguiente, solo en lo que ya acertaste 3 veces seguidas.") + "</div>" +
-    '<div class="card"><h3>Tu progreso</h3><p>Vive en este teléfono. Guarda una copia de vez en cuando.</p><div class="row" style="margin-top:10px"><button class="act sec" id="exp">Guardar copia</button><button class="act sec" id="imp">Cargar copia</button></div>' +
+    '<div class="card"><h3>Tu progreso</h3><p>Vive solo en este teléfono. <span id="copiaInfo">' + copiaTxt() + '</span></p><p id="keepInfo" style="margin-top:6px"></p><div class="row" style="margin-top:10px"><button class="act sec" id="exp">Guardar copia</button><button class="act sec" id="imp">Cargar copia</button></div>' +
     '<textarea id="impBox" class="hidden" placeholder="Pega aquí el texto de tu copia" style="margin-top:10px"></textarea><button class="act hidden" id="impGo">Cargar</button></div>' +
     fold("avanzado", "Avanzado", "", '<div class="card"><h3>Nivel</h3><p>La app lo calcula con tu Elo. Puedes fijarlo tú.</p><div class="seg" id="stg" style="margin-top:8px">' + [[0, "Solo"], [1, "300-800"], [2, "800-1200"], [3, "1200+"]].map(x => '<button data-s="' + x[0] + '" aria-pressed="' + (S.set.stage === x[0]) + '">' + x[1] + "</button>").join("") + '</div><label class="fld"><span>Tu Elo, si la app no lo sabe</span><input type="number" inputmode="numeric" id="eloMan" placeholder="Ej: 380" value="' + (S.set.eloManual || "") + '"></label></div>' +
       '<div class="card">' + sw('id="swBlitz"', S.set.blitz, "Incluir partidas blitz", "Normalmente solo rápidas y clásicas.") + "</div>" +
@@ -5761,15 +5769,33 @@ SCREENS.ajustes = v => {
   $("chesscomUser").onchange = () => { S.set.chesscomUser = $("chesscomUser").value.trim(); save(); toast("Guardado"); };
   v.querySelectorAll("#stg button").forEach(b => b.onclick = () => { S.set.stage = Number(b.dataset.s); save(); v.querySelectorAll("#stg button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
   $("eloMan").onchange = () => { S.set.eloManual = Number($("eloMan").value) || 0; save(); toast("Guardado"); };
-  $("exp").onclick = async () => {
-    const txt = JSON.stringify(S);
-    try { if (navigator.share) { await navigator.share({ title: "Progreso ajedrez", text: txt }); return; } } catch (e) {}
-    try { await navigator.clipboard.writeText(txt); toast("Copiado al portapapeles"); } catch (e) { prompt("Copia este texto:", txt); }
-  };
+  $("exp").onclick = () => saveCopy(); keepPaint();
   $("imp").onclick = () => { $("impBox").classList.toggle("hidden"); $("impGo").classList.toggle("hidden"); };
-  $("impGo").onclick = () => { let o = null; try { o = JSON.parse($("impBox").value); } catch (e) {} if (!o || !o.days) { toast("Ese texto no es una copia válida"); return; } if (!confirm("¿Reemplazar el progreso de este teléfono por el de la copia?")) return; S = o; const d = defaultState(); for (const k of Object.keys(d)) if (S[k] == null) S[k] = d[k]; save(); S = loadState(); save(); seedMoments(); seedTaller(); seedDamas(); toast("Copia cargada"); go("hoy"); };
+  $("impGo").onclick = () => { let o = null; try { o = JSON.parse($("impBox").value); } catch (e) {} if (!o || !o.days) { toast("Ese texto no es una copia válida"); return; } if (!confirm("¿Reemplazar el progreso de este teléfono por el de la copia?")) return; S = o; save(); S = loadState(); S.copia.desde = Date.now(); save(); seedMoments(); seedTaller(); seedDamas(); toast("Copia cargada"); go("hoy"); };
   $("reset").onclick = () => { if (confirm("¿Borrar todo el progreso? No se puede deshacer.")) { S = defaultState(); save(); seedMoments(); seedTaller(); seedDamas(); go("hoy"); } };
 };
+
+/* ── v2.9.1 · Copia del progreso: cuándo fue la última, recordatorio cada 14 días y permiso para que el teléfono no borre los datos ── */
+const COPIA_DIAS = 14;
+const daysAgo = t => Math.round((new Date(dayKey() + "T12:00") - new Date(dayKey(new Date(t)) + "T12:00")) / DAY);
+const copiaTxt = () => { const t = S.copia.t, n = t ? daysAgo(t) : 0; return t ? "Última copia: " + (n < 1 ? "hoy" : n === 1 ? "ayer" : "hace " + n + " días") + "." : "Todavía no guardas una copia."; };
+// sale por el menú de compartir del teléfono; si no hay, al portapapeles; si tampoco se puede, el texto queda a la vista
+async function saveCopy() {
+  const txt = JSON.stringify(S); let ok = false;
+  if (navigator.share) { try { await navigator.share({ title: "Progreso ajedrez", text: txt }); ok = true; } catch (e) { if (e && e.name === "AbortError") return false; } }
+  if (!ok) { try { await navigator.clipboard.writeText(txt); toast("Copiada. Pégala en Notas."); ok = true; } catch (e) {} }
+  if (!ok) { go("ajustes"); const b = $("impBox"); b.classList.remove("hidden"); b.value = txt; b.focus(); b.select(); b.scrollIntoView({ block: "center" }); toast("Copia este texto y pégalo en Notas"); return false; }
+  S.copia = { t: Date.now(), desde: Date.now() }; save(); copiaStrip(); const i = $("copiaInfo"); if (i) i.textContent = copiaTxt(); return true;
+}
+// el recordatorio solo sale en Hoy, nunca en medio de un ejercicio. "Ahora no" lo calla otros 14 días
+function copiaStrip() {
+  if (!S.copia.desde) { S.copia.desde = Date.now(); save(); }
+  const n = Math.floor((Date.now() - S.copia.desde) / DAY), on = scr.name === "hoy" && !Store.fail && n >= COPIA_DIAS; $("copia").classList.toggle("on", on);
+  if (on) $("copia").firstChild.textContent = (S.copia.t ? Math.max(n, daysAgo(S.copia.t)) : n) + " días sin guardar una copia.";
+}
+let keep = null; // true: el teléfono se compromete a no borrar los datos; false: no lo asegura; null: no se sabe
+function askKeep() { const st = navigator.storage; if (st && st.persist) st.persist().then(x => { keep = !!x; keepPaint(); }).catch(() => {}); }
+function keepPaint() { const k = $("keepInfo"); if (k) k.textContent = keep == null ? "" : keep ? "Tu teléfono no lo borra aunque le falte espacio." : "Tu teléfono podría borrarlo si le falta espacio."; }
 
 /* ── Resultado de un mazo: lo que fallaste, en el tablero ── */
 function missRow(m) {
@@ -5904,7 +5930,6 @@ function teachMoment(c) {
 
 /* ── Leer Chess.com ── */
 const CC = { busy: false, step: "", pct: null, err: "", found: 0 };
-S.imp.cc = S.imp.cc || {};
 const ccMonth = d => d.getUTCFullYear() + "/" + pad2(d.getUTCMonth() + 1);
 async function ccFetch(month) {
   // no-cache: el navegador pregunta "¿cambió algo?" con su propia copia (If-None-Match), sin permisos extra
@@ -5923,7 +5948,7 @@ function ccToGame(x) {
   return g;
 }
 async function syncChesscom(opts) {
-  opts = opts || {}; const C = S.imp.cc = S.imp.cc || {}; const now = Date.now();
+  opts = opts || {}; const C = S.imp.cc; const now = Date.now();
   if (CC.busy) return; if (typeof navigator !== "undefined" && navigator.onLine === false) { if (opts.manual) { CC.err = "red"; ccPaint(); } return; }
   if (C.until && C.until > now) { CC.err = "limite"; ccPaint(); return; }
   if (!opts.manual && C.last && now - C.last < WAIT_MS) return;
@@ -6019,7 +6044,7 @@ function trimHistory() { S.games = S.games.slice(-200); }
 /* ── Tarjeta "Tus partidas" en Hoy y en Partidas ── */
 const agoText = t => { if (!t) return ""; const m = Math.round((Date.now() - t) / 60000); return m < 2 ? "recién" : m < 60 ? "hace " + m + " min" : m < 1440 ? "hace " + Math.round(m / 60) + " h" : "hace " + plural(Math.round(m / 1440), "día", "días"); };
 function ccStatusHtml() {
-  const C = S.imp.cc || {}, n = S.games.filter(isImp).length;
+  const C = S.imp.cc, n = S.games.filter(isImp).length;
   if (CC.busy) return '<div class="ccs"><span>' + esc(CC.step) + (CC.pct != null ? " · " + CC.pct + "%" : "…") + '</span></div><div class="progress" style="margin:8px 0 0"><i style="width:' + (CC.pct == null ? 8 : CC.pct) + '%"></i></div>';
   if (CC.err) { const t = { limite: "Chess.com pidió esperar una hora. Después sigo solo.", red: "No pude leer Chess.com. Puede ser la conexión o que el teléfono lo bloquee.", motor: "Llegó una partida, pero el motor no pudo revisarla. Lo intento otra vez la próxima." }[CC.err];
     return '<p class="ccerr">' + t + '</p><div class="row" style="margin-top:8px">' + (CC.err === "limite" ? "" : '<button class="act sec" data-cc="sync">Reintentar</button>') + '<button class="act sec" data-cc="paste">Pegar la partida</button></div>'; }
@@ -6112,7 +6137,6 @@ function seedTaller() {
   S.cards.forEach(c => { if (momentOf(c) && (c.box || 0) >= HITS) { c.done = 1; c.due = DONE_DUE; } });
   S.seed271 = 1; save();
 }
-if (!Array.isArray(S.norm)) S.norm = [];
 const normals = () => (DATA.MOMENTOS || []).filter(m => m.k === "ok").concat(S.norm || []);
 const lastSeen = id => (S.items["no:" + id] || {}).last || 0;
 // arma la tanda: lo que toca hoy más algunas normales (las que hace más que no ves), en orden al azar
@@ -6357,7 +6381,6 @@ seedDamas();
    Amenaza: si él jugara otra vez, perderías 15 puntos o más de probabilidad de ganar. Verificado con Stockfish (data/amenazas.json);
    en las partidas nuevas lo calcula el motor del teléfono. */
 const DOS_N = 4;
-if (!Array.isArray(S.amz)) S.amz = [];
 const otherTurn = fen => { const p = fen.split(" "); p[1] = p[1] === "w" ? "b" : "w"; p[3] = "-"; return p.join(" "); };
 const dosAll = () => (DATA.AMENAZAS || []).concat(S.amz || []);
 const dosItem = m => ({ id: "am:" + m.id, fen: m.fen, orient: m.color, last: m.last, line: "Jugada " + mnOf(m.ply), hide: true, mom: m, dos: 1, steps: [
@@ -6572,10 +6595,14 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   }).catch(() => {});
   if (document.readyState === "complete") regSW(); else window.addEventListener("load", regSW);
 }
+$("nosaveGo").onclick = $("copiaGo").onclick = () => saveCopy();
+$("copiaNo").onclick = () => { S.copia.desde = Date.now(); save(); copiaStrip(); };
+save(); // si no se puede guardar, se sabe desde que abre y no recién al responder
+askKeep();
 render();
 // v2.7.0: tus partidas llegan solas al abrir la app y al volver a ella
 setTimeout(() => syncChesscom(), 1000);
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncChesscom(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (Store.fail) save(); syncChesscom(); });
 
 </script>
 </body>

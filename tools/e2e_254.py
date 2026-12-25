@@ -127,8 +127,16 @@ async def no_chesscom(ctx):
     await ctx.route("https://api.chess.com/**", h)
 
 
+WEBKIT = os.environ.get("MOTOR") == "webkit"  # v2.9.1: MOTOR=webkit corre la misma prueba en el motor de Safari, sin reescribir el informe
+
+
+async def launch(p, chrome=""):
+    if WEBKIT: return await p.webkit.launch()
+    return await p.chromium.launch(executable_path=chrome or None, args=["--no-sandbox"])
+
+
 async def new_ctx(p, chrome, dark=False, sw=False):
-    b = await p.chromium.launch(executable_path=chrome, args=["--no-sandbox"]) if chrome else await p.chromium.launch(args=["--no-sandbox"])
+    b = await launch(p, chrome)
     ctx = await b.new_context(**IPHONE, color_scheme="dark" if dark else "light", service_workers="allow" if sw else "block")
     await no_chesscom(ctx)
     page = await ctx.new_page()
@@ -540,7 +548,7 @@ async def main():
          "Chrome con perfil de iPhone (390×844, táctil). %d pruebas · %s" % (len(R.rows), "todo OK" if not R.fails else "%d con falla" % R.fails), "",
          "| Grupo | Prueba | Estado | Detalle |", "|---|---|---|---|"]
     L += ["| %s | %s | **%s** | %s |" % (g, n, "OK" if ok else "FALLA", d.replace("|", "/")[:160]) for g, n, ok, d in R.rows]
-    open(REPORT, "w", encoding="utf-8").write("\n".join(L) + "\n")
+    if not WEBKIT: open(REPORT, "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("OK" if not R.fails else "FALLAS: %d" % R.fails)
     sys.exit(1 if R.fails else 0)
 
