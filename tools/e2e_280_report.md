@@ -1,6 +1,6 @@
 # Pruebas v2.8.0 (Dos preguntas)
 
-Chromium con perfil de iPhone. 28 pruebas · todo OK
+Chromium con perfil de iPhone. 29 pruebas · todo OK
 
 | Grupo | Prueba | Estado | Detalle |
 |---|---|---|---|
@@ -9,7 +9,8 @@ Chromium con perfil de iPhone. 28 pruebas · todo OK
 | Datos | posiciones, jugadas y líneas legales; tabla completa | **OK** | [] |
 | Datos | ninguna repite una de Vuelve a jugar (no delata esas) | **OK** |  |
 | Datos | Stockfish completo coincide en 223 comprobaciones | **OK** | [] |
-| Entradas | en Hoy, el foco lleva su práctica justo bajo el plan | **OK** | ['card plan4', 'focow', 'card', 'card'] |
+| Entradas | Hoy muestra el foco, sin otro botón de práctica | **OK** | ['card plan4', 'regla foco suave', 'ccbox card', 'item', 'card racha'] |
+| Entradas | Cómo vas abre Dos preguntas | **OK** |  |
 | Entradas | tanda de 4: 3 con amenaza y 1 sin | **OK** | [[3, 4], [3, 4], [3, 4]] |
 | Entradas | también desde Táctica | **OK** |  |
 | Primero él | no delata si hay amenaza | **OK** | 12345678hgfedcbaJuegas con negras · él jugó c31 de 2 · Primero él¿Qué amenaza?Mueve una pieza de él, como si jugara otra |
@@ -26,9 +27,9 @@ Chromium con perfil de iPhone. 28 pruebas · todo OK
 | Partida nueva | salir a mitad no rompe nada | **OK** |  |
 | Pantallas | sin desborde; las dos opciones a la vista | **OK** | [] |
 | General | sin errores en consola | **OK** | [] |
-| Paso 2.7.2 → actual | Actualizar carga la 2.9.0 con todo el progreso idéntico | **OK** |  |
+| Paso 2.7.2 → actual | Actualizar carga la 2.10.0 con todo el progreso idéntico | **OK** |  |
 | Paso 2.7.2 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.7.2 → actual | sin errores en consola | **OK** | [] |
-| Paso 2.6.3 → actual | Actualizar carga la 2.9.0 con todo el progreso idéntico | **OK** |  |
+| Paso 2.6.3 → actual | Actualizar carga la 2.10.0 con todo el progreso idéntico | **OK** |  |
 | Paso 2.6.3 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.6.3 → actual | sin errores en consola | **OK** | [] |
