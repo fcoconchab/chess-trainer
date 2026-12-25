@@ -65,7 +65,7 @@
         "kind": "move",
         "ask": "Recaptura.",
         "hint": "Con el peón que va hacia el centro.",
-        "why": "hxg3: el peón va hacia el centro y tu torre gana la columna h. Es la mejor del motor.",
+        "why": "hxg3: el peón va hacia el centro y se abre la columna h. Es la mejor del motor.",
         "sols": [
           {
             "from": "h2",
@@ -2009,7 +2009,7 @@
             "from": "c6",
             "to": "c5",
             "san": "c5",
-            "why": "dxc5: todavía no tienes la torre en d8. Aunque recuperes el peón, sus alfiles quedan muy activos y él toma ventaja."
+            "why": "c5? dxc5: todavía no tienes la torre en d8. Aunque recuperes el peón, sus alfiles quedan muy activos y él toma ventaja."
           }
         ]
       }

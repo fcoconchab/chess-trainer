@@ -243,15 +243,6 @@
     "tree": "Be3"
   },
   {
-    "id": "nada_b9ed4233",
-    "fen": "r1bq1b1r/ppp3pp/2n1k3/3np3/2B5/5Q2/PPPP1PPP/RNB1K2R w KQ - 2 8",
-    "orient": "w",
-    "line": "Italiana",
-    "last": "Ke6",
-    "quiet": "Nc3",
-    "tree": "Nc3"
-  },
-  {
     "id": "nada_87fdaefe",
     "fen": "r1bq1rk1/ppp1bppp/2np1n2/8/3P4/3B1N2/PPP2PPP/RNBQ1RK1 w - - 5 9",
     "orient": "w",

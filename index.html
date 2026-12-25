@@ -2393,7 +2393,7 @@ return exports;})();
 const Chess = ChessLib.Chess;
 </script>
 <script>
-const APP_VERSION = "2.9.1";
+const APP_VERSION = "2.9.2";
 /* ═══════════ DATOS (v2.5.5) ═══════════
    Viven en data/: un JSON legible por apertura o módulo, y data/indice.json con el orden de DATA.
    Se piden con ?v=APP_VERSION, así un index.html nuevo nunca se mezcla con datos guardados de otra versión.
@@ -3060,7 +3060,7 @@ function judgeMove(from, to) {
           Board.animate(sol.reply.from, sol.reply.to, () => {
             if (run !== R) return;
             Board.move(sol.reply.from, sol.reply.to, null);
-            run.extraSteps = curSteps().slice(0, run.step + 1).concat([{ kind: "move", ctx: "Jugaste " + sol.san + " · respondió " + sol.reply.san, ask: "Mate. ¿Cuál es la jugada?", sols: [sol.mate], why: st.why }]);
+            run.extraSteps = curSteps().slice(0, run.step + 1).concat([{ kind: "move", ctx: "Jugaste " + sol.san + " · respondió " + sol.reply.san, ask: "Mate. ¿Cuál es la jugada?", sols: matesIn(run.ch, sol.mate), why: st.why }]);
             run.step++; drillStep();
           });
         }, 500);
@@ -3077,6 +3077,8 @@ function judgeMove(from, to) {
   Board.setMarks({ good: [s0.from, s0.to] });
   finishStep(false, "Era " + s0.san, st.why);
 }
+// v2.9.2: cualquier jugada que da mate sirve; la enseñada va primero
+function matesIn(ch, m0) { const all = ch ? ch.moves({ verbose: true }).filter(m => /#$/.test(m.san) && (!m.promotion || m.promotion === "q")).map(m => ({ from: m.from, to: m.to, san: m.san })) : []; return [m0].concat(all.filter(m => m.from !== m0.from || m.to !== m0.to)); }
 function moveExtra(m) {
   const ex = {};
   if (m.flags.includes("k")) ex.rook = m.color === "w" ? ["h1", "f1"] : ["h8", "f8"];
@@ -5039,6 +5041,13 @@ function treeExit(sans, my) {
 })();
 
 
+// v2.9.2 · contra 6.g4 la jugada 10 pasó de e6 a O-O-O: solo esa posición vuelve a cero en el repaso
+(function repReset292() {
+  if (S.rep292) return;
+  try { const ch = new Chess(); "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5 g4 Bxg4 h3 Bh5 Rg1 h6 Bd2 Nbd7 Bd3".split(" ").forEach(m => ch.move(m)); delete S.rep[repKey("b", GA.key4(ch.fen()))]; } catch (e) {}
+  S.rep292 = true; save();
+})();
+
 /* ═══════════ v2.4.5 · PANTALLAS SIN ESTADO ═══════════ */
 // Si una pantalla se abre sin su estado (p. ej. al volver atrás tras una sesión), vuelve a su pestaña en vez de fallar.
 (function guards245() {
@@ -5235,15 +5244,96 @@ function attackersSafe(ch, sq, color) { try { return ch.attackers(sq, color) || 
 function lineWord(a, b) { return a[0] === b[0] ? "columna" : a[1] === b[1] ? "fila" : "diagonal"; }
 function sqDist(a, b) { return Math.max(Math.abs(a.charCodeAt(0) - b.charCodeAt(0)), Math.abs(Number(a[1]) - Number(b[1]))); }
 function chessAfter(fen, mv) { try { const ch = new Chess(fen); ch.move({ from: mv.from, to: mv.to, promotion: "q" }); return ch; } catch (e) { return null; } }
-// Cómo llega una pieza a una casilla, en simple
-function reachText(ch, from, to) {
-  const t = pzAt(ch, from); if (!t) return "";
-  const who = "Su " + PZ[t] + " de " + from;
-  if (t === "n") return who + " llega a " + to + " de un salto.";
-  if (t === "p") return who + " cubre " + to + ".";
-  if (t === "k") return who + " está al lado de " + to + ".";
-  if (sqDist(from, to) === 1) return who + " está al lado de " + to + ".";
-  return who + " ya llegaba a " + to + " por la " + lineWord(from, to) + ", que estaba libre.";
+// ── v2.9.2 · Frases que el tablero puede comprobar ──
+// Cada frase sale de una cuenta sobre la posición (quién llega, quién cuida, qué se gana comiendo) o de la línea del motor ya
+// asentada. Si no hay un hecho claro no se dice nada: es mejor sin explicación que con una de relleno.
+// tools/verify_textos.py las vuelve a comprobar una por una con otro programa.
+const sqName = n => FILES[n & 15] + (8 - (n >> 4)), turnOf = fen => fen.split(" ")[1], turnTo = (fen, x) => turnOf(fen) === x ? fen : otherTurn(fen);
+const PZS = { p: "peones", n: "caballos", b: "alfiles", r: "torres", q: "damas" }, CUANTOS = ["", "", "dos ", "tres ", "cuatro ", "cinco "];
+const joinY = n => n.length > 1 ? n.slice(0, -1).join(", ") + " y " + n[n.length - 1] : n[0] || "";
+const group = (a, one) => joinY(["q", "r", "b", "n", "p"].map(t => [t, a.filter(x => x === t).length]).filter(x => x[1]).map(([t, k]) => k > 1 ? (CUANTOS[k] || k + " ") + PZS[t] : one + PZ[t]));
+const named = (a, own) => group(a, own ? "tu " : "su ");
+const lowFirst = t => t.charAt(0).toLowerCase() + t.slice(1), sayMove = san => lowFirst(sanWords(san)) + " (" + san + ")";
+// puntos que gana quien come, si después los dos comen solo cuando les conviene (m: jugada interna de chess.js)
+function takeGain(ch, m) {
+  let g = PVAL[m.captured] + (m.promotion ? PVAL[m.promotion] - 1 : 0), r = null; ch._makeMove(m);
+  for (const z of ch._moves()) if (z.to === m.to && z.captured && (!z.promotion || z.promotion === "q") && (!r || PVAL[z.piece] < PVAL[r.piece])) r = z;
+  if (r) g -= Math.max(0, takeGain(ch, r)); ch._undoMove(); return g;
+}
+// lo que `x` puede ganar comiendo (2 puntos o más) si le tocara mover: casilla -> { t: pieza, g: puntos, by: desde dónde }
+function canWin(fen, x) {
+  const ch = new Chess(turnTo(fen, x)), out = {};
+  for (const m of ch._moves()) { if (!m.captured || m.captured === "k" || (m.promotion && m.promotion !== "q")) continue; const g = takeGain(ch, m), q = sqName(m.to); if (g >= 2 && (!out[q] || g > out[q].g)) out[q] = { t: m.captured, g, by: sqName(m.from) }; }
+  return out;
+}
+// con el rey en jaque, "ganar" se mira sin contar el jaque: un defensor lo sigue siendo después de responderlo
+function firmWin(ch, q, x, t) { const a = attackersSafe(ch, q, x), v = a.map(s => pzAt(ch, s) === "k" ? 99 : PVAL[pzAt(ch, s)]); return !!a.length && (!attackersSafe(ch, q, otherColor(x)).length || PVAL[t] - Math.min(...v) >= 2); }
+const calm = fen => !Object.keys(canWin(fen, turnOf(fen))).length;
+// el mate en una de `x` si le tocara mover, o null
+function mateNext(fen, x) {
+  const f = turnTo(fen, x), ch = new Chess(f);
+  for (const m of ch._moves()) { if (m.captured === "k") return null; ch._makeMove(m); const k = ch.isCheckmate(); ch._undoMove(); if (k) return new Chess(f).move({ from: sqName(m.from), to: sqName(m.to), promotion: m.promotion }); }
+  return null;
+}
+// La señal: qué se podía ver antes de mover. b: posición de antes · a: después de tu jugada · r: su respuesta
+function signalText(b, mv, a, r) {
+  const me = mv.color, op = otherColor(me), to = r.to, t = r.piece, who = "u " + PZ[t] + " de " + r.from, line = lineWord(r.from, to), jaque = /\+/.test(r.san) ? " Y llega con jaque." : "";
+  if (t === "k" || (t === "p" && !r.captured)) return ""; if (r.flags.includes("e")) return "Tu peón avanzó dos casillas y quedó al lado del suyo: lo puede comer al paso.";
+  const d0 = attackersSafe(b, to, me), d1 = attackersSafe(a, to, me), his = attackersSafe(a, to, op), was = attackersSafe(b, to, op).includes(r.from), his1 = r.captured && to !== mv.to;
+  if (his1) {
+    const left = d0.includes(mv.from) && !d1.includes(mv.to), hid = d0.find(q => q !== mv.from && !d1.includes(q) && a.get(q)); // dejaste de cuidarla, o tapaste a la que la cuidaba
+    const lead = left ? "Tu " + PZ[mv.piece] + " de " + mv.from + " cuidaba " + to + "." : hid ? "Tu " + PZ[mv.piece] + " en " + mv.to + " tapa a tu " + PZ[a.get(hid).type] + ", que cuidaba " + to + "." : "";
+    if (lead && !d1.length) return lead + " Ahora no la cuida nadie." + jaque;
+    if (lead && his.length > d1.length) return lead + " Ahora ahí llegan " + his.length + " del rival y la cuida" + (d1.length > 1 ? "n " : " solo ") + pzList(a, d1, true) + "." + jaque;
+  }
+  if (!was) return "brq".includes(t) && onLine(r.from, mv.from, to) ? "Tu " + PZ[mv.piece] + " de " + mv.from + " tapaba la " + line + " de s" + who + " a " + to + ". Al irse, la abriste." + jaque : "";
+  if (his1) return "S" + who + " ya atacaba tu " + PZ[r.captured] + " de " + to + " antes de que movieras." + jaque;
+  const ate = b.get(to);
+  if (ate && ate.color === op) return "S" + who + " cuidaba su " + PZ[ate.type] + " de " + to + "." + jaque;
+  if (t === "n") return "S" + who + " llega a " + to + " de un salto." + jaque;
+  if (t === "p") return "S" + who + " cubre " + to + "." + jaque;
+  return "S" + who + (sqDist(r.from, to) === 1 ? " está al lado de " + to + "." : " ya llegaba a " + to + " por la " + line + ", que estaba libre.") + jaque;
+}
+const onLine = (a, m, z) => { const f = q => q.charCodeAt(0), r = q => +q[1], dx = Math.sign(f(z) - f(a)), dy = Math.sign(r(z) - r(a)); let x = f(a) + dx, y = r(a) + dy; for (let i = 0; i < 7; i++) { const q = String.fromCharCode(x) + y; if (q === z) return false; if (q === m) return true; x += dx; y += dy; } return false; };
+// Qué hace su respuesta, además de comer: a qué queda atacando (2 puntos o más) o qué mate amenaza
+function replyFact(fen, r, me) {
+  const op = otherColor(me), c = new Chess(fen); c.move({ from: r.from, to: r.to, promotion: r.promotion }); const f = c.fen(), chk = c.inCheck();
+  if (!chk) { const k = mateNext(f, op); if (k && !mateNext(fen, op)) return "Amenaza mate: " + sayMove(k.san.replace("#", "")) + "."; }
+  const g0 = canWin(fen, op), g1 = canWin(f, op), hit = Object.keys(g1).filter(q => !g0[q] && g1[q].t !== "p" && (!chk || firmWin(c, q, op, g1[q].t))).sort((a, b) => PVAL[g1[b].t] - PVAL[g1[a].t]).slice(0, 2).map(q => "tu " + PZ[g1[q].t] + " de " + q);
+  return hit.length ? (chk ? "Te da jaque y ataca " : hit.length > 1 ? "Ataca a la vez " : "Ataca ") + hit.join(" y ") + "." : "";
+}
+// Cómo termina la cuenta de una línea en tu contra, con todo lo que cae de cada lado
+function lossText(w) {
+  const z = w[w.length - 1]; if (w.open || z.end || z.bal - w[0].bal > -2) return ""; if (w.some(s => s.mv && s.mv.promotion)) return "Al final corona un peón.";
+  return "Al final pierdes " + listPz(z.me) + (z.he.length ? "; él, " + listPz(z.he) : "") + ".";
+}
+// Qué hace la buena: qué gana, qué salva, qué cuida, qué ataca. Máximo dos hechos; si no hay ninguno, nada.
+function whyGood(fen, mv, me, line, amz) {
+  const op = otherColor(me), b = new Chess(fen), c = new Chess(fen); c.move({ from: mv.from, to: mv.to, promotion: mv.promotion }); if (c.isCheckmate()) return "Es jaque mate.";
+  const a = c.fen(), chk = b.inCheck(), out = [], say = t => { if (t && !out.includes(t)) out.push(t); }, mia = "tu " + PZ[mv.piece], eat = mv.captured, its = eat && b.get(mv.to) ? "su " + PZ[eat] + " de " + mv.to : "su peón";
+  const d0 = chk ? {} : canWin(fen, op), d1 = canWin(a, op), w = line && line.length && line[0].slice(0, 4) === mv.from + mv.to ? settle(fen, line, me) : null, z = w && !w.open ? w[w.length - 1] : null, net = z ? z.bal - w[0].bal : 0;
+  if (z && z.end === "mate" && z.mv.color === me) say("Con ella das mate en " + Math.ceil((w.length - 1) / 2) + ".");
+  if (!chk) { const k = mateNext(fen, op); if (k && !mateNext(a, op)) say("Paras su mate: amenazaba " + sayMove(k.san.replace("#", "")) + "."); }
+  if (net >= 2 && z.end !== "mate" && z.he.length && !w.some(s => s.mv && s.mv.promotion)) say(eat && z.he.length === 1 && !z.me.length ? "Te comes " + its + (attackersSafe(c, mv.to, op).length ? "." : ", que nadie cuidaba.") : (eat ? "Ganas " : "Con ella ganas ") + named(z.he) + (z.me.length ? " por " + named(z.me, true) : "") + ".");
+  const top = Object.keys(d0).sort((x, y) => PVAL[d0[y].t] - PVAL[d0[x].t]); // lo que él podía ganarte
+  for (const q of top) {
+    if (q === mv.from) { if (!d1[mv.to]) { say("Sacas " + mia + " de " + q + ", que su " + PZ[b.get(d0[q].by).type] + " atacaba."); break; } continue; }
+    if (d1[q]) continue; const by = d0[q].by, él = PZ[b.get(by).type], own = "tu " + PZ[d0[q].t] + " de " + q;
+    if (mv.to === by) { out.length = net >= 2 ? out.length : 0; say("Te comes su " + él + " de " + by + ", que atacaba " + own + "."); break; }
+    if (attackersSafe(c, q, me).includes(mv.to) && !attackersSafe(b, q, me).includes(mv.from)) { say("Cuidas " + own + ", que su " + él + " atacaba."); break; }
+    if (!attackersSafe(c, q, op).includes(by) && onLine(by, mv.to, q)) { say("Tapas la " + lineWord(by, q) + " de su " + él + " a " + own + "."); break; }
+  }
+  if (amz && !out.length) { const v = new Chess(otherTurn(fen)).move(uciMv(amz)), él = PZ[v.piece]; // su amenaza, cuando no era comer de inmediato
+    if (mv.to === v.from) say("Te comes su " + él + " de " + v.from + ", que amenazaba ir a " + v.to + ".");
+    else if (!v.captured && attackersSafe(c, v.to, me).includes(mv.to) && !attackersSafe(b, v.to, me).includes(mv.from)) say("Cuidas " + v.to + ", adonde quería ir su " + él + ".");
+    else if (onLine(v.from, mv.to, v.to)) say("Tapas la " + lineWord(v.from, v.to) + " por donde su " + él + " iba a " + v.to + "."); }
+  if (eat && !out.some(t => /^(Te comes|Ganas)/.test(t))) say(z && z.he.length === 1 && z.me.length === 1 ? "Cambias " + mia + " por " + its + "." : "Te comes " + its + ".");
+  if (out.length < 2) { const k = c.inCheck() ? null : mateNext(a, me), g0 = canWin(fen, me), g1 = canWin(a, me), hit = Object.keys(g1).filter(q => !g0[q] && g1[q].t !== "p" && (!c.inCheck() || firmWin(c, q, me, g1[q].t))).sort((x, y) => PVAL[g1[y].t] - PVAL[g1[x].t]).slice(0, 2).map(q => "su " + PZ[g1[q].t] + " de " + q);
+    if (k && !mateNext(fen, me)) say("Amenazas mate: " + sayMove(k.san.replace("#", "")) + "."); else if (hit.length) say((c.inCheck() ? "Das jaque y atacas " : hit.length > 1 ? "Atacas a la vez " : "Atacas ") + hit.join(" y ") + "."); }
+  if (!out.length && chk) say(mv.piece === "k" ? "Sacas a tu rey del jaque." : "Tapas el jaque con " + mia + ".");
+  if (!out.length && /^O-O/.test(mv.san)) say("Te enrocas: tu rey sale del centro.");
+  if (!out.length && "nb".includes(mv.piece) && mv.from[1] === (me === "w" ? "1" : "8") && (mv.piece === "n" ? "bg" : "cf").includes(mv.from[0])) say("Sacas " + mia + " de " + mv.from + ": una pieza más en juego.");
+  return out.slice(0, 2).join(" ");
 }
 
 // ── ¿Es segura? ──
@@ -5257,14 +5347,9 @@ function teachSegura(it, text) {
     T.arrows.push([P.from, P.to, "r"]);
     T.rows.push(["Rival", sanWords(P.san) + " (" + P.san + ")."]);
     T.rows.push(["Por qué", text]);
-    let sen = "";
-    const defBefore = attackersSafe(ch0, P.to, me), defAfter = attackersSafe(a, P.to, me);
-    if (P.to !== mv.to && defBefore.includes(mv.from) && !defAfter.includes(mv.to)) {
-      sen = "Tu " + PZ[pzAt(ch0, mv.from)] + " de " + mv.from + " cuidaba " + P.to + ". Al moverse, lo dejó sin defensa.";
-    } else sen = reachText(a, P.from, P.to);
-    if (/\+/.test(P.san)) sen += " Y llega con jaque.";
-    if (sen) T.rows.push(["Señal", sen.trim(), "sen"]);
-    T.rows.push(["La próxima", "Antes de soltar la pieza: ¿quién puede comer en " + P.to + "?"]);
+    const r = new Chess(a.fen()).move(P.san), sen = signalText(ch0, new Chess(it.fen).move(mv.san), a, r);
+    if (sen) T.rows.push(["Señal", sen, "sen"]);
+    T.rows.push(["La próxima", "Antes de soltar la pieza: " + (r.captured ? "¿quién puede comer en " + P.to + "?" : "¿qué jaques tiene él?")]);
     T.replay = [{ from: mv.from, to: mv.to }, { from: P.from, to: P.to }];
     T.bad = P.to;
     return T;
@@ -5276,7 +5361,7 @@ function teachSegura(it, text) {
   const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
   const cap = ch0.get(to), mine = ch0.get(mv.from);
   if (cap && mine && cap.color === op && att.length && VAL[cap.type] >= VAL[mine.type]) {
-    T.rows.push(["Por qué", "Comes su " + PZ[cap.type] + ". Si te come con " + pzList(a, att, false) + ", es un cambio " + (VAL[cap.type] > VAL[mine.type] ? "a tu favor" : "parejo") + ". No deja nada colgado." + more]);
+    T.rows.push(["Por qué", "Comes su " + PZ[cap.type] + ". Si te come con " + pzList(a, att, false).replace(/ y (?=su [a-záéíóú]+ de [a-h][1-8]$)/, " o ") + ", es un cambio " + (VAL[cap.type] > VAL[mine.type] ? "a tu favor" : "parejo") + ". No deja nada colgado." + more]);
     T.rows.push(["Señal", "Al comer, compara: su " + PZ[cap.type] + " vale " + (VAL[cap.type] > VAL[mine.type] ? "más que" : "lo mismo que") + " tu " + PZ[mine.type] + ".", "sen"]);
     T.rows.push(["La próxima", "Antes de soltar la pieza: ¿quién puede comer en " + to + ", y qué gano yo?"]);
     return T;
@@ -5297,7 +5382,6 @@ function teachSegura(it, text) {
     T.rows.push(["La próxima", "Antes de soltar la pieza: ¿quién puede comer en " + to + ", y qué pasa si lo hace?"]);
     return T;
   }
-  if (/repertorio/.test(it.why || "")) why += " Es tu jugada de repertorio.";
   T.rows.push(["Por qué", why + more]);
   T.rows.push(["Señal", att.length ? "Cuenta quién llega a " + to + ": " + att.length + " del rival, " + def.length + " tuy" + (def.length === 1 ? "o" : "os") + "." : "Ninguna pieza rival mira " + to + ": ni diagonales, ni columnas, ni saltos de caballo.", "sen"]);
   T.rows.push(["La próxima", "Antes de soltar la pieza: ¿quién puede comer en " + to + "?"]);
@@ -5829,7 +5913,7 @@ const MO = {}; (DATA.MOMENTOS || []).forEach(m => { MO[m.id] = m; });
 // Solo sirve para contar; un momento se enseña si pierde 20 o más en la segunda revisión (medido con tus 16 partidas, v2.7.2)
 const GRAVE_TEL = 17;
 const MAX_MOMENTS = 3, GRAVE = 20, WAIT_MS = 10 * 60000; // error grave: 20 puntos o más de probabilidad de ganar
-const TIPOS = { suelta: "Dejas otra pieza sin defensa", cae: "Tu pieza cae donde la comen", amenaza: "No ves lo que él puede hacer", mate: "Le permites mate", regalo: "No aprovechas tu oportunidad", matemio: "No ves tu mate", otro: "Otro error" };
+const TIPOS = { suelta: "Dejas que te coman otra pieza", cae: "Tu pieza cae donde la comen", amenaza: "No ves lo que él puede hacer", mate: "Le permites mate", regalo: "No aprovechas tu oportunidad", matemio: "No ves tu mate", otro: "Otro error" };
 const winPct = sc => 50 + 50 * winChances(sc);
 const ccUser = () => (S.set.chesscomUser || "").trim() || CC_USER;
 const uciMv = u => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || undefined });
@@ -5862,7 +5946,7 @@ function seedMoments() {
   const pos = f => f.split(" ").slice(0, 3).join(" "); const have = new Set(S.cards.map(c => pos(c.fen) + c.orient));
   for (const m of DATA.MOMENTOS) {
     if (m.k !== "err" || have.has(pos(m.fen) + m.color)) continue;
-    const b = new Chess(m.fen).move(m.best); const alts = Object.keys(m.m).filter(u => m.m[u][0] === 0).map(u => sanFromUci(m.fen, u)).filter(x => x && x !== m.best);
+    const b = new Chess(m.fen).move(m.best); const alts = altsOf(m);
     const c = { id: "mo:" + m.id, mo: m.id, src: "imp", rule: "M", tipo: m.tipo, gameId: idOf[m.g] || m.g, ply: m.ply, mn: mnOf(m.ply), fen: m.fen, orient: m.color, played: m.played, cat: "tactica", last: m.last, secs: m.secs, loss: m.loss, from: b.from, to: b.to, san: m.best, alts, note: m.que, eng: 1, judged: "Blunder", judgedSrc: "motor", evBefore: null, evAfter: null, box: 0, due: 0, created: m.t };
     S.cards.push(c); const g = S.games.find(x => x.id === c.gameId); if (g) (g.eventIds = g.eventIds || []).push(c.id);
   }
@@ -5900,24 +5984,27 @@ function tipoDe(o) {
   }
   return r ? "amenaza" : "otro";
 }
-const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
+// v2.9.2: qué pasó, qué hace la buena y la señal. Todo se puede comprobar en el tablero; lo que no, queda en blanco
 function autoTexts(o) {
-  const me = o.color, ch = new Chess(o.fen), P = swing(o.fen, [o.uci].concat(o.pun), me), B = swing(o.fen, o.line, me), my = P.mv[0], r = P.mv[1], b = B.mv[0]; let que, por, sen;
-  const later = P.mv.slice(2).find(m => m.color !== me && m.captured && PV_VAL[m.captured] >= 3);
-  if (o.tipo === "mate") que = r && /#$/.test(r.san) ? sanWords(r.san).replace(", mate", "") + " es mate." : "Le abre un mate que no puedes parar.";
-  else if (o.tipo === "cae") que = "Su " + PZ[r.piece] + " de " + r.from + " se come tu " + PZ[r.captured] + ".";
-  else if (o.tipo === "suelta") que = "Su " + PZ[r.piece] + " de " + r.from + " se come tu " + PZ[r.captured] + " de " + r.to + ".";
-  else if (o.tipo === "amenaza") que = "Responde " + sanWords(r.san).toLowerCase() + " (" + r.san + ")" + (later ? " y después se lleva tu " + PZ[later.captured] + "." : ".");
-  else if (o.tipo === "regalo") que = o.scBest >= 9000 ? "Tenías un mate y lo dejaste pasar." : "Podías ganar " + (B.hi >= 8 ? "su dama" : B.hi >= 5 ? "una torre" : "una pieza") + " y lo dejaste pasar.";
-  else que = r ? "Perdiste mucha ventaja. Él responde " + sanWords(r.san).toLowerCase() + "." : "Perdiste mucha ventaja.";
-  const g2 = B.mv.slice(1).find(m => m.color === me && m.captured && PV_VAL[m.captured] >= 3);
-  por = /#$/.test(b.san) ? "Es jaque mate." : b.captured ? "Te comes su " + PZ[b.captured] + " de " + b.to + (attackersSafe(ch, b.to, otherColor(me)).length ? "." : ", que nadie cuidaba.") : o.scBest >= 9000 ? "Empieza un mate que no puede parar." : g2 && o.tipo === "regalo" ? "Con ella ganas material." : /\+$/.test(b.san) ? "Es jaque: él tiene que responder." : "Es la mejor, según el motor.";
-  if (r && (o.tipo === "cae" || o.tipo === "suelta" || o.tipo === "mate")) {
-    const a = chessAfter(o.fen, my), d0 = attackersSafe(ch, r.to, me), d1 = attackersSafe(a, r.to, me);
-    sen = r.to !== my.to && d0.includes(my.from) && !d1.includes(my.to) ? "Tu " + PZ[my.piece] + " de " + my.from + " cuidaba " + r.to + ". Al moverse, lo dejó solo." : reachText(a, r.from, r.to);
-  } else if (o.tipo === "regalo") sen = o.scBest >= 9000 ? "Mira primero todos tus jaques." : "Mira primero todo lo que puedes comer.";
-  else sen = r ? "Tenías que mirar qué podía hacer su " + PZ[r.piece] + " de " + r.from + "." : "Antes de soltar, mira su mejor respuesta.";
-  return { que, por, sen };
+  const me = o.color, b = new Chess(o.fen), my = new Chess(o.fen).move(uciMv(o.uci)), a = chessAfter(o.fen, my), w = settle(o.fen, [o.uci].concat(o.pun), me, 2); let r = null; try { r = o.pun.length ? new Chess(a.fen()).move(uciMv(o.pun[0])) : null; } catch (e) {}
+  const best = o.line.length ? new Chess(o.fen).move(uciMv(o.line[0])) : null, B = o.line.length ? settle(o.fen, o.line, me) : null, zb = B && !B.open ? B[B.length - 1] : null, won = zb && zb.bal - B[0].bal >= 2 && zb.he.length ? zb : null, loss = lossText(w); let que, sen = r ? signalText(b, my, a, r) : "";
+  if (r && /#$/.test(r.san)) que = sanWords(r.san).replace(", mate", "") + " es mate.";
+  else if (o.tipo === "mate" && o.scAfter <= -9000) que = "Le abres un mate que ya no puedes parar." + (r ? " Empieza con " + sayMove(r.san) + "." : "");
+  else if (o.tipo === "regalo") {
+    que = o.scBest >= 9000 ? "Tenías un mate y lo dejaste pasar." : won ? "Podías ganar " + named(zb.he) + (zb.me.length ? " por " + named(zb.me, true) : "") + " y lo dejaste pasar." : "Dejaste pasar una jugada mucho mejor.";
+    const t = won && B.find(s => s.mv && s.mv.color === me && s.mv.captured && PVAL[s.mv.captured] >= 3), p = t && b.get(t.mv.to);
+    sen = p && p.color !== me && p.type === t.mv.captured && !attackersSafe(b, t.mv.to, otherColor(me)).length ? "Nadie cuidaba su " + PZ[p.type] + " de " + t.mv.to + "." : best && /[+#]$/.test(best.san) ? "Era un jaque: míralos siempre primero." : best && best.captured ? "Era una captura: mira siempre primero qué puedes comer." : "";
+  } else if (r && r.captured && PVAL[r.captured] >= 3) que = "Su " + PZ[r.piece] + " de " + r.from + " se come tu " + PZ[r.captured] + " de " + r.to + "." + (loss && loss !== "Al final pierdes " + PZ[r.captured] + "." ? " " + loss : "");
+  else que = r ? ["Responde " + sayMove(r.san) + ".", replyFact(a.fen(), r, me), loss].filter(Boolean).join(" ") : "Perdiste mucha ventaja.";
+  return { que, por: best ? whyGood(o.fen, best, me, o.line) || (o.scBest >= 9000 ? "Empieza un mate que él no puede parar." : "") : "", sen };
+}
+// las tarjetas guardadas se ponen al día con cada versión: las de data/ siguen la buena de ahora y las que creó el teléfono se vuelven a
+// escribir con las reglas de ahora. No toca aciertos ni fechas
+const altsOf = m => Object.keys(m.m).filter(u => m.m[u][0] === 0).map(u => sanFromUci(m.fen, u)).filter(x => x && x !== m.best);
+function rewriteCards() {
+  if (S.txtVer === APP_VERSION) return;
+  S.cards.forEach(c => { const m = c.mo && MO[c.mo]; if (m) { if (m.best !== c.san) { const b = new Chess(m.fen).move(m.best); c.from = b.from; c.to = b.to; c.san = m.best; if (m.k === "err") c.alts = altsOf(m); } if (m.que) c.note = m.que; return; } if (!c.que || !Array.isArray(c.pun) || !Array.isArray(c.line) || !c.line.length) return; try { const t = autoTexts({ color: c.orient, fen: c.fen, uci: uciOf(new Chess(c.fen).move(c.played)), pun: c.pun, line: c.line, tipo: c.tipo, scBest: c.ev ? c.ev[0] : 0, scAfter: c.ev ? c.ev[1] : 0 }); c.que = c.note = t.que; c.por = t.por; c.sen = t.sen; } catch (e) {} });
+  S.txtVer = APP_VERSION; save();
 }
 
 /* ── El panel de un momento: qué pasó, la buena y la señal; el castigo se juega en el tablero ── */
@@ -6020,7 +6107,7 @@ async function confirmMoment(o) {
   const my = o.color, B = await evalFen(o.fen, { depth: 18, movetime: 6000, multipv: 5 }); const best = povSc(B.sc, my);
   let P = B.lines.find(l => l.uci === o.uci); if (!P) P = (await evalFen(o.fen, { depth: 16, movetime: 4000, searchmoves: [o.uci] })).lines[0];
   const aft = povSc(P.sc, my), loss = winPct(best) - winPct(aft); if (loss < GRAVE) { o.no = true; return false; }
-  o.scBest = best; o.scAfter = aft; o.loss = loss; o.line = B.lines[0].pv.slice(0, 6); if (P.pv.length > 1) o.pun = P.pv.slice(1, 7);
+  o.scBest = best; o.scAfter = aft; o.loss = loss; o.line = B.lines[0].pv.slice(0, 11); if (P.pv.length > 1) o.pun = P.pv.slice(1, 11);
   o.ok = B.lines.filter(l => winPct(best) - winPct(povSc(l.sc, my)) < 4).map(l => l.uci); return true;
 }
 function ccSave(R) {
@@ -6028,7 +6115,7 @@ function ccSave(R) {
   for (const o of top) {
     const fix = Object.assign({}, o, autoTexts(o)); const b = new Chess(o.fen).move(uciMv(o.line[0]));
     cards.push({ id: "mo:" + R.id + ":" + o.ply, src: "imp", rule: "M", tipo: o.tipo, gameId: R.id, ply: o.ply, mn: mnOf(o.ply), fen: o.fen, orient: o.color, played: o.played, cat: o.tipo === "mate" ? "mate" : "tactica", last: o.last, secs: o.secs, loss: Math.round(o.loss), from: b.from, to: b.to, san: b.san,
-      alts: o.ok.slice(1).map(u => sanFromUci(o.fen, u)).filter(x => x && x !== b.san && x !== o.played), que: fix.que, por: fix.por, sen: fix.sen, line: o.line.slice(0, 5), pun: o.pun.slice(0, 5), ev: [o.scBest, o.scAfter], note: fix.que, eng: 1, judged: "Blunder", judgedSrc: "motor", box: 0, due: Date.now(), created: R.t });
+      alts: o.ok.slice(1).map(u => sanFromUci(o.fen, u)).filter(x => x && x !== b.san && x !== o.played), que: fix.que, por: fix.por, sen: fix.sen, line: o.line.slice(0, 11), pun: o.pun.slice(0, 10), ev: [o.scBest, o.scAfter], note: fix.que, eng: 1, judged: "Blunder", judgedSrc: "motor", box: 0, due: Date.now(), created: R.t });
   }
   R.eventIds = cards.map(c => c.id); delete R.events;
   if (!S.games.some(x => sameGame(x, R))) S.games.push(R);
@@ -6158,16 +6245,16 @@ async function judgeAny(it, uci) {
   const good = m.ok || (c ? [c.san].concat(c.alts || []) : []); if (good.some(x => x === mv.san || x === uci)) return { k: 0, pun: [] };
   if (c && mv.san === c.played) return { k: 2, pun: m.pun || [] };
   if (Engine.dead) Engine.reset(); const best = m.ev ? m.ev[0] : povSc((await evalFen(it.fen, ENG.deep)).sc, it.orient), A = await evalFen(ch.fen(), ENG.deep);
-  const loss = winPct(best) - winPct(povSc(A.sc, it.orient)); return { k: loss < 6 ? 0 : loss < 15 ? 1 : 2, pun: A.lines[0] ? A.lines[0].pv.slice(0, 4) : [], live: true };
+  const loss = winPct(best) - winPct(povSc(A.sc, it.orient)); return { k: loss < 6 ? 0 : loss < 15 ? 1 : 2, pun: A.lines[0] ? A.lines[0].pv.slice(0, 10) : [], live: true };
 }
 function legalMv(fen, from, to) { return new Chess(fen).moves({ verbose: true }).find(x => x.from === from && x.to === to && (!x.promotion || x.promotion === "q")) || null; }
 // qué te pasa con la jugada que acabas de hacer
 function whatHappens(it, mv, pun) {
   const m = it.mom; if (it.card && mv.san === m.played && m.que) return { que: m.que, sen: m.sen };
-  const o = { color: it.orient, fen: it.fen, uci: uciOf(mv), pun, line: m.line || [], scBest: 0, scAfter: -300 }; const a = chessAfter(it.fen, mv);
+  const o = { color: it.orient, fen: it.fen, uci: uciOf(mv), pun, line: [], scBest: 0, scAfter: -300 }; const a = chessAfter(it.fen, mv);
   if (pun[0]) { try { a.move(uciMv(pun[0])); if (a.isCheckmate()) o.tipo = "mate"; } catch (e) {} }
-  if (!o.tipo) { o.tipo = tipoDe(Object.assign({}, o, { line: [] })); }
-  const t = autoTexts(o); return { que: t.que, sen: o.tipo === "otro" ? "" : t.sen };
+  if (!o.tipo) o.tipo = tipoDe(o);
+  const t = autoTexts(o); return { que: t.que, sen: t.sen };
 }
 function judgeMomento(from, to) {
   const R = run; if (!R || R.answered || R.judging) return; const it = curItem(), mv = legalMv(it.fen, from, to);
@@ -6186,22 +6273,22 @@ const bestOf = it => it.card ? it.card.san : it.mom.best || it.mom.san;
 function momentoVerdict(it, mv, J, secs) {
   if (it.dos) { dosVerdict(it, mv, J); return; }
   const R = run, m = it.mom, c = it.card, best = bestOf(it), bm = new Chess(it.fen).move(best), same = c && mv.san === m.played, isBest = mv.san === bm.san;
-  const T = { fen: it.fen, rows: [], arrows: [], lbl: { g: "la buena" }, btn: "Ver la buena" }, good = [isBest || J.k ? "La buena" : "La mejor", sanWords(best) + " (" + best + ")." + (m.por ? " " + m.por : "")]; let title;
+  const T = { fen: it.fen, rows: [], arrows: [], lbl: { g: "la buena" }, btn: "Ver la buena" }, why = m.por || whyGood(it.fen, bm, it.orient, m.line), good = [isBest || J.k ? "La buena" : "La mejor", sanWords(best) + " (" + best + ")." + (why ? " " + why : "")]; let title;
   if (J.k === 2) {
-    const w = whatHappens(it, mv, J.pun), sen = w.sen || m.sen; title = J.reply && /#/.test(J.reply.san) ? "Es mate en contra" : same ? "Caíste otra vez" : "Ahí se te va";
+    const w = whatHappens(it, mv, J.pun), sen = w.sen; title = J.reply && /#/.test(J.reply.san) ? "Es mate en contra" : same ? "Caíste otra vez" : "Ahí se te va";
     if (J.reply) T.arrows = [[J.reply.from, J.reply.to, "r"]];
     T.rows = [["Qué pasó", w.que], good]; if (sen) T.rows.push(["Señal", sen, "sen"]); T.replay = [{ from: bm.from, to: bm.to }];
   } else if (J.k === 1) {
     title = m.k === "mate" ? "Sigues ganando, pero había mate" : "Sirve, pero había algo mejor"; T.arrows = [[bm.from, bm.to, "g"]];
-    T.rows = [good]; if (m.sen) T.rows.push(["Señal", m.sen, "sen"]); T.replay = [{ from: bm.from, to: bm.to }];
+    T.rows = [good]; if (c && m.que) T.rows.push(["Esa vez", m.que]); if (m.sen) T.rows.push(["Señal", m.sen, "sen"]); T.replay = [{ from: bm.from, to: bm.to }];
   } else if (c) {
     title = isBest ? "Bien: esta vez la viste" : "Bien: esta también sirve"; T.arrows = [[mv.from, mv.to, "g"]];
-    if (m.por) T.rows.push(isBest ? ["Por qué", m.por] : good); T.rows.push(["Esa vez", m.que]); if (m.sen) T.rows.push(["Señal", m.sen, "sen"]);
+    if (!isBest) T.rows.push(good); else if (why) T.rows.push(["Por qué", why]); T.rows.push(["Esa vez", m.que]); if (m.sen) T.rows.push(["Señal", m.sen, "sen"]);
   } else {
     title = "Bien: aquí no había trampa"; T.arrows = [[mv.from, mv.to, "g"]]; T.rows = [["Aquí", "Era una posición normal. Tu jugada no regala nada."]];
   }
   const foot = "En la partida: " + (mv.san === m.played ? "la misma" : sanWords(m.played).toLowerCase()) + (m.secs != null ? ", en " + m.secs + " s" : "") + ". Ahora: " + secs + " s.";
-  { const bl = m.line && m.line.length ? m.line : c && c.line && c.line.length ? c.line : [uciOf(bm)], w0 = settle(it.fen, bl, it.orient); T.tabs = (J.k === 2 && J.pun[0] ? [{ t: "Tu jugada", w: settle(it.fen, [uciOf(mv)].concat(J.pun), it.orient), harm: true }] : []).concat(c || J.k ? [{ t: "La buena", w: w0[1] && w0[1].mv.san === bm.san ? w0 : walk(it.fen, [uciOf(bm)], it.orient) }] : []); }
+  { const bl = m.line && m.line.length ? m.line : c && c.line && c.line.length ? c.line : [uciOf(bm)], w0 = settle(it.fen, bl, it.orient); T.tabs = (J.k === 2 && J.pun[0] ? [{ t: "Tu jugada", w: settle(it.fen, [uciOf(mv)].concat(J.pun), it.orient, 2), harm: true }] : []).concat(c || J.k ? [{ t: "La buena", w: w0[1] && w0[1].mv.san === bm.san ? w0 : walk(it.fen, [uciOf(bm)], it.orient) }] : []); }
   R.moT = T; if (J.k === 2) R.attempts++; const hits = c ? scheduleMoment(c, J.k) : null;
   Board.setMarks(J.k === 2 ? { bad: [J.reply ? J.reply.to : mv.to] } : { good: [mv.from, mv.to] });
   finishStep(J.k !== 2, title, T.rows[0][1]);
@@ -6222,7 +6309,7 @@ function retryMomento(it) {
   const R = run, at = R.pos; Board.set(it.fen, it.orient); Board.arrows([]); const p = $("panel"); p.onclick = null; p.classList.remove("tap"); p.className = "panel"; p.innerHTML = drillAsk("", "Juégala bien esta vez.", "No cuenta para la nota.", false); const tw = $("act").querySelector(".two"); if (tw) tw.remove();
   const ch = new Chess(it.fen); const again = () => Board.setMode("move", { canPick: sq => { const q = Board.pieceAt(sq); return !!q && q[0] === it.orient; }, targetsOf: sq => ch.moves({ square: sq, verbose: true }).map(m => m.to), onMove: async (f, t) => {
     const mv = legalMv(it.fen, f, t); if (!mv) { drillFb("Esa jugada no es legal."); return; } Board.setMode("none"); Board.move(mv.from, mv.to, moveExtra(mv)); let J = null; try { J = await judgeAny(it, uciOf(mv)); } catch (e) {} if (run !== R || R.pos !== at) return;
-    if (J && J.k === 0) { p.className = "panel good"; Board.setMarks({ good: [mv.from, mv.to] }); beep("ok"); p.innerHTML = '<div class="verdict"><h3>Esa es</h3><p>' + esc(it.mom.por || "No regala nada.") + "</p></div>"; return; }
+    if (J && J.k === 0) { p.className = "panel good"; Board.setMarks({ good: [mv.from, mv.to] }); beep("ok"); const bm = new Chess(it.fen).move(bestOf(it)), y = mv.san === bm.san ? it.mom.por || whyGood(it.fen, bm, it.orient, it.mom.line) : ""; p.innerHTML = '<div class="verdict"><h3>' + (y ? "Esa es" : "Esa sirve") + "</h3><p>" + esc(y || "No regala nada.") + "</p></div>"; return; }
     beep("bad"); const w = J && J.k === 2 ? whatHappens(it, mv, J.pun).que : J ? "Sirve, pero hay algo mejor." : "No pude comprobarla."; drillFb(w, !!J && J.k === 2); setTimeout(() => { if (run !== R || R.pos !== at) return; Board.set(it.fen, it.orient); again(); }, 900);
   } }); again();
 }
@@ -6283,7 +6370,7 @@ async function pickNormals(g, R, an, bad) {
   }
   const out = []; for (const o of shuffle(cand).sort((a, b) => (b.secs || 0) - (a.secs || 0)).slice(0, 5)) {
     if (out.length >= 2) break; const B = await evalFen(o.fen, { depth: 16, movetime: 4000, multipv: 5 }), best = povSc(B.sc, my), ok = B.lines.filter(l => winPct(best) - winPct(povSc(l.sc, my)) < 4).map(l => l.uci);
-    if (!ok.includes(o.uci) || (ok.length < 2 && !/x/.test(o.played))) continue; o.k = "ok"; o.ok = ok; o.best = sanFromUci(o.fen, ok[0]); o.line = B.lines[0].pv.slice(0, 4); o.ev = [best, best]; delete o.uci; out.push(o);
+    if (!ok.includes(o.uci) || (ok.length < 2 && !/x/.test(o.played))) continue; o.k = "ok"; o.ok = ok; o.best = sanFromUci(o.fen, ok[0]); o.line = B.lines[0].pv.slice(0, 11); o.ev = [best, best]; delete o.uci; out.push(o);
   }
   return out;
 }
@@ -6393,25 +6480,21 @@ function startDos(opts) {
   opts = opts || {}; const all = DECKS.dos.items, hard = dosReady(), a = selectItems(all.filter(i => i.mom.amz && (hard || isDirect(i.mom))), DOS_N - 1), b = selectItems(all.filter(i => !i.mom.amz), 1);
   startDeck("dos", { items: shuffle(a.concat(b)), onDone: opts.onDone });
 }
-// qué te hace la amenaza, en una frase
+// qué te hace la amenaza: qué come, a qué queda atacando y cómo termina la cuenta. Sin un hecho claro, nada
 function threatText(m, uci) {
-  const o = otherTurn(m.fen), t = m.th[uci], pv = [uci].concat((t && t.slice(1)) || []); if (m.txt && uci === m.amz) return m.txt;
-  const P = swing(o, pv, m.color), r = P.mv[0]; if (!r) return "Te deja mucho peor."; if (/#$/.test(r.san)) return "Es jaque mate.";
-  const took = P.mv.filter(x => x.color !== m.color && x.captured && PV_VAL[x.captured] >= 3), dbl = P.lo <= -2;
-  if (r.captured && dbl) return "Se come tu " + PZ[r.captured] + " de " + r.to + ".";
-  if (took.length && dbl) return "Después se lleva tu " + PZ[took[0].captured] + " de " + took[0].to + ".";
-  return r.captured ? "Se come tu " + PZ[r.captured] + " de " + r.to + " y te deja peor." : "Te deja mucho peor.";
+  if (m.txt && uci === m.amz) return m.txt;
+  const X = threatWalk(m, uci), r = X.w[1] && X.w[1].mv; if (!r) return ""; if (/#$/.test(r.san)) return "Es jaque mate.";
+  const loss = X.ex ? "" : lossText(X.w), ate = r.captured ? "Se come tu " + PZ[r.captured] + " de " + r.to + "." : "";
+  return [ate, replyFact(otherTurn(m.fen), r, m.color), loss !== "Al final pierdes " + PZ[r.captured] + "." ? loss : ""].filter(Boolean).slice(0, 2).join(" ");
 }
 function whyBest(m, bm) {
-  if (m.por) return m.por; if (/#$/.test(bm.san)) return "Es jaque mate."; const B = swing(m.fen, m.line || [], m.color);
-  if (bm.captured && B.hi >= 2) return "Te comes su " + PZ[bm.captured] + " de " + bm.to + ".";
-  const v = m.amz && new Chess(otherTurn(m.fen)).move(uciMv(m.amz)); if (v && v.captured && v.to === bm.from) return "Sacas tu " + PZ[bm.piece] + " del peligro.";
-  return m.amz ? "Con ella su amenaza ya no te hace daño." : "";
+  const t = m.por || whyGood(m.fen, bm, m.color, m.line, m.amz); if (/#$/.test(bm.san)) return t; const Q = queenSwap(m, bm); if (!Q) return t; const b = Q[Q.length - 1].bal; // tu dama queda frente a la suya
+  return [t, b >= 3 ? "Si cambian damas, sigues " + pts(b) + " arriba: con ventaja te conviene." : b === Q[0].bal ? "Si cambian damas, nadie gana piezas." : ""].filter(Boolean).join(" ");
 }
 async function threatClass(m, uci) { // 0 amenaza · 1 molesta · 2 no hace daño
   const t = m.th[uci]; if (t) return t[0]; if (m.m) return 2;
   if (Engine.dead) Engine.reset(); const ch = new Chess(otherTurn(m.fen)); ch.move(uciMv(uci)); if (ch.isCheckmate()) return 0;
-  const A = await evalFen(ch.fen(), ENG.deep), d = winPct(m.ev[0]) - winPct(povSc(A.sc, m.color)); if (d >= 15) m.th[uci] = [0].concat(A.lines[0] ? A.lines[0].pv.slice(0, 5) : []); return d >= 15 ? 0 : d >= 8 ? 1 : 2;
+  const A = await evalFen(ch.fen(), ENG.deep), d = winPct(m.ev[0]) - winPct(povSc(A.sc, m.color)); if (d >= 15) m.th[uci] = [0].concat(A.lines[0] ? A.lines[0].pv.slice(0, 10) : []); return d >= 15 ? 0 : d >= 8 ? 1 : 2;
 }
 function stepSuya(st) {
   const R = run, it = curItem(), ch = new Chess(otherTurn(it.fen)); R.moT = null; R.judging = false; Board.set(it.fen, it.orient);
@@ -6426,8 +6509,8 @@ function judgeSuya(from, to) {
   if (from && !mv) { drillFb("Él no puede jugar eso."); Board.clearSel(); return; }
   const main = m.amz ? new Chess(of).move(uciMv(m.amz)) : null, at = R.pos, stp = R.step, live = () => run === R && R.pos === at && R.step === stp;
   const show = (x, ok, title) => { // la amenaza queda jugada en el tablero, con flecha
-    const u = uciOf(x), rows = threatRows(m, u); if (main && u !== m.amz && !(x.captured && x.to === main.to)) rows.push(["La peor", sanWords(main.san) + " (" + main.san + "). " + threatText(m, m.amz)]);
-    R.moT = { fen: it.fen, rows, arrows: [[x.from, x.to, "r"]], lbl: { r: "su amenaza" }, tabs: [{ t: "Su amenaza", w: threatWalk(m, u).w, harm: true }] }; Board.setMode("none"); Board.setMarks({ bad: [x.to] }); finishStep(ok, title, rows[0][1]); $("opts").innerHTML = "";
+    const u = uciOf(x), rows = threatRows(m, u); if (main && u !== m.amz && !(x.captured && x.to === main.to)) rows.push(["La peor", (sanWords(main.san) + " (" + main.san + "). " + threatText(m, m.amz)).trim()]);
+    R.moT = { fen: it.fen, rows, arrows: [[x.from, x.to, "r"]], lbl: { r: "su amenaza" }, tabs: [{ t: "Su amenaza", w: threatWalk(m, u).w, harm: true }] }; Board.setMode("none"); Board.setMarks({ bad: [x.to] }); finishStep(ok, title, rows[0] ? rows[0][1] : ""); $("opts").innerHTML = "";
   };
   const reveal = () => { Board.set(it.fen, it.orient); Board.setMode("none"); R.judging = true; setTimeout(() => { if (!live()) return; Board.animate(main.from, main.to, () => { if (!live()) return; Board.move(main.from, main.to, moveExtra(main)); beep("bad"); R.judging = false; show(main, false, "Amenazaba " + sanWords(main.san).toLowerCase()); }); }, 250); };
   const miss = msg => { R.attempts++; Board.shake(); if (R.attempts < 2) { drillFb(msg + " Te queda un intento.", true); return; } reveal(); };
@@ -6447,10 +6530,10 @@ function dosVerdict(it, mv, J) {
   if (J.k === 2) {
     const u = J.reply && uciOf(J.reply), was = !!m.amz && u && m.th[u] && m.th[u][0] === 0, w = whatHappens(it, mv, J.pun);
     title = was ? "Era justo su amenaza" : J.reply && /#/.test(J.reply.san) ? "Es mate en contra" : "Ahí se te va"; if (J.reply) T.arrows = [[J.reply.from, J.reply.to, "r"]];
-    T.rows = [["Qué pasó", was && J.reply.captured ? "Su " + PZ[J.reply.piece] + " se come tu " + PZ[J.reply.captured] + " de " + J.reply.to + "." : w.que], good, ["Señal", was ? "Primero para su amenaza. Después busca la tuya." : w.sen || "Antes de soltar, mira sus jaques y capturas.", "sen"]]; T.replay = [{ from: bm.from, to: bm.to }];
+    T.rows = [["Qué pasó", was && J.reply.captured ? "Su " + PZ[J.reply.piece] + " se come tu " + PZ[J.reply.captured] + " de " + J.reply.to + "." : w.que], good]; if (was || w.sen) T.rows.push(["Señal", was ? "Primero para su amenaza. Después busca la tuya." : w.sen, "sen"]); T.replay = [{ from: bm.from, to: bm.to }];
   } else if (J.k === 1) { title = "Sirve, pero había algo mejor"; T.arrows = [[bm.from, bm.to, "g"]]; T.rows = [good]; T.replay = [{ from: bm.from, to: bm.to }]; }
-  else { title = m.amz ? "Bien: su amenaza ya no te hace daño" : "Bien: no regala nada"; T.arrows = [[mv.from, mv.to, "g"]]; if (!isBest) T.rows = [good]; else if (why && !/ya no te hace daño/.test(why)) T.rows = [["Por qué", why]]; }
-  T.tabs = (J.k === 2 && J.pun[0] ? [{ t: "Tu jugada", w: settle(it.fen, [uciOf(mv)].concat(J.pun), it.orient), harm: true }] : []).concat([{ t: "La buena", w: settle(it.fen, m.line && m.line.length ? m.line : [uciOf(bm)], it.orient) }], queenSwap(m, bm) ? [{ t: "Si cambian damas", w: queenSwap(m, bm) }] : []);
+  else { title = m.amz ? "Bien: su amenaza ya no te hace daño" : "Bien: no regala nada"; T.arrows = [[mv.from, mv.to, "g"]]; if (!isBest) T.rows = [good]; else if (why) T.rows = [["Por qué", why]]; }
+  T.tabs = (J.k === 2 && J.pun[0] ? [{ t: "Tu jugada", w: settle(it.fen, [uciOf(mv)].concat(J.pun), it.orient, 2), harm: true }] : []).concat([{ t: "La buena", w: settle(it.fen, m.line && m.line.length ? m.line : [uciOf(bm)], it.orient) }], queenSwap(m, bm) ? [{ t: "Si cambian damas", w: queenSwap(m, bm) }] : []);
   R.moT = T; if (J.k === 2) R.attempts++; Board.setMarks(J.k === 2 ? { bad: [J.reply ? J.reply.to : mv.to] } : { good: [mv.from, mv.to] }); finishStep(J.k !== 2, title, T.rows[0] ? T.rows[0][1] : "");
   const v = $("panel").querySelector(".verdict"); if (v) { v.classList.add("mo"); v.insertAdjacentHTML("beforeend", '<p class="esa">En la partida: ' + (mv.san === m.played ? "la misma" : esc(sanWords(m.played).toLowerCase())) + (m.secs != null ? ", en " + m.secs + " s" : "") + ".</p>"); }
 }
@@ -6480,8 +6563,8 @@ async function pickThreats(g, R, an, bad) {
   for (const o of shuffle(cand).slice(0, 7)) {
     if (hot && calm) break; const N = await evalFen(otherTurn(o.fen), { depth: 14, movetime: 2500, multipv: 5 }), B = await evalFen(o.fen, { depth: 16, movetime: 3500, multipv: 5 }), s = povSc(B.sc, my), ws = winPct(s);
     const L = N.lines.map(l => ({ u: l.uci, pv: l.pv, d: ws - winPct(povSc(l.sc, my)) })).sort((a, b) => b.d - a.d), big = L.filter(x => x.d >= 15); if (!L.length) continue;
-    const P = swing(otherTurn(o.fen), L[0].pv.slice(0, 6), my), isMate = P.mv[0] && /#$/.test(P.mv[0].san); const yes = L[0].d >= 25 && big.length <= 4 && (P.lo <= -2 || isMate), no = L[0].d < 5; if (!(yes && !hot) && !(no && !calm)) continue;
-    o.th = {}; L.filter(x => x.d >= 8).forEach(x => { o.th[x.u] = [x.d >= 15 ? 0 : 1].concat(x.pv.slice(1, 6)); }); o.amz = yes ? L[0].u : null; o.ok = B.lines.filter(l => ws - winPct(povSc(l.sc, my)) < 4).map(l => l.uci); o.best = sanFromUci(o.fen, B.lines[0].uci); o.line = B.lines[0].pv.slice(0, 5); o.ev = [s, s];
+    const P = swing(otherTurn(o.fen), L[0].pv.slice(0, 6), my), isMate = P.mv[0] && /#$/.test(P.mv[0].san); const yes = L[0].d >= 25 && big.length <= 4 && (P.lo <= -2 || isMate), no = L[0].d < 5 && ws >= 25 && ws <= 90; if (!(yes && !hot) && !(no && !calm)) continue;
+    o.th = {}; L.filter(x => x.d >= 8).forEach(x => { o.th[x.u] = [x.d >= 15 ? 0 : 1].concat(x.pv.slice(1, 11)); }); o.amz = yes ? L[0].u : null; o.ok = B.lines.filter(l => ws - winPct(povSc(l.sc, my)) < 4).map(l => l.uci); o.best = sanFromUci(o.fen, B.lines[0].uci); o.line = B.lines[0].pv.slice(0, 11); o.ev = [s, s];
     out.push(o); if (yes) hot++; else calm++;
   }
   return out;
@@ -6503,22 +6586,30 @@ function walk(fen, ucis, me) {
     x.hot = !!m.captured && !x.end && ch.moves({ verbose: true }).some(z => z.to === m.to); if (x.end) break; }
   return out;
 }
-// corta donde ya nadie recaptura: si no, la cuenta quedaría a mitad de un cambio
-function settle(fen, ucis, me) { const w = walk(fen, ucis, me); let e = w.length - 1; while (e > 0 && w[e].hot) e--; if (!e) return w;
-  if (!w[e].end) { let c = e; while (c > 0 && !w[c].mv.captured) c--; e = c ? Math.min(e, w[c].hot ? c + 1 : c) : Math.min(e, 3); } return w.slice(0, e + 1); } // sin jugadas de relleno al final
-// el cambio completo en una casilla: come siempre la pieza que menos vale
+// Dónde termina lo que se muestra: donde acaba el cambio y, si ahí todavía cae algo (2 puntos o más, en cualquier casilla), hasta que
+// la cuenta se asienta. Si la línea se acaba antes queda abierta (open) y no se da ninguna cifra (v2.9.2)
+function settle(fen, ucis, me, min) {
+  const w = walk(fen, ucis, me); if (w.length < 2) return w; let e = w.length - 1; while (e > 1 && w[e].hot) e--;
+  if (!w[e].end) { let c = e; while (c > 0 && !w[c].mv.captured) c--; e = Math.max(c ? Math.min(e, w[c].hot ? c + 1 : c) : Math.min(e, 3), Math.min(min || 1, w.length - 1)); }
+  while (e < w.length && !w[e].end && (w[e].hot || !calm(w[e].fen))) e++;
+  const out = w.slice(0, e + 1); out.open = e >= w.length; return out;
+}
+// el cambio en una casilla: él come, tú recuperas y después cada uno sigue solo si le conviene. Come siempre la pieza que menos vale
 function exchange(fen, u, me) {
   const ch = new Chess(fen), seq = [u]; let m = null; try { m = ch.move(uciMv(u)); } catch (e) {} if (!m || !m.captured) return null;
-  for (let i = 0; i < 5; i++) { const r = ch.moves({ verbose: true }).filter(z => z.to === m.to && (!z.promotion || z.promotion === "q")).sort((a, b) => PVAL[a.piece] - PVAL[b.piece])[0]; if (!r) break; ch.move(r); seq.push(uciOf(r)); }
+  for (let i = 0; i < 6; i++) {
+    let r = null; for (const z of ch._moves()) if (sqName(z.to) === m.to && z.captured && (!z.promotion || z.promotion === "q") && (!r || PVAL[z.piece] < PVAL[r.piece])) r = z;
+    if (!r || (i && takeGain(ch, r) <= 0)) break; const x = ch.move({ from: sqName(r.from), to: m.to, promotion: r.promotion }); seq.push(uciOf(x));
+  }
   return walk(fen, seq, me);
 }
-const listPz = a => a.length ? a.map(t => PZ[t]).join(" y ").replace(/ y (?=.* y )/g, ", ") : "nada";
+const listPz = a => a.length ? group(a, "") : "nada";
 function pasoCaption(s, me) { const m = s.mv, who = m.color === me ? "Tú: " : "Él: "; const w = sanWords(m.san); return who + (m.captured ? PZ[m.piece] + " come " + (m.color === me ? "su " : "tu ") + PZ[m.captured] : w.charAt(0).toLowerCase() + w.slice(1).replace(/, (jaque|mate)$/, "")) + (/#$/.test(m.san) ? ", mate" : /\+$/.test(m.san) ? ", jaque" : ""); }
 function pasoEnd(w, me, harm, saves) {
   const a = w[0], z = w[w.length - 1], d = z.bal - a.bal, q = z.me.includes("q") && z.he.includes("q"); if (z.end) return z.mv.color === me ? "Jaque mate: ganas." : "Jaque mate: pierdes.";
-  if (saves && d <= 0) return "Con esto salvas la partida, aunque tengas menos piezas.";
-  let t = d < 0 ? "Quedas con " + pts(-d) + " menos." : d > 0 ? "Ganas " + pts(d) + "." : z.me.length ? "Cambio parejo: nadie gana piezas." : harm ? "" : "Nadie pierde piezas.";
-  if (harm && d >= 0) t += (t ? " " : "") + "El daño viene después: él queda mejor.";
+  if (w.open) return ""; if (saves && d <= 0) return "Con esto salvas la partida, aunque tengas menos piezas.";
+  let t = d < 0 ? "Quedas con " + pts(-d) + " menos." : d > 0 ? "Ganas " + pts(d) + "." : z.me.length ? "Cambio parejo: nadie gana piezas." : harm ? "Nadie pierde piezas, pero tu posición queda peor." : "Nadie pierde piezas.";
+  if (harm && (d > 0 || (!d && z.me.length))) t += " Aun así, tu posición queda peor.";
   if (Math.abs(z.bal) >= 2) t += " En total vas " + pts(Math.abs(z.bal)) + (z.bal > 0 ? " arriba." : " abajo."); if (q && z.bal >= 3 && d >= -1) t += " Con ventaja, cambiar damas te conviene.";
   return t.trim();
 }
@@ -6541,7 +6632,7 @@ function pasoOpen(P) {
   const paint = () => { const X = P.tabs[tab], w = X.w, s = w[i], last = i === w.length - 1;
     box.innerHTML = (P.tabs.length > 1 ? '<div class="ptabs">' + P.tabs.map((x, k) => '<button data-k="' + k + '" aria-pressed="' + (k === tab) + '">' + esc(x.t) + "</button>").join("") + "</div>" : "") +
       '<div class="pnav"><button id="pback" aria-label="Atrás"' + (i ? "" : " disabled") + '>‹</button><div aria-live="polite"><small>' + (i ? i + " de " + (w.length - 1) : "Posición inicial") + "</small><b>" + (i ? esc(pasoCaption(s, me)) : "Toca › para avanzar") + '</b></div><button id="pfwd" aria-label="Adelante"' + (last ? " disabled" : "") + ">›</button></div>" +
-      '<p class="pcount">' + (s.me.length || s.he.length ? "Pierdes: <b>" + listPz(s.me) + "</b> · Él pierde: <b>" + listPz(s.he) + "</b>" : i ? "Todavía no cae ninguna pieza." : "Peón 1 · caballo y alfil 3 · torre 5 · dama 9") + "</p>" + (last && i ? '<p class="pend">' + esc(pasoEnd(w, me, X.harm, X.saves)) + "</p>" : "");
+      '<p class="pcount">' + (s.me.length || s.he.length ? "Pierdes: <b>" + listPz(s.me) + "</b> · Él pierde: <b>" + listPz(s.he) + "</b>" : i ? "Todavía no cae ninguna pieza." : "Peón 1 · caballo y alfil 3 · torre 5 · dama 9") + "</p>" + (last && i && pasoEnd(w, me, X.harm, X.saves) ? '<p class="pend">' + esc(pasoEnd(w, me, X.harm, X.saves)) + "</p>" : "");
     $("pback").onclick = () => { i--; jump(); }; $("pfwd").onclick = fwd; box.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { tab = +b.dataset.k; i = 0; jump(); }); };
   const jump = () => { const s = P.tabs[tab].w[i]; Board.set(s.fen, me); Board.arrows([]); if (s.mv) Board.setMarks({ last: [s.mv.from, s.mv.to] }); paint(); };
   const fwd = () => { const s = P.tabs[tab].w[i + 1], k = ++i, tb = tab; if (!s) return; Board.arrows([]); paint(); beep(s.mv.captured && s.mv.color !== me ? "bad" : "move"); Board.animate(s.mv.from, s.mv.to, () => { if (run !== R || !$("paso") || i !== k || tab !== tb) return; Board.set(s.fen, me); Board.setMarks({ last: [s.mv.from, s.mv.to] }); }); };
@@ -6561,17 +6652,13 @@ function dosPista(it) {
   if (!m.amz) { drillFb("Mira una por una sus capturas. ¿Alguna le gana algo?"); return; } const f = m.amz.slice(0, 2); Board.setMarks({ target: [f] }); drillFb("Mira su " + PZ[Board.pieceAt(f)[1].toLowerCase()] + " de " + f + ". ¿Qué puede hacer?");
 }
 // la amenaza, con el cambio completo si puedes recapturar: es la duda natural
-function threatWalk(m, u) { const f = otherTurn(m.fen), E = exchange(f, u, m.color); if (E && E.length > 2 && E[E.length - 1].bal - E[0].bal <= -2 && E[E.length - 1].bal >= E[1].bal) return { w: E, ex: 1 }; const t = m.th[u] || []; return { w: settle(f, [u].concat(t.slice(1)), m.color) }; }
-function threatRows(m, u) { const X = threatWalk(m, u), z = X.w[X.w.length - 1], r = [["Qué te hace", threatText(m, u)]]; if (X.ex) r.push(["Si lo comes", "Pierdes " + listPz(z.me) + "; él, " + listPz(z.he) + ". Quedas con " + pts(X.w[0].bal - z.bal) + " menos."]); return r; }
+function threatWalk(m, u) { const f = otherTurn(m.fen), E = exchange(f, u, m.color); if (E && E.length > 2 && E[E.length - 1].bal - E[0].bal <= -2 && E[E.length - 1].bal >= E[1].bal && calm(E[E.length - 1].fen)) return { w: E, ex: 1 }; const t = m.th[u] || []; return { w: settle(f, [u].concat(t.slice(1)), m.color, 1) }; }
+function threatRows(m, u) { const X = threatWalk(m, u), z = X.w[X.w.length - 1], t = threatText(m, u), r = t ? [["Qué te hace", t]] : []; if (X.ex) r.push(["Si lo comes", "Pierdes " + listPz(z.me) + "; él, " + listPz(z.he) + ". Quedas con " + pts(X.w[0].bal - z.bal) + " menos."]); return r; }
 // tu dama queda frente a la suya: qué pasa si las cambian
 function queenSwap(m, bm) {
   if (bm.piece !== "q") return null; const ch = new Chess(m.fen); ch.move(bm.san); const t = ch.moves({ verbose: true }).find(z => z.to === bm.to && z.piece === "q" && z.captured === "q"); if (!t) return null; ch.move(t);
   const r = ch.moves({ verbose: true }).filter(z => z.to === bm.to).sort((a, b) => PVAL[a.piece] - PVAL[b.piece])[0]; return r ? walk(m.fen, [uciOf(bm), uciOf(t), uciOf(r)], m.color) : null;
 }
-whyBest = (f => function (m, bm) {
-  const t = f(m, bm); if (/#$/.test(bm.san)) return t; const Q = queenSwap(m, bm); if (!Q) return t; const b = Q[Q.length - 1].bal;
-  return (t ? t + " " : "") + (b >= 3 ? "Si cambian damas, sigues " + pts(b) + " arriba: con ventaja te conviene." : b > -3 ? "Si cambian damas, nadie pierde piezas." : "");
-})(whyBest);
 
 /* ═══════════ ARRANQUE ═══════════ */
 document.addEventListener("keydown", e => {
@@ -6597,6 +6684,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 }
 $("nosaveGo").onclick = $("copiaGo").onclick = () => saveCopy();
 $("copiaNo").onclick = () => { S.copia.desde = Date.now(); save(); copiaStrip(); };
+rewriteCards();
 save(); // si no se puede guardar, se sabe desde que abre y no recién al responder
 askKeep();
 render();

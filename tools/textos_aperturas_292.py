@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""
+Correcciones de texto en las aperturas activas (v2.9.2). Cada una se comprobó con Stockfish 19 (la respuesta que nombra es la mejor o casi)
+y tools/verify_textos.py las contrasta con el tablero. Se aplican a todas las ramas que comparten la posición.
+
+  python tools/textos_aperturas_292.py          escribe data/repertorio/*.json
+  python tools/textos_aperturas_292.py --check  confirma que ya están aplicadas
+"""
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import chess
+from tablero import V, cambio, capturada
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(REPO, "data", "repertorio")
+NOM = {1: "un peón", 2: "un caballo", 3: "un alfil", 4: "una torre", 5: "una dama"}; ART = {1: "el peón", 2: "el caballo", 3: "el alfil", 4: "la torre", 5: "la dama"}
+
+# (rama, número de media jugada, jugada): texto. Reemplaza la explicación de una jugada mala o de una alternativa
+JUGADAS = {
+ ("lon_kid", 2, "Kd2"): "Kd2? c5: tu rey queda en el centro, sin poder enrocar, y él ya ataca d4.",
+ ("lon_englund", 14, "Rxb4"): "Rxb4? Nxb4: entregas la torre por un alfil y pierdes buena parte de tu ventaja.",
+ ("lon_nf6c5", 4, "Qd2"): "Qd2? cxd4: si recuperas con Qxd4, Nc6 ataca tu dama y pierdes tiempo.",
+ ("lon_nf6c5", 6, "Qc1"): "Qc1? e5: su peón ataca tu alfil de f4 y sostiene el peón que te comió en d4.",
+ ("lon_nf6c5", 10, "Qd2"): "Qd2? e5: su peón ataca tu alfil de f4 y gana espacio en el centro.",
+ ("lon_c5", 14, "b4"): "b4? cxb4: su peón come y ataca tu caballo de c3, que cuida e4.",
+ ("lon_c5", 14, "Na4"): "Na4? Nxe4: tu caballo de c3 cuidaba e4 y, al moverlo, nadie más lo defiende.",
+ ("lon_nh5", 12, "Qb1"): "Qb1? Nxf4: cambia su caballo por tu alfil y, al recuperar, te quedan peones doblados en la columna f.",
+ ("lon_nh5", 14, "Bf4"): "Bf4? cxd4 y después Nxf4: cambia su caballo por tu alfil y te quedan peones doblados en la columna f.",
+ ("lon_nh5", 16, "Qa4"): "Qa4? g5: su peón ataca tu alfil de h4, y todavía no recuperas el peón que te comió en d4.",
+ ("lon_nh5", 18, "Qa4"): "Qa4? g5: su peón ataca tu alfil de h4 y, cuando va a g3, su caballo lo cambia.",
+ ("lon_c6_qb6", 18, "Qd1"): "Qd1? Qxb2: tu dama de c1 cuidaba b2 y, al moverla, nadie más lo defiende.",
+ ("lon_2c5", 12, "f3"): "f3? e5: su peón ataca a la vez tu alfil de f4 y tu peón de d4.",
+ ("lon_d6_qb6", 16, "g4"): "g4? Bxg4: regalas el peón y abres tu propio enroque.",
+ ("lon_bd6_qb6", 20, "h4"): "h4? Bxg3 fxg3: se rompen los peones de tu enroque y tu peón de e3 queda sin defensa.",
+ ("lon_bf5_bd3", 12, "Bb5"): "Bb5? Bd6: su alfil se escapa y no recuperas el que te comió en f4.",
+ ("lon_bf5_bd3", 16, "c4"): "c4? Bxd3 Qxd3 dxc4: tu peón de d4 queda aislado, sin otro peón que lo cuide.",
+ ("lon_g6", 6, "g4"): "g4? Bxg4 y pierdes un peón.",
+ ("lon_g6", 16, "h4"): "h4? Qb6: su dama ataca tu peón de b2, y todavía no enrocas.",
+ ("lon_g6", 18, "b4"): "b4? axb4: su peón come y ataca tu caballo de c3, que cuida e4.",
+ ("lon_g6", 18, "g3"): "g3? Bxh3: regalas el peón y su alfil ataca tu torre de f1.",
+ ("lon_g6", 20, "Nb1"): "Nb1? Nxe4: tu caballo de c3 cuidaba e4 y, al moverlo, nadie más lo defiende.",
+ ("lon_b6", 8, "Bg5"): "Bg5? h6: tu alfil tiene que cambiarse por su caballo de f6 o volver, y pierdes parte de tu ventaja.",
+ ("lon_b6", 14, "g4"): "g4? c4: su peón ataca tu alfil de d3, y tu enroque queda debilitado.",
+ ("lon_qb6", 22, "Qh7+"): "Qh7+? Kxh7 y entregas la dama.",
+ ("esl_nc3", 9, "Ne4"): "Ne4? Qb3: su dama ataca b7, que nadie cuida.",
+ ("esl_nc3", 11, "Qc7"): "Qc7? Bxf5 exf5: te quedan peones doblados en la columna f y tu peón de d5 pierde el apoyo del de e6.",
+ ("esl_nc3", 11, "Qc8"): "Qc8? Bxf5 exf5: te quedan peones doblados en la columna f y tu peón de d5 pierde el apoyo del de e6.",
+ ("esl_nf3", 15, "Bxc3"): "Bxc3? bxc3: cambias tu alfil por su caballo sin que te obliguen, y él se queda con sus dos alfiles.",
+ ("esl_nf3", 17, "e5"): "e5? dxe5: regalas el peón y el suyo ataca tu caballo de f6.",
+ ("esl_bg5", 7, "Qc7"): "Qc7? Bxf6 exf6 cxd5: te quedan peones doblados y pierdes un peón.",
+ ("esl_bg5", 7, "Qd6"): "Qd6? e3: tu dama salió temprano y queda a tiro de su alfil, que puede atacarla desde f4.",
+ ("esl_bg5", 11, "bxa4"): "bxa4? Qxa4: recupera el peón, y tu peón de c4 queda sin defensa.",
+ ("esl_bg5", 15, "bxa4"): "bxa4? Ne5: tu peón de b5 cuidaba c4. Al irse, su caballo y su alfil lo atacan y nadie lo defiende.",
+ ("esl_bg5", 17, "bxa4"): "bxa4? Nd2: tu peón de b5 cuidaba c4. Al irse, su caballo y su alfil lo atacan y nadie lo defiende.",
+ ("esl_cambio", 5, "Qxd5"): "Qxd5? Nc3: su caballo sale atacando tu dama, que tiene que moverse otra vez.",
+ ("esl_cambio", 5, "Qa5+"): "Qa5+? Bd2: tapa el jaque atacando tu dama, que tiene que moverse otra vez.",
+ ("esl_cambio", 13, "Qa5"): "Qa5? Qb3: su dama ataca b7, que nadie cuida.",
+ ("esl_nc3_qb3", 13, "Qa5"): "Qa5? Bd2: su alfil queda frente a tu dama. Cuando su caballo de c3 salte, la ataca.",
+ ("esl_qb3", 9, "dxc4"): "dxc4? Qxb7: su dama come b7 y ataca tu torre de a8.",
+ ("esl_qb3", 17, "Nxc5"): "Nxc5? dxc5 Bxc5: entregas el caballo por dos peones.",
+ ("esl_qb3", 17, "e4"): "e4 también es buena según el motor. Tu repertorio juega Be7.",
+ ("esl_nf3_e3", 19, "e5"): "e5? dxe5: regalas el peón y el suyo ataca tu caballo de f6.",
+ ("esl_nf3_e4", 17, "e5"): "e5? dxe5: regalas el peón y el suyo ataca tu caballo de f6.",
+ ("esl_london2", 11, "c6"): "c6? c5: su peón tapa la diagonal y ya no puedes dar jaque en b4 para quitarle el enroque.",
+ ("esl_london2", 13, "c5"): "c5? a3: echa a tu alfil de b4, que cuidaba c5, y después dxc5 se come el peón.",
+ ("esl_london2", 17, "Nfd7"): "Nfd7? Qxb7: su dama come b7 y ataca tu torre de a8.",
+ ("esl_london2", 17, "g5"): "g5? Bxg5 y regalas el peón.",
+ ("esl_colle", 17, "g5"): "g5? Nxg5 y regalas el peón.",
+ ("esl_colle", 17, "Qd6"): "Qd6? e5: el peón ataca a la vez tu dama y tu caballo de f6.",
+ ("esl_colle", 19, "Bb4"): "Bb4? Nxf6+: cambia caballos con jaque y, si recuperas con la dama, Bg5 la ataca.",
+ ("esl_2bg5", 7, "Qa5+"): "Qa5+? b4: tapa el jaque atacando tu dama, y tu alfil de f5 sigue colgado.",
+ ("esl_bdg", 21, "Nb8"): "Nb8? Bxg7 Kxg7 h5: empuja el peón para abrir la columna h contra tu rey.",
+ ("esl_bdg", 21, "e6"): "e6? Bxg7 Kxg7 h5: empuja el peón para abrir la columna h contra tu rey.",
+ ("esl_3qb3", 9, "Nd5"): "Nd5? e4: su peón echa a tu caballo de d5 y toma todo el centro.",
+ ("esl_3qb3", 11, "e5"): "e5? dxe5: regalas el peón y el suyo ataca tu caballo de f6.",
+ ("esl_3qb3", 15, "h5"): "h5? e5: su peón echa a tu caballo de f6.",
+ ("esl_3qb3", 15, "Bb7"): "Bb7? e5: su peón echa a tu caballo de f6.",
+ ("esl_bd3_first", 5, "Kd7"): "Kd7? c4: tu rey queda en el centro, sin poder enrocar, y él abre el juego.",
+ ("esl_bd3_first", 11, "Kd7"): "Kd7? c4: tu rey queda en el centro, sin poder enrocar, y él abre el juego.",
+ ("esl_bd3_first", 13, "Ne4"): "Ne4? Nxe4 dxe4 Bxe4 y pierdes un peón.",
+ ("esl_bd3_first", 15, "Ne4"): "Ne4? Bxe4 dxe4 Nxe4 y pierdes un peón.",
+ ("esl_bd3_first", 17, "Qb6"): "Qb6? c5: el peón ataca a la vez tu dama y tu alfil de d6.",
+ ("esl_catalan_nh4", 11, "Nh5"): "Nh5? e4: abre la diagonal de su dama, que ahora ataca tu caballo de h5.",
+ ("esl_catalan_nh4", 13, "c5"): "c5? Nc3: su caballo suma otro ataque contra tu peón de d5.",
+ ("esl_catalan_nh4", 15, "Nh5"): "Nh5? Qb3: su dama ataca b7, que nadie cuida.",
+ ("esl_catalan_nh4", 17, "g5"): "g5? Bxg5 y regalas el peón.",
+ ("esl_veresov", 7, "e5"): "e5? dxe5: regalas el peón y el suyo ataca tu caballo de f6.",
+ ("esl_veresov", 17, "g5"): "g5? Bg3: tu peón ya no puede ir a g6 a cuidar el de f5.",
+ ("esl_london_qb3", 13, "Bg4"): "Bg4? Ne5: su caballo ataca a la vez tu alfil de g4 y tu caballo de c6.",
+ ("esl_bg5_e4", 17, "Nxe4"): "Nxe4? Nxe4 f5: recuperas la pieza, pero tu rey queda abierto y él ataca.",
+ ("ob_c4", 17, "Qb6"): "Qb6? c5: el peón ataca a la vez tu dama y tu alfil de d6.",
+ ("ob_g3", 5, "Kd7"): "Kd7? c4: tu rey queda en el centro, sin poder enrocar.",
+ ("ob_g3", 13, "Bb4"): "Bb4? Be3: ataca tu dama de b6, que es la única que cuida tu alfil de b4.",
+ ("sc_2nc3", 11, "Be6"): "Be6? Bxe6 fxe6: te quedan dos peones doblados en la columna e.",
+ ("sc_nf3_3", 19, "Be7"): "Be7? hxg4: se come tu alfil de g4, y con hxg4 solo recuperas un peón.",
+ ("lon_englund", 6, "Bg5"): "Bg5 también es igual de fuerte según el motor. Tu repertorio juega Bf4.",
+ ("esl_nc3", 17, "Qb6"): "Qb6 también es buena según el motor. Tu repertorio juega O-O.",
+ ("esl_cambio", 19, "Qb6"): "Qb6 también es buena según el motor: ataca b2. Tu repertorio juega O-O.",
+ ("esl_london", 13, "Qb6"): "Qb6 también es igual de fuerte: ataca b2. Tu repertorio juega Nc6.",
+}
+# (rama, media jugada): explicación de la jugada del repertorio o del rival
+EXPLICA = {
+ ("lon_englund", 7): "Jaque y ataque doble: su dama ataca a la vez tu rey, tu alfil de f4 y tu peón de b2.",
+ ("lon_englund", 11): "Suma otra pieza contra tu caballo de c3, que su dama ya atacaba.",
+ ("lon_2c5", 13): "El negro abre el alfil de f8. Llegas a la misma posición que en tu línea contra 3...c5 y 5...Qb6.",
+ ("lon_d6_qb6", 12): "Sacas el alfil a una casilla sólida y preparas el enroque. Si come en b2, Nc4 ataca su dama.",
+ ("esl_nf3", 15): "Enrocas corto: tu rey queda a salvo. Te falta sacar el caballo de b8.",
+ ("esl_bg5", 6): "Ataca tu caballo de f6 antes de que saques el alfil: aplica la Regla A.",
+ ("esl_bg5_e4", 6): "Ataca tu caballo de f6: aplica la Regla A.",
+ ("esl_bg5_e4", 11): "Preguntas al alfil de g5: tiene que cambiarse o retroceder.",
+ ("esl_bg5_e4", 12): "El alfil retrocede a h4 y sigue mirando tu caballo de f6.",
+ ("esl_bg5_e4", 13): "Echas al alfil otra vez y le cierras esa diagonal.",
+ ("esl_bg5_e4", 15): "Sacas el alfil a g7: cuida a tu rey y, cuando tu caballo de f6 se mueva, mirará d4.",
+ ("esl_veresov", 4): "Ataque Veresov: su alfil ataca tu caballo de f6.",
+ ("esl_nc3_5qb3", 12): "El blanco se come tu peón de d5.",
+ ("esl_london2", 11): "Jaque: si lo tapa con Nd2 pierde material, así que su rey tiene que moverse y se queda sin enroque.",
+ ("esl_london2", 12): "Su rey sale al centro: es su mejor jugada, pero ya no puede enrocar.",
+ ("esl_london_qb3", 7): "Sostienes d5 y abres el camino a tu alfil de f8 (si 5.Nf3, llegas a tu otra línea contra el Londres y sigues con 5...Bxb1).",
+ ("ob_g3", 4): "El blanco desarrolla el caballo y llega al mismo esquema que en la Réti (1.Nf3).",
+ ("esl_colle", 19): "Golpeas d4 con c5: tu ruptura llega con tu rey ya enrocado.",
+ ("esl_catalan_nh4", 15): "Enrocas: tu rey queda a salvo. Te falta sacar el caballo de b8.",
+ ("sc_6g4", 14): "Torre a la columna g, donde ya no tiene peón: mira g7.",
+}
+
+
+def mucho(b, san, t):
+    """«al final pierdes dos peones» o «mucho material» eran puntos, no piezas: se dice qué entregas y qué recuperas en esa casilla."""
+    a = b.copy(); mv = a.parse_san(san); mia = capturada(b, mv); a.push(mv); r = a.parse_san(re.match(r"^\S+\? (\S+?)[: ]", t)[1].rstrip("+#")); cae = capturada(a, r); por = [mia] if mia else []; a.push(r)
+    for z in sorted((z for z in a.legal_moves if z.to_square == r.to_square and a.is_capture(z)), key=lambda z: V[a.piece_type_at(z.from_square)])[:1]:
+        if cambio(a, z) > 0: por.append(capturada(a, z))
+    cab = re.match(r"^\S+\? \S+?(?=[: ])", t)[0]
+    if por and V[cae] > V[max(por, key=lambda q: V[q])]: return "%s y entregas %s por %s." % (cab, ART[cae], NOM[max(por, key=lambda q: V[q])])
+    return "%s: su %s de %s se come tu %s." % (cab, ART[b.piece_type_at(r.from_square) or 1].split()[1], chess.square_name(r.from_square), ART[cae].split()[1])
+
+
+def aplica():
+    n = 0; vistos = set(); O = {f: json.load(open(os.path.join(D, f), encoding="utf-8")) for f in sorted(os.listdir(D))}; T, E = {}, {}
+    for o in O.values():
+        for br in o["branches"]:
+            b = chess.Board()
+            for i, m in enumerate(br["moves"]):
+                f = " ".join(b.fen().split()[:4])
+                for k, t in JUGADAS.items():
+                    if k[:2] == (br["id"], i): assert any(w["n"] == k[2] for w in (m.get("wrongs") or []) + (m.get("alt") or [])), k; T[f, k[2]] = t; vistos.add(k)
+                if (br["id"], i) in EXPLICA: E[f, m["n"]] = EXPLICA[br["id"], i]; vistos.add((br["id"], i))
+                b.push_san(m["n"])
+    falta = (set(JUGADAS) | set(EXPLICA)) - vistos; assert not falta, falta
+    for o in O.values():
+        for br in o["branches"]:
+            b = chess.Board()
+            for m in br["moves"]:
+                f = " ".join(b.fen().split()[:4])
+                for w in (m.get("wrongs") or []) + (m.get("alt") or []):
+                    t = T.get((f, w["n"])) or (mucho(b, w["n"], w["why"]) if re.search(r"al final pierdes ", w["why"]) else w["why"])
+                    if t != w["why"]: w["why"] = t; n += 1
+                t = E.get((f, m["n"]))
+                if t and m.get("exp") != t: m["exp"] = t; n += 1
+                b.push_san(m["n"])
+    return n, O
+
+
+if __name__ == "__main__":
+    n, O = aplica()
+    if "--check" in sys.argv: print("al día" if not n else "%d textos por corregir" % n); sys.exit(1 if n else 0)
+    for f, o in O.items():
+        p = os.path.join(D, f); s = open(p, encoding="utf-8").read(); open(p, "w", encoding="utf-8").write(json.dumps(o, ensure_ascii=False, indent=2) + ("\n" if s.endswith("\n") else ""))
+    print(n, "textos corregidos")

@@ -22,6 +22,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import datos
 REPO = datos.REPO_DIR; SRC = os.path.join(REPO, "tools", "momentos_270_datos.json")
 GOOD, BAD = 6, 15
+# v2.9.2: líneas que se cortaban antes de que la cuenta se asentara, alargadas con Stockfish 19 (tools/lineas_292.py): "<id>:<jugada o line>"
+LARGAS = json.load(open(os.path.join(REPO, "tools", "lineas_292_datos.json"), encoding="utf-8")) if os.path.exists(os.path.join(REPO, "tools", "lineas_292_datos.json")) else {}
+# v2.9.2: dos posiciones donde el motor ve dos jugadas iguales. Se enseña la que explica el texto (Stockfish 19, profundidad 23)
+MEJOR = {("cc184530535664", 38): ["f6g4", "g5f4", "g3f4", "f3g4", "f5e4", "e2f3", "f4g4"], ("cc190364459292", 36): ["f6g5", "f4e5", "c6e5", "d6e5", "g7g8", "h3g5"]}
 
 # (partida, media jugada): tipo, qué pasó, por qué la buena, la señal
 T = {
@@ -93,12 +97,19 @@ def moment(j, tx, kind="err"):
     played = b.parse_san(j["played"]).uci()
     if kind == "err" and not j.get("mate1") and m[played][0] == 0: raise SystemExit("la jugada marcada como error sale buena: %s" % j)
     if kind == "err": m[played] = [2] + j["after"][1][:4]
+    gid = "%s:%d" % (j["g"], j["ply"]); alt = MEJOR.get((j["g"], j["ply"]))
+    if alt:
+        if m[alt[0]][0]: raise SystemExit("la jugada elegida no es de las buenas: %s %s" % (gid, alt))
+        best = [alt[0], best[1], alt]
+    best = [best[0], best[1], LARGAS.get(gid + ":line") or (alt or best[2][:5])]
+    for u in m:
+        if m[u][0] == 2 and gid + ":" + u in LARGAS: m[u] = [2] + LARGAS[gid + ":" + u]
     assert len(m) == b.legal_moves.count(), "faltan jugadas"
     o = {"id": "%s:%d" % (j["g"], j["ply"]), "g": j["g"], "ply": j["ply"], "t": j["t"], "fen": j["fen"], "color": j["color"], "last": j["last"], "played": j["played"],
-         "secs": j["secs"], "k": kind, "best": b.san(chess.Move.from_uci(best[0])), "line": best[2][:5], "ev": [best[1], j["after"][0] if "after" in j else 9999]}
+         "secs": j["secs"], "k": kind, "best": b.san(chess.Move.from_uci(best[0])), "line": best[2], "ev": [best[1], j["after"][0] if "after" in j else 9999]}
     if kind == "mate": m[played] = [1] + j["after"][1][:1]
     if kind != "ok":
-        o["pun"] = j["after"][1][:5]; o["loss"] = round(w - wp(o["ev"][1]))
+        o["pun"] = LARGAS.get(gid + ":" + played) or j["after"][1][:5]; o["loss"] = round(w - wp(o["ev"][1]))
         o["tipo"], o["que"], o["por"], o["sen"] = tx
         if j.get("gift"): o["gift"] = 1
     o["m"] = m

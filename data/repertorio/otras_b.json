@@ -256,7 +256,7 @@
             },
             {
               "n": "Bc5",
-              "why": "Bc5? dxc5 y al final pierdes un peón."
+              "why": "Bc5? dxc5 y entregas el alfil por un peón."
             }
           ],
           "alt": [
@@ -292,7 +292,7 @@
             },
             {
               "n": "Qb6",
-              "why": "Qb6? c5 Bxh2+ castiga el error y el rival queda con gran ventaja material."
+              "why": "Qb6? c5: el peón ataca a la vez tu dama y tu alfil de d6."
             }
           ],
           "alt": [
@@ -669,7 +669,7 @@
         {
           "n": "Nf3",
           "isUser": false,
-          "exp": "El blanco desarrolla el caballo y transpone al esquema de ob_nf3.",
+          "exp": "El blanco desarrolla el caballo y llega al mismo esquema que en la Réti (1.Nf3).",
           "mn": 3
         },
         {
@@ -680,7 +680,7 @@
           "wrongs": [
             {
               "n": "Kd7",
-              "why": "Kd7? c4 y cedes clara ventaja al rival."
+              "why": "Kd7? c4: tu rey queda en el centro, sin poder enrocar."
             },
             {
               "n": "g5",
@@ -800,7 +800,7 @@
           "wrongs": [
             {
               "n": "Bb4",
-              "why": "Bb4? a3 y pierdes tiempos."
+              "why": "Bb4? Be3: ataca tu dama de b6, que es la única que cuida tu alfil de b4."
             },
             {
               "n": "Qxf2+",

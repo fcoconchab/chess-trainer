@@ -20,6 +20,9 @@ W = lambda c: 100 if c >= 9000 else 0 if c <= -9000 else 50 + 50 * (2 / (1 + mat
 TXT = json.load(open(os.path.join(REPO, "tools", "amenazas_280_textos.json"), encoding="utf-8")) if os.path.exists(os.path.join(REPO, "tools", "amenazas_280_textos.json")) else {}
 
 
+# v2.9.2: líneas alargadas hasta que la cuenta se asienta (tools/lineas_292.py)
+_L = os.path.join(REPO, "tools", "lineas_292_datos.json"); LARGAS = json.load(open(_L, encoding="utf-8")) if os.path.exists(_L) else {}
+
 # tranquilas elegidas: donde todavía se puede fallar, pocas por partida
 CALMA = {("84064", 35), ("93316", 24), ("93316", 26), ("93316", 42), ("67836", 22), ("67836", 40), ("42844", 27), ("42844", 29), ("42844", 31), ("40878", 23), ("40878", 37), ("96474", 22), ("59292", 40), ("84064", 31)}
 # 06022:50 ya perdida, casi toda jugada suya "amenaza"; las otras dos cambian de veredicto a más profundidad
@@ -43,6 +46,9 @@ def build():
         o["best"] = b.san(chess.Move.from_uci(r["pv"][0])); o["line"] = r["pv"][:5]; o["ev"] = [r["s2"], r["s2"]]; m = {}
         for u, s, pv in r["m"]:
             L = w - W(s); k = 0 if L < 6 else 1 if L < 15 else 2; m[u] = [0] if k == 0 else [k] + pv[1:2 if k == 1 else 5]
+        for u in m:
+            if m[u][0] == 2 and "am:" + o["id"] + ":" + u in LARGAS: m[u] = [2] + LARGAS["am:" + o["id"] + ":" + u]
+        o["line"] = LARGAS.get("am:" + o["id"] + ":line") or o["line"]
         m[r["pv"][0]] = [0]; o["m"] = m; o.update(TXT.get(o["id"], {})); out.append(o)
     return sorted(out, key=lambda o: (o["t"], o["ply"]))
 

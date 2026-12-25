@@ -16,7 +16,7 @@
     "extra": [
       {
         "t": "Si el blanco enroca largo",
-        "d": "Nd5 es la mejor respuesta: ataca su caballo de c3 y cambia piezas."
+        "d": "Sigue con Nbd7 o Nd5: las dos son buenas. Con Nd5 atacas lo que haya en c3."
       },
       {
         "t": "Si persigue tu alfil con g4",
@@ -376,7 +376,7 @@
             },
             {
               "n": "Bg6",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             }
           ]
         },
@@ -578,7 +578,7 @@
             },
             {
               "n": "Qxc3",
-              "why": "Qxc3? Bxc3: comes, pero su alfil de d2 te recupera y al final pierdes una pieza."
+              "why": "Qxc3? Bxc3 y entregas la dama por un caballo."
             }
           ],
           "alt": [
@@ -1240,7 +1240,7 @@
             },
             {
               "n": "Qxd4",
-              "why": "Qxd4? Nxd4: comes, pero su caballo de f3 te recupera y al final pierdes mucho material."
+              "why": "Qxd4? Nxd4 y entregas la dama por un peón."
             }
           ],
           "alt": [
@@ -1465,7 +1465,7 @@
             },
             {
               "n": "Qxd4",
-              "why": "Qxd4? cxd4: comes, pero su peón de c3 te recupera y al final pierdes mucho material."
+              "why": "Qxd4? cxd4 y entregas la dama por un peón."
             }
           ]
         },
@@ -1487,7 +1487,7 @@
             },
             {
               "n": "Qxd4",
-              "why": "Qxd4? cxd4: comes, pero su peón de c3 te recupera y al final pierdes mucho material."
+              "why": "Qxd4? cxd4 y entregas la dama por un peón."
             }
           ],
           "alt": [
@@ -1515,7 +1515,7 @@
           "wrongs": [
             {
               "n": "Be7",
-              "why": "Be7? hxg4 exd4 g5: entregas el alfil y su peón echa a tu caballo de f6."
+              "why": "Be7? hxg4: se come tu alfil de g4, y con hxg4 solo recuperas un peón."
             },
             {
               "n": "Ng8",
@@ -1684,7 +1684,7 @@
             },
             {
               "n": "Bg4",
-              "why": "Bg4? Qxg4 y al final pierdes dos peones."
+              "why": "Bg4? Qxg4: su dama de d1 se come tu alfil."
             }
           ],
           "alt": [
@@ -2064,13 +2064,13 @@
             },
             {
               "n": "Qd5",
-              "why": "Qd5? Nxd5 y al final pierdes mucho material."
+              "why": "Qd5? Nxd5 y entregas la dama por un caballo."
             }
           ],
           "alt": [
             {
               "n": "a6",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             },
             {
               "n": "c6",
@@ -2078,7 +2078,7 @@
             },
             {
               "n": "Be6",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             },
             {
               "n": "Bf5",
@@ -2142,7 +2142,7 @@
           "alt": [
             {
               "n": "c5",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             },
             {
               "n": "O-O",
@@ -2318,7 +2318,7 @@
             },
             {
               "n": "Nf6",
-              "why": "Nf6? exf6 y al final pierdes dos peones."
+              "why": "Nf6? exf6 y entregas el caballo por un peón."
             }
           ],
           "alt": [
@@ -2414,7 +2414,7 @@
             },
             {
               "n": "Qg5",
-              "why": "Qg5? Bxg5 y al final pierdes mucho material."
+              "why": "Qg5? Bxg5: su alfil de c1 se come tu dama."
             }
           ],
           "alt": [
@@ -2809,7 +2809,7 @@
             },
             {
               "n": "Be6",
-              "why": "Be6? Bxe6 y al final pierdes un peón."
+              "why": "Be6? Bxe6 fxe6: te quedan dos peones doblados en la columna e."
             }
           ]
         },
@@ -2925,7 +2925,7 @@
             },
             {
               "n": "Qf6",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             }
           ]
         },
@@ -3109,14 +3109,18 @@
               "why": "Bc5? Qxc5: atacas la dama, pero ella se come tu alfil."
             },
             {
-              "n": "Nc6",
-              "why": "Nc6? Nxe5 Nxe5 Qxe5+: te atacan dos y defiende uno, y pierdes el peón con jaque."
+              "n": "Bg4",
+              "why": "Bg4? Nxe5: sacas el alfil, pero nadie defiende e5 y pierdes el peón."
             }
           ],
           "alt": [
             {
               "n": "Ng4",
               "why": "Ng4 también es buena: vuelve a atacar la dama. Bd6 es más simple: defiende e5 y prepara el enroque."
+            },
+            {
+              "n": "Nc6",
+              "why": "Nc6 también es buena: entregas el peón y sigues algo mejor. Bd6 es más simple: lo defiende."
             }
           ]
         },
@@ -3564,7 +3568,7 @@
             },
             {
               "n": "Qe5+",
-              "why": "Qe5+? Nxe5 y al final pierdes mucho material."
+              "why": "Qe5+? Nxe5: su caballo de f3 se come tu dama."
             }
           ],
           "alt": [
@@ -4206,11 +4210,11 @@
             },
             {
               "n": "c6",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             },
             {
               "n": "Bf5",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             }
           ]
         },
@@ -4336,7 +4340,7 @@
     },
     {
       "id": "sc_bb5",
-      "name": "5.Bb5+ (clava)",
+      "name": "5.Bb5+ (jaque)",
       "weight": 6,
       "moves": [
         {
@@ -4852,7 +4856,7 @@
             },
             {
               "n": "Qxc3+",
-              "why": "Qxc3+? bxc3: comes, pero su peón de b2 te recupera y al final pierdes una torre."
+              "why": "Qxc3+? bxc3 y entregas la dama por un caballo."
             }
           ]
         },
@@ -4881,7 +4885,7 @@
         {
           "n": "Rg1",
           "isUser": false,
-          "exp": "Torre a la columna g abierta: mira g7.",
+          "exp": "Torre a la columna g, donde ya no tiene peón: mira g7.",
           "mn": 8
         },
         {
@@ -4928,7 +4932,7 @@
             },
             {
               "n": "g6",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             }
           ]
         },
@@ -4939,9 +4943,9 @@
           "mn": 10
         },
         {
-          "n": "e6",
+          "n": "O-O-O",
           "isUser": true,
-          "exp": "Abres tu alfil de f8. Peón de más.",
+          "exp": "Enrocas largo: tu rey sale del centro y el suyo sigue ahí. Tienes un peón de más.",
           "mn": 10,
           "wrongs": [
             {
@@ -4955,25 +4959,13 @@
           ],
           "alt": [
             {
-              "n": "O-O-O",
-              "why": "O-O-O también es muy buena: tu rey se va al flanco de dama."
-            },
-            {
-              "n": "Qb6",
-              "why": "Igual de buena según el motor."
-            },
-            {
-              "n": "g6",
-              "why": "Igual de buena según el motor."
-            },
-            {
-              "n": "a6",
-              "why": "Igual de buena según el motor."
+              "n": "e6",
+              "why": "e6 también te deja ganando, pero enrocar es más fuerte según el motor."
             }
           ]
         }
       ],
-      "end": "Peón de más y su rey sin enrocar. Plan: Be7 y enroque, y abrir el centro con c5 o e5 mientras su rey siga en el centro.",
+      "end": "Peón de más, tu rey ya enrocado y el suyo en el centro. Plan: e5 para abrir el centro mientras su rey siga ahí.",
       "extra": true
     },
     {
@@ -5570,7 +5562,7 @@
           "alt": [
             {
               "n": "Be6",
-              "why": "Igual de buena según el motor."
+              "why": "También es buena según el motor."
             }
           ]
         },
@@ -5807,7 +5799,7 @@
           "b4"
         ],
         "san": "Bb4",
-        "di": "Clava su caballo de c3."
+        "di": "Ataca su caballo de c3."
       },
       {
         "fen": "rn2k2r/pp3ppp/2p1pn2/q4b2/8/8/8/8",

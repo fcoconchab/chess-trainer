@@ -104,7 +104,7 @@ L["escandinava"] = {
         ("c8", "f5", "Bf5", "El alfil sale antes de e6. Si no, queda encerrado."),
         ("e7", "e6", "e6", "Ahora sí. Le abre paso al otro alfil."),
         ("c7", "c6", "c6", "Cuida d5 y b5, y le da salida a tu dama."),
-        ("f8", "b4", "Bb4", "Clava su caballo de c3."),
+        ("f8", "b4", "Bb4", "Ataca su caballo de c3."),
         ("x", "b4", "Bxc3", "Lo cambias por ese caballo cuando te ataque con a3."),
         ("a5", "c7", "Qc7", "La dama vuelve a casa, segura."),
         ("b8", "d7", "Nbd7", "El último caballo, apoyando al de f6."),
@@ -174,7 +174,7 @@ L["eslava"] = {
             ("e3", "Quiere recuperar el peón con el alfil.", "f1c4r"),
             ("b5", "Lo cuidas con b5.", "b5c4g")]),
         ("Regla A: si juega a4", "d4 d5 c4 c6 Nc3 Nf6 Nf3 dxc4", [
-            ("a4", "Te impide jugar b5.", "a4b5r"),
+            ("a4", "Frena tu b5.", "a4b5r"),
             ("Bf5", "Vuelves a tu casa de siempre: alfil afuera, después e6.", "e7e6g")]),
         ("Regla A: también con Bg5", "d4 d5 c4 c6 Nc3 Nf6", [
             ("Bg5", "El alfil también cuenta: salió antes que el tuyo.", "g5f6r"),
