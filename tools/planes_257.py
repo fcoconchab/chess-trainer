@@ -34,7 +34,7 @@ META_L = {
                "defiende a su rey. Tu alfil de d3 ya apunta a h7. El plan es simple: rey a salvo, mantener la cuña, "
                "ganar espacio y sumar piezas cerca de su rey."),
     "pro": ("Es la estructura de tus dos líneas principales (con ...e6 y ...Bd6, y con ...Qb6 y ...c4). El motor da "
-            "ventaja leve en la primera (+0,1 a +0,4) y clara en la segunda (+0,8 a +1,1). No hay mate forzado: la "
+            "casi igualdad en la primera (+0,1) y ventaja clara en la segunda (+0,9 a +1,1). No hay mate forzado: la "
             "ventaja sale de responder bien a sus rupturas (...c4, ...cxd4, ...f5) y de no regalar tu alfil de d3."),
     "rules": [
         ["Tu cuña en e5", "El peón de e5 le quita f6 a su caballo y tu alfil de d3 apunta a h7. Mantenlos."],

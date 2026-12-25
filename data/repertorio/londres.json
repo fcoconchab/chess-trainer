@@ -9,8 +9,8 @@
     "trap": "Tres alarmas clave: 1) si su dama mira b2 (...Qb6), defiéndelo antes de seguir (Qb3, Qc2 o Qc1); 2) con su alfil en f5, juega Bd3 solo si tu dama puede recapturar (no la tapes con Nbd2); 3) si un caballo o alfil puede cazar tu Bf4, dale refugio con h3.",
     "signal": "Rey enrocado, pirámide c3-d4-e3 firme, los dos caballos fuera y el alfil de f4 seguro.",
     "plan": [
-      "Prepara la ruptura central e4 cuando todas tus piezas estén desarrolladas.",
-      "Usa la casilla e5 como puesto avanzado para tu caballo de f3.",
+      "Prepara la ruptura e4. Antes cuenta: tantas piezas tuyas cuidando e4 como suyas atacándola.",
+      "Usa e5 como puesto para tu caballo de f3, con la misma cuenta.",
       "Si cambian en g3 y recapturas con hxg3, aprovecha la columna h abierta.",
       "Contra 1...c5 no armes el Londres: juega 2.d5 para ganar espacio."
     ],
@@ -1057,7 +1057,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: rey enrocado y estructura intacta sin haber regalado el alfil en d3. Plan: disputa la casilla e5, desarrolla las torres a c1 y e1 y busca romper con c4 o e4."
+      "end": "Señal cumplida: rey enrocado y estructura intacta, sin haber regalado tu alfil. Plan: lleva una torre a e1, la otra a c1 y salta con un caballo a e5. No rompas con e4 todavía: pierdes un peón."
     },
     {
       "id": "lon_kid",
@@ -1383,7 +1383,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: rey enrocado, refugio h2 listo y pirámide c3-d4-e3 firme. Plan: juega Bh2 si te atacan con ...Nh5, coloca una torre en e1 y busca espacio con a4 o e4."
+      "end": "Señal cumplida: rey enrocado, refugio h2 listo y pirámide c3-d4-e3 firme. Plan: juega Bh2 si te atacan con ...Nh5, coloca una torre en e1 y gana espacio con a4. No juegues e4 todavía: su caballo de f6 y su alfil de b7 miran esa casilla y pierdes el peón."
     },
     {
       "id": "lon_englund",
@@ -1935,7 +1935,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: rey enrocado y estructura firme tras el cambio temprano en d4. Plan: lleva una torre a e1, salta con Ne5 y maniobra en el centro."
+      "end": "Señal cumplida: rey enrocado y estructura firme tras el cambio temprano en d4. Plan: lleva una torre a e1 y el caballo de d2 a b3. No saltes a e5 todavía: su caballo y su dama cuidan esa casilla y pierdes un peón."
     },
     {
       "id": "lon_c5",
@@ -2192,7 +2192,7 @@
           ]
         }
       ],
-      "end": "Señal de ataque: rompiste con e5 con todas tus piezas listas y las suyas atrás. Plan: suma dama y torres al centro y no le des tiempo a reorganizarse."
+      "end": "Señal de ataque: rompiste con e5 con todas tus piezas listas y las suyas atrás. Plan: si come en d5, recupera con la dama; si come en e5, con el caballo. Después, dama y torres al centro, sin darle tiempo a reorganizarse."
     },
     {
       "id": "lon_nh5",
@@ -2810,7 +2810,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: rey enrocado, h3 dando refugio a Bf4, c4 y Nc3 dominando el centro. Plan: conectar torres y romper con d5 o e4."
+      "end": "Señal cumplida: rey enrocado, h3 dando refugio a Bf4, c4 y Nc3 dominando el centro. Plan: rompe con d5. Si su caballo salta a e4, cámbialo con Nxe4."
     },
     {
       "id": "lon_c6_qb6",
@@ -3120,7 +3120,7 @@
           ]
         }
       ],
-      "end": "Señal de ataque: tu caballo llegó a e5 y vas a recuperar el peón de c4. Plan: recupera el peón y suma piezas contra su enroque."
+      "end": "Señal de ataque: tu caballo llegó a e5 y vas a recuperar el peón de c4. Plan: recupéralo con el caballo (Nxc4) y suma piezas contra su enroque."
     },
     {
       "id": "lon_2c5",
@@ -3754,7 +3754,7 @@
           ]
         }
       ],
-      "end": "Señal de ataque: tomaste el centro con e4. Plan: prepara d5 o e5 para echar a sus piezas y lleva tus torres al centro."
+      "end": "Señal de ataque: tomaste el centro con e4. Plan: avanza d5 y echas a su alfil de e6, aunque su dama se coma b2. Si él juega d5 primero, sigue con e5. Después, torres al centro."
     },
     {
       "id": "lon_bd6_qb6",
@@ -4099,7 +4099,7 @@
           ]
         }
       ],
-      "end": "Señal de ataque: rompiste con e4 con tu rey enrocado y b2 a salvo. Plan: abre el centro cuando te convenga y lleva tus piezas hacia su rey."
+      "end": "Señal de ataque: rompiste con e4 con tu rey enrocado y b2 a salvo. Plan: ahora vienen los cambios. Recupera en g3 con el peón de h y en e4 con un caballo; después lleva las torres a d1 y e1."
     },
     {
       "id": "lon_bf5_bd3",
@@ -4364,7 +4364,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: evitaste la trampa Nbd2?? Bxd3 ocupando e5 con el caballo y enrocaste seguro. Plan: llevar el otro caballo vía d2 solo después de cambiar o retirar en d3."
+      "end": "Señal cumplida: evitaste la trampa Nbd2?? Bxd3 ocupando e5 con el caballo y enrocaste seguro. Plan: lleva el otro caballo a d2. Ahora sí puedes: tu caballo de e5 también cuida d3."
     },
     {
       "id": "lon_g6",
@@ -4977,7 +4977,7 @@
         "rama": "lon_main",
         "si": "No: juega ...e6, ...c5, ...Nc6 y ...Bd6",
         "tu": "Nd2, c3 y Ngf3. Si su alfil va a d6, Bg3. Después Bd3, rompes con e4-e5 y enrocas.",
-        "porque": "Su alfil de d6 quiere cambiar tu alfil de f4: Bg3 lo evita, y si cambia en g3, recapturas con hxg3 hacia el centro. Tu dama se queda en d1.",
+        "porque": "Su alfil de d6 quiere cambiar tu alfil de f4. Con Bg3, si cambia, recapturas con hxg3: tu peón va hacia el centro y se abre la columna h para tu torre. Tu dama se queda en d1.",
         "flechas": [
           [
             "d6",
@@ -5737,11 +5737,16 @@
             "san": "Ne5",
             "yo": 1,
             "fen": "r2qk1nr/ppp1nppp/4p3/3pNb2/3P1P2/2PB4/PP3PPP/RN1QK2R",
-            "di": "Se instala en el centro y ningún peón lo echa con facilidad.",
+            "di": "Se instala en el centro, cuidado por tus peones de d4 y f4.",
             "fl": [
               [
+                "d4",
                 "e5",
-                "f7",
+                "g"
+              ],
+              [
+                "f4",
+                "e5",
                 "g"
               ]
             ]

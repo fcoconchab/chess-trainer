@@ -728,7 +728,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: tu caballo en e4 frena su ruptura. Plan: Nbd7 y luego e5 o c5 para golpear el centro."
+      "end": "Señal de contraataque: tu caballo en e4 frena su ruptura. Plan: primero mira si atacó una pieza tuya (el alfil de f5, el de b4 o ese caballo) y sálvala. Si no, Nbd7 y después e5 o c5 para golpear el centro."
     },
     {
       "id": "esl_bg5",
@@ -1322,7 +1322,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: rey enrocado y simetría tranquila sin debilidades. Plan: lleva una torre a c8, coloca el caballo en a5-c4 o busca cambios ordenados."
+      "end": "Señal cumplida: rey enrocado y simetría tranquila sin debilidades. Plan: lleva una torre a c8 y el caballo por a5 a c4, o busca cambios ordenados."
     },
     {
       "id": "esl_e3",
@@ -3475,7 +3475,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: b4 echa a su caballo y tu mayoría del flanco de dama avanza. Plan: consolida el peón de c4 y saca el alfil a b7 o a6."
+      "end": "Señal de contraataque: b4 ataca su caballo de c3 y tu mayoría del flanco de dama avanza. Plan: si lo deja ahí, cómelo con bxc3; si lo lleva a b1, come en e4 con el caballo; si lo lleva a a2, alfil a a6."
     },
     {
       "id": "esl_bg5_e4",
@@ -3815,7 +3815,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: b4 echa a su caballo de c3 mientras él empuja en el flanco de rey. Plan: presiona e4 con tus piezas y mantén el peón de más."
+      "end": "Señal de contraataque: b4 ataca su caballo de c3 mientras él empuja en el flanco de rey. Plan: si come en g5, recupera con hxg5; si avanza e5, come su caballo con bxc3. Después, mantén el peón de más."
     },
     {
       "id": "esl_london2",
@@ -4093,7 +4093,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: c5 abre el centro con su rey todavía en e2. Plan: Nc6 y una torre a c8. Cuanto más se abra, peor para su rey."
+      "end": "Señal de contraataque: c5 abre el centro con su rey todavía en e2. Plan: cambia alfiles con Bxf4, que le dobla los peones de la columna f. Después Nc6 y una torre a c8. Cuanto más se abra, peor para su rey."
     },
     {
       "id": "esl_colle",
@@ -5109,7 +5109,7 @@
           ]
         }
       ],
-      "end": "Señal de ataque: reyes en lados opuestos y tu b4 ya llega a su enroque. Plan: suma alfil, dama y torre contra su rey en c1. Gana el que ataque primero.",
+      "end": "Señal de ataque: reyes en lados opuestos y tu b4 ya llega a su enroque. Plan: cambia con Bxh6 el alfil que ataca a tu rey; si recupera con la dama, échala con Ng4. Después suma alfil, dama y torre contra su rey en c1. Gana el que ataque primero.",
       "extra": true,
       "shared": "bdg"
     },
@@ -5445,7 +5445,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: c5 rompe su centro con tu rey a salvo. Plan: Bb7 y cambia en d4 para presionar e4."
+      "end": "Señal de contraataque: c5 rompe su centro con tu rey a salvo. Plan: Bb7 y cambia en d4 para presionar e4. Si avanza d5, dama a c7; si avanza e5, caballo a d5."
     },
     {
       "id": "esl_nc3_4qb3",
@@ -5783,7 +5783,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: c5 rompe su centro con tu rey a salvo. Plan: Bb7 y cambia en d4 para presionar e4.",
+      "end": "Señal de contraataque: c5 rompe su centro con tu rey a salvo. Plan: Bb7 y cambia en d4 para presionar e4. Si avanza d5, dama a c7; si avanza e5, caballo a d5.",
       "transposesTo": "esl_3qb3"
     },
     {
@@ -6666,7 +6666,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: tu caballo en e4 frena su centro. Plan: Nd7 y luego c5 o e5."
+      "end": "Señal de contraataque: tu caballo en e4 frena su centro. Plan: cámbialo en c3 (Nxc3). Si recupera con el peón, come en c4 (dxc4) y quedas con un peón más."
     },
     {
       "id": "esl_veresov",
@@ -6978,7 +6978,7 @@
           ]
         }
       ],
-      "end": "Señal de contraataque: tu caballo en e4, apoyado por el peón de f5, es tu mejor pieza. Plan: enroca y lleva una torre a la columna e."
+      "end": "Señal de contraataque: tu caballo en e4, apoyado por el peón de f5, es tu mejor pieza. Plan: si cambia en e7, recupera con la dama; si cambia en e4, con el peón de f. Después enroca largo."
     },
     {
       "id": "esl_london_qb3",
@@ -7188,7 +7188,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: resolviste 4.c4 y 5.Qb3 con 5...Nc6, clavaste con ...Bb4 y enrocaste seguro. Plan: jugar ...dxc4 o ...Na5 para dominar el centro."
+      "end": "Señal cumplida: resolviste 4.c4 y 5.Qb3 con 5...Nc6, clavaste con ...Bb4 y enrocaste seguro. Plan: juega ...dxc4 o gana espacio con ...a5. No muevas tu caballo de c6: cuida tu alfil de b4."
     }
   ],
   "laminas": {

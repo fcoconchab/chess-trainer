@@ -23,7 +23,7 @@ MAPAS = {
             {"rama": "lon_main", "plies": 12, "ultima": "Bd6",
              "si": "No: juega ...e6, ...c5, ...Nc6 y ...Bd6",
              "tu": "Nd2, c3 y Ngf3. Si su alfil va a d6, Bg3. Después Bd3, rompes con e4-e5 y enrocas.",
-             "porque": "Su alfil de d6 quiere cambiar tu alfil de f4: Bg3 lo evita, y si cambia en g3, recapturas con hxg3 hacia el centro. Tu dama se queda en d1.",
+             "porque": "Su alfil de d6 quiere cambiar tu alfil de f4. Con Bg3, si cambia, recapturas con hxg3: tu peón va hacia el centro y se abre la columna h para tu torre. Tu dama se queda en d1.",
              "flechas": [["d6", "f4", "r"], ["f4", "g3", "g"]],
              "pie": "Su alfil de d6 quiere cambiar el tuyo: Bg3."},
             {"rama": "lon_qb6", "plies": 10, "ultima": "Qb6",

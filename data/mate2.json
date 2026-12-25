@@ -206,7 +206,7 @@
       {
         "kind": "move",
         "ask": "Mate en 2. ¿Cuál es la primera jugada?",
-        "hint": "Busca el jaque que obliga.",
+        "hint": "No es un jaque: quítale al rey la casilla que le queda.",
         "why": "El caballo de f6 quita g8 y h7. La torre sube a la séptima y el rey no puede moverse: a la siguiente jugada, Rh7 es mate. Caballo en f6 más torre es una pareja letal.",
         "sols": [
           {

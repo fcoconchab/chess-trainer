@@ -10,6 +10,7 @@ import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chess
 from tablero import V, cambio, capturada
+from fines_292 import FIN
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(REPO, "data", "repertorio")
 NOM = {1: "un peón", 2: "un caballo", 3: "un alfil", 4: "una torre", 5: "una dama"}; ART = {1: "el peón", 2: "el caballo", 3: "el alfil", 4: "la torre", 5: "la dama"}
 
@@ -222,7 +223,11 @@ def cambias(b, san, t):
 # Lo que no es solo texto: la única jugada enseñada que cambia, una jugada que dejó de ser error, una ficha y un nombre
 JUGADA_10 = {"n": "O-O-O", "isUser": True, "exp": "Enrocas largo: tu rey sale del centro y el suyo sigue ahí. Tienes un peón de más.", "mn": 10, "wrongs": [{"n": "Nb6", "why": "Nb6? Nb5 Qxb5 Bxb5+ Nfd7 y entregas la dama por un caballo."}, {"n": "Qxc3", "why": "Qxc3? Bxc3 y entregas la dama por un caballo."}], "alt": [{"n": "e6", "why": "e6 también te deja ganando, pero enrocar es más fuerte según el motor."}]}
 JUGADA_5 = {"n": "Bd6", "isUser": True, "mn": 5, "exp": "Defiendes e5 con el alfil y despejas el camino para enrocar.", "wrongs": [{"n": "Bc5", "why": "Bc5? Qxc5: atacas la dama, pero ella se come tu alfil."}, {"n": "Bg4", "why": "Bg4? Nxe5: sacas el alfil, pero nadie defiende e5 y pierdes el peón."}], "alt": [{"n": "Ng4", "why": "Ng4 también es buena: vuelve a atacar la dama. Bd6 es más simple: defiende e5 y prepara el enroque."}, {"n": "Nc6", "why": "Nc6 también es buena: entregas el peón y sigues algo mejor. Bd6 es más simple: lo defiende."}]}
-FIN_6G4 = "Peón de más, tu rey ya enrocado y el suyo en el centro. Plan: e5 para abrir el centro mientras su rey siga ahí."
+CUENTA = {  # fichas: una ruptura se cuenta antes de jugarla (en varias líneas e4, e5 o c5 a destiempo pierden un peón)
+ "Prepara la ruptura central e4 cuando todas tus piezas estén desarrolladas.": "Prepara la ruptura e4. Antes cuenta: tantas piezas tuyas cuidando e4 como suyas atacándola.",
+ "Usa la casilla e5 como puesto avanzado para tu caballo de f3.": "Usa e5 como puesto para tu caballo de f3, con la misma cuenta.",
+ "Prepara la ruptura e5 o c5 para activar tus piezas en el centro.": "Tus rupturas son e5 y c5, pero no mientras su peón de c4 ataque d5: pierdes un peón.",
+}
 ORDEN = {("ob_c4", 5): ["b5", "Bh3"]}  # b5 dejó de tener texto de fórmula: errores_261.py la pone primero
 FIN_5BC4 = "Desarrollo completo y la columna f abierta para tu torre. Plan: enroque corto, que deja tu torre en esa columna, y presión sobre f2; tu caballo de b4 molesta en c2 y d3."
 IDEA_ESLAVA = "Es casi el mismo esquema que ya usas en la Escandinava: peón a c6, caballo a f6, alfil de c8 a f5 antes de jugar e6, y enroque corto. Aquí tienes además un peón en d5. Así aprendes una sola estructura contra 1.e4 y contra 1.d4."
@@ -234,9 +239,11 @@ def ramas(o):
         if d[k] != v: d[k] = v; n += 1
     B = {br["id"]: br for br in o["branches"]}
     if "sc_6g4" in B:
-        pon(B["sc_6g4"]["moves"], 19, json.loads(json.dumps(JUGADA_10))); pon(B["sc_6g4"], "end", FIN_6G4); pon(B["sc_2qf3"]["moves"], 9, json.loads(json.dumps(JUGADA_5))); pon(B["sc_bb5"], "name", "5.Bb5+ (jaque)")
+        pon(B["sc_6g4"]["moves"], 19, json.loads(json.dumps(JUGADA_10))); pon(B["sc_2qf3"]["moves"], 9, json.loads(json.dumps(JUGADA_5))); pon(B["sc_bb5"], "name", "5.Bb5+ (jaque)")
         pon(next(x for x in o["concept"]["extra"] if x["t"] == "Si el blanco enroca largo"), "d", "Sigue con Nbd7 o Nd5: las dos son buenas. Con Nd5 atacas lo que haya en c3.")
     if "sc_5bc4" in B: pon(B["sc_5bc4"], "end", FIN_5BC4)
+    for id in set(FIN) & set(B): pon(B[id], "end", FIN[id])
+    for i, x in enumerate(o["concept"]["plan"]): pon(o["concept"]["plan"], i, CUENTA.get(x, x))
     if "esl_nc3" in B: pon(o["concept"], "idea", IDEA_ESLAVA)
     return n
 

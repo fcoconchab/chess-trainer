@@ -67,6 +67,8 @@ class Caso:
             s.bb = s.BL[1]
         s.todas = s.L + s.BL + recorre(s.b0, [s.b0.parse_san(x["played"]).uci()] + (x.get("ppun") or [])) if x.get("played") else s.L + s.BL
         for t in x.get("tabs") or []: s.todas = s.todas + recorre(chess.Board(t["fen"]), t["u"])
+        k = re.match("Amenaza " + SAN, x["rows"][0][1]) if x.get("escrito") else None  # la pista de Defiende habla del tablero después de la amenaza
+        if k: a = con_turno(s.b0, not s.b0.turn); s.todas = s.todas + recorre(a, [a.parse_san(k[1])])
         s.amz = None
         if x.get("amz"): s.amz = chess.Move.from_uci(x["amz"])
     def jugada(s, u, pun):
@@ -318,6 +320,56 @@ def _(m, c):  # piezas netas que mide Stockfish tras la jugada mala (tools/malas
     if v < 3 and d[0] >= 0 and (k is None or cambio(c.L[k], c.L[k + 1].move_stack[-1]) < 1): return "el motor recupera: neto %+d" % d[0]
     if v < 3 and d[0] <= -3 and not re.search(r"torre|alfil|caballo|dama|pieza|material", m.string): return "se queda corto: neto %+d" % d[0]
     if v >= 3 and not re.search(r" por |recuperas", m.string) and d[0] > -2: return "neto %+d" % d[0]
+def mata(b, n):  # quien mueve da mate en n jugadas, juegue lo que juegue el otro
+    for m in list(b.legal_moves):
+        b.push(m); ok = b.is_checkmate() or n > 1 and not b.is_game_over() and all(mata(q, n - 1) for q in (recorre(b, [r])[1] for r in list(b.legal_moves))); b.pop()
+        if ok: return True
+    return False
+@regla("la pista pide un jaque y no lo es", r"^Busca el jaque")
+def _(m, c):
+    if not any(c.b0.gives_check(c.b0.parse_san(x)) for x in c.x["sols"]): return "la solución es " + ", ".join(c.x["sols"])
+@regla("sí es un jaque", r"^No es un jaque: quítale al rey la casilla que le queda")
+def _(m, c):
+    k = c.b0.king(not c.b0.turn); libres = [q for q in chess.SquareSet(chess.BB_KING_ATTACKS[k]) if not c.b0.attackers(c.b0.turn, q) and not c.es(c.b0, not c.b0.turn, 1, q)]
+    for x in c.x["sols"]:
+        b = c.b0.copy(); z = b.parse_san(x)
+        if b.gives_check(z): return x + " da jaque"
+        b.push(z)
+        if len(libres) != 1 or not b.attackers(not b.turn, libres[0]): return "le quedan " + ", ".join(map(nm, libres))
+@regla("no es mate en esas jugadas", r"[Mm]ate (?:del pasillo )?en (1|2|una|dos)\b|^Mate del pasillo\.")
+def _(m, c):
+    n = 2 if m[1] in ("2", "dos") else 1
+    for x in c.x.get("sols") or []:
+        b = c.b0.copy(); b.push_san(x)
+        if b.is_checkmate() != (n == 1): return x + (" no es mate" if n == 1 else " ya es mate")
+        if n == 2 and (b.is_game_over() or not all(mata(q, 1) for q in (recorre(b, [r])[1] for r in list(b.legal_moves)))): return x + " no fuerza el mate"
+@regla("no acaba de jugar eso", r"^(?:Acaba de jugar|Jugó|Él jugó|El negro jugó|El blanco jugó) (?:\.\.\.)?" + SAN)
+def _(m, c):
+    x = m[1].rstrip("+#"); k = c.b0.king(not c.b0.turn)
+    if x[0] == "O": return None if k and chess.square_file(k) == (6 if x == "O-O" else 2) else "no está enrocado"
+    q = c.b0.piece_at(cq(re.findall(C, x)[-1]))
+    if not q or q.color == c.b0.turn or q.piece_type != ("PNBRQK".index(x[0]) + 1 if x[0] in "NBRQK" else 1): return "esa pieza no está ahí"
+@regla("no es esa captura", r"^¿Te comes (?:el|la) " + P + " de " + C + r" con " + SAN + r"\?")
+def _(m, c):
+    z = c.b0.parse_san(m[3])
+    if not c.es(c.b0, not c.b0.turn, m[1], m[2]) or z.to_square != cq(m[2]): return "no la come"
+@regla("no es una amenaza", r"^Amenaza " + SAN + r"( mate| y ganar material)?")
+def _(m, c):
+    b = con_turno(c.b0, not c.b0.turn)
+    try: z = b.parse_san(m[1])
+    except ValueError: return "no se puede jugar"
+    if m[2] == " y ganar material" and cambio(b, z) < 2: return "gana %d" % cambio(b, z)
+    b.push(z)
+    if m[2] == " mate" and not b.is_checkmate(): return "no es mate"
+@regla("no ahoga una sola", r"Una de estas dos jugadas ahoga")
+def _(m, c):
+    v = {k: recorre(c.b0, [c.b0.parse_san(x)])[1].is_stalemate() for k, x in c.x["opc"].items()}
+    if sorted(v.values()) != [False, True] or v[c.x["resp"]]: return str(v)
+@regla("no la tapan sus peones", r"^Sus peones le tapan la salida al rey")
+def _(m, c):
+    k = c.b0.king(not c.b0.turn); r = chess.square_rank(k) + (1 if chess.square_rank(k) == 0 else -1)
+    for f in range(max(0, chess.square_file(k) - 1), min(7, chess.square_file(k) + 1) + 1):
+        if not c.es(c.b0, not c.b0.turn, 1, chess.square(f, r)): return "no hay un peón en " + nm(chess.square(f, r))
 @regla("explica otra jugada", r"^Te enrocas")
 def _(m, c):
     if buena(c) and not c.b0.is_castling(c.bm): return "la buena es " + c.x["best"]
@@ -327,7 +379,7 @@ def _(m, c):
 @regla("pieza o casilla que no está", r"\b([Tt]u|[Ss]u|[Ee]l|[Ll]a|[Uu]na?) " + P + r" (?:de|en) " + C)
 def _(m, c):
     k = c.quien(m[1])
-    if m.string[:m.start()].endswith("comió ") or m.string[m.end():].startswith(" ya no"): return None  # la pieza que ya no está
+    if m.string[:m.start()].endswith(("comió ", "¿Ya tienes ")) or m.string[m.end():].startswith(" ya no"): return None  # la pieza que ya no está, o que se pregunta si está
     if c.x.get("escrito") and m[1] in ("un", "una"): return None  # "un caballo de e5": una idea, no una pieza
     if not any((q := b.piece_at(cq(m[3]))) and q.piece_type == T[m[2]] and (k is None or q.color == k) for b in c.todas): return "en %s no hay %s" % (m[3], m[2])
 
@@ -599,10 +651,11 @@ def a_mano(app):
 
 
 def escritos(app):
-    """Lo que se lee en Aperturas y en Plan de juego. Está escrito a mano: se le aplican las reglas generales, cada texto con su posición."""
+    """Lo que se lee en Aperturas (también el final de cada variante, las láminas y el mapa) y en Plan de juego, y la pregunta y la pista de cada ejercicio.
+    Está escrito a mano: se le aplican las reglas generales, cada texto con su posición. Los planes del final los mide tools/fines_292.py."""
     X = []; san = re.compile(SAN); dr = os.path.join(app, "data", "repertorio")
-    def pon(src, id, b, me, mv, txt, sig, best=None, bline=()):
-        if txt: X.append(dict(src=src, id=id, fen=b.fen(), me="w" if me else "b", u=mv.uci() if mv else None, pun=sig, best=best, bline=list(bline), t="", rows=[["", txt]], escrito=True))
+    def pon(src, id, b, me, mv, txt, sig, best=None, bline=(), **mas):
+        if txt: X.append(dict(src=src, id=id, fen=b.fen(), me="w" if me else "b", u=mv.uci() if mv else None, pun=sig, best=best, bline=list(bline), t="", rows=[["", txt]], escrito=True, **mas))
     def sigue(b, mv, txt):  # la respuesta que nombra el texto de una jugada mala: "Nc6? dxc6 y pierdes el caballo"
         a = b.copy(); a.push(mv); o = []
         for s in san.findall(re.sub(r"^\S+\?", "", txt))[:6]:  # sin la jugada misma: «Nd5? exd5» no es Nd5 de los dos
@@ -619,6 +672,18 @@ def escritos(app):
                 a, mv = L[i]; id = "%s:%d" % (br["id"], i); luego = [z[1].uci() for z in L[i + 1:]]
                 pon("aperturas", id, a, me, mv, m.get("exp"), luego, a.san(mv) if m.get("isUser") else None, [mv.uci()] + luego)
                 for w in (m.get("wrongs") or []) + (m.get("alt") or []): k = a.parse_san(w["n"]); pon("aperturas", id + " " + w["n"], a, me, k, w.get("why"), sigue(a, k, w.get("why") or ""), a.san(mv), [mv.uci()] + luego)
+            pon("final", br["id"], b, me, None, br.get("end"), [])
+        for g in ("casa", "cuidado", "plan"):  # las láminas: cada frase con el tablero que se ve
+            for n, x in enumerate((o.get("laminas") or {}).get(g) or []):
+                f0 = x.get("fen0")
+                for k, y in enumerate(x["c"] if "c" in x else [x]):
+                    if not y.get("fen") or not {"k", "K"} <= set(y["fen"].split()[0]): continue  # la casa muestra solo tus piezas
+                    a = chess.Board((f0 or y["fen"]).split()[0] + " w - - 0 1"); mv = chess.Move.from_uci("".join(y["mv"])) if y.get("mv") else None; f0 = y["fen"]
+                    if mv: a.turn = a.color_at(mv.from_square)
+                    else: a = chess.Board(y["fen"].split()[0] + (" w" if me else " b") + " - - 0 1")
+                    pon("láminas", "%s %s %d:%d" % (o["key"], g, n + 1, k + 1), a, me, mv, y.get("di"), [])
+        for v in (o.get("mapa") or {}).get("variantes") or []:
+            for t in ("tu", "porque", "nota", "pie"): pon("mapa", v["rama"], chess.Board(v["fen"]), me, None, v.get(t), [])
     for it in json.load(open(os.path.join(app, "data", "plan.json"), encoding="utf-8")):
         b = chess.Board(it["fen"]); me = it["orient"] == "w"
         for n, st in enumerate(it["steps"]):
@@ -627,12 +692,19 @@ def escritos(app):
                 pon("plan", id, b, me, b.parse_san(fr["mv"]["san"]) if fr.get("mv") else None, fr["say"], [])
                 if fr.get("mv"): b.push_san(fr["mv"]["san"])
             s0 = (st.get("sols") or [None])[0]; mv = b.parse_san(s0["san"]) if s0 else None
-            for t in ("ask", "ctx"): pon("plan", id, b, me, None, st.get(t), [])
+            for t in ("ask", "hint", "ctx"): pon("plan", id, b, me, None, st.get(t), [], sols=[z["san"] for z in st.get("sols") or []])
             pon("plan", id, b, me, mv, st.get("why"), [b_opp(b, mv, st)] if st.get("opp") else sigue(b, mv, st.get("why") or "") if mv else [], s0 and s0["san"], [mv.uci()] if mv else [])
             for w in (st.get("wrongs") or []) + (st.get("alts") or []): k = b.parse_san(w["san"]); pon("plan", id + " " + w["san"], b, me, k, w["why"], sigue(b, k, w["why"]), s0 and s0["san"], [mv.uci()] if mv else [])
             if mv:
                 b.push(mv)
                 if st.get("opp"): b.push_san(st["opp"]["san"])
+    for f in ("motivos", "mate1", "mate2", "defend", "contar", "convertir", "conceptos", "radar"):  # la pregunta y la pista
+        for it in json.load(open(os.path.join(app, "data", f + ".json"), encoding="utf-8")):
+            b = chess.Board(it["fen"])
+            for n, st in enumerate(it["steps"]):
+                for t in ("ask", "hint"):
+                    pon(f, "%s:%d" % (it["id"], n + 1), b, it["orient"] == "w", None, st.get(t), [], sols=[z["san"] for z in st.get("sols") or []],
+                        opc={z["k"]: z["label"].split()[-1] for z in st.get("options") or []}, resp=st.get("answer"))
     return X
 def b_opp(b, mv, st): a = b.copy(); a.push(mv); return a.parse_san(st["opp"]["san"]).uci()
 

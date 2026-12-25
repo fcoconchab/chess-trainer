@@ -10,7 +10,7 @@
     "signal": "Rey enrocado, estructura c6-d5-e6 sólida, alfil de f5 con refugio en h7 y ambos caballos fuera.",
     "plan": [
       "Conecta las torres y llévalas a e8 y c8.",
-      "Prepara la ruptura e5 o c5 para activar tus piezas en el centro.",
+      "Tus rupturas son e5 y c5, pero no mientras su peón de c4 ataque d5: pierdes un peón.",
       "Si el rival transpone a d4 con c4 o Nf3, sigues exactamente igual que en tu Eslava."
     ]
   },
@@ -311,7 +311,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: rey enrocado, Regla D aplicada con h6 y estructura c6-d5-e6 intacta. Plan: retira el alfil a h7 si viene Nh4, lleva tus torres a e8 y c8 y busca la ruptura e5 o c5."
+      "end": "Señal cumplida: rey enrocado, Regla D aplicada con h6 y estructura c6-d5-e6 intacta. Plan: dama a e7, torres a e8 y c8 y, cuando puedas, un caballo a e4. Si viene Nh4, retira el alfil a h7. No rompas con e5 ni con c5 mientras su peón de c4 ataque d5: pierdes un peón."
     },
     {
       "id": "ob_nf3",
@@ -599,7 +599,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: rey enrocado, Regla D aplicada con h6 y todas tus piezas coordinadas. Plan: coloca las torres en e8 y c8, retira Bh7 si viene Nh4 y busca contrajuego con e5 o a5."
+      "end": "Señal cumplida: rey enrocado, Regla D aplicada con h6 y todas tus piezas coordinadas. Plan: coloca las torres en e8 y c8, retira Bh7 si viene Nh4 y gana espacio con a5."
     },
     {
       "id": "ob_g3",
@@ -843,7 +843,7 @@
           ]
         }
       ],
-      "end": "Señal cumplida: defendiste b7 con 5...Qb6, completaste tu desarrollo y enrocaste corto. Plan: sacar Nbd7 y disputar el centro con ...c5 o ...e5."
+      "end": "Señal cumplida: defendiste b7 con 5...Qb6 y enrocaste corto. Te falta sacar el caballo de b8. Plan: cambia damas con Qxb3, lleva ese caballo a d7 y las torres al centro."
     }
   ],
   "laminas": {
@@ -1146,17 +1146,22 @@
           },
           {
             "fen": "r2q1rk1/pp1n1pp1/2pbpn1p/3p1b2/2PP4/1PN1PN2/PB2BPPP/R2Q1RK1",
-            "di": "Después rompes con e5 o c5 para despertar tus piezas.",
+            "di": "No rompas con e5 ni c5 mientras su peón de c4 ataque d5: pierdes un peón.",
             "fl": [
+              [
+                "c4",
+                "d5",
+                "r"
+              ],
               [
                 "e6",
                 "e5",
-                "g"
+                "y"
               ],
               [
                 "c6",
                 "c5",
-                "g"
+                "y"
               ]
             ]
           }

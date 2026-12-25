@@ -10,10 +10,10 @@ Pruebas v2.9.2: que ninguna explicación sea falsa. Corren en WebKit (el motor d
   6. Lo ya guardado: las tarjetas viejas se vuelven a escribir sin tocar aciertos ni fechas, y el repaso vuelve a cero solo en la jugada que cambió.
   7. Paso real desde la 2.9.1 con el progreso idéntico.
 
-La comparación de todos los textos con el tablero está en tools/verify_textos.py.
+La comparación de todos los textos con el tablero está en tools/verify_textos.py, y la medición de los planes finales en tools/fines_292.py.
 Uso: python tools/e2e_292.py [prueba…]   (informe en tools/e2e_292_report.md)
 """
-import asyncio, json, os, sys
+import asyncio, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import e2e_254 as E, e2e_264 as E4, e2e_291 as E1
 from playwright.async_api import async_playwright
@@ -48,6 +48,10 @@ async def test_datos(p, R, motor):
           return { n: m.n, alt: (m.alt || []).map(a => a.n), mal: (m.wrongs || []).map(a => a.n), q: [(q.alt || []).map(a => a.n), (q.wrongs || []).map(a => a.n)] }; }""")
         R.check(G, "contra 6.g4 enseña el enroque largo y acepta e6", r["n"] == "O-O-O" and "e6" in r["alt"] and "e6" not in r["mal"], r)
         R.check(G, "contra 2.Qf3, Nc6 ya no es un error", "Nc6" in r["q"][0] and "Nc6" not in r["q"][1], r["q"])
+        c = subprocess.run([sys.executable, os.path.join(REPO, "tools", "fines_292.py"), "--check"], capture_output=True, text=True); R.check(G, "los planes con que termina cada variante están medidos con Stockfish y ninguno es inferior", c.returncode == 0, c.stdout[-200:].strip())
+        r = await page.evaluate("Object.fromEntries(Object.values(DATA.REP).flatMap(o => o.branches).map(b => [b.id, b.end]))")
+        R.check(G, "ya no recomienda Bb7 y Rb8 (regalan una pieza), ni Na5 contra el Londres con 5.Qb3, ni b5 en 2.Nc3", "No lleves el alfil a b7" in r["sc_4b4"] and "Rb8" not in r["sc_4b4"] and "Na5" not in r["esl_london_qb3"] and "b5" not in r["sc_2nc3"], [r["sc_4b4"], r["esl_london_qb3"]])
+        r = await page.evaluate("DATA.MATE2.map(i => [i.id, i.steps[0].hint, i.steps[0].sols.some(s => new Chess(i.fen).move(s.san).san.includes('+'))])"); R.check(G, "la pista «busca el jaque» sale solo donde la solución es un jaque", all(("Busca el jaque" in h) == j for _, h, j in r), r)
         r = await page.evaluate("JSON.stringify(DATA.RADAR.find(i => i.id === 'rv22rwy').steps)"); R.check(G, "el Radar que se contradecía ahora nombra siempre la misma jugada (Nxh4)", "la solución es Nxh4" in r and "la solución es Bxf7" not in r, r[:200])
         R.check(G, "sin errores", not errs, errs[:3])
     finally: await b.close(); srv.close()

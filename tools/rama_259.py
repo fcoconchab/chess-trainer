@@ -16,6 +16,7 @@ import copy, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chess
 import datos
+from fines_292 import FIN  # el texto final vive con los demás planes
 
 AFTER = "sc_2nc3"  # se inserta después de las otras segundas jugadas del blanco
 
@@ -80,7 +81,7 @@ BRANCH = {
              W("Ne4", "Ne4? dxe4: el peón de d3 cuida e4 y pierdes el caballo."),
          ]},
     ],
-    "end": "Señal cumplida: rey enrocado en la jugada 6, caballos y alfil de d6 fuera, y quedas mejor (el motor da cerca de +0,8 a tu favor). Su dama ya se movió tres veces. Plan: h6 para que nada salte a g5, Na5 para cambiar su alfil de c4 (el que mira f7), Re8, y recién entonces tu alfil de c8. Si su dama va a otra casilla en la jugada 4, la idea es la misma: centro, piezas fuera y enroque.",
+    "end": FIN["sc_2qf3"],
     "extra": True,
     "ownPlan": True,  # el final muestra su propio plan (estructura con e5, no la casa c6-e6 de la línea principal)
 }

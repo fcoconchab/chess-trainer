@@ -1,6 +1,6 @@
 # Pruebas v2.9.2 (que ninguna explicación sea falsa)
 
-WebKit y Chromium con perfil de iPhone. 85 pruebas · todo OK
+WebKit y Chromium con perfil de iPhone. 91 pruebas · todo OK
 
 | Grupo | Prueba | Estado | Detalle |
 |---|---|---|---|
@@ -16,6 +16,9 @@ WebKit y Chromium con perfil de iPhone. 85 pruebas · todo OK
 | Datos · webkit | Como en partida ya no trae la posición con una sola jugada buena | **OK** |  |
 | Datos · webkit | contra 6.g4 enseña el enroque largo y acepta e6 | **OK** | {'n': 'O-O-O', 'alt': ['e6'], 'mal': ['Nb6', 'Qxc3'], 'q': [['Ng4', 'Nc6'], ['Bc5', 'Bg4']]} |
 | Datos · webkit | contra 2.Qf3, Nc6 ya no es un error | **OK** | [['Ng4', 'Nc6'], ['Bc5', 'Bg4']] |
+| Datos · webkit | los planes con que termina cada variante están medidos con Stockfish y ninguno es inferior | **OK** | al día: 60 variantes, 209 reglas medidas |
+| Datos · webkit | ya no recomienda Bb7 y Rb8 (regalan una pieza), ni Na5 contra el Londres con 5.Qb3, ni b5 en 2.Nc3 | **OK** | ['Peón de más. Plan: alfil a e6, c5 contra su peón de d4 y cambiar piezas: en un final el peón extra decide. No lleves el alfil a b7: su torre de b1 se lo come. |
+| Datos · webkit | la pista «busca el jaque» sale solo donde la solución es un jaque | **OK** | [['n1yeup6e', 'Busca el jaque que obliga.', True], ['n1ubk6vo', 'Busca el jaque que obliga.', True], ['n17ors1', 'Busca el jaque que obliga.', True], ['n1phvrxt |
 | Datos · webkit | el Radar que se contradecía ahora nombra siempre la misma jugada (Nxh4) | **OK** | [{"kind":"square","hint":"Toca la pieza en peligro, o dime que ninguna.","none":"Ninguna, todo seguro","answer":"e4","att":["h4"],"why":"Tu peón de e4 está atac |
 | Datos · webkit | sin errores | **OK** | [] |
 | ¿Es segura? · webkit | la única que has hecho: la señal dice que tu caballo tapaba la diagonal | **OK** | Tu caballo de f3 tapaba la diagonal de su dama de d5 a g2. Al irse, la abriste. |
@@ -57,6 +60,9 @@ WebKit y Chromium con perfil de iPhone. 85 pruebas · todo OK
 | Datos · chromium | Como en partida ya no trae la posición con una sola jugada buena | **OK** |  |
 | Datos · chromium | contra 6.g4 enseña el enroque largo y acepta e6 | **OK** | {'n': 'O-O-O', 'alt': ['e6'], 'mal': ['Nb6', 'Qxc3'], 'q': [['Ng4', 'Nc6'], ['Bc5', 'Bg4']]} |
 | Datos · chromium | contra 2.Qf3, Nc6 ya no es un error | **OK** | [['Ng4', 'Nc6'], ['Bc5', 'Bg4']] |
+| Datos · chromium | los planes con que termina cada variante están medidos con Stockfish y ninguno es inferior | **OK** | al día: 60 variantes, 209 reglas medidas |
+| Datos · chromium | ya no recomienda Bb7 y Rb8 (regalan una pieza), ni Na5 contra el Londres con 5.Qb3, ni b5 en 2.Nc3 | **OK** | ['Peón de más. Plan: alfil a e6, c5 contra su peón de d4 y cambiar piezas: en un final el peón extra decide. No lleves el alfil a b7: su torre de b1 se lo come. |
+| Datos · chromium | la pista «busca el jaque» sale solo donde la solución es un jaque | **OK** | [['n1yeup6e', 'Busca el jaque que obliga.', True], ['n1ubk6vo', 'Busca el jaque que obliga.', True], ['n17ors1', 'Busca el jaque que obliga.', True], ['n1phvrxt |
 | Datos · chromium | el Radar que se contradecía ahora nombra siempre la misma jugada (Nxh4) | **OK** | [{"kind":"square","hint":"Toca la pieza en peligro, o dime que ninguna.","none":"Ninguna, todo seguro","answer":"e4","att":["h4"],"why":"Tu peón de e4 está atac |
 | Datos · chromium | sin errores | **OK** | [] |
 | ¿Es segura? · chromium | la única que has hecho: la señal dice que tu caballo tapaba la diagonal | **OK** | Tu caballo de f3 tapaba la diagonal de su dama de d5 a g2. Al irse, la abriste. |
