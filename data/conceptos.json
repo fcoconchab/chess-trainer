@@ -14,7 +14,7 @@
         "answer": "b1",
         "none": null,
         "att": [],
-        "why": "El caballo de b1 sigue en su casilla inicial y no controla nada útil. Todas las demás piezas ya trabajan."
+        "why": "El caballo de b1 sigue en su casilla inicial, no hace nada y encierra a tu torre de a1."
       },
       {
         "kind": "move",
@@ -58,7 +58,7 @@
             "san": "Rfd1"
           }
         ],
-        "why": "La columna d no tiene peones: la torre en d1 controla d7 y amenaza entrar. Si el rival no la disputa con su propia torre, tú mandas en esa columna."
+        "why": "La columna d no tiene peones: en d1 la torre la recorre entera. Si el rival no la disputa con su propia torre, tú mandas en esa columna."
       }
     ],
     "title": "Torre a la columna abierta",
@@ -179,7 +179,7 @@
       {
         "kind": "move",
         "ask": "Juegan negras. Solo una jugada aguanta el empate.",
-        "hint": "Quédate frente a su rey.",
+        "hint": "Quédate delante de su peón.",
         "sols": [
           {
             "from": "e6",
@@ -187,7 +187,7 @@
             "san": "Kf6"
           }
         ],
-        "why": "Kf6 se planta delante del peón y frente al rey blanco. Ahora, si f5+ juegas Kf7 y luego siempre frente al peón. Cualquier otra jugada deja pasar al rey blanco por d5 o f5 y el peón corona."
+        "why": "Kf6 se planta delante del peón. Si él juega f5, vuelves con Kf7 y sigues delante del peón. Cualquier otra jugada deja pasar al rey blanco y el peón corona."
       }
     ],
     "title": "La oposición",

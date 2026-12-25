@@ -75,7 +75,7 @@
             "san": "Qb8#"
           }
         ],
-        "why": "La dama se pega al rey rival y tu propio rey la defiende. Sin el apoyo del rey no hay mate: sería ahogado o pérdida de la dama."
+        "why": "Tu rey en g6 le quita g7 y h7. La dama da jaque desde lejos por la fila 8 y no queda ninguna casilla. Sin tu rey cerca no habría mate."
       }
     ]
   },
@@ -237,7 +237,7 @@
             "san": "Qe4#"
           }
         ],
-        "why": "Sale de tu propia línea. Cuando el rival deja el rey sin defensa en la apertura, antes de seguir con tu plan mira si hay mate."
+        "why": "Cuando el rival deja el rey sin defensa en la apertura, antes de seguir con tu plan mira si hay mate."
       }
     ]
   },
@@ -245,7 +245,7 @@
     "id": "m1qcq8n9",
     "fen": "r1bqkb1r/ppppnppp/5n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 6 5",
     "orient": "w",
-    "tag": "De tu Italiana (ataque a f7)",
+    "tag": "Italiana (ataque a f7)",
     "line": "Italiana (ataque a f7)",
     "last": "Ne7",
     "steps": [
@@ -259,7 +259,7 @@
             "san": "Bxf7#"
           }
         ],
-        "why": "Sale de tu propia línea. Cuando el rival deja el rey sin defensa en la apertura, antes de seguir con tu plan mira si hay mate."
+        "why": "Cuando el rival deja el rey sin defensa en la apertura, antes de seguir con tu plan mira si hay mate."
       }
     ]
   },
@@ -267,7 +267,7 @@
     "id": "meguz316",
     "fen": "rn1qkb1r/pp1Npppp/1n6/1B6/3P4/8/PP3PPP/RNBQK2R w KQkq - 1 11",
     "orient": "w",
-    "tag": "Desde tu repertorio: Alapin vs Siciliana",
+    "tag": "Alapin vs Siciliana",
     "line": "Alapin vs Siciliana",
     "last": "Nb8",
     "steps": [
@@ -281,7 +281,7 @@
             "san": "Nf6#"
           }
         ],
-        "why": "Salió de tu línea con Nb8 y dejó el rey sin defensa. Antes de seguir el plan, mira siempre si hay mate: Nf6#."
+        "why": "Con Nb8 dejó a su rey sin defensa. Antes de seguir tu plan, mira siempre si hay mate: Nf6#."
       }
     ]
   },
@@ -289,7 +289,7 @@
     "id": "mw1nxacm",
     "fen": "r2qkb1r/pp1Npppp/1n6/1B2n3/3P4/8/PP3PPP/RNBQK2R w KQkq - 1 11",
     "orient": "w",
-    "tag": "Desde tu repertorio: Alapin vs Siciliana",
+    "tag": "Alapin vs Siciliana",
     "line": "Alapin vs Siciliana",
     "last": "Ne5",
     "steps": [
@@ -303,7 +303,7 @@
             "san": "Nf6#"
           }
         ],
-        "why": "Salió de tu línea con Ne5 y dejó el rey sin defensa. Antes de seguir el plan, mira siempre si hay mate: Nf6#."
+        "why": "Con Ne5 dejó a su rey sin defensa. Antes de seguir tu plan, mira siempre si hay mate: Nf6#."
       }
     ]
   },
@@ -311,7 +311,7 @@
     "id": "ml03xxzm",
     "fen": "r2qkb1r/pp1Npppp/1n6/nB6/3P4/8/PP3PPP/RNBQK2R w KQkq - 1 11",
     "orient": "w",
-    "tag": "Desde tu repertorio: Alapin vs Siciliana",
+    "tag": "Alapin vs Siciliana",
     "line": "Alapin vs Siciliana",
     "last": "Na5",
     "steps": [
@@ -325,7 +325,7 @@
             "san": "Nf6#"
           }
         ],
-        "why": "Salió de tu línea con Na5 y dejó el rey sin defensa. Antes de seguir el plan, mira siempre si hay mate: Nf6#."
+        "why": "Con Na5 dejó a su rey sin defensa. Antes de seguir tu plan, mira siempre si hay mate: Nf6#."
       }
     ]
   },
@@ -333,7 +333,7 @@
     "id": "mkg6aufz",
     "fen": "r2qkb1r/pp1Npppp/1n6/1B6/3n4/8/PP3PPP/RNBQK2R w KQkq - 0 11",
     "orient": "w",
-    "tag": "Desde tu repertorio: Alapin vs Siciliana",
+    "tag": "Alapin vs Siciliana",
     "line": "Alapin vs Siciliana",
     "last": "Nxd4",
     "steps": [
@@ -347,7 +347,7 @@
             "san": "Nf6#"
           }
         ],
-        "why": "Salió de tu línea con Nxd4 y dejó el rey sin defensa. Antes de seguir el plan, mira siempre si hay mate: Nf6#."
+        "why": "Con Nxd4 dejó a su rey sin defensa. Antes de seguir tu plan, mira siempre si hay mate: Nf6#."
       }
     ]
   },
@@ -355,7 +355,7 @@
     "id": "mm6vqrhk",
     "fen": "r2qkb1r/pp1Npppp/1n6/1B6/1n1P4/8/PP3PPP/RNBQK2R w KQkq - 1 11",
     "orient": "w",
-    "tag": "Desde tu repertorio: Alapin vs Siciliana",
+    "tag": "Alapin vs Siciliana",
     "line": "Alapin vs Siciliana",
     "last": "Nb4",
     "steps": [
@@ -369,7 +369,7 @@
             "san": "Nf6#"
           }
         ],
-        "why": "Salió de tu línea con Nb4 y dejó el rey sin defensa. Antes de seguir el plan, mira siempre si hay mate: Nf6#."
+        "why": "Con Nb4 dejó a su rey sin defensa. Antes de seguir tu plan, mira siempre si hay mate: Nf6#."
       }
     ]
   },
@@ -449,7 +449,7 @@
             "san": "Qxd8#"
           }
         ],
-        "why": "Su dama defiende la última fila, pero tú tienes dos piezas apuntando ahí. Qxd8 es mate porque tras capturar, la fila 8 sigue cerrada por los peones."
+        "why": "Su dama era la única que defendía la última fila. Al comerla das jaque, y sus peones de f7, g7 y h7 le tapan la salida a su rey."
       }
     ]
   },
@@ -529,7 +529,7 @@
             "san": "Qe8#"
           }
         ],
-        "why": "Qe8 mate: la dama cierra la última fila y el alfil de b2 quita g7. Dos piezas lejanas que cooperan."
+        "why": "Qe8 mate: la dama cierra la última fila y además cubre f7. Sus peones de g7 y h7 le tapan el resto."
       }
     ]
   },
@@ -639,7 +639,7 @@
             "san": "Qa1#"
           }
         ],
-        "why": "Qb1 mate: su rey no tiene ventanita y la dama cierra toda la primera fila."
+        "why": "Su rey no tiene ventanita y tu dama cierra toda la primera fila."
       }
     ]
   }

@@ -345,7 +345,7 @@
             "san": "Nxb8"
           }
         ],
-        "why": "Su dama de b8 está atacada por tu caballo de d7 y solo la defiende la torre: Nxb8 Rxb8 y ganas dama por caballo. Sigue: 11. Nxb8 Rxb8 12. Nc3 e6."
+        "why": "Su dama de b8 está atacada por tu caballo de d7. Si la comes, solo puede recapturar la torre, porque su caballo de c6 queda clavado: Nxb8 Rxb8 y ganas dama por caballo. Sigue: 11. Nxb8 Rxb8 12. Nc3 e6."
       }
     ]
   },

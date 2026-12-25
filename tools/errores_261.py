@@ -23,6 +23,7 @@ from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chess, chess.engine
 import datos
+from tablero import capturada, cierre, recorre
 
 REPO = datos.REPO_DIR
 CACHE = os.path.join(REPO, "tools", "errores_261_datos.json")  # se sube: con él, --check y las pruebas reproducen data/ sin motor
@@ -69,6 +70,13 @@ def temptation(b, m):
     return s
 
 
+def lista(tipos):
+    """«una torre y dos peones», de mayor a menor."""
+    c = sorted(set(tipos), key=lambda t: -VAL[t] * 10 - t); n = {t: tipos.count(t) for t in c}
+    L = [ART[t] if n[t] == 1 else "%s %ss" % ({2: "dos", 3: "tres"}.get(n[t], n[t]), {1: "peone", 5: "dama"}.get(t, NAME[t] + ("e" if t == chess.BISHOP else ""))) for t in c]
+    return L[0] if len(L) == 1 else ", ".join(L[:-1]) + " y " + L[-1]
+
+
 def cuidaba(san, ysan, a, y, pt, whatlost):
     """La pieza que movió defendía la casilla que ahora comen. Solo dice "sin defensa" si de verdad nadie recaptura."""
     c = a.copy(stack=False); c.push(y)
@@ -88,22 +96,22 @@ def explain(b, m, pv, mate):
     ysan = a.san(y)
     if mate:
         return "%s? %s y te dan mate en pocas jugadas." % (san, ysan)
-    # material neto perdido en las 4 jugadas siguientes de la línea
-    c = a.copy(stack=False); before = material(b, me) - material(b, not me)
-    for mv in pv[:4]:
-        if mv not in c.legal_moves: break
-        c.push(mv)
-    lost = before - (material(c, me) - material(c, not me))
-    if lost < 1: return None
+    # qué piezas caen de cada lado hasta que la cuenta se asienta (tablero.cierre); si no se asienta, sin texto
+    line = [m] + list(pv); k = cierre(b, line, 2)
+    if k is None: return None
+    P = recorre(b, line); mia, suya = [], []
+    for i in range(k):
+        t = capturada(P[i], P[i + 1].move_stack[-1])
+        if t: (suya if P[i].turn == me else mia).append(t)
+    for t in list(suya):  # lo que se cambia por algo igual no se cuenta (caballo y alfil valen lo mismo)
+        q = next((x for x in mia if VAL[x] == VAL[t]), None)
+        if q: mia.remove(q); suya.remove(t)
+    lost = sum(VAL[t] for t in mia) - sum(VAL[t] for t in suya)
+    if lost < 1 or not mia: return None
     cap = a.piece_at(y.to_square)
     moved = b.piece_at(m.from_square)
     what = ART.get(cap.piece_type) if cap and cap.color == me else None
-    if lost >= 8: whatlost = "la dama"
-    elif lost >= 6: whatlost = "mucho material"
-    elif lost == 5: whatlost = "una torre"
-    elif lost >= 3: whatlost = "una pieza"
-    elif lost == 2: whatlost = "dos peones"
-    else: whatlost = "un peón"
+    whatlost = lista(mia) + (" por " + lista(suya) if suya else "")  # piezas, nunca puntos: «un alfil por un peón», no «dos peones»
     if cap and cap.color == me and y.to_square == m.to_square:
         attacked_q = any((t := a.piece_at(s)) and t.color != me and t.piece_type == chess.QUEEN for s in a.attacks(m.to_square))
         taker = a.piece_at(y.from_square)
@@ -130,7 +138,8 @@ def explain(b, m, pv, mate):
         # ¿la pieza que movió defendía esa casilla?
         if b.is_attacked_by(me, y.to_square) and m.from_square in b.attackers(me, y.to_square) and m.to_square not in a.attackers(me, y.to_square):
             return cuidaba(san, ysan, a, y, moved.piece_type, whatlost)
-        return "%s? %s y pierdes %s." % (san, ysan, what if lost >= VAL[cap.piece_type] else whatlost)
+        if lost != VAL[cap.piece_type]: return "%s? %s y al final pierdes %s." % (san, ysan, whatlost)  # cae más, o recuperas algo
+        return "%s? %s y pierdes %s." % (san, ysan, what)
     if a.gives_check(y):
         return "%s? %s, con jaque, y al final pierdes %s." % (san, ysan, whatlost)
     return "%s? %s y al final pierdes %s." % (san, ysan, whatlost)

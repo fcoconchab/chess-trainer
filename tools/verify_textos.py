@@ -189,7 +189,7 @@ def clavadas(b, color):
 @regla("clavada que no existe", r"(?<!Des)(?<!des)[Cc]lava(?:s|ndo|do|da)? (?:tu|su|el|la) (?:" + P + r"|Nf6)(?: de " + C + ")?|(?:manteniendo|mantiene|Mantienes) la clavada")
 def _(m, c):
     if not c.x.get("escrito") or "NUNCA" in m.string[:m.start()]: return None  # una jugada que no se hizo
-    for b in c.L[1:4]:
+    for b in c.L[1:6]:
         k = clavadas(b, True) | clavadas(b, False)
         if (m[2] and cq(m[2]) in k) or (not m[2] and any(not m[1] or b.piece_type_at(q) == T[m[1]] for q in k)): return None
     return "nada queda clavado"
@@ -250,6 +250,74 @@ def _(m, c):
 @regla("explica otra jugada", r"^Tu " + P + r" (?!y |queda )")
 def _(m, c):
     if buena(c) and c.src in ("momentos", "dos") and c.b0.piece_type_at(c.bm.from_square) != T[m[1]]: return "la buena es " + c.x["best"]
+@regla("no ataca esa pieza", r"\b[Aa]taca(?:s|ndo|r)? (?:a )?(?:la|el) " + P + r"(?! de [a-h][1-8])")
+def _(m, c):  # "Nf6 (la mejor, desarrolla y ataca la dama)": habla de la jugada nombrada antes del paréntesis; si no hay, de la del texto
+    a = re.search(SAN + r" \([^()]*$", m.string[:m.start()]); b = c.b0.copy(stack=False)
+    try: z = b.parse_san(a[1]) if a else c.u
+    except ValueError: return None
+    if z is None: return None
+    n = b.san(z); b.push(z)
+    if not any(b.color_at(q) == b.turn and b.piece_type_at(q) == T[m[1]] for q in b.attacks(z.to_square)): return n + " no ataca " + m[1]
+@regla("no la cuida", r"\b[Ll][ao] " + P + " (?:protege|defiende|cuida) (?:tu|su) " + P + " de " + C)
+def _(m, c):  # "la torre protege tu peón de e5", con otra pieza en medio
+    if c.x.get("escrito") and c.u and not any(b.piece_type_at(q) == T[m[1]] for b in c.L[1:3] for q in b.attackers(True, cq(m[3])) | b.attackers(False, cq(m[3]))): return "ninguna " + m[1] + " llega a " + m[3]
+@regla("se aleja del centro", r"[Rr]ecapturas? hacia el centro")
+def _(m, c):
+    if c.u and abs(chess.square_file(c.u.to_square) - 3.5) > abs(chess.square_file(c.u.from_square) - 3.5): return "va de %s a %s" % (nm(c.u.from_square), nm(c.u.to_square))
+@regla("sí queda clavado", r"[Ss]u " + P + " de " + C + " no queda clavad[oa]")
+def _(m, c):
+    if c.u and any(c.a.is_pinned(k, cq(m[2])) for k in (True, False)): return "está clavado contra su rey"
+@regla("no está al lado del rey", r"[Ll]a dama se pega al rey")
+def _(m, c):
+    if c.u and chess.square_distance(c.u.to_square, c.a.king(c.a.turn)) != 1: return "queda a %d casillas" % chess.square_distance(c.u.to_square, c.a.king(c.a.turn))
+@regla("sí tiene apoyo", r"tu " + P + r" queda sin apoyo")
+def _(m, c):
+    if c.u and c.L[-1].attackers(c.me, c.u.to_square): return "lo cuida " + nm(min(c.L[-1].attackers(c.me, c.u.to_square)))
+@regla("esa jugada no se puede", r"\(si (?:\d+\.)?" + SAN + r" viene")
+def _(m, c):
+    if c.x.get("escrito") and c.u:
+        try: c.a.parse_san(m[1])
+        except ValueError: return "no es legal"
+@regla("ya no es tu línea", r"\b(?:tu Italiana|(?:de|con) tu propia línea|Salió de tu línea|que tú usas con blancas)")
+def _(m, c): return "no está en tus aperturas"
+@regla("sí puede moverse", P + r" de " + C + r", que no puede moverse")
+def _(m, c):
+    b = next((b for b in c.L[2:] if b.turn == c.me), None); z = [z for z in b.legal_moves if z.from_square == cq(m[2])] if b else []
+    if z: return "puede ir a " + nm(z[0].to_square)
+@regla("sí puede moverse otra", r"[Tt]u rey tiene que moverse")
+def _(m, c):
+    b = next((b for b in c.L[2:] if b.is_check()), None)
+    if b is None: return "no hay jaque"
+    if any(b.piece_type_at(z.from_square) != 6 for z in b.legal_moves): return "también puede jugar " + next(b.san(z) for z in b.legal_moves if b.piece_type_at(z.from_square) != 6)
+@regla("la sigue cuidando", r"[Tt]u " + P + r" ya no cuida " + C)
+def _(m, c):
+    if c.u and (c.b0.piece_type_at(c.u.from_square) != T[m[1]] or c.u.from_square not in c.at(c.b0, c.me, m[2]) or c.u.to_square in c.at(c.a, c.me, m[2])): return "no dejó de cuidarla"
+@regla("todavía puede enrocar", r"sin poder enrocar")
+def _(m, c):
+    if c.u and c.a.has_castling_rights(c.me): return "conserva el enroque"
+@regla("no es un peón", r"un peón se come tu " + P)
+def _(m, c):
+    if c.r and (c.a.piece_type_at(c.r.from_square) != 1 or capturada(c.a, c.r) != T[m[1]]): return "la respuesta es " + c.a.san(c.r)
+@regla("es un cambio: falta decir qué comes", r"\b(?:pierdes|regalas) (?:el|la|tu) " + P + r"(?! de| que)")
+def _(m, c):
+    if c.src == "aperturas" and c.x.get("escrito") and c.u and T[m[1]] != 1 and capturada(c.b0, c.u) and c.x.get("best") != c.b0.san(c.u) and " por " not in m.string and "comes" not in m.string and T[m[1]] == c.b0.piece_type_at(c.u.from_square) and c.r and c.r.to_square == c.u.to_square: return "antes comiste algo en " + nm(c.u.to_square)
+@regla("lo primero que cae no es un peón", r"^\S+\? \S+ y pierdes (?:un|el|dos) peon?e?ó?n?e?s?")
+def _(m, c):
+    if c.r and capturada(c.a, c.r) not in (None, 1): return "la respuesta se come otra cosa: falta la línea"
+MALAS = os.path.join(REPO, "tools", "malas_292_datos.json"); MALAS = json.load(open(MALAS, encoding="utf-8")) if os.path.exists(MALAS) else None
+@regla("el motor no lo confirma", r"\b(?:pierdes|regalas|entregas|cae) (?:también )?(?:un|una|dos|el|la|tu) (peón|peones|caballo|alfil|torre|dama|pieza)")
+def _(m, c):  # piezas netas que mide Stockfish tras la jugada mala (tools/malas_292.py): ni más ni bastante menos de lo que dice el texto
+    if c.src != "aperturas" or not c.x.get("escrito") or not c.u or c.x.get("best") == c.b0.san(c.u) or MALAS is None: return None
+    d = MALAS.get(" ".join(c.b0.fen().split()[:4]) + " " + c.u.uci())
+    if "también" in m.string.split(":")[0]: return None  # una alternativa buena, no un error
+    if d is None: return "falta medirla"
+    if d[0] is None: return None
+    v = {"peón": 1, "peones": 2, "torre": 5, "dama": 9}.get(m[1], 3)
+    if d[0] <= -99: return None  # termina en mate
+    k = max((i for i in range(1, len(c.L) - 1) if c.L[i].turn != c.me and capturada(c.L[i], c.L[i + 1].move_stack[-1])), default=None)  # la última captura suya que nombra el texto
+    if v < 3 and d[0] >= 0 and (k is None or cambio(c.L[k], c.L[k + 1].move_stack[-1]) < 1): return "el motor recupera: neto %+d" % d[0]
+    if v < 3 and d[0] <= -3 and not re.search(r"torre|alfil|caballo|dama|pieza|material", m.string): return "se queda corto: neto %+d" % d[0]
+    if v >= 3 and not re.search(r" por |recuperas", m.string) and d[0] > -2: return "neto %+d" % d[0]
 @regla("explica otra jugada", r"^Te enrocas")
 def _(m, c):
     if buena(c) and not c.b0.is_castling(c.bm): return "la buena es " + c.x["best"]
@@ -537,7 +605,7 @@ def escritos(app):
         if txt: X.append(dict(src=src, id=id, fen=b.fen(), me="w" if me else "b", u=mv.uci() if mv else None, pun=sig, best=best, bline=list(bline), t="", rows=[["", txt]], escrito=True))
     def sigue(b, mv, txt):  # la respuesta que nombra el texto de una jugada mala: "Nc6? dxc6 y pierdes el caballo"
         a = b.copy(); a.push(mv); o = []
-        for s in san.findall(txt)[:6]:
+        for s in san.findall(re.sub(r"^\S+\?", "", txt))[:6]:  # sin la jugada misma: «Nd5? exd5» no es Nd5 de los dos
             try: k = a.parse_san(s.rstrip("+#"))
             except ValueError: continue
             o.append(k.uci()); a.push(k)

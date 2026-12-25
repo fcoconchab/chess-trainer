@@ -60,7 +60,7 @@
         "kind": "move",
         "ask": "Mate en 2. ¿Cuál es la primera jugada?",
         "hint": "Busca el jaque que obliga.",
-        "why": "Al mover el rey se abre la diagonal de la dama: jaque descubierto. El rey rival solo tiene una casilla y la dama remata. Sin tu rey cerca no hay mate: acércalo siempre antes de buscar el jaque final.",
+        "why": "Tu rey le quita las casillas y la dama remata. Con Kf7+ o Kg6+, al moverse el rey se abre la diagonal de la dama: jaque descubierto. Sin tu rey cerca no hay mate: acércalo siempre antes de buscar el jaque final.",
         "sols": [
           {
             "from": "f6",
@@ -285,7 +285,7 @@
         "kind": "move",
         "ask": "Mate en 2. ¿Cuál es la primera jugada?",
         "hint": "Busca el jaque que obliga.",
-        "why": "El alfil de c4 apunta a f7, que solo defiende el rey. Qxf7+ lo empuja a la esquina y la dama se come la torre con mate. Este es el ataque a f7 que sale de tu Italiana.",
+        "why": "El alfil de c4 apunta a f7, que solo defiende el rey. Qxf7+ lo empuja a la esquina y la dama se come la torre con mate.",
         "sols": [
           {
             "from": "d5",

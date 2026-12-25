@@ -211,7 +211,7 @@
           }
         ],
         "answer": "0",
-        "why": "Comer el peón deja a tu rey sin refugio y su dama da jaques sin fin: perpetuo o algo peor. Rh8+ primero quita los jaques o cambia la dama; después cobras."
+        "why": "Su dama de e3 defiende el peón de b6: si lo comes, ella se come tu dama. Primero Rh8+: con jaques seguidos, tu ataque termina en mate."
       }
     ]
   },
@@ -242,7 +242,7 @@
           }
         ],
         "answer": "2",
-        "why": "El peón pasado corre: g1=Q gana el tiempo que el rey rival necesitaba. La otra opción deja escapar la victoria."
+        "why": "El peón pasado corre: g1=Q gana el tiempo que el rey rival necesitaba. Las otras dejan escapar la victoria."
       }
     ]
   },
@@ -300,7 +300,7 @@
           }
         ],
         "answer": "1",
-        "why": "El peón pasado corre: a7 gana el tiempo que el rey rival necesitaba. La otra opción deja escapar la victoria."
+        "why": "El peón pasado corre: a7 gana el tiempo que el rey rival necesitaba. Las otras dejan escapar la victoria."
       }
     ]
   },
@@ -389,7 +389,7 @@
           }
         ],
         "answer": "0",
-        "why": "El peón pasado corre: c1=Q gana el tiempo que el rey rival necesitaba. La otra opción deja escapar la victoria."
+        "why": "El peón pasado corre: c1=Q gana el tiempo que el rey rival necesitaba. Las otras dejan escapar la victoria."
       }
     ]
   },
@@ -528,7 +528,7 @@
           }
         ],
         "answer": "1",
-        "why": "El peón pasado corre: dxc3 gana el tiempo que el rey rival necesitaba. La otra opción deja escapar la victoria."
+        "why": "El peón pasado corre: dxc3 gana el tiempo que el rey rival necesitaba. Las otras dejan escapar la victoria."
       }
     ]
   }

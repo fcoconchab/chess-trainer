@@ -28,7 +28,7 @@ REPORT = os.path.join(REPO, "tools", "e2e_256_report.md")
 BASE_255 = "1ddaf92"  # main con la 2.5.5 publicada (merge del PR #12)
 # archivos de datos que cambian a propósito en versiones posteriores (se prueban en su propio e2e)
 LATER = {"repertorio/londres.json", "repertorio/escandinava.json", "plan.json", "plan_meta.json",  # 2.5.7
-         "repertorio/eslava.json", "repertorio/otras_b.json", "motivos.json", "segura.json", "nada.json", "convertir.json"}  # 2.9.2: textos corregidos (tools/verify_textos.py)
+         "repertorio/eslava.json", "repertorio/otras_b.json", "motivos.json", "segura.json", "nada.json", "convertir.json", "conceptos.json", "defend.json", "mate1.json", "mate2.json"}  # 2.9.2: textos corregidos (tools/verify_textos.py)
 CHROME = "/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else ""
 
 

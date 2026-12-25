@@ -24,7 +24,7 @@ REPORT = os.path.join(REPO, "tools", "e2e_257_report.md")
 BASE_256 = "3d189e5"  # main con la 2.5.6 publicada (merge del PR #13)
 CHROME = "/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else ""
 CHANGED_FILES = {"repertorio/londres.json", "repertorio/escandinava.json", "plan.json", "plan_meta.json", "repertorio/eslava.json", "repertorio/otras_b.json"}  # las dos últimas, en la 2.9.2
-TEXTOS_292 = {"radar.json", "motivos.json", "segura.json", "nada.json", "convertir.json"}  # 2.9.2: textos corregidos y una posición menos (los comprueba tools/verify_textos.py)
+TEXTOS_292 = {"radar.json", "motivos.json", "segura.json", "nada.json", "convertir.json", "conceptos.json", "defend.json", "mate1.json", "mate2.json"}  # 2.9.2: textos corregidos y una posición menos (los comprueba tools/verify_textos.py)
 
 
 def git_show(rev, path):

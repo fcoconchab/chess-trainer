@@ -1180,7 +1180,7 @@
             },
             {
               "n": "Bb4",
-              "why": "Bb4? tapa a tu dama, pero Nd6+ da jaque y después Nxb7: pierdes un peón y el enroque."
+              "why": "Bb4? tapa a tu dama, pero Nd6+ da jaque: si comes con Bxd6, Bxa5 se lleva tu dama, y si mueves el rey pierdes el enroque."
             }
           ],
           "alt": [
@@ -1461,7 +1461,7 @@
           "wrongs": [
             {
               "n": "Bxh3",
-              "why": "Bxh3? gxh3 g5 Nxg5 y pierdes el alfil."
+              "why": "Bxh3? gxh3 y entregas el alfil por un peón."
             },
             {
               "n": "Qxd4",
@@ -1519,7 +1519,7 @@
             },
             {
               "n": "Ng8",
-              "why": "Ng8? dxe5: pierdes un peón y deshaces tu desarrollo."
+              "why": "Ng8? dxe5: pierdes un peón, deshaces tu desarrollo y tu alfil de g4 sigue atacado."
             }
           ]
         },
@@ -2236,7 +2236,7 @@
           "wrongs": [
             {
               "n": "e5",
-              "why": "e5? Bxg7 Kxg7 dxe5 y pierdes un peón."
+              "why": "e5? Bxg7 Kxg7 dxe5: pierdes un peón, y el suyo ataca tu caballo de f6."
             },
             {
               "n": "Ne5",
@@ -3553,7 +3553,7 @@
         {
           "n": "d3",
           "isUser": false,
-          "exp": "Juega d3 en vez de d4: su caballo de c3 no queda clavado.",
+          "exp": "Juega d3 en vez de d4: ocupa menos centro. Su caballo de c3 queda clavado igual, por tu dama de a5.",
           "mn": 6
         },
         {
@@ -3933,7 +3933,7 @@
           "wrongs": [
             {
               "n": "e5",
-              "why": "e5? dxe5 y pierdes un peón."
+              "why": "e5? dxe5: pierdes un peón, y el suyo ataca tu caballo de f6."
             },
             {
               "n": "e6",
@@ -3993,11 +3993,11 @@
           "wrongs": [
             {
               "n": "O-O",
-              "why": "O-O? Bxb7 Bxb7 Rxb7 y pierdes un peón."
+              "why": "O-O? Bxb7 Bxb7 Rxb7: no recuperaste el caballo que te comió en a6, y además pierdes un peón."
             },
             {
               "n": "c6",
-              "why": "c6? Bxb7 Bxb7 Rxb7 y pierdes un peón."
+              "why": "c6? Bxb7 Bxb7 Rxb7: no recuperaste el caballo que te comió en a6, y además pierdes un peón."
             }
           ]
         },
@@ -4326,7 +4326,7 @@
           "wrongs": [
             {
               "n": "e5",
-              "why": "e5? Nxe5 y pierdes un peón."
+              "why": "e5? Nxe5: si comes con Qxe5, Re1 clava tu dama contra tu rey."
             },
             {
               "n": "c6",
@@ -4335,7 +4335,7 @@
           ]
         }
       ],
-      "end": "Desarrollo completo y la columna f abierta para tu torre. Plan: enroque corto, Rf8 y presión sobre f2; tu caballo de b4 molesta en c2 y d3.",
+      "end": "Desarrollo completo y la columna f abierta para tu torre. Plan: enroque corto, que deja tu torre en esa columna, y presión sobre f2; tu caballo de b4 molesta en c2 y d3.",
       "extra": true
     },
     {
@@ -4891,12 +4891,12 @@
         {
           "n": "h6",
           "isUser": true,
-          "exp": "Controlas g5: así su torre o su alfil no pueden atacar tu alfil desde g5.",
+          "exp": "Controlas g5: así su torre no puede ir ahí a atacar tu alfil, ni su alfil a atacar tu caballo de f6.",
           "mn": 8,
           "wrongs": [
             {
               "n": "e5",
-              "why": "e5? dxe5 y pierdes un peón."
+              "why": "e5? dxe5: pierdes un peón, y el suyo ataca tu caballo de f6."
             },
             {
               "n": "Ng4",
@@ -4918,7 +4918,7 @@
           "wrongs": [
             {
               "n": "e5",
-              "why": "e5? dxe5 y pierdes un peón."
+              "why": "e5? dxe5: pierdes un peón, y el suyo ataca tu caballo de f6."
             },
             {
               "n": "Ng4",
@@ -5584,7 +5584,7 @@
             },
             {
               "n": "Bxc2",
-              "why": "Bxc2? Bxf7+ y pierdes un peón."
+              "why": "Bxc2? Bxf7+ Kd8 Qxc2: comes un peón, pero pierdes tu alfil."
             }
           ]
         },
@@ -5606,7 +5606,7 @@
             },
             {
               "n": "Nd5",
-              "why": "Nd5? Bxd5 y pierdes el caballo."
+              "why": "Nd5? gxf5: tu alfil de f5 ya estaba atacado y no lo salvaste."
             }
           ]
         },

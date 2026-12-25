@@ -97,7 +97,7 @@ def esqueleto(o):
     for br in o.get("branches", []):
         if br["id"] == "sc_6g4": br["moves"][19] = {}
     return json.loads(json.dumps(o), object_hook=lambda d: {k: v for k, v in d.items() if k not in ("wrongs", "laminas", "why", "exp", "end", "name", "d", "alt")})
-TEXTOS_292 = {"data/" + x for x in ("convertir.json", "motivos.json", "nada.json", "plan.json", "radar.json", "segura.json")}  # 2.9.2: textos corregidos y una posición menos
+TEXTOS_292 = {"data/" + x for x in ("conceptos.json", "convertir.json", "defend.json", "mate1.json", "mate2.json", "motivos.json", "nada.json", "plan.json", "radar.json", "segura.json")}  # 2.9.2: textos corregidos y una posición menos
 
 
 class Results:

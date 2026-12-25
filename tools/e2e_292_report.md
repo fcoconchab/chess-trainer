@@ -1,6 +1,6 @@
 # Pruebas v2.9.2 (que ninguna explicación sea falsa)
 
-WebKit y Chromium con perfil de iPhone. 75 pruebas · todo OK
+WebKit y Chromium con perfil de iPhone. 85 pruebas · todo OK
 
 | Grupo | Prueba | Estado | Detalle |
 |---|---|---|---|
@@ -8,6 +8,11 @@ WebKit y Chromium con perfil de iPhone. 75 pruebas · todo OK
 | Mate en dos · webkit | «f6f7» y después a1h1: es mate y cuenta | **OK** | Correcto · Qh1# |
 | Mate en dos · webkit | «f6g6» y después a1g7: es mate y cuenta | **OK** | Correcto · Qg7# |
 | Mate en dos · webkit | sin errores | **OK** | [] |
+| Generador de errores · webkit | Bc4: nombra las piezas que caen | **OK** | Bc4? Bxf4 y al final pierdes un alfil por un peón. |
+| Generador de errores · webkit | Nbd7: nombra las piezas que caen | **OK** | Nbd7? hxg4 y al final pierdes un alfil por un peón. |
+| Generador de errores · webkit | Be3: nombra las piezas que caen | **OK** | Be3? dxe4 y al final pierdes un alfil. |
+| Generador de errores · webkit | e6: nombra las piezas que caen | **OK** | e6? Bxd8 y al final pierdes la dama por un alfil. |
+| Generador de errores · webkit | Qd2: sin texto, porque el peón se recupera | **OK** | None |
 | Datos · webkit | Como en partida ya no trae la posición con una sola jugada buena | **OK** |  |
 | Datos · webkit | contra 6.g4 enseña el enroque largo y acepta e6 | **OK** | {'n': 'O-O-O', 'alt': ['e6'], 'mal': ['Nb6', 'Qxc3'], 'q': [['Ng4', 'Nc6'], ['Bc5', 'Bg4']]} |
 | Datos · webkit | contra 2.Qf3, Nc6 ya no es un error | **OK** | [['Ng4', 'Nc6'], ['Bc5', 'Bg4']] |
@@ -44,6 +49,11 @@ WebKit y Chromium con perfil de iPhone. 75 pruebas · todo OK
 | Mate en dos · chromium | «f6f7» y después a1h1: es mate y cuenta | **OK** | Correcto · Qh1# |
 | Mate en dos · chromium | «f6g6» y después a1g7: es mate y cuenta | **OK** | Correcto · Qg7# |
 | Mate en dos · chromium | sin errores | **OK** | [] |
+| Generador de errores · chromium | Bc4: nombra las piezas que caen | **OK** | Bc4? Bxf4 y al final pierdes un alfil por un peón. |
+| Generador de errores · chromium | Nbd7: nombra las piezas que caen | **OK** | Nbd7? hxg4 y al final pierdes un alfil por un peón. |
+| Generador de errores · chromium | Be3: nombra las piezas que caen | **OK** | Be3? dxe4 y al final pierdes un alfil. |
+| Generador de errores · chromium | e6: nombra las piezas que caen | **OK** | e6? Bxd8 y al final pierdes la dama por un alfil. |
+| Generador de errores · chromium | Qd2: sin texto, porque el peón se recupera | **OK** | None |
 | Datos · chromium | Como en partida ya no trae la posición con una sola jugada buena | **OK** |  |
 | Datos · chromium | contra 6.g4 enseña el enroque largo y acepta e6 | **OK** | {'n': 'O-O-O', 'alt': ['e6'], 'mal': ['Nb6', 'Qxc3'], 'q': [['Ng4', 'Nc6'], ['Bc5', 'Bg4']]} |
 | Datos · chromium | contra 2.Qf3, Nc6 ya no es un error | **OK** | [['Ng4', 'Nc6'], ['Bc5', 'Bg4']] |

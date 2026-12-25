@@ -41,7 +41,7 @@ async def test_mate(p, R, motor):
 
 
 async def test_datos(p, R, motor):
-    G = "Datos · " + motor; srv = E.Server(REPO); b, page, errs = await E1.abrir(p, motor, srv.url(), ESTADO)
+    generador(R, motor); G = "Datos · " + motor; srv = E.Server(REPO); b, page, errs = await E1.abrir(p, motor, srv.url(), ESTADO)
     try:
         R.check(G, "Como en partida ya no trae la posición con una sola jugada buena", await page.evaluate("!(DATA.NADA || []).some(x => x.id === 'nada_b9ed4233') && DATA.NADA.length === 33"))
         r = await page.evaluate("""() => { const br = DATA.REP.escandinava ? DATA.REP.escandinava.branches : Object.values(DATA.REP).flatMap(o => o.branches), b = br.find(x => x.id === 'sc_6g4'), m = b.moves[19], q = br.find(x => x.id === 'sc_2qf3').moves.find((m, i) => m.isUser && i === 9);
@@ -51,6 +51,23 @@ async def test_datos(p, R, motor):
         r = await page.evaluate("JSON.stringify(DATA.RADAR.find(i => i.id === 'rv22rwy').steps)"); R.check(G, "el Radar que se contradecía ahora nombra siempre la misma jugada (Nxh4)", "la solución es Nxh4" in r and "la solución es Bxf7" not in r, r[:200])
         R.check(G, "sin errores", not errs, errs[:3])
     finally: await b.close(); srv.close()
+
+
+# (posición, jugada mala, línea del motor, texto). El generador contaba puntos: decía «dos peones» por un alfil, o «un peón» cuando caía una pieza
+GENERA = [
+    ("r1bqk2r/pp3ppp/2nbpn2/2pp4/3P1B2/2P1PN2/PP1N1PPP/R2QKB1R w KQkq - 0 7", "Bc4", "Bxf4 exf4 dxc4 Nxc4 O-O O-O", "Bc4? Bxf4 y al final pierdes un alfil por un peón."),
+    ("rn1qkb1r/pp2pppp/2p2n2/3p4/3P2b1/3BPN1P/PPP2PP1/RNBQK2R b KQkq - 0 5", "Nbd7", "hxg4 Nxg4 c4 dxc4 Bxc4 e5", "Nbd7? hxg4 y al final pierdes un alfil por un peón."),
+    ("rn1qkb1r/pbp2ppp/1p2pn2/3p4/3PP3/3B1N2/PPP1QPPP/RNB1K2R w KQkq - 0 6", "Be3", "dxe4 Bxe4 Nxe4 Nbd2 Nf6 Ne5 Nbd7", "Be3? dxe4 y al final pierdes un alfil."),
+    ("rnbqkbnr/ppp1pppp/8/3p2B1/3P4/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2", "e6", "Bxd8 Kxd8 h4", "e6? Bxd8 y al final pierdes la dama por un alfil."),
+    ("rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2", "Qd2", "exd4 Qxd4 Nc6 Qd1 d5 Nf3", None),
+]
+def generador(R, motor):
+    import chess, errores_261 as X
+    G = "Generador de errores · " + motor
+    for fen, san, linea, quiere in GENERA:
+        b = chess.Board(fen); m = b.parse_san(san); c = b.copy(); c.push(m); pv = []
+        for s in linea.split(): z = c.parse_san(s); pv.append(z); c.push(z)
+        t = X.explain(b, m, pv, False); R.check(G, "%s: %s" % (san, "sin texto, porque el peón se recupera" if quiere is None else "nombra las piezas que caen"), t == quiere, t)
 
 
 async def test_segura(p, R, motor):

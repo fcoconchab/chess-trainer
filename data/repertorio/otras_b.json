@@ -101,12 +101,12 @@
           "mn": 3,
           "wrongs": [
             {
-              "n": "Bh3",
-              "why": "Bh3? gxh3 y pierdes el alfil."
+              "n": "b5",
+              "why": "b5? cxd5: si recuperas con cxd5, Bxb5+ gana un peón con jaque."
             },
             {
-              "n": "b5",
-              "why": "b5? cxd5 y pierdes un peón."
+              "n": "Bh3",
+              "why": "Bh3? gxh3 y pierdes el alfil."
             }
           ],
           "alt": [
@@ -138,7 +138,7 @@
           "wrongs": [
             {
               "n": "Kd7",
-              "why": "Kd7? cxd5 y pierdes un peón."
+              "why": "Kd7? cxd5: tu rey queda en el centro, sin poder enrocar, y él abre el juego."
             },
             {
               "n": "Bh3",
@@ -534,7 +534,7 @@
             },
             {
               "n": "Qd6",
-              "why": "Qd6? cxd5 y pierdes un peón."
+              "why": "Qd6? cxd5: si recuperas con cxd5, e4 ataca tu alfil y amenaza e5, contra tu dama y tu caballo a la vez."
             }
           ],
           "alt": [
@@ -566,7 +566,7 @@
             },
             {
               "n": "Qc8",
-              "why": "Qc8? cxd5 y pierdes un peón."
+              "why": "Qc8? cxd5 cxd5 e4: su peón ataca tu alfil de f5 y abre el centro con tu rey todavía sin enrocar."
             }
           ],
           "alt": [
@@ -748,7 +748,7 @@
             },
             {
               "n": "Kd7",
-              "why": "Kd7? Qxb7 y pierdes el peón de b7 dejando tu rey en el centro."
+              "why": "Kd7? Qxb7+: su dama come con jaque y ataca tu torre de a8, que no puede moverse."
             }
           ],
           "alt": [
