@@ -324,6 +324,7 @@ textarea,input[type=text],input[type=number],select{font-size:16px} /* menos de 
 .ocard .t span{display:block;font-size:.88rem;color:var(--ink-soft);margin-top:2px}.ocard .t small{display:block;font-size:.82rem;color:var(--ink-soft);margin-top:4px}
 .obar{height:6px;border-radius:3px;background:var(--rule);overflow:hidden;margin-top:9px}.obar i{display:block;height:100%;background:var(--mark)}
 .racha{display:flex;justify-content:space-between;align-items:center;gap:10px}.racha .dot7{width:16px;height:16px}.racha span{color:var(--ink-soft);font-size:.9rem}.av-n{font-size:1.7rem;line-height:1}
+.plan4 .p4-l{display:block;width:100%;min-height:44px;margin:4px 0 -8px;color:#F0DCC2;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
 .regla.suave{background:var(--card);color:var(--ink);border:1px solid var(--rule);border-left:4px solid var(--mark)}
 .card.ccbox{margin-top:0;border-top:1px solid var(--rule)}.card.ccbox:empty{display:none}
 .av-bars{display:flex;align-items:flex-end;gap:6px;height:72px;margin:6px 0 4px}
@@ -5446,7 +5447,7 @@ function tareaIds(g) {
 function tarea() {
   const d = plan4().days[dayKey()] || {}, un = unreviewed(), con = un.filter(g => S.cards.some(c => c.gameId === g.id && momentOf(c)));
   if (d.t) return { seguir: true, n: d.t.length, ids: d.t.filter(id => !deHoy(id)), g: S.games.find(g => g.id === d.g) || null };
-  const g = con[con.length - 1] || null, ids = tareaIds(g); return { ids, n: ids.length, g, limpia: g ? null : un[un.length - 1] || null };
+  const g = con[con.length - 1] || null, ids = tareaIds(g); return { ids, n: ids.length, g, sola: g ? null : un[un.length - 1] || null };
 }
 function startTarea() {
   const X = tarea(), k = dayKey(), items = X.ids.map(posItem).filter(Boolean); if (!X.seguir) { const d = p4day(k); d.t = X.ids; d.g = X.g ? X.g.id : null; save(); }
@@ -5455,26 +5456,27 @@ function startTarea() {
 }
 // el día queda hecho, con su nota, y la partida nueva queda revisada
 function cierraTarea(k) {
-  const d = p4day(k), its = (d.t || []).map(id => S.items[id]).filter(Boolean), r = { ok: its.filter(s => s.cs > 0).length, total: its.length, time: its.reduce((a, s) => a + (s.tl || 0), 0) }; d.app = true;
+  const d = p4day(k), its = (d.t || []).map(id => S.items[id]).filter(Boolean), r = { ok: its.filter(s => s.cs > 0).length, total: its.length, time: its.reduce((a, s) => a + (s.tl || 0), 0) };
   unreviewed().filter(g => g.id === d.g || !S.cards.some(c => c.gameId === g.id)).forEach(g => { S.rev[g.id] = Object.assign(S.rev[g.id] || {}, { done: true, t: Date.now() }); });
-  const P = plan4(); P.hist.push({ d: k, k: "mias", ok: r.ok, n: r.total, ms: r.time }); P.hist = P.hist.slice(-40); save(); return r;
+  d.app = true; delete d.t; delete d.g; const P = plan4(); P.hist.push({ d: k, k: "mias", ok: r.ok, n: r.total, ms: r.time }); P.hist = P.hist.slice(-40); save(); return r;
 }
+const limpia = g => !(g.graves || []).length;
 const enMin = n => plural(n, "posición", "posiciones") + ", unos " + Math.round(n * 1.6) + " minutos.";
 // después de la tarea toca jugar; con dos derrotas seguidas hoy, descansar
 function jugarHtml(kick, sub) {
   const para = lossStreakToday();
   return '<div class="card plan4">' + (kick ? '<div class="p4-k">' + kick + "</div>" : "") + '<div class="p4-t">' + (para ? "Por hoy, descansa" : "Ahora juega una partida 15+10") + '</div><p class="p4-s">' + (para ? "Dos derrotas seguidas. Mañana juegas mejor." : sub) + "</p>" +
-    (para ? "" : '<a class="act" href="' + JUGAR_URL + '" target="_blank" rel="noopener">Abrir Chess.com</a>') + "</div>";
+    (para ? "" : '<a class="act" href="' + JUGAR_URL + '" target="_blank" rel="noopener">Abrir Chess.com</a>' + (kick ? '<button class="p4-l" data-cc="sync">Ya jugué: buscar mi partida</button>' : "")) + "</div>";
 }
 function tareaHtml() {
   const I = p4info(), kick = (I.over ? "Plan completo" : "Plan: día " + I.day + " de " + PLAN4.days) + (I.hoy ? " · hecho ✓" : ""), card = (t, sub, btn) => '<div class="card plan4" id="tarea"><div class="p4-k">' + kick + '</div><div class="p4-t">' + t + '</div><p class="p4-s">' + sub + "</p>" + btn + "</div>";
   if (I.hoy) {
-    const un = unreviewed(), g = un[un.length - 1]; if (!g) return jugarHtml(kick, "Cuando termines, vuelve aquí: la app la busca sola.");
-    const hay = S.cards.some(c => c.gameId === g.id); return card("Llegó tu partida", esc(gameTitle(g)) + (hay ? ". Mañana partes por sus posiciones." : ", sin errores graves. Bien jugado."), hay ? '<button class="act sec" id="revBtn">Verla ahora</button>' : "");
+    const un = unreviewed(), g = un[un.length - 1]; if (!g) return jugarHtml(kick, "Cuando vuelvas, la app busca la partida sola.");
+    const hay = S.cards.some(c => c.gameId === g.id); return card("Llegó tu partida", esc(gameTitle(g)) + (hay ? ". Mañana partes por sus posiciones." : limpia(g) ? ", sin errores graves. Bien jugado." : ". No dejó posiciones para repasar."), hay ? '<button class="act sec" id="revBtn">Verla ahora</button>' : "");
   }
   const X = tarea(), go4 = t => '<button class="act" id="tareaGo">' + t + "</button>";
   if (X.seguir) return card("Vuelve a jugar tus partidas", "Te quedan " + X.ids.length + " de " + X.n + " posiciones.", go4("Seguir"));
-  return X.g ? card("Llegó tu partida", esc(gameTitle(X.g)) + ". " + enMin(X.n), go4("Empezar")) : card("Vuelve a jugar tus partidas", (X.limpia ? "La última, sin errores graves. " : "") + enMin(X.n), go4("Empezar"));
+  return X.g ? card("Llegó tu partida", esc(gameTitle(X.g)) + ". " + enMin(X.n), go4("Empezar")) : card("Vuelve a jugar tus partidas", (X.sola && limpia(X.sola) ? "La última, sin errores graves. " : "") + enMin(X.n), go4("Empezar"));
 }
 // aperturas: solo antes de la tarea hecha y hasta 2 días por semana
 function apLinkHtml() {
@@ -5608,7 +5610,7 @@ function rachaHtml() {
 SCREENS.hoy = v => {
   header("Hoy", { right: '<button class="back" id="gear" aria-label="Ajustes" style="margin:0 -8px 0 0">⚙︎</button>' });
   $("gear").onclick = () => go("ajustes");
-  { const X = tarea(); if (X.seguir && !X.ids.length && !p4info().hoy) cierraTarea(dayKey()); } // la app se cerró justo antes del resultado
+  if (!p4info().hoy) { const X = tarea(); if (X.seguir && !X.ids.length) cierraTarea(dayKey()); } // la app se cerró justo antes del resultado
   const I = p4info(), un = unreviewed(), g = un[un.length - 1];
   v.innerHTML = tareaHtml() + (I.over ? '<button class="card vas" data-vas><span><b>Terminaste los ' + PLAN4.days + ' días</b><small>Mira si cumpliste las metas</small></span><i class="chev">›</i></button>' : "") + focoHtml(1) + ccBox(1) +
     (lossStreakToday() && !I.hoy ? '<div class="card" style="border-left:4px solid var(--err)"><h3>Para de jugar por hoy</h3><p>Dos derrotas seguidas. Mañana juegas mejor.</p></div>' : "") + apLinkHtml() + rachaHtml();
@@ -6538,7 +6540,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   });
   $("updGo").onclick = () => location.reload();
   // v2.5.5: la app arranca después de cargar los datos, a veces ya pasado el evento load
-  const regSW = () => navigator.serviceWorker.register("sw.js").then(reg => {
+  const regSW = () => navigator.serviceWorker.register("sw.js").then(reg => { if (!reg) return;
     // en iPhone la app vuelve del segundo plano sin recargar: al volver, revisa si hay versión nueva
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
   }).catch(() => {});
@@ -6552,7 +6554,7 @@ askKeep();
 render();
 // v2.7.0: tus partidas llegan solas al abrir la app y al volver a ella
 setTimeout(() => syncChesscom(), 1000);
-document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (Store.fail) save(); syncChesscom(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (Store.fail) save(); if (scr.name === "hoy" || (scr.name === "deckdone" && scr.r && scr.r.dia && scr.r.dia !== dayKey())) go("hoy"); syncChesscom(); });
 
 </script>
 </body>

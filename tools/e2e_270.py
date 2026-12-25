@@ -75,6 +75,8 @@ async def open_app(p, srv, net, init=""):
     if init: await ctx.add_init_script("if (!localStorage.ct2) localStorage.setItem('ct2', %s)" % json.dumps(init))
     await E.boot(page, srv.url()); return b, ctx, page, errs
 
+# 2.10.0: «Buscar ahora» y las tandas de más viven en Partidas; Hoy tiene una sola tarea
+async def busca(page): await page.evaluate("go('errores')"); await page.click("[data-cc=sync]")
 idle = lambda page, t=30000: page.wait_for_function("!CC.busy", timeout=t)
 
 
@@ -84,7 +86,8 @@ async def test_app(p, R):
     try:
         # ── primer día ──
         b, ctx, page, errs = await open_app(p, srv, net); G = "Primer día"
-        s = await page.evaluate("({ c: S.cards.length, g: S.games.length, due: dueCards().length, un: unreviewed().length, badge: document.querySelector('.badge').textContent, mom: document.getElementById('momBtn').textContent })")
+        await page.evaluate("go('errores')")
+        s = await page.evaluate("({ c: S.cards.length, g: S.games.length, due: dueCards().length, un: unreviewed().length, badge: document.querySelector('.badge').textContent, mom: document.getElementById('rev').textContent })")
         R.check(G, "38 momentos (y los 4 mates del Taller, v2.7.1) y 16 partidas; se ofrecen de a 6, no todos", s == {"c": 42, "g": 16, "due": 42, "un": 0, "badge": "6", "mom": "Jugar 6"}, s)
         bad = await page.evaluate("S.cards.filter(c => { const it = cardItem(c), l = new Chess(c.fen).moves({ verbose: true }); return !it.steps[0].sols.length || it.steps[0].sols.some(x => !l.some(z => z.from === x.from && z.to === x.to)) || it.steps[0].sols.some(x => x.san === c.played); }).map(c => c.id)")
         R.check(G, "todas las respuestas aceptadas son legales y ninguna es tu error", not bad, bad[:3])
@@ -97,7 +100,7 @@ async def test_app(p, R):
         # (resolver un momento: en la v2.7.1 se vuelve a jugar sin aviso, ver e2e_271)
         # ── llega una partida nueva ──
         G = "Partida nueva"; net.games[cur] = [ccgame(990000000001, "fcoconchab1", "RivalUno", MOVES), ccgame(990000000002, "fcoconchab1", "Otro", MOVES, cls="blitz", tc="180"), ccgame(990000000003, "fcoconchab1", "Otro", MOVES, rules="chess960")]
-        n0 = len(net.hits); await page.click("[data-cc=sync]"); await page.wait_for_timeout(400)
+        n0 = len(net.hits); await busca(page); await page.wait_for_timeout(400)
         R.check(G, "mientras trabaja muestra el avance", await page.evaluate("CC.busy && !!document.querySelector('.ccbox .progress')")); await idle(page, 240000)
         R.check("Lectura", "después pide solo el mes en curso", net.hits[n0:] == [cur], net.hits[n0:])
         g = await page.evaluate("(() => { const g = S.games.find(x => x.id === 'cc990000000001'); return g && { opp: g.opponent, src: g.src, tc: g.tc, n: g.n, castle: g.castle, res: g.result, elo: g.ratingAfter, gr: g.graves, cards: S.cards.filter(c => c.gameId === g.id).map(c => ({ ply: c.ply, loss: c.loss, secs: c.secs, san: c.san, played: c.played, tipo: c.tipo, que: c.que, por: c.por, sen: c.sen })), total: S.games.length, url: g.url, day: !!(S.plan4.days[dayKey(new Date(g.t))] || {}).game }; })()")
@@ -118,24 +121,24 @@ async def test_app(p, R):
                 if w(top) - w(mv) > 10: worse.append((x[1], top, mv))  # menos de 10 puntos no es ni un error para Lichess; los motores difieren en eso
             e.quit(); R.check(G, "lo que enseña el teléfono coincide con Stockfish completo a profundidad 20", not worse, worse)
         R.check(G, "la partida del plan se marca sola", g["day"])
-        t = await E.text(page, "#newGame"); R.check(G, "Hoy anuncia la partida y cuántos momentos hay", t and "Ganaste contra RivalUno" in t and "5 posiciones" in t, t)
-        await page.evaluate("S.imp.cc.last = 0"); await page.click("[data-cc=sync]"); await page.wait_for_timeout(300); await idle(page)
+        await page.evaluate("go('hoy')"); t = await E.text(page, "#tarea"); R.check(G, "Hoy anuncia la partida y cuántas posiciones trae la tarea", t and "Llegó tu partida" in t and "Ganaste contra RivalUno" in t and "5 posiciones" in t, t)
+        await page.evaluate("S.imp.cc.last = 0"); await busca(page); await page.wait_for_timeout(300); await idle(page)
         R.check(G, "leerla otra vez no la duplica", await page.evaluate("S.games.length === 17 && S.cards.length === 45"))
         await page.evaluate("() => go('partidas')"); await page.fill("#pgnBox", ccgame(990000000001, "fcoconchab1", "RivalUno", MOVES, link="https://www.chess.com/game/live/90000001-0000-11f1-85d9-c8405601000f")["pgn"]); await page.click("#pgnGo"); await page.wait_for_timeout(600)
         R.check(G, "pegarla a mano tampoco la duplica", await page.evaluate("S.games.length === 17 && S.cards.length === 45"))
         # ── revisar ──
-        G = "Revisar"; await page.evaluate("go('hoy')"); await page.click("#revBtn"); await page.wait_for_timeout(200)
+        G = "Revisar"; await page.evaluate("go('partidadet', { gi: S.games.findIndex(g => g.id === 'cc990000000001') })"); await page.click("#revG"); await page.wait_for_timeout(200)
         kinds = await page.evaluate("run.items.map(i => !!i.card)")
         for i in range(len(kinds)):
             u = await page.evaluate("(() => { const it = curItem(), m = new Chess(it.fen).move(bestOf(it)); return [m.from, m.to]; })()"); await E.play(page, *u); await page.wait_for_function("run && run.answered", timeout=30000); await page.wait_for_timeout(100); await page.click("#next"); await page.wait_for_timeout(250)
         R.check(G, "sus 3 momentos mezclados con posiciones normales de esa misma partida, y resultado", sum(kinds) == 3 and 4 <= len(kinds) <= 5 and await page.evaluate("scr.name === 'deckdone' && scr.r.ok === scr.r.total && S.rev.cc990000000001.done === true"), kinds)
         await page.fill("#lesson", "miro sus jaques"); await page.click("#saveLesson"); await page.click("#back")
-        R.check(G, "la frase queda guardada y Hoy vuelve a tus momentos", await page.evaluate("S.lessons.length === 1 && scr.name === 'hoy' && !document.getElementById('newGame') && S.plan4.days[dayKey()].review === true"))
+        R.check(G, "la frase queda guardada y Hoy ya no la anuncia como nueva", await page.evaluate("S.lessons.length === 1 && scr.name === 'hoy' && !/Llegó tu partida/.test(document.getElementById('view').textContent) && S.plan4.days[dayKey()].review === true"))
         # ── fallas ──
-        G = "Fallas"; before = await page.evaluate("JSON.stringify([S.games, S.cards])"); net.mode = "red"; await page.click("[data-cc=sync]"); await page.wait_for_timeout(500); await idle(page)
+        G = "Fallas"; before = await page.evaluate("JSON.stringify([S.games, S.cards])"); net.mode = "red"; await busca(page); await page.wait_for_timeout(500); await idle(page)
         t = await E.text(page, ".ccbox"); R.check(G, "sin respuesta: lo dice y ofrece pegar la partida", "No pude leer Chess.com" in t and "Pegar la partida" in t, t)
         await page.click("[data-cc=paste]"); await page.wait_for_timeout(150); R.check(G, "Pegar la partida abre el recuadro", await page.locator("#pgnBox").is_visible())
-        net.mode = "limite"; await page.evaluate("go('hoy')"); await page.click("[data-cc=sync]"); await page.wait_for_timeout(500); await idle(page); n1 = len(net.hits)
+        net.mode = "limite"; await busca(page); await page.evaluate("go('hoy')"); await page.wait_for_timeout(500); await idle(page); n1 = len(net.hits)
         t = await E.text(page, ".ccbox"); await page.evaluate("syncChesscom({ manual: true })"); await page.wait_for_timeout(200)
         R.check(G, "límite (403): espera una hora sin insistir", "esperar una hora" in t and len(net.hits) == n1, t)
         net.mode = "ok"; net.games[cur].append(ccgame(990000000009, "Rival2", "fcoconchab1", "1. f3 e5 2. g4 Nc6 3. a3 Qh4#", result="0-1", t=int(time.time()) - 900))

@@ -123,8 +123,8 @@ async def test_upgrade(p, R):
         R.check(G, "con la 2.6.0 abierta aparece Hay una versión nueva", v0 == "2.6.0", v0)
         await page.click("#updGo")
         await page.wait_for_function("typeof APP_VERSION === 'string' && APP_VERSION === '%s' && typeof S === 'object' && document.querySelector('#tabbar button')" % cur, timeout=20000)
-        st = await page.evaluate("({ v: APP_VERSION, s: S.items[DATA.SEGURA[0].id], p: S.plan4, done: (document.querySelector('#plan4 .p4-done') || {}).textContent || '' })")
-        R.check(G, "Actualizar carga la %s con el progreso y el plan del día intactos" % cur, st["v"] == cur and st["s"]["n"] == 4 and st["p"]["days"] and st["done"].startswith("Hecho hoy"), st)
+        st = await page.evaluate("({ v: APP_VERSION, s: S.items[DATA.SEGURA[0].id], p: S.plan4, done: (document.querySelector('.plan4 .p4-k') || {}).textContent || '' })")
+        R.check(G, "Actualizar carga la %s con el progreso y el plan del día intactos" % cur, st["v"] == cur and st["s"]["n"] == 4 and st["p"]["days"] and "hecho" in st["done"], st)
         bad = [e for e in errs if "favicon" not in e]
         R.check(G, "sin errores en consola", not bad, bad[:3])
     finally:

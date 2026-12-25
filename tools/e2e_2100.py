@@ -117,6 +117,7 @@ async def test_final(p, R, motor):
         R.check(G, "recuerda la pregunta de tu foco y nada más", await page.evaluate("document.getElementById('view').innerText.includes(PREGUNTA[(weekFocus() || {}).tipo] || '¿Qué amenaza él?')") and await page.evaluate(PALABRAS) <= 40, t[:220])
         R.check(G, "no ofrece otro ejercicio", not any(x in t for x in ("Otra", "ronda", "Practicar", "Repasar", "Jugar tus")), t[:200])
         await page.click("#backBtn"); t = await E.text(page, "#view"); pr = await page.evaluate("[...document.querySelectorAll('#view .act:not(.sec)')].map(e => e.href || e.textContent)")
+        R.check(G, "con un enlace chico por si la partida tarda en llegar", await page.evaluate("!!document.querySelector('#view [data-cc=sync]')"))
         R.check(G, "de vuelta en Hoy: hecho, y el único botón es jugar", "hecho" in t.lower() and len(pr) == 1 and pr[0].startswith("https://www.chess.com/play") and "Repasar" not in t, (t[:200], pr))
         # llega la partida que jugaste
         await page.evaluate("() => { (%s)('cc779', 2); go('hoy'); }" % PARTIDA); t = await E.text(page, "#view"); pr = await page.evaluate(PRINCIPALES)
@@ -127,6 +128,9 @@ async def test_final(p, R, motor):
         R.check(G, "con dos derrotas seguidas hoy, no manda a jugar", "escansa" in t and await page.evaluate("!document.querySelector('#view a[href*=\"chess.com/play\"]')"), t[:200])
         await page.evaluate("() => { delete S.plan4.days[dayKey()]; S.items = {}; go('hoy'); }"); await page.evaluate(fin); t = await E.text(page, "#view")
         R.check(G, "tampoco al cerrar la tarea", "escansa" in t and await page.evaluate("!document.querySelector('#view a[href*=\"chess.com/play\"]')"), t[:200])
+        # la app quedó abierta de un día para otro, sin conexión
+        await page.evaluate("() => { Object.defineProperty(navigator, 'onLine', { configurable: true, value: false }); window.__off += 864e5; document.dispatchEvent(new Event('visibilitychange')); }"); await page.wait_for_timeout(80)
+        R.check(G, "si la app quedó abierta desde ayer, al volver muestra la tarea de hoy", await page.evaluate(PRINCIPALES) == ["Empezar"] and "hecho" not in (await E.text(page, "#view")).lower(), (await E.text(page, "#view"))[:160])
         R.check(G, "sin errores", not errs, errs[:3])
     finally: await b.close(); srv.close()
 
@@ -139,7 +143,7 @@ async def test_repite(p, R, motor):
         R.check(G, "las 2 que fallaste salen otra vez al final de la misma ronda", [x["id"] for x in z if x["step"] == 0] == [i for i in ids if i in malas], ([x["id"] for x in z], malas))
         R.check(G, "avisa que son las que fallaste, con su propia cuenta", z and z[0]["h"] == "Las que fallaste" and z[0]["m"].startswith("1/2") and a[-1]["m"].startswith("5/5"), (z[0]["h"], z[0]["m"], a[-1]["m"]) if z else z)
         R.check(G, "el botón lo anuncia", "Repetir las que fallaste" in a[-1]["sig"], a[-1]["sig"])
-        R.check(G, "dice que no cuenta y que mañana vuelve", all("no cuenta" in x["panel"] for x in z if x["step"] == x["pasos"] - 1), [x["panel"][-90:] for x in z])
+        R.check(G, "dice que la repetición no cuenta", all("no cuenta" in x["panel"] for x in z if x["step"] == x["pasos"] - 1), [x["panel"][-90:] for x in z])
         d = await page.evaluate("ids => ({ n: ids.map(i => S.items[i].n), cs: ids.map(i => S.items[i].cs), hoy: S.days[dayKey()].n, box: ids.map(i => S.cards.find(c => 'card:' + c.id === i).box || 0), lap: ids.map(i => S.cards.find(c => 'card:' + c.id === i).lapses), due: ids.map(i => S.cards.find(c => 'card:' + c.id === i).due) })", malas)
         R.check(G, "la repetición no cambia nota, aciertos ni fecha", d["n"] == [1, 1] and d["cs"] == [0, 0] and d["hoy"] == 5 and d["box"] == [0, 0] and d["lap"] == [1, 1], d)
         t = await E.text(page, "#view"); R.check(G, "el resultado es el de la primera vez y dice cuándo vuelven", "3 de 5" in t and "vuelven mañana" in t, t[:140])
