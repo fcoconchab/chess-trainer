@@ -43,6 +43,7 @@ def build():
         if key in FUERA or (not hot and (th[0][0] >= 8 or key not in CALMA)): continue
         o = {"id": r["g"] + ":" + str(r["ply"]), "g": r["g"], "ply": r["ply"], "t": r["t"], "fen": r["fen"], "color": r["color"], "last": r["last"], "played": r["played"], "secs": r["secs"],
              "amz": th[0][1] if hot else None, "th": {u: [0 if d >= 15 else 1] + pv[1:6] for d, u, pv in th if d >= 8}}
+        for u in o["th"]: o["th"][u] = [o["th"][u][0]] + (LARGAS.get("am:" + o["id"] + ":th:" + u) or o["th"][u][1:])
         o["best"] = b.san(chess.Move.from_uci(r["pv"][0])); o["line"] = r["pv"][:5]; o["ev"] = [r["s2"], r["s2"]]; m = {}
         for u, s, pv in r["m"]:
             L = w - W(s); k = 0 if L < 6 else 1 if L < 15 else 2; m[u] = [0] if k == 0 else [k] + pv[1:2 if k == 1 else 5]

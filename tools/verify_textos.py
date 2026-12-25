@@ -19,7 +19,7 @@ No cubre Castiga su apertura, Remontar ni "Para más adelante": salen de la app 
 import argparse, asyncio, collections, json, os, random, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chess
-from tablero import V, saldo, cambio, cambio_directo, capturada, mejor_captura, tranquila, recorre, cierre
+from tablero import V, saldo, cambio, cambio_directo, capturada, mejor_captura, tranquila, pide, recorre, cierre
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = {"peón": 1, "caballo": 2, "alfil": 3, "torre": 4, "dama": 5, "rey": 6}; TS = {"peones": 1, "caballos": 2, "alfiles": 3, "torres": 4, "damas": 5}; CUANTOS = {"dos": 2, "tres": 3, "cuatro": 4, "cinco": 5}
 P = r"(peón|caballo|alfil|torre|dama|rey)"; C = r"([a-h][1-8])"; SAN = r"((?:O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|(?:[a-h]x)?[a-h][1-8])(?:=[QRBN])?[+#]?)"
@@ -317,16 +317,27 @@ def _(m, c):
 def _(m, c):
     b, a = (c.b0, c.a) if c.amen else (c.a, c.ar)
     if a.is_check() or m[1] not in mates(a, c.op) or mates(b, c.op): return "no amenaza ese mate"
-def ataca(c, a, antes, color, txt, jaque):
+def ataca(c, a, antes, color, txt, jaque, directo=True):
+    """directo: la pieza que movió es la que ataca. Si no, es otra pieza a la que esa jugada le abrió el paso o le quitó un defensor."""
     if jaque != a.is_check(): return "el jaque no calza"
-    g, g0 = puede_ganar(a, color), puede_ganar(antes, color)
+    g, g0 = puede_ganar(a, color), puede_ganar(antes, color); movida = a.move_stack[-1].to_square
     for pron, t, q in lugares(txt):
         if not c.es(a, not color, t, q): return "en %s no está esa pieza" % nm(q)
         if q not in g: return "comer en %s no le gana 2 puntos" % nm(q)
         if q in g0: return "a %s ya la atacaba" % nm(q)
+        if directo and movida not in a.attackers(color, q): return "la pieza que movió, en %s, no ataca %s" % (nm(movida), nm(q))
         if jaque and cambio_directo(a, color, q) < 2: return "%s está defendida: solo parece ganarla porque el rey está en jaque" % nm(q)
 @plantilla(r"(Te da jaque y ataca|Ataca a la vez|Ataca) " + LUGARES + r"\.", "Q")
 def _(m, c): return ataca(c, c.a if c.amen else c.ar, c.b0 if c.amen else c.a, c.op, m[2], "jaque" in m[1])
+def ahora(c, a, antes, color, t, desde, lugar):
+    g = puede_ganar(a, color); q = cq(re.search(C + "$", lugar)[1])
+    if not c.es(a, color, t, desde) or cq(desde) not in g.get(q, ()): return "desde %s no la gana" % desde
+    if a.move_stack[-1].to_square in a.attackers(color, q): return "la ataca la pieza que movió"
+    return ataca(c, a, antes, color, lugar, a.is_check(), False)
+@plantilla(r"Ahora su " + P + " de " + C + " puede comer (tu " + P + " de " + C + r")\.", "Q")
+def _(m, c): return ahora(c, c.a if c.amen else c.ar, c.b0 if c.amen else c.a, c.op, m[1], m[2], m[3])
+@plantilla(r"Te da jaque\.", "Q")
+def _(m, c): return None if (c.a if c.amen else c.ar).is_check() else "no da jaque"
 @plantilla(r"Tenías un mate y lo dejaste pasar\.")
 def _(m, c): return None if c.x.get("s0", 0) >= 9000 or c.BL[-1].is_checkmate() else "no había mate"
 @plantilla(r"Podías ganar " + LISTA + "(?: por " + LISTA + r")? y lo dejaste pasar\.")
@@ -380,6 +391,10 @@ def _(m, c):
 def _(m, c): return None if not c.bb.is_check() and m[1] in mates(c.bb, c.me) and not mates(c.b0, c.me) else "no amenaza ese mate"
 @plantilla(r"(Das jaque y atacas|Atacas a la vez|Atacas) " + LUGARES + r"\.", B)
 def _(m, c): return ataca(c, c.bb, c.b0, c.me, m[2], "jaque" in m[1])
+@plantilla(r"Ahora tu " + P + " de " + C + " puede comer (su " + P + " de " + C + r")\.", B)
+def _(m, c): return ahora(c, c.bb, c.b0, c.me, m[1], m[2], m[3])
+@plantilla(r"Das jaque\.", B)
+def _(m, c): return None if c.bb.is_check() else "no da jaque"
 @plantilla(r"Sacas a tu rey del jaque\.", B)
 def _(m, c): return None if c.b0.is_check() and c.b0.piece_type_at(c.bm.from_square) == 6 else "no estaba en jaque"
 @plantilla(r"Tapas el jaque con tu " + P + r"\.", B)
@@ -493,6 +508,16 @@ def cuenta(t, c):
     if m and saldo(z, c.me) != int(m[1]) * (1 if m[2] == "arriba" else -1): return "en total son %+d" % saldo(z, c.me)
     if re.search(r"\d|parejo|Nadie pierde", e) and not tranquila(z):
         g, k = mejor_captura(z); return "cuenta a mitad: todavía %s jugar %s (+%d)" % ("puedes" if z.turn == c.me else "él puede", z.san(k), g)
+    # la línea completa de donde salió: si más adelante cae algo, la cuenta tiene que llegar hasta ahí
+    if not re.search(r"\d|parejo|Nadie pierde", e): return None
+    x = c.x; todas = [x.get("full") or [], ([x["u"]] if x.get("u") else []) + (x.get("pun") or []), x.get("bline") or []]; lin = next((l for l in todas if len(l) >= len(t["u"]) and l[:len(t["u"])] == t["u"]), None)
+    if lin is None:  # el cambio en una casilla: ahí termina la cuenta, o la línea del motor llega a lo mismo
+        if not pide(z): return None
+        P0 = recorre(chess.Board(t["fen"]), todas[1]); k = cierre(P0[0], [q.move_stack[-1].uci() for q in P0[1:]], 1)
+        return None if k is not None and len(P0) > 1 and P0[1].move_stack[-1].uci() == t["u"][0] and abs(saldo(P0[k], c.me) - saldo(z, c.me)) < 2 else "queda algo por comer al final del cambio"
+    P0 = recorre(chess.Board(t["fen"]), lin); k = cierre(P0[0], [q.move_stack[-1].uci() for q in P0[1:]], min(len(t["u"]), 2))
+    if k is None: return "la línea no alcanza para dar una cuenta"
+    if abs(saldo(P0[k], c.me) - saldo(z, c.me)) >= 2: return "la cuenta sigue: termina en %+d y no en %+d" % (saldo(P0[k], c.me) - saldo(L[0], c.me), d)
 
 
 RELLENO = [r"Es la mejor, según el motor", r"Tenías que mirar qué podía hacer su", r"su amenaza ya no te hace daño\.$", r"^Antes de soltar, mira su mejor respuesta", r"^Te deja mucho peor\.$"]

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Alarga las líneas que se cortaban a mitad de un cambio (v2.9.2). El paso a paso y los textos dan una cuenta solo cuando la posición
-final está tranquila: nadie puede ganar 2 puntos o más comiendo (tools/tablero.py, cierre). Aquí se siguen con Stockfish las que no
-llegaban, hasta 16 medias jugadas, y se guardan en tools/lineas_292_datos.json. Los generadores de siempre las aplican.
+final está tranquila: ninguno de los dos puede ganar 2 puntos o más comiendo (tools/tablero.py, cierre). Aquí se siguen con Stockfish las que no
+llegaban, hasta 24 medias jugadas, y se guardan en tools/lineas_292_datos.json. Los generadores de siempre las aplican.
 
   python tools/lineas_292.py RUTA_DE_STOCKFISH     calcula y escribe (después: momentos_270.py y amenazas_280.py)
   python tools/lineas_292.py --check               confirma que en data/ no queda ninguna línea abierta
@@ -11,9 +11,10 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chess, chess.engine
 import datos
-from tablero import cierre, recorre
+from tablero import cierre as _cierre, recorre
 from amenazas_280 import other
-REPO = datos.REPO_DIR; OUT = os.path.join(REPO, "tools", "lineas_292_datos.json"); MAX = 16
+cierre = lambda b, li, mi: _cierre(b, li, mi, 99)  # aquí se busca dónde se asienta, aunque quede lejos; la app no da cifras si pasan de 10
+REPO = datos.REPO_DIR; OUT = os.path.join(REPO, "tools", "lineas_292_datos.json"); MAX = 24
 
 
 def todas():

@@ -42,11 +42,14 @@ async def test_app(p, R):
         b, ctx, page, errs = await E7.open_app(p, srv, E7.Net()); await E7.idle(page)
         # ── la cuenta ──
         G = "Cuenta"; raw = await page.evaluate("""() => { const out = [], all = {}; for (const d in DECKS) { try { DECKS[d].items.forEach(i => all[i.id] = i); } catch (e) {} }
-          for (const k in DATA.LINEAS) { const it = all[k.slice(0, k.lastIndexOf(':'))], L = DATA.LINEAS[k]; if (!it) { out.push([k]); continue; } const f = L[0] ? otherTurn(it.fen) : it.fen, w = settle(f, L.slice(1), it.orient), z = w[w.length - 1]; out.push([k, f, it.orient, w.slice(1).map(s => uciOf(s.mv)), z.bal - w[0].bal, z.bal, pasoEnd(w, it.orient, false), !!z.hot]); } return out; }""")
+          for (const k in DATA.LINEAS) { const it = all[k.slice(0, k.lastIndexOf(':'))], L = DATA.LINEAS[k]; if (!it) { out.push([k]); continue; } const f = L[0] ? otherTurn(it.fen) : it.fen, w = settle(f, L.slice(1), it.orient), z = w[w.length - 1]; out.push([k, f, it.orient, w.slice(1).map(s => uciOf(s.mv)), z.bal - w[0].bal, z.bal, pasoEnd(w, it.orient, false), !!z.hot, !!w.open]); } return out; }""")
         bad = []
         for r in raw:
             if len(r) < 2: bad.append((r, "sin ejercicio")); continue
-            k, f, o, us, d, tot, txt, hot = r; bd = chess.Board(f); me = o == "w"; b0 = bal(bd, me); [bd.push_uci(u) for u in us]; dd = bal(bd, me) - b0
+            k, f, o, us, d, tot, txt, hot, abierta = r; bd = chess.Board(f); me = o == "w"; b0 = bal(bd, me); [bd.push_uci(u) for u in us]; dd = bal(bd, me) - b0
+            if abierta:  # 2.9.2: si la cuenta se asienta muy lejos, no da cifras
+                if txt: bad.append((k, txt))
+                continue
             if dd != d or bal(bd, me) != tot or (not bd.is_checkmate() and ((d < 0) != ("menos" in txt) or (d > 0) != ("Ganas" in txt))): bad.append((k, d, dd, txt))
         R.check(G, "%d líneas: puntos y texto iguales a un conteo aparte" % len(raw), not bad, bad[:3])
         # ── las dos posiciones del reporte ──
@@ -77,7 +80,7 @@ async def test_app(p, R):
             for i in ids:
                 r = await page.evaluate("""async ([k, id]) => { run = null; const it = DECKS[k].items.find(x => x.id === id); startDeck(k, { items: [it] }); const res = []; const w = ms => new Promise(r => setTimeout(r, ms));
                   for (let s = 0; s < curSteps().length; s++) { const has = !!DATA.LINEAS[id + ':' + run.step]; finishStep(false, 'Era prueba', curStep().why || it.why || 'x'); const b = document.getElementById('seeNext'); if (has && !b) res.push('sin botón ' + s);
-                    if (b) { b.click(); let c = 0; while (!document.getElementById('pfwd').disabled && c++ < 9) { document.getElementById('pfwd').click(); await w(5); } const e = document.querySelector('.pend'); if (!e || !e.textContent) res.push('sin resultado ' + s); res.push('T' + document.getElementById('paso').textContent); b.click(); }
+                    if (b) { b.click(); let c = 0; while (!document.getElementById('pfwd').disabled && c++ < 12) { document.getElementById('pfwd').click(); await w(5); } const e = document.querySelector('.pend'); if (!e || !e.textContent) res.push('sin resultado ' + s); res.push('T' + document.getElementById('paso').textContent); b.click(); }
                     if (s + 1 < curSteps().length) { advance(); await w(10); } } return res; }""", [k, i]); n += 1
                 e = [x for x in r if not x.startswith("T")] + [x for x in r if any(q in x for q in BAD)]
                 if e: bad.append((k, i, e[:2]))

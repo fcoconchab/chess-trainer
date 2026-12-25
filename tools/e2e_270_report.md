@@ -18,13 +18,13 @@ Chromium con perfil de iPhone. 37 pruebas · todo OK
 | Partida nueva | se guarda con rival, reloj 600 = 10+0, enroque y Elo; blitz y variantes quedan fuera | **OK** | {'opp': 'RivalUno', 'tc': '10+0', 'n': 18, 'castle': 4, 'elo': 400, 'total': 17} |
 | Partida nueva | el motor del teléfono encuentra los errores graves | **OK** | [11, 15, 19, 23, 27] |
 | Partida nueva | como máximo 3 momentos, los de mayor pérdida | **OK** | [(11, 35), (15, 38), (23, 37)] |
-| Partida nueva | cada momento con tiempo real, tipo y explicación | **OK** | {'ply': 11, 'loss': 35, 'secs': 7, 'san': 'd4', 'played': 'Nd4', 'tipo': 'cae', 'que': 'Su peón de c5 se come tu caballo.', 'por': 'Es la mejor, según el motor. |
+| Partida nueva | cada momento con tiempo real, tipo y qué pasó; sin frases de relleno | **OK** | {'ply': 11, 'loss': 35, 'secs': 7, 'san': 'd4', 'played': 'Nd4', 'tipo': 'cae', 'que': 'Su peón de c5 se come tu caballo de d4. Al final pierdes caballo y peón; |
 | Partida nueva | lo que enseña el teléfono coincide con Stockfish completo a profundidad 20 | **OK** | [] |
 | Partida nueva | la partida del plan se marca sola | **OK** |  |
 | Partida nueva | Hoy anuncia la partida y cuántos momentos hay | **OK** | Llegó tu partidaGanaste contra RivalUno con blancasVuelve a jugar 5 posiciones. En algunas se te fue; en otras no. Tú decides.Jugarlas, 10 min17 partidas leídas |
 | Partida nueva | leerla otra vez no la duplica | **OK** |  |
 | Partida nueva | pegarla a mano tampoco la duplica | **OK** |  |
-| Revisar | sus 3 momentos mezclados con posiciones normales de esa misma partida, y resultado | **OK** | [False, True, True, True] |
+| Revisar | sus 3 momentos mezclados con posiciones normales de esa misma partida, y resultado | **OK** | [True, True, False, True] |
 | Revisar | la frase queda guardada y Hoy vuelve a tus momentos | **OK** |  |
 | Fallas | sin respuesta: lo dice y ofrece pegar la partida | **OK** | No pude leer Chess.com. Puede ser la conexión o que el teléfono lo bloquee.ReintentarPegar la partida |
 | Fallas | Pegar la partida abre el recuadro | **OK** |  |
@@ -35,9 +35,9 @@ Chromium con perfil de iPhone. 37 pruebas · todo OK
 | General | sin errores en consola | **OK** | [] |
 | Sin duplicar | tu tarjeta de la misma posición queda como estaba (41 nuevas + la tuya) | **OK** | (42, 3) |
 | Sin duplicar | una partida pegada antes se reconoce y se completa, no se repite | **OK** | [['Alguien', 2]] |
-| Paso 2.6.3 → actual | Actualizar carga la 2.9.0 con todo el progreso idéntico | **OK** |  |
+| Paso 2.6.3 → actual | Actualizar carga la 2.9.2 con todo el progreso idéntico | **OK** |  |
 | Paso 2.6.3 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.6.3 → actual | sin errores en consola | **OK** | [] |
-| Paso 2.6.4 → actual | Actualizar carga la 2.9.0 con todo el progreso idéntico | **OK** |  |
+| Paso 2.6.4 → actual | Actualizar carga la 2.9.2 con todo el progreso idéntico | **OK** |  |
 | Paso 2.6.4 → actual | sin conexión abren todas las pantallas | **OK** | 7 |
 | Paso 2.6.4 → actual | sin errores en consola | **OK** | [] |

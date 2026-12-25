@@ -13,7 +13,7 @@
     if (b) { b.click(); const K = pasoKeep; if (K && K.P) { const me = curItem().orient; out.tabs = K.P.tabs.map(X => ({ t: X.t || "", fen: X.w[0].fen, u: X.w.slice(1).map(s => uciOf(s.mv)), caps: X.w.slice(1).map(s => pasoCaption(s, me)), end: X.w.length > 1 ? pasoEnd(X.w, me, X.harm, X.saves) : "" })); } const c = document.getElementById("seeNext"); if (c && document.getElementById("paso")) c.click(); }
     return out;
   }
-  const base = (src, it, extra) => Object.assign({ src, id: it.id, fen: it.fen, me: it.orient }, extra);
+  const base = (src, it, extra) => Object.assign({ src, id: it.id, fen: it.fen, me: it.orient, full: ((DATA.LINEAS || {})[it.id + ":" + ((extra && extra.step) || 0)] || [0]).slice(1) }, extra);
   const out = []; const push = (src, it, extra, P) => out.push(Object.assign(base(src, it, extra), P || { t: "(sin panel)", rows: [] }));
   const abre = (k, it) => { run = null; startDeck(k, { items: [it], deck: { title: "x" } }); };
   const uci = m => m.from + m.to + (m.promotion || "");

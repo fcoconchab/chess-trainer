@@ -4,6 +4,7 @@ Cuentas de tablero para comprobar textos (v2.9.2). Independiente de la app: usa 
   cambio(b, mv)      puntos que gana quien come, si después los dos comen solo cuando les conviene
   mejor_captura(b)   (puntos, jugada) de la mejor captura de quien mueve
   tranquila(b)       quien mueve no gana 2 puntos o más comiendo: ahí se puede dar una cuenta
+  pide(b)            quien acaba de mover ganaría 2 puntos o más si volviera a jugar: la cuenta todavía se puede mover
   cierre(b, line)    primer punto de la línea, desde el final del cambio, donde la cuenta ya no se mueve (None si no llega)
 """
 import chess
@@ -38,6 +39,11 @@ def mejor_captura(b):
 def tranquila(b): return b.is_game_over() or mejor_captura(b)[0] < 2
 
 
+def pide(b):
+    if b.is_game_over(): return False
+    c = b.copy(stack=False); c.turn = not c.turn; c.ep_square = None; return mejor_captura(c)[0] >= 2
+
+
 def recorre(b, line):
     """Posiciones de la línea (la primera es b), hasta la primera jugada ilegal o el mate."""
     out = [b.copy()]
@@ -49,7 +55,7 @@ def recorre(b, line):
     return out
 
 
-def cierre(b, line, minimo=0):  # minimo: jugadas que se muestran siempre (tu jugada y su respuesta)
+def cierre(b, line, minimo=0, tope=10):  # minimo: jugadas que se muestran siempre (tu jugada y su respuesta); tope: más larga que eso no se cuenta
     P = recorre(b, line); cap = [None] + [capturada(P[i], P[i + 1].move_stack[-1]) for i in range(len(P) - 1)]
     if P[-1].is_checkmate(): return len(P) - 1
     vuelve = lambda i: cap[i] is not None and any(x.to_square == P[i].move_stack[-1].to_square for x in P[i].legal_moves)
@@ -57,6 +63,13 @@ def cierre(b, line, minimo=0):  # minimo: jugadas que se muestran siempre (tu ju
     while e > 0 and vuelve(e): e -= 1
     c = e
     while c > 0 and cap[c] is None: c -= 1
-    e = max(c if c else min(e, 3), min(minimo, len(P) - 1))
-    while e < len(P) and (vuelve(e) or not tranquila(P[e])): e += 1
-    return e if e < len(P) else None
+    def sigue(i):
+        while i < len(P) and (vuelve(i) or not tranquila(P[i])): i += 1
+        return i
+    e = sigue(max(c if c else min(e, 3), min(minimo, len(P) - 1)))
+    # quien acaba de mover todavía puede ganar algo: se mira cómo lo resuelve la línea. Si cae, la cuenta sigue hasta ahí
+    while e < len(P) and pide(P[e]):
+        k = sigue(e + 1)
+        if k < len(P) and abs(saldo(P[k], b.turn) - saldo(P[e], b.turn)) < 2: break
+        e = k
+    return e if e < len(P) and e <= tope else None

@@ -78,15 +78,19 @@ async def test_cuenta(p, R, motor):
         r = await page.evaluate("f => { const c = settle(f, ['d2d7'], 'w'), l = settle(f, ['d2d7', 'd8d7', 'd1d7'], 'w'); return [!!c.open, pasoEnd(c, 'w', false, false), !!l.open, pasoEnd(l, 'w', false, false), l.length]; }", CUENTA)
         R.check(G, "si la línea se corta con un cambio pendiente, no da ninguna cifra", r[0] is True and r[1] == "", r[:2])
         R.check(G, "con el cambio completo, la cifra es la final", r[2] is False and r[3].startswith("Ganas 9 puntos.") and r[4] == 4, r[2:])
+        # tu alfil toma un peón y lo pierdes, pero tu peón de f4 ya atacaba su otro alfil: dos jugadas después lo recuperas. "Pierdes alfil" era media verdad
+        r = await page.evaluate("""() => { const f = 'r2q3r/pppk4/2n3B1/3pP1bp/Q2P1Pb1/2P3P1/PP1N2P1/R3K2R w KQ - 0 1', l = ['g6h5', 'g4h5', 'a4b5', 'd8g8', 'f4g5']; const w = settle(f, l, 'w', 2), m = DATA.MOMENTOS.concat(DATA.AMENAZAS).find(m => m.m['g6h5'] && m.fen.split(' ')[0] === f.split(' ')[0]), z = m && settle(m.fen, ['g6h5'].concat(m.m['g6h5'].slice(1)), 'w', 2);
+          return { corta: [!!w.open, lossText(w)], larga: z && [!!z.open, z[z.length - 1].bal - z[0].bal, z.length - 1, lossText(z)] }; }""")
+        R.check(G, "si quien acaba de mover todavía gana algo, la cuenta sigue: no dice «pierdes alfil» cuando después lo recuperas", r["corta"] == [True, ""] and r["larga"] and r["larga"][1] > -2 and r["larga"][3] == "", r)
         # en pantalla: el cierre abierto no deja un hueco ni un número
         await responde(page, "const m = DATA.MOMENTOS.find(x => x.k === 'err'), it = momentItem(S.cards.find(c => c.mo === m.id)); run = null; startMoments({ items: [it] }); const u = Object.keys(m.m).find(u => m.m[u][0] === 2); judgeMomento(u.slice(0, 2), u.slice(2, 4));")
         r = await page.evaluate("f => { const X = [{ t: 'Tu jugada', w: settle(f, ['d2d7'], 'w'), harm: true }]; pasoOpen({ tabs: X, me: 'w' }); document.getElementById('pfwd') && document.getElementById('pfwd').click(); const e = document.querySelector('#paso .pend'), c = document.querySelector('#paso .pcount'); return [!!e, c && c.textContent]; }", CUENTA)
         R.check(G, "en el tablero: muestra lo que cayó y no inventa un total", r[0] is False and "Él pierde: dama" in (r[1] or ""), r)
         # todas las líneas que salen de los datos terminan asentadas
-        r = await page.evaluate("""() => { let n = 0; const mal = []; const ve = (id, w) => { n++; if (w.open) mal.push(id); };
+        r = await page.evaluate("""() => { let n = 0, largas = 0; const mal = []; const ve = (id, w) => { n++; if (w.open) { largas++; if (pasoEnd(w, "w", true) !== "" || lossText(w) !== "") mal.push(id); } };
           for (const m of DATA.MOMENTOS) { if (m.line) ve(m.id, settle(m.fen, m.line, m.color)); for (const u in m.m) if (m.m[u][0] === 2 && m.m[u].length > 1) ve(m.id + ' ' + u, settle(m.fen, [u].concat(m.m[u].slice(1)), m.color, 2)); }
-          for (const m of DATA.AMENAZAS) { if (m.line) ve(m.id, settle(m.fen, m.line, m.color)); for (const u in m.m) if (m.m[u][0] === 2 && m.m[u].length > 1) ve(m.id + ' ' + u, settle(m.fen, [u].concat(m.m[u].slice(1)), m.color, 2)); } return [n, mal]; }""")
-        R.check(G, "las %d líneas de tus posiciones llegan hasta el final de la cuenta" % r[0], r[0] > 1500 and not r[1], (len(r[1]), r[1][:5])); R.check(G, "sin errores", not errs, errs[:3])
+          for (const m of DATA.AMENAZAS) { if (m.line) ve(m.id, settle(m.fen, m.line, m.color)); for (const u in m.m) if (m.m[u][0] === 2 && m.m[u].length > 1) ve(m.id + ' ' + u, settle(m.fen, [u].concat(m.m[u].slice(1)), m.color, 2)); } return [n, mal, largas]; }""")
+        R.check(G, "las %d líneas de tus posiciones llegan hasta el final de la cuenta; las %d que se asientan después de 10 jugadas no dan cifras" % (r[0], r[2]), r[0] > 1500 and not r[1] and r[2] < r[0] * 0.02, (len(r[1]), r[1][:5], r[2])); R.check(G, "sin errores", not errs, errs[:3])
     finally: await b.close(); srv.close()
 
 
