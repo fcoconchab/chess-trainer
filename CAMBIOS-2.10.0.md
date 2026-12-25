@@ -25,4 +25,4 @@ Fase 3 de la auditoría del 24 de diciembre (C1, C4, N7, N10 y N11). No agrega m
 ## Verificación
 - `tools/e2e_2100.py` en WebKit y Chromium. Incluye una simulación de 400 rondas en 10 mazos y otra de 120 días de tareas con partidas nuevas: el 100 % de lo fallado aparece al día siguiente (antes, entre 33 % y 46 % no volvía).
 - Con el progreso real: un solo botón, 39 palabras (antes 97), y cinco días de tareas seguidos en los dos navegadores.
-- Pruebas anteriores que hubo que actualizar porque miraban lo que se quitó o cambió de Hoy: 260, 261, 264, 270 y 272.
+- Pruebas anteriores que hubo que actualizar porque miraban lo que se quitó o cambió de Hoy y del repaso: 260, 261, 264, 270, 271, 272 y 280.
